@@ -1,0 +1,23 @@
+# Agent metadata
+.omc/
+
+# OS artifacts
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Build artifacts
+/tmp/
+*.exe
+*.dll
+*.so
+*.dylib
+*.test
+*.out
