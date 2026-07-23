@@ -15,8 +15,6 @@ import (
 	"strings"
 	"sync"
 	"time"
-
-	"github.com/fabric/fabric-runtime/pkg/runtime/platform"
 )
 
 // ──────────────────────────────────────────────
@@ -25,33 +23,33 @@ import (
 
 // CPUInfo describes CPU topology and cache hierarchy.
 type CPUInfo struct {
-	LogicalCPUs  int           `json:"logical_cpus"`
-	PhysicalCPUs int           `json:"physical_cpus"`
-	Sockets      int           `json:"sockets"`
-	NUMA         int           `json:"numa_nodes"`    // number of NUMA nodes
-	Caches       []CacheInfo   `json:"caches,omitempty"`
+	LogicalCPUs  int         `json:"logical_cpus"`
+	PhysicalCPUs int         `json:"physical_cpus"`
+	Sockets      int         `json:"sockets"`
+	NUMA         int         `json:"numa_nodes"` // number of NUMA nodes
+	Caches       []CacheInfo `json:"caches,omitempty"`
 }
 
 // CacheInfo describes a single CPU cache.
 type CacheInfo struct {
-	Level    int    `json:"level"`    // 1, 2, 3
-	Type     string `json:"type"`     // "Data", "Instruction", "Unified"
-	SizeKB   int    `json:"size_kb"`
-	Ways     int    `json:"ways,omitempty"` // associativity
-	SharedCPUs int  `json:"shared_cpus,omitempty"` // CPUs sharing this cache
+	Level      int    `json:"level"` // 1, 2, 3
+	Type       string `json:"type"`  // "Data", "Instruction", "Unified"
+	SizeKB     int    `json:"size_kb"`
+	Ways       int    `json:"ways,omitempty"`        // associativity
+	SharedCPUs int    `json:"shared_cpus,omitempty"` // CPUs sharing this cache
 }
 
 // MemoryInfo describes system memory configuration.
 type MemoryInfo struct {
-	TotalMB    int64 `json:"total_mb"`
+	TotalMB     int64 `json:"total_mb"`
 	AvailableMB int64 `json:"available_mb"`
-	PageSizeKB int   `json:"page_size_kb"`
-	HugePages  int64 `json:"huge_pages_2mb,omitempty"` // count of 2MB huge pages (Linux)
+	PageSizeKB  int   `json:"page_size_kb"`
+	HugePages   int64 `json:"huge_pages_2mb,omitempty"` // count of 2MB huge pages (Linux)
 }
 
 // StorageDevice describes a single block device.
 type StorageDevice struct {
-	Name       string `json:"name"`       // e.g., "sda", "nvme0n1"
+	Name       string `json:"name"` // e.g., "sda", "nvme0n1"
 	SizeBytes  int64  `json:"size_bytes"`
 	Rotational bool   `json:"rotational"` // true for HDD, false for SSD/NVMe
 	Type       string `json:"type"`       // "nvme", "sata", "virtio", "loop", "unknown"
@@ -59,19 +57,19 @@ type StorageDevice struct {
 
 // NICInfo describes a network interface card and its capabilities.
 type NICInfo struct {
-	Name         string   `json:"name"`
-	Driver       string   `json:"driver,omitempty"`
-	PCI          string   `json:"pci,omitempty"`     // PCI bus address
-	MTU          int      `json:"mtu"`
-	RingMax      int      `json:"ring_max,omitempty"` // max RX ring entries
-	RingCurrent  int      `json:"ring_current,omitempty"`
-	SupportsRSS  bool     `json:"supports_rss"`
-	SupportsTSO  bool     `json:"supports_tso"`
-	SupportsGSO  bool     `json:"supports_gso"`
-	SupportsLRO  bool     `json:"supports_lro"`
-	SupportsGRO  bool     `json:"supports_gro"`
-	SupportsTxChecksum bool `json:"supports_tx_checksum"`
-	SupportsRxChecksum bool `json:"supports_rx_checksum"`
+	Name               string `json:"name"`
+	Driver             string `json:"driver,omitempty"`
+	PCI                string `json:"pci,omitempty"` // PCI bus address
+	MTU                int    `json:"mtu"`
+	RingMax            int    `json:"ring_max,omitempty"` // max RX ring entries
+	RingCurrent        int    `json:"ring_current,omitempty"`
+	SupportsRSS        bool   `json:"supports_rss"`
+	SupportsTSO        bool   `json:"supports_tso"`
+	SupportsGSO        bool   `json:"supports_gso"`
+	SupportsLRO        bool   `json:"supports_lro"`
+	SupportsGRO        bool   `json:"supports_gro"`
+	SupportsTxChecksum bool   `json:"supports_tx_checksum"`
+	SupportsRxChecksum bool   `json:"supports_rx_checksum"`
 }
 
 // HWAccelerator describes a detected hardware accelerator.
@@ -85,21 +83,21 @@ type HWAccelerator struct {
 
 // TimerHardware describes hardware timer capabilities.
 type TimerHardware struct {
-	TSC            bool  `json:"tsc"`             // constant TSC available
-	InvariantTSC   bool  `json:"invariant_tsc"`   // non-stop TSC across C-states
-	HPET           bool  `json:"hpet"`            // HPET available
-	ResolutionNs   int64 `json:"resolution_ns"`   // measured timer resolution in ns
+	TSC          bool  `json:"tsc"`           // constant TSC available
+	InvariantTSC bool  `json:"invariant_tsc"` // non-stop TSC across C-states
+	HPET         bool  `json:"hpet"`          // HPET available
+	ResolutionNs int64 `json:"resolution_ns"` // measured timer resolution in ns
 }
 
 // HardwareProfile aggregates all detected hardware capabilities.
 type HardwareProfile struct {
-	CPU         *CPUInfo          `json:"cpu"`
-	Memory      *MemoryInfo       `json:"memory"`
-	Storage     []StorageDevice   `json:"storage,omitempty"`
-	NICs        []NICInfo         `json:"nics,omitempty"`
-	Accelerators []HWAccelerator  `json:"accelerators,omitempty"`
-	Timer       *TimerHardware    `json:"timer"`
-	ProbeTime   time.Duration     `json:"probe_time_ns"`
+	CPU          *CPUInfo        `json:"cpu"`
+	Memory       *MemoryInfo     `json:"memory"`
+	Storage      []StorageDevice `json:"storage,omitempty"`
+	NICs         []NICInfo       `json:"nics,omitempty"`
+	Accelerators []HWAccelerator `json:"accelerators,omitempty"`
+	Timer        *TimerHardware  `json:"timer"`
+	ProbeTime    time.Duration   `json:"probe_time_ns"`
 }
 
 // DetectHardware probes the current system and returns a complete HardwareProfile.
@@ -600,7 +598,7 @@ func (hp *HardwareProfile) String() string {
 // ──────────────────────────────────────────────
 
 var (
-	hardwareProfile    *HardwareProfile
+	hardwareProfile     *HardwareProfile
 	hardwareProfileOnce sync.Once
 )
 
@@ -619,4 +617,3 @@ func ResetHardwareProfile() {
 }
 
 // Ensure unused import of platform package is valid
-var _ = platform.PlatformProbe

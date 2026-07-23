@@ -14,7 +14,7 @@ import (
 
 // BatcherConfig configures the task batcher.
 type BatcherConfig struct {
-	MaxBatchSize int
+	MaxBatchSize  int
 	FlushInterval time.Duration
 	PriorityTiers int
 }
@@ -30,13 +30,13 @@ func DefaultBatcherConfig() BatcherConfig {
 
 // TaskBatcher groups tasks by type and priority for bulk scheduling.
 type TaskBatcher struct {
-	cfg          BatcherConfig
-	mu           sync.Mutex
-	batches      [][]func(context.Context) error
-	counts       []int
-	flushCb      func(priority int, batch []func(context.Context) error)
-	stopCh       chan struct{}
-	doneCh       chan struct{}
+	cfg              BatcherConfig
+	mu               sync.Mutex
+	batches          [][]func(context.Context) error
+	counts           []int
+	flushCb          func(priority int, batch []func(context.Context) error)
+	stopCh           chan struct{}
+	doneCh           chan struct{}
 	batchesSubmitted atomic.Int64
 	tasksBatched     atomic.Int64
 }
@@ -139,11 +139,11 @@ func (tb *TaskBatcher) flushLoop() {
 
 // QueueOptimizer monitors scheduler queue depth.
 type QueueOptimizer struct {
-	mu            sync.Mutex
-	samples       []int64
-	maxSamples    int
-	highThreshold int64
-	lowThreshold  int64
+	mu              sync.Mutex
+	samples         []int64
+	maxSamples      int
+	highThreshold   int64
+	lowThreshold    int64
 	consecutiveHigh int
 	consecutiveLow  int
 	suggestions     int64
@@ -253,9 +253,9 @@ type StageTiming struct {
 
 // PipelineLatencyAnalyzer instruments pipeline stages.
 type PipelineLatencyAnalyzer struct {
-	mu       sync.Mutex
-	buffer   []PipelineTrace
-	capacity int
+	mu        sync.Mutex
+	buffer    []PipelineTrace
+	capacity  int
 	dropCount atomic.Int64
 	traceID   atomic.Uint64
 }

@@ -408,4 +408,3 @@ func (ee *EvolutionEngine) getConfidence(record *GenomeRecord) float64 {
 }
 
 // Ensure imports used
-var _ = fmt.Sprintf

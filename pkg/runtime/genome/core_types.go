@@ -2,9 +2,7 @@ package genome
 
 import (
 	"fmt"
-	"math"
 	"sort"
-	"strings"
 	"sync"
 	"sync/atomic"
 	"time"
@@ -37,10 +35,10 @@ type GenomeState int8
 
 const (
 	GenomeDraft      GenomeState = iota // Initial, being populated
-	GenomeValidating                     // Undergoing validation
-	GenomeActive                         // Ready for selection
-	GenomeDeprecated                     // Superseded but available
-	GenomeRetired                        // Removed from selection
+	GenomeValidating                    // Undergoing validation
+	GenomeActive                        // Ready for selection
+	GenomeDeprecated                    // Superseded but available
+	GenomeRetired                       // Removed from selection
 )
 
 func (s GenomeState) String() string {
@@ -68,7 +66,7 @@ func (s GenomeState) String() string {
 type GenomeKind int8
 
 const (
-	KindFlow     GenomeKind = iota // Flow Genome
+	KindFlow      GenomeKind = iota // Flow Genome
 	KindTransport                   // Transport Genome
 )
 
@@ -91,23 +89,23 @@ func (k GenomeKind) String() string {
 // It is a versioned profile used to guide optimization decisions.
 type FlowGenome struct {
 	// Identity
-	ID         GenomeID       `json:"id"`
-	FlowID     FlowID         `json:"flow_id"`
-	Version    GenomeVersion  `json:"version"`
-	State      GenomeState    `json:"state"`
+	ID      GenomeID      `json:"id"`
+	FlowID  FlowID        `json:"flow_id"`
+	Version GenomeVersion `json:"version"`
+	State   GenomeState   `json:"state"`
 
 	// Latency pattern
-	LatencyMeanMs    float64 `json:"latency_mean_ms"`
-	LatencyP99Ms     float64 `json:"latency_p99_ms"`
-	LatencyVariance  float64 `json:"latency_variance"`
+	LatencyMeanMs   float64 `json:"latency_mean_ms"`
+	LatencyP99Ms    float64 `json:"latency_p99_ms"`
+	LatencyVariance float64 `json:"latency_variance"`
 
 	// Jitter pattern
-	JitterMeanMs    float64 `json:"jitter_mean_ms"`
-	JitterP99Ms     float64 `json:"jitter_p99_ms"`
+	JitterMeanMs float64 `json:"jitter_mean_ms"`
+	JitterP99Ms  float64 `json:"jitter_p99_ms"`
 
 	// Loss pattern
-	LossRatePct     float64 `json:"loss_rate_pct"`
-	BurstLossLen    float64 `json:"burst_loss_len"` // average burst loss length
+	LossRatePct  float64 `json:"loss_rate_pct"`
+	BurstLossLen float64 `json:"burst_loss_len"` // average burst loss length
 
 	// Congestion pattern
 	CongestionSensitivity float64 `json:"congestion_sensitivity"` // 0.0-1.0
@@ -118,7 +116,7 @@ type FlowGenome struct {
 	RecoverySuccessRate float64 `json:"recovery_success_rate"` // 0.0-1.0
 
 	// Retry behavior
-	RetryCount  float64 `json:"retry_count"`
+	RetryCount     float64 `json:"retry_count"`
 	RetryBackoffMs float64 `json:"retry_backoff_ms"`
 
 	// Profiles (0.0-1.0 preference scales)
@@ -131,7 +129,7 @@ type FlowGenome struct {
 
 	// Metadata
 	ObservationCount int64     `json:"observation_count"`
-	Confidence       float64   `json:"confidence"`        // 0.0-1.0
+	Confidence       float64   `json:"confidence"` // 0.0-1.0
 	CreatedAt        time.Time `json:"created_at"`
 	UpdatedAt        time.Time `json:"updated_at"`
 }
@@ -159,7 +157,7 @@ type TransportGenome struct {
 	State       GenomeState   `json:"state"`
 
 	// Handshake characteristics
-	HandshakeTimeMs float64 `json:"handshake_time_ms"`
+	HandshakeTimeMs  float64 `json:"handshake_time_ms"`
 	HandshakeSuccess float64 `json:"handshake_success_rate"` // 0.0-1.0
 
 	// Recovery characteristics
@@ -168,9 +166,9 @@ type TransportGenome struct {
 	RecoveryStrategy    string  `json:"recovery_strategy"`     // e.g., "fast_retransmit", "fec", "reconnect"
 
 	// Congestion characteristics
-	CongestionAlgo    string  `json:"congestion_algo"`     // e.g., "cubic", "bbr", "new_reno"
+	CongestionAlgo        string  `json:"congestion_algo"`        // e.g., "cubic", "bbr", "new_reno"
 	CongestionSensitivity float64 `json:"congestion_sensitivity"` // 0.0-1.0
-	FairnessScore     float64 `json:"fairness_score"`      // 0.0-1.0
+	FairnessScore         float64 `json:"fairness_score"`         // 0.0-1.0
 
 	// Reliability profile
 	ReliabilityProfile float64 `json:"reliability_profile"` // 0.0-1.0
@@ -178,9 +176,9 @@ type TransportGenome struct {
 	LatencyMeanMs      float64 `json:"latency_mean_ms"`
 
 	// Performance history (rolling stats)
-	SuccessCount   int64   `json:"success_count"`
-	FailureCount   int64   `json:"failure_count"`
-	AvgDurationMs  float64 `json:"avg_duration_ms"`
+	SuccessCount  int64   `json:"success_count"`
+	FailureCount  int64   `json:"failure_count"`
+	AvgDurationMs float64 `json:"avg_duration_ms"`
 
 	// Compatibility profile
 	CompatibleTransports []string `json:"compatible_transports,omitempty"` // other transport IDs this works with
@@ -219,17 +217,17 @@ func (tg *TransportGenome) Clone() *TransportGenome {
 
 // GenomeRecord wraps either a FlowGenome or TransportGenome with metadata.
 type GenomeRecord struct {
-	ID         GenomeID       `json:"id"`
-	Kind       GenomeKind     `json:"kind"`
-	Version    GenomeVersion  `json:"version"`
-	State      GenomeState    `json:"state"`
+	ID      GenomeID      `json:"id"`
+	Kind    GenomeKind    `json:"kind"`
+	Version GenomeVersion `json:"version"`
+	State   GenomeState   `json:"state"`
 
 	Flow      *FlowGenome      `json:"flow,omitempty"`
 	Transport *TransportGenome `json:"transport,omitempty"`
 
 	// Ancestry
-	ParentVersion GenomeVersion `json:"parent_version,omitempty"` // previous version
-	EvolutionLog []EvolutionEntry `json:"evolution_log,omitempty"` // full change history
+	ParentVersion GenomeVersion    `json:"parent_version,omitempty"` // previous version
+	EvolutionLog  []EvolutionEntry `json:"evolution_log,omitempty"`  // full change history
 }
 
 // ──────────────────────────────────────────────
@@ -238,12 +236,12 @@ type GenomeRecord struct {
 
 // EvolutionEntry records a single genome evolution step.
 type EvolutionEntry struct {
-	Version     GenomeVersion `json:"version"`       // new version number
-	FromVersion GenomeVersion `json:"from_version"`  // previous version (0 = creation)
-	Action      string        `json:"action"`         // "created", "learned", "promoted", "deprecated", "retired", "rolled_back"
-	Reason      string        `json:"reason"`         // why this evolution occurred
-	Evidence    []string      `json:"evidence"`        // what evidence supported it
-	Confidence  float64       `json:"confidence"`     // confidence at time of evolution
+	Version     GenomeVersion `json:"version"`      // new version number
+	FromVersion GenomeVersion `json:"from_version"` // previous version (0 = creation)
+	Action      string        `json:"action"`       // "created", "learned", "promoted", "deprecated", "retired", "rolled_back"
+	Reason      string        `json:"reason"`       // why this evolution occurred
+	Evidence    []string      `json:"evidence"`     // what evidence supported it
+	Confidence  float64       `json:"confidence"`   // confidence at time of evolution
 	Timestamp   time.Time     `json:"timestamp"`
 }
 
@@ -253,13 +251,13 @@ type EvolutionEntry struct {
 
 // VersionInfo tracks version metadata for a genome lineage.
 type VersionInfo struct {
-	ID             GenomeID        `json:"id"`
-	Kind           GenomeKind      `json:"kind"`
-	CurrentVersion GenomeVersion   `json:"current_version"`
-	Versions       []GenomeVersion `json:"versions"` // all versions, sorted
+	ID             GenomeID                        `json:"id"`
+	Kind           GenomeKind                      `json:"kind"`
+	CurrentVersion GenomeVersion                   `json:"current_version"`
+	Versions       []GenomeVersion                 `json:"versions"` // all versions, sorted
 	Ancestry       map[GenomeVersion]GenomeVersion `json:"ancestry"` // version -> parent version
-	CreatedAt      time.Time       `json:"created_at"`
-	UpdatedAt      time.Time       `json:"updated_at"`
+	CreatedAt      time.Time                       `json:"created_at"`
+	UpdatedAt      time.Time                       `json:"updated_at"`
 }
 
 // ──────────────────────────────────────────────
@@ -268,10 +266,10 @@ type VersionInfo struct {
 
 // CompatibilityResult represents a genome compatibility check outcome.
 type CompatibilityResult struct {
-	Compatible     bool     `json:"compatible"`
-	Confidence     float64  `json:"confidence"`
-	Issues         []string `json:"issues,omitempty"`
-	MissingData    []string `json:"missing_data,omitempty"`
+	Compatible  bool     `json:"compatible"`
+	Confidence  float64  `json:"confidence"`
+	Issues      []string `json:"issues,omitempty"`
+	MissingData []string `json:"missing_data,omitempty"`
 }
 
 // ──────────────────────────────────────────────
@@ -280,14 +278,14 @@ type CompatibilityResult struct {
 
 // SelectionResult describes the outcome of a genome selection.
 type SelectionResult struct {
-	Selected      GenomeID     `json:"selected_genome_id"`
-	Version       GenomeVersion `json:"version"`
-	Kind          GenomeKind    `json:"kind"`
-	Confidence    float64       `json:"confidence"`
-	Reason        string        `json:"reason"`
-	Alternatives  []GenomeID    `json:"alternatives,omitempty"`  // candidates considered
-	Factors       []string      `json:"factors,omitempty"`       // what influenced selection
-	Timestamp     time.Time     `json:"timestamp"`
+	Selected     GenomeID      `json:"selected_genome_id"`
+	Version      GenomeVersion `json:"version"`
+	Kind         GenomeKind    `json:"kind"`
+	Confidence   float64       `json:"confidence"`
+	Reason       string        `json:"reason"`
+	Alternatives []GenomeID    `json:"alternatives,omitempty"` // candidates considered
+	Factors      []string      `json:"factors,omitempty"`      // what influenced selection
+	Timestamp    time.Time     `json:"timestamp"`
 }
 
 // ──────────────────────────────────────────────
@@ -296,25 +294,25 @@ type SelectionResult struct {
 
 // ComparisonDimension scores one aspect of a genome comparison.
 type ComparisonDimension struct {
-	Name        string  `json:"name"`         // e.g., "latency", "reliability"
-	ScoreA      float64 `json:"score_a"`      // 0.0-1.0 normalized
+	Name        string  `json:"name"`    // e.g., "latency", "reliability"
+	ScoreA      float64 `json:"score_a"` // 0.0-1.0 normalized
 	ScoreB      float64 `json:"score_b"`
-	Delta       float64 `json:"delta"`        // scoreB - scoreA
-	Explanation string  `json:"explanation"`  // why this difference exists
+	Delta       float64 `json:"delta"`       // scoreB - scoreA
+	Explanation string  `json:"explanation"` // why this difference exists
 }
 
 // ComparisonResult represents a structured diff between two genomes.
 type ComparisonResult struct {
-	ID          string                `json:"id"`           // auto-generated
-	GenomeKind  GenomeKind            `json:"genome_kind"`
-	GenomeA     GenomeID              `json:"genome_a"`
-	VersionA    GenomeVersion         `json:"version_a"`
-	GenomeB     GenomeID              `json:"genome_b"`
-	VersionB    GenomeVersion         `json:"version_b"`
-	Dimensions  []ComparisonDimension `json:"dimensions"`
-	OverallBetter string              `json:"overall_better"` // "a", "b", "tie"
-	Summary     string                `json:"summary"`
-	Timestamp   time.Time             `json:"timestamp"`
+	ID            string                `json:"id"` // auto-generated
+	GenomeKind    GenomeKind            `json:"genome_kind"`
+	GenomeA       GenomeID              `json:"genome_a"`
+	VersionA      GenomeVersion         `json:"version_a"`
+	GenomeB       GenomeID              `json:"genome_b"`
+	VersionB      GenomeVersion         `json:"version_b"`
+	Dimensions    []ComparisonDimension `json:"dimensions"`
+	OverallBetter string                `json:"overall_better"` // "a", "b", "tie"
+	Summary       string                `json:"summary"`
+	Timestamp     time.Time             `json:"timestamp"`
 }
 
 // ──────────────────────────────────────────────
@@ -323,17 +321,17 @@ type ComparisonResult struct {
 
 // GenomeConfig configures the Genome engine.
 type GenomeConfig struct {
-	MaxGenomeVersions    int     // max versions to retain per genome lineage
+	MaxGenomeVersions         int     // max versions to retain per genome lineage
 	MinConfidenceForPromotion float64 // minimum confidence to promote to Active
 	DefaultConfidenceThresh   float64 // default confidence threshold
-	MaxEvolutionHistory  int     // max evolution entries to keep per genome
-	EnableAutoValidation bool    // automatically validate on learn
+	MaxEvolutionHistory       int     // max evolution entries to keep per genome
+	EnableAutoValidation      bool    // automatically validate on learn
 }
 
 // DefaultGenomeConfig returns sensible defaults.
 func DefaultGenomeConfig() GenomeConfig {
 	return GenomeConfig{
-		MaxGenomeVersions:        20,
+		MaxGenomeVersions:         20,
 		MinConfidenceForPromotion: 0.5,
 		DefaultConfidenceThresh:   0.3,
 		MaxEvolutionHistory:       100,
@@ -349,7 +347,7 @@ func DefaultGenomeConfig() GenomeConfig {
 type EnginePhase int32
 
 const (
-	EnginePhaseCreated      EnginePhase = iota
+	EnginePhaseCreated EnginePhase = iota
 	EnginePhaseInitializing
 	EnginePhaseRunning
 	EnginePhaseDraining
@@ -383,23 +381,23 @@ type Engine struct {
 	cfg   GenomeConfig
 
 	// Sub-engines
-	registry        *GenomeRegistry
-	evolution       *EvolutionEngine
-	selector        *SelectorEngine
-	comparison      *ComparisonEngine
-	rollbackMgr     *RollbackManager
-	versionMgr      *VersionManager
-	compatibility   *CompatibilityEngine
+	registry      *GenomeRegistry
+	evolution     *EvolutionEngine
+	selector      *SelectorEngine
+	comparison    *ComparisonEngine
+	rollbackMgr   *RollbackManager
+	versionMgr    *VersionManager
+	compatibility *CompatibilityEngine
 
 	// Lifecycle
 	stopCh chan struct{}
 	doneCh chan struct{}
 
 	// Stats
-	genomesCreated   atomic.Int64
-	evolutionsRun    atomic.Int64
-	selectionsMade   atomic.Int64
-	comparisonsRun   atomic.Int64
+	genomesCreated     atomic.Int64
+	evolutionsRun      atomic.Int64
+	selectionsMade     atomic.Int64
+	comparisonsRun     atomic.Int64
 	rollbacksPerformed atomic.Int64
 
 	logger func(string, ...interface{})
@@ -517,13 +515,13 @@ func (e *Engine) CreateFlowGenome(id GenomeID, flowID FlowID) (*FlowGenome, erro
 	}
 
 	genome := &FlowGenome{
-		ID:      id,
-		FlowID:  flowID,
-		Version: 1,
-		State:   GenomeDraft,
-		Confidence:   e.cfg.DefaultConfidenceThresh,
-		CreatedAt:    time.Now(),
-		UpdatedAt:    time.Now(),
+		ID:         id,
+		FlowID:     flowID,
+		Version:    1,
+		State:      GenomeDraft,
+		Confidence: e.cfg.DefaultConfidenceThresh,
+		CreatedAt:  time.Now(),
+		UpdatedAt:  time.Now(),
 	}
 
 	// Set defaults
@@ -545,12 +543,12 @@ func (e *Engine) CreateFlowGenome(id GenomeID, flowID FlowID) (*FlowGenome, erro
 
 	e.versionMgr.Register(id, e.cfg.MaxGenomeVersions)
 	e.registry.addEvolution(id, EvolutionEntry{
-		Version:    1,
+		Version:     1,
 		FromVersion: 0,
-		Action:     "created",
-		Reason:     "initial creation",
-		Confidence: e.cfg.DefaultConfidenceThresh,
-		Timestamp:  time.Now(),
+		Action:      "created",
+		Reason:      "initial creation",
+		Confidence:  e.cfg.DefaultConfidenceThresh,
+		Timestamp:   time.Now(),
 	})
 
 	e.genomesCreated.Add(1)
@@ -586,14 +584,14 @@ func (e *Engine) CreateTransportGenome(id GenomeID, transportID TransportID) (*T
 	}
 
 	genome := &TransportGenome{
-		ID:            id,
-		TransportID:   transportID,
-		Version:       1,
-		State:         GenomeDraft,
-		Confidence:    e.cfg.DefaultConfidenceThresh,
+		ID:             id,
+		TransportID:    transportID,
+		Version:        1,
+		State:          GenomeDraft,
+		Confidence:     e.cfg.DefaultConfidenceThresh,
 		CongestionAlgo: "unknown",
-		CreatedAt:     time.Now(),
-		UpdatedAt:     time.Now(),
+		CreatedAt:      time.Now(),
+		UpdatedAt:      time.Now(),
 	}
 
 	err := e.registry.storeTransport(genome)
@@ -603,12 +601,12 @@ func (e *Engine) CreateTransportGenome(id GenomeID, transportID TransportID) (*T
 
 	e.versionMgr.Register(id, e.cfg.MaxGenomeVersions)
 	e.registry.addEvolution(id, EvolutionEntry{
-		Version:    1,
+		Version:     1,
 		FromVersion: 0,
-		Action:     "created",
-		Reason:     "initial creation",
-		Confidence: e.cfg.DefaultConfidenceThresh,
-		Timestamp:  time.Now(),
+		Action:      "created",
+		Reason:      "initial creation",
+		Confidence:  e.cfg.DefaultConfidenceThresh,
+		Timestamp:   time.Now(),
 	})
 
 	e.genomesCreated.Add(1)
@@ -902,31 +900,31 @@ func (e *GenomeError) Error() string {
 
 // FlowObservation captures runtime metrics about a traffic flow.
 type FlowObservation struct {
-	FlowID            FlowID  `json:"flow_id"`
-	LatencyMs         float64 `json:"latency_ms"`
-	JitterMs          float64 `json:"jitter_ms"`
-	PacketLossPct     float64 `json:"packet_loss_pct"`
-	CongestionLevel   float64 `json:"congestion_level"`   // 0.0-1.0
-	RecoveryTimeMs    float64 `json:"recovery_time_ms"`
-	RecoverySuccess   bool    `json:"recovery_success"`
-	RetryCount        float64 `json:"retry_count"`
-	RetryBackoffMs    float64 `json:"retry_backoff_ms"`
-	Timestamp         time.Time `json:"timestamp"`
+	FlowID          FlowID    `json:"flow_id"`
+	LatencyMs       float64   `json:"latency_ms"`
+	JitterMs        float64   `json:"jitter_ms"`
+	PacketLossPct   float64   `json:"packet_loss_pct"`
+	CongestionLevel float64   `json:"congestion_level"` // 0.0-1.0
+	RecoveryTimeMs  float64   `json:"recovery_time_ms"`
+	RecoverySuccess bool      `json:"recovery_success"`
+	RetryCount      float64   `json:"retry_count"`
+	RetryBackoffMs  float64   `json:"retry_backoff_ms"`
+	Timestamp       time.Time `json:"timestamp"`
 }
 
 // TransportObservation captures runtime metrics about a transport protocol.
 type TransportObservation struct {
-	TransportID       TransportID `json:"transport_id"`
-	HandshakeTimeMs   float64     `json:"handshake_time_ms"`
-	HandshakeSuccess  bool        `json:"handshake_success"`
-	RecoveryTimeMs    float64     `json:"recovery_time_ms"`
-	RecoverySuccess   bool        `json:"recovery_success"`
-	CongestionLevel   float64     `json:"congestion_level"`   // 0.0-1.0
-	ThroughputBps     float64     `json:"throughput_bps"`
-	LatencyMs         float64     `json:"latency_ms"`
-	Success           bool        `json:"success"`
-	DurationMs        float64     `json:"duration_ms"`
-	Timestamp         time.Time   `json:"timestamp"`
+	TransportID      TransportID `json:"transport_id"`
+	HandshakeTimeMs  float64     `json:"handshake_time_ms"`
+	HandshakeSuccess bool        `json:"handshake_success"`
+	RecoveryTimeMs   float64     `json:"recovery_time_ms"`
+	RecoverySuccess  bool        `json:"recovery_success"`
+	CongestionLevel  float64     `json:"congestion_level"` // 0.0-1.0
+	ThroughputBps    float64     `json:"throughput_bps"`
+	LatencyMs        float64     `json:"latency_ms"`
+	Success          bool        `json:"success"`
+	DurationMs       float64     `json:"duration_ms"`
+	Timestamp        time.Time   `json:"timestamp"`
 }
 
 // ──────────────────────────────────────────────
@@ -935,15 +933,15 @@ type TransportObservation struct {
 
 // SelectionContext provides runtime state for genome selection.
 type SelectionContext struct {
-	Intent         string  `json:"intent"`           // from ICEE
-	LatencyMs      float64 `json:"latency_ms"`
-	JitterMs       float64 `json:"jitter_ms"`
-	PacketLossPct  float64 `json:"packet_loss_pct"`
-	BandwidthBps   float64 `json:"bandwidth_bps"`
+	Intent          string  `json:"intent"` // from ICEE
+	LatencyMs       float64 `json:"latency_ms"`
+	JitterMs        float64 `json:"jitter_ms"`
+	PacketLossPct   float64 `json:"packet_loss_pct"`
+	BandwidthBps    float64 `json:"bandwidth_bps"`
 	CongestionLevel float64 `json:"congestion_level"`
-	ReliabilityReq float64 `json:"reliability_req"`  // 0.0-1.0
-	EnergyBudget   float64 `json:"energy_budget"`    // 0.0-1.0
-	PolicyPriority int     `json:"policy_priority"`  // 0-100
+	ReliabilityReq  float64 `json:"reliability_req"` // 0.0-1.0
+	EnergyBudget    float64 `json:"energy_budget"`   // 0.0-1.0
+	PolicyPriority  int     `json:"policy_priority"` // 0-100
 }
 
 // ──────────────────────────────────────────────
@@ -952,11 +950,11 @@ type SelectionContext struct {
 
 // CompatibilityContext provides inputs for compatibility checking.
 type CompatibilityContext struct {
-	TransportID TransportID `json:"transport_id,omitempty"`
-	FlowID      FlowID      `json:"flow_id,omitempty"`
-	MinLatency  float64     `json:"min_latency_ms"`
-	MaxLatency  float64     `json:"max_latency_ms"`
-	MinReliability float64 `json:"min_reliability"`
+	TransportID    TransportID `json:"transport_id,omitempty"`
+	FlowID         FlowID      `json:"flow_id,omitempty"`
+	MinLatency     float64     `json:"min_latency_ms"`
+	MaxLatency     float64     `json:"max_latency_ms"`
+	MinReliability float64     `json:"min_reliability"`
 }
 
 // ──────────────────────────────────────────────
@@ -965,12 +963,12 @@ type CompatibilityContext struct {
 
 // GenomeRegistry stores all genomes with versioning.
 type GenomeRegistry struct {
-	mu        sync.RWMutex
-	flows     map[GenomeID][]*FlowGenome      // ID -> all versions (newest last)
-	transports map[GenomeID][]*TransportGenome // ID -> all versions (newest last)
-	latest    map[GenomeID]GenomeVersion       // ID -> latest version number
-	evolutions map[GenomeID][]EvolutionEntry   // ID -> evolution history
-	maxVersions int
+	mu               sync.RWMutex
+	flows            map[GenomeID][]*FlowGenome      // ID -> all versions (newest last)
+	transports       map[GenomeID][]*TransportGenome // ID -> all versions (newest last)
+	latest           map[GenomeID]GenomeVersion      // ID -> latest version number
+	evolutions       map[GenomeID][]EvolutionEntry   // ID -> evolution history
+	maxVersions      int
 	confidenceThresh float64
 }
 
@@ -983,11 +981,11 @@ func NewGenomeRegistry(maxVersions int, confidenceThresh float64) *GenomeRegistr
 		confidenceThresh = 0.3
 	}
 	return &GenomeRegistry{
-		flows:           make(map[GenomeID][]*FlowGenome),
-		transports:      make(map[GenomeID][]*TransportGenome),
-		latest:          make(map[GenomeID]GenomeVersion),
-		evolutions:      make(map[GenomeID][]EvolutionEntry),
-		maxVersions:     maxVersions,
+		flows:            make(map[GenomeID][]*FlowGenome),
+		transports:       make(map[GenomeID][]*TransportGenome),
+		latest:           make(map[GenomeID]GenomeVersion),
+		evolutions:       make(map[GenomeID][]EvolutionEntry),
+		maxVersions:      maxVersions,
 		confidenceThresh: confidenceThresh,
 	}
 }
@@ -1110,22 +1108,22 @@ func (r *GenomeRegistry) get(id GenomeID) *GenomeRecord {
 	if versions, ok := r.flows[id]; ok && len(versions) > 0 {
 		latest := versions[len(versions)-1]
 		return &GenomeRecord{
-			ID:        id,
-			Kind:      KindFlow,
-			Version:   latest.Version,
-			State:     latest.State,
-			Flow:      latest,
+			ID:           id,
+			Kind:         KindFlow,
+			Version:      latest.Version,
+			State:        latest.State,
+			Flow:         latest,
 			EvolutionLog: r.evolutions[id],
 		}
 	}
 	if versions, ok := r.transports[id]; ok && len(versions) > 0 {
 		latest := versions[len(versions)-1]
 		return &GenomeRecord{
-			ID:        id,
-			Kind:      KindTransport,
-			Version:   latest.Version,
-			State:     latest.State,
-			Transport: latest,
+			ID:           id,
+			Kind:         KindTransport,
+			Version:      latest.Version,
+			State:        latest.State,
+			Transport:    latest,
 			EvolutionLog: r.evolutions[id],
 		}
 	}
@@ -1141,11 +1139,11 @@ func (r *GenomeRegistry) listFlows() []*GenomeRecord {
 		if len(versions) > 0 {
 			latest := versions[len(versions)-1]
 			result = append(result, &GenomeRecord{
-				ID:        id,
-				Kind:      KindFlow,
-				Version:   latest.Version,
-				State:     latest.State,
-				Flow:      latest,
+				ID:           id,
+				Kind:         KindFlow,
+				Version:      latest.Version,
+				State:        latest.State,
+				Flow:         latest,
 				EvolutionLog: r.evolutions[id],
 			})
 		}
@@ -1165,11 +1163,11 @@ func (r *GenomeRegistry) listTransports() []*GenomeRecord {
 		if len(versions) > 0 {
 			latest := versions[len(versions)-1]
 			result = append(result, &GenomeRecord{
-				ID:        id,
-				Kind:      KindTransport,
-				Version:   latest.Version,
-				State:     latest.State,
-				Transport: latest,
+				ID:           id,
+				Kind:         KindTransport,
+				Version:      latest.Version,
+				State:        latest.State,
+				Transport:    latest,
 				EvolutionLog: r.evolutions[id],
 			})
 		}
@@ -1190,11 +1188,11 @@ func (r *GenomeRegistry) listByState(state GenomeState) []*GenomeRecord {
 			latest := versions[len(versions)-1]
 			if latest.State == state {
 				result = append(result, &GenomeRecord{
-					ID:        id,
-					Kind:      KindFlow,
-					Version:   latest.Version,
-					State:     latest.State,
-					Flow:      latest,
+					ID:      id,
+					Kind:    KindFlow,
+					Version: latest.Version,
+					State:   latest.State,
+					Flow:    latest,
 				})
 			}
 		}
@@ -1229,11 +1227,11 @@ func (r *GenomeRegistry) listActiveFlows() []*GenomeRecord {
 			latest := versions[len(versions)-1]
 			if latest.State == GenomeActive {
 				result = append(result, &GenomeRecord{
-					ID:        id,
-					Kind:      KindFlow,
-					Version:   latest.Version,
-					State:     latest.State,
-					Flow:      latest,
+					ID:      id,
+					Kind:    KindFlow,
+					Version: latest.Version,
+					State:   latest.State,
+					Flow:    latest,
 				})
 			}
 		}
@@ -1312,8 +1310,8 @@ func (r *GenomeRegistry) GetTransportVersion(id GenomeID, version GenomeVersion)
 
 // VersionManager tracks genome version numbers and ancestry.
 type VersionManager struct {
-	mu      sync.RWMutex
-	info    map[GenomeID]*VersionInfo
+	mu   sync.RWMutex
+	info map[GenomeID]*VersionInfo
 }
 
 func NewVersionManager() *VersionManager {
@@ -1400,5 +1398,3 @@ func (vm *VersionManager) List(id GenomeID) []GenomeVersion {
 // ──────────────────────────────────────────────
 // unused-import silencer
 // ──────────────────────────────────────────────
-var _ = math.Max
-var _ = strings.ToUpper

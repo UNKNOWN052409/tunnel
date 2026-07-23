@@ -43,23 +43,23 @@ func NewEmailVerifier() *EmailVerifier {
 
 // NormalizedEmail holds the results of email normalization.
 type NormalizedEmail struct {
-	Original         string `json:"original"`          // original email for communication
-	Normalized       string `json:"normalized"`        // normalized for uniqueness checks
-	LocalPart        string `json:"local_part"`        // before @
-	Domain           string `json:"domain"`            // after @ (lowercase)
-	Tags             string `json:"tags,omitempty"`    // plus-address tag if present
-	HasAlias         bool   `json:"has_alias"`         // true if email contains alias indicators (dots for Gmail, plus for any)
-	IsDisposable     bool   `json:"is_disposable"`
-	IsTrusted        bool   `json:"is_trusted"`
-	NeedsVerification bool  `json:"needs_verification"`
+	Original          string `json:"original"`       // original email for communication
+	Normalized        string `json:"normalized"`     // normalized for uniqueness checks
+	LocalPart         string `json:"local_part"`     // before @
+	Domain            string `json:"domain"`         // after @ (lowercase)
+	Tags              string `json:"tags,omitempty"` // plus-address tag if present
+	HasAlias          bool   `json:"has_alias"`      // true if email contains alias indicators (dots for Gmail, plus for any)
+	IsDisposable      bool   `json:"is_disposable"`
+	IsTrusted         bool   `json:"is_trusted"`
+	NeedsVerification bool   `json:"needs_verification"`
 }
 
 // VerifyResult captures the outcome of email verification.
 type VerifyResult struct {
-	Normalized NormalizedEmail  `json:"normalized"`
-	Action     string           `json:"action"`     // "accept", "reject", "require_verification"
-	Reason     string           `json:"reason"`
-	Policy     string           `json:"policy"`     // which policy rule triggered
+	Normalized NormalizedEmail `json:"normalized"`
+	Action     string          `json:"action"` // "accept", "reject", "require_verification"
+	Reason     string          `json:"reason"`
+	Policy     string          `json:"policy"` // which policy rule triggered
 }
 
 // AnalyzeEmail performs email analysis without side effects.
@@ -285,9 +285,9 @@ func (en *EmailNormalizer) Normalize(email string) (*NormalizedEmail, error) {
 	domain := strings.ToLower(email[atIndex+1:])
 
 	ne := &NormalizedEmail{
-		Original:         email,
-		LocalPart:        localPart,
-		Domain:           domain,
+		Original:          email,
+		LocalPart:         localPart,
+		Domain:            domain,
 		NeedsVerification: true,
 	}
 
@@ -412,7 +412,7 @@ func (en *EmailNormalizer) extractPlusTag(ne *NormalizedEmail) {
 // ──────────────────────────────────────────────
 
 var (
-	ErrEmailEmpty        = &EmailError{"email address is empty"}
+	ErrEmailEmpty         = &EmailError{"email address is empty"}
 	ErrEmailInvalidFormat = &EmailError{"email address format is invalid"}
 )
 
@@ -437,15 +437,15 @@ func (e *EmailError) Error() string { return "hotspot: email: " + e.msg }
 
 // StoredIdentity holds the minimum necessary data for duplicate detection.
 type StoredIdentity struct {
-	Normalized  string `json:"normalized"`   // for uniqueness — no PII
-	Original    string `json:"original"`     // for communication (encrypted at rest)
-	Verified    bool   `json:"verified"`
-	VerifiedAt  int64  `json:"verified_at,omitempty"` // Unix timestamp
+	Normalized string `json:"normalized"` // for uniqueness — no PII
+	Original   string `json:"original"`   // for communication (encrypted at rest)
+	Verified   bool   `json:"verified"`
+	VerifiedAt int64  `json:"verified_at,omitempty"` // Unix timestamp
 }
 
 // IdentityStore manages normalized identities for uniqueness checks.
 type IdentityStore struct {
-	mu        sync.RWMutex
+	mu         sync.RWMutex
 	identities map[string]*StoredIdentity // normalized → identity
 }
 

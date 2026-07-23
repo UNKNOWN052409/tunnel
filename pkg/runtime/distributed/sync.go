@@ -97,18 +97,18 @@ func (ist *InProcessSyncTransport) SendSyncBatch(peerID NodeID, batch *SyncBatch
 
 // SyncEngine manages synchronization of cluster data between nodes.
 type SyncEngine struct {
-	registry      *NodeRegistry
-	metadata      *MetadataStore
-	state         *ClusterState
-	transport     SyncTransport
-	cfg           Config
-	mu            sync.RWMutex
-	stopped       atomic.Bool
-	stopCh        chan struct{}
+	registry       *NodeRegistry
+	metadata       *MetadataStore
+	state          *ClusterState
+	transport      SyncTransport
+	cfg            Config
+	mu             sync.RWMutex
+	stopped        atomic.Bool
+	stopCh         chan struct{}
 	fullSyncTicker *time.Ticker
-	syncCount     atomic.Uint64
-	syncErrors    atomic.Uint64
-	lastSyncTime  atomic.Value // time.Time
+	syncCount      atomic.Uint64
+	syncErrors     atomic.Uint64
+	lastSyncTime   atomic.Value // time.Time
 }
 
 // NewSyncEngine creates a new synchronization engine.
@@ -173,14 +173,14 @@ func (se *SyncEngine) GenerateFullSync(scope SyncScope) (*SyncBatch, error) {
 	if scope&SyncClusterState != 0 {
 		state := se.state.Snapshot()
 		entries = append(entries, SyncEntry{
-			Key:       "cluster:state",
+			Key: "cluster:state",
 			Value: map[string]interface{}{
-				"name":            state.Name,
-				"epoch":           state.Epoch,
-				"node_count":      int64(state.NodeCount),
-				"active_count":    int64(state.ActiveCount),
-				"failed_count":    int64(state.FailedCount),
-				"health_summary":  state.HealthSummary.String(),
+				"name":           state.Name,
+				"epoch":          state.Epoch,
+				"node_count":     int64(state.NodeCount),
+				"active_count":   int64(state.ActiveCount),
+				"failed_count":   int64(state.FailedCount),
+				"health_summary": state.HealthSummary.String(),
 			},
 			NodeID:    se.registry.SelfID(),
 			Timestamp: time.Now(),

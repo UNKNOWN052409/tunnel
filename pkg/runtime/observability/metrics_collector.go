@@ -26,14 +26,14 @@ type MetricsCollector struct {
 	platformOnce   sync.Once
 
 	// DCFE metrics
-	dcfeNodeCount        *GaugeMetric
-	dcfeFederationCount  *GaugeMetric
-	dcfeSyncCount        *CounterMetric
-	dcfeSyncErrors       *CounterMetric
-	dcfeClusterHealth    *GaugeMetric
-	dcfeLeaderChanges    *CounterMetric
-	dcfeMembershipSize   *GaugeMetric
-	dcfeSuspectedNodes   *GaugeMetric
+	dcfeNodeCount       *GaugeMetric
+	dcfeFederationCount *GaugeMetric
+	dcfeSyncCount       *CounterMetric
+	dcfeSyncErrors      *CounterMetric
+	dcfeClusterHealth   *GaugeMetric
+	dcfeLeaderChanges   *CounterMetric
+	dcfeMembershipSize  *GaugeMetric
+	dcfeSuspectedNodes  *GaugeMetric
 
 	// Resilience metrics
 	resilienceFailuresTotal   *CounterMetric
@@ -46,17 +46,17 @@ type MetricsCollector struct {
 	resilienceIsolations      *GaugeMetric
 
 	// Orchestration metrics
-	orchWorkflowStarted    *CounterMetric
-	orchWorkflowCompleted  *CounterMetric
-	orchWorkflowFailed     *CounterMetric
-	orchWorkflowCancelled  *CounterMetric
-	orchExecutionLatency   *HistogramMetric
-	orchActiveWorkflows    *GaugeMetric
-	orchActiveNodes        *GaugeMetric
+	orchWorkflowStarted   *CounterMetric
+	orchWorkflowCompleted *CounterMetric
+	orchWorkflowFailed    *CounterMetric
+	orchWorkflowCancelled *CounterMetric
+	orchExecutionLatency  *HistogramMetric
+	orchActiveWorkflows   *GaugeMetric
+	orchActiveNodes       *GaugeMetric
 
 	// Scheduler metrics
 	schedTasksSubmitted *CounterMetric
-	schedTasksStarted  *CounterMetric
+	schedTasksStarted   *CounterMetric
 	schedTasksCompleted *CounterMetric
 	schedTasksFailed    *CounterMetric
 	schedTasksTimedOut  *CounterMetric
@@ -76,15 +76,15 @@ type MetricsCollector struct {
 	transportLatency       *HistogramMetric
 
 	// Security metrics
-	securityAuthTotal    *CounterMetric
-	securityAuthDenied   *CounterMetric
-	securityAuthzDenied  *CounterMetric
+	securityAuthTotal   *CounterMetric
+	securityAuthDenied  *CounterMetric
+	securityAuthzDenied *CounterMetric
 
 	// Hotspot metrics
-	hotspotOverlayCount      *GaugeMetric
-	hotspotActiveInterfaces  *GaugeMetric
-	hotspotSwitchesTotal     *CounterMetric
-	hotspotFailuresTotal     *CounterMetric
+	hotspotOverlayCount     *GaugeMetric
+	hotspotActiveInterfaces *GaugeMetric
+	hotspotSwitchesTotal    *CounterMetric
+	hotspotFailuresTotal    *CounterMetric
 
 	// Digital Twin metrics
 	twinEntitiesTotal    *GaugeMetric
@@ -92,16 +92,16 @@ type MetricsCollector struct {
 	twinPredictionErrors *CounterMetric
 
 	// ICEE metrics
-	iceeIntentsClassified    *CounterMetric
-	iceeContextsCaptured     *CounterMetric
-	iceeExperiencesRecorded  *CounterMetric
+	iceeIntentsClassified   *CounterMetric
+	iceeContextsCaptured    *CounterMetric
+	iceeExperiencesRecorded *CounterMetric
 	iceeRecommendations     *CounterMetric
 
 	// Genome metrics
-	genomeProfilesTotal        *GaugeMetric
-	genomeEvolutionsTotal      *CounterMetric
-	genomeSelectorsTotal       *GaugeMetric
-	genomeCompatibilityChecks  *CounterMetric
+	genomeProfilesTotal       *GaugeMetric
+	genomeEvolutionsTotal     *CounterMetric
+	genomeSelectorsTotal      *GaugeMetric
+	genomeCompatibilityChecks *CounterMetric
 
 	// Platform metrics
 	platformCPUsTotal      *GaugeMetric
@@ -322,7 +322,7 @@ func (mc *MetricsCollector) initOrch() {
 		})
 		mc.orchExecutionLatency = mc.registry.NewHistogram(MetricDescriptor{
 			Name: "orchestration_execution_latency_seconds", MetricType: TypeHistogram,
-			Help: "Workflow execution latency in seconds",
+			Help:    "Workflow execution latency in seconds",
 			Buckets: []float64{0.001, 0.005, 0.01, 0.05, 0.1, 0.5, 1.0, 5.0, 10.0, 30.0, 60.0},
 		})
 		mc.orchActiveWorkflows = mc.registry.NewGauge(MetricDescriptor{
@@ -422,7 +422,7 @@ func (mc *MetricsCollector) initSched() {
 		})
 		mc.schedTaskLatency = mc.registry.NewHistogram(MetricDescriptor{
 			Name: MetricTaskLatency, MetricType: TypeHistogram,
-			Help: "Task execution latency in seconds",
+			Help:    "Task execution latency in seconds",
 			Buckets: []float64{0.0001, 0.0005, 0.001, 0.005, 0.01, 0.05, 0.1, 0.5, 1.0, 5.0},
 		})
 		mc.schedInflight = mc.registry.NewGauge(MetricDescriptor{
@@ -562,7 +562,7 @@ func (mc *MetricsCollector) initTransport() {
 		})
 		mc.transportLatency = mc.registry.NewHistogram(MetricDescriptor{
 			Name: "transport_latency_seconds", MetricType: TypeHistogram,
-			Help: "Transport round-trip latency in seconds",
+			Help:    "Transport round-trip latency in seconds",
 			Buckets: []float64{0.0001, 0.0005, 0.001, 0.005, 0.01, 0.05, 0.1, 0.5, 1.0},
 		})
 	})

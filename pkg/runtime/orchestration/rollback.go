@@ -59,10 +59,10 @@ func (rm *RollbackManager) HasCompensatingAction(nodeID NodeID) bool {
 
 // RollbackPlan defines a set of compensating actions to execute.
 type RollbackPlan struct {
-	WorkflowID  WorkflowID    `json:"workflow_id"`
-	ExecutionID ExecutionID   `json:"execution_id"`
+	WorkflowID  WorkflowID           `json:"workflow_id"`
+	ExecutionID ExecutionID          `json:"execution_id"`
 	Actions     []CompensatingAction `json:"actions"`
-	Reason      string        `json:"reason"`
+	Reason      string               `json:"reason"`
 }
 
 // CreateRollbackPlan creates a rollback plan for a set of completed nodes.
@@ -117,19 +117,19 @@ func (rm *RollbackManager) CreateRollbackPlan(workflowID WorkflowID, executionID
 
 // RollbackResult captures the outcome of a rollback operation.
 type RollbackResult struct {
-	Plan      *RollbackPlan  `json:"plan"`
-	Success   bool           `json:"success"`
-	Results   []RollbackStepResult `json:"results"`
-	StartedAt time.Time      `json:"started_at"`
-	CompletedAt time.Time    `json:"completed_at"`
-	Error     string         `json:"error,omitempty"`
+	Plan        *RollbackPlan        `json:"plan"`
+	Success     bool                 `json:"success"`
+	Results     []RollbackStepResult `json:"results"`
+	StartedAt   time.Time            `json:"started_at"`
+	CompletedAt time.Time            `json:"completed_at"`
+	Error       string               `json:"error,omitempty"`
 }
 
 // RollbackStepResult captures the outcome of a single compensating action.
 type RollbackStepResult struct {
-	NodeID  NodeID        `json:"node_id"`
-	Success bool          `json:"success"`
-	Error   string        `json:"error,omitempty"`
+	NodeID   NodeID        `json:"node_id"`
+	Success  bool          `json:"success"`
+	Error    string        `json:"error,omitempty"`
 	Duration time.Duration `json:"duration"`
 }
 

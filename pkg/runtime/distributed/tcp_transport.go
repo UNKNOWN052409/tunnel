@@ -31,16 +31,16 @@ type TCPTransport struct {
 	resolveMu sync.RWMutex
 
 	// Connection pool
-	poolMu sync.Mutex
-	pool   map[string]*tcpConn // key = "peerID:addr"
-	poolTTL  time.Duration
+	poolMu  sync.Mutex
+	pool    map[string]*tcpConn // key = "peerID:addr"
+	poolTTL time.Duration
 
 	// Metrics
-	connects  atomic.Uint64
+	connects    atomic.Uint64
 	disconnects atomic.Uint64
-	sends     atomic.Uint64
-	recvs     atomic.Uint64
-	errCount  atomic.Uint64
+	sends       atomic.Uint64
+	recvs       atomic.Uint64
+	errCount    atomic.Uint64
 }
 
 // SyncEngineHandler combines the sync engine methods needed by TCPTransport.

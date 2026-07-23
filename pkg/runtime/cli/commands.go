@@ -1,9 +1,5 @@
 package cli
 
-import (
-	"strings"
-)
-
 // ──────────────────────────────────────────────
 // Built-in Command Builder
 // ──────────────────────────────────────────────
@@ -31,8 +27,8 @@ func buildRuntimeCommand(dispatch func(string, map[string]interface{}) (interfac
 		ShortHelp: "View status, info, and manage runtime lifecycle",
 		Subcommands: map[string]*Command{
 			"status": {
-				Name:    "status",
-				Usage:   "Show runtime status",
+				Name:  "status",
+				Usage: "Show runtime status",
 				Run: func(ctx *Context) error {
 					data, err := dispatch("system.status", nil)
 					if err != nil {
@@ -428,4 +424,3 @@ func NewDispatchFunc(bridge func(command string, payload map[string]interface{})
 }
 
 // Ensure strings import is used
-var _ = strings.TrimSpace

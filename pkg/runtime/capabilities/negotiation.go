@@ -52,11 +52,11 @@ func (fl FeatureLevel) String() string {
 // CapabilityCompat describes the compatibility of a single capability variant.
 type CapabilityCompat struct {
 	Capability core.Capability `json:"capability"`
-	OS         string          `json:"os,omitempty"`         // "linux", "darwin", "windows", or "" for all
-	Arch       string          `json:"arch,omitempty"`       // "amd64", "arm64", or "" for all
+	OS         string          `json:"os,omitempty"`   // "linux", "darwin", "windows", or "" for all
+	Arch       string          `json:"arch,omitempty"` // "amd64", "arm64", or "" for all
 	Level      FeatureLevel    `json:"level"`
-	Preflight  func() bool     `json:"-"` // optional runtime check; if nil, assume available
-	Variant    string          `json:"variant,omitempty"`    // e.g., "io_uring_v1", "io_uring_v2"
+	Preflight  func() bool     `json:"-"`                 // optional runtime check; if nil, assume available
+	Variant    string          `json:"variant,omitempty"` // e.g., "io_uring_v1", "io_uring_v2"
 }
 
 // NegotiationResult holds the outcome of a capability negotiation.
@@ -321,5 +321,3 @@ func RegisterDefaultCapabilities(fn *FeatureNegotiator) {
 }
 
 // Ensure the types compile with the package.
-var _ = (*FeatureNegotiator).Negotiate
-var _ = (*FeatureNegotiator).CheckCompatibilityMatrix

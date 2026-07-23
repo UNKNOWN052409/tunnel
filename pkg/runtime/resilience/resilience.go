@@ -50,17 +50,17 @@ type FailureCategory int32
 
 const (
 	CategoryTransient      FailureCategory = iota // Temporary, self-correcting
-	CategoryPermanent                              // Will not recover without action
-	CategoryRecoverable                            // Can be recovered automatically
-	CategoryNonRecoverable                         // Requires manual intervention
-	CategoryConfigError                            // Configuration mistake
-	CategoryBug                                    // Software defect
-	CategoryExternal                               // External dependency failure
-	CategoryInternal                               // Internal component failure
-	CategorySecurity                               // Security policy violation
-	CategoryResource                               // Memory, FD, CPU exhaustion
-	CategoryNetwork                                // Network connectivity failure
-	CategoryPolicy                                 // Policy evaluation rejection
+	CategoryPermanent                             // Will not recover without action
+	CategoryRecoverable                           // Can be recovered automatically
+	CategoryNonRecoverable                        // Requires manual intervention
+	CategoryConfigError                           // Configuration mistake
+	CategoryBug                                   // Software defect
+	CategoryExternal                              // External dependency failure
+	CategoryInternal                              // Internal component failure
+	CategorySecurity                              // Security policy violation
+	CategoryResource                              // Memory, FD, CPU exhaustion
+	CategoryNetwork                               // Network connectivity failure
+	CategoryPolicy                                // Policy evaluation rejection
 )
 
 func (c FailureCategory) String() string {
@@ -98,13 +98,13 @@ func (c FailureCategory) String() string {
 type FailureState int32
 
 const (
-	StateDetected     FailureState = iota // Failure observed but not yet classified
-	StateClassified                       // Category assigned
-	StateContained                        // Isolation measures applied
-	StateRecovering                       // Recovery in progress
-	StateRecovered                        // Recovery confirmed successful
-	StateEscalated                        // Escalated to higher authority
-	StateUnrecoverable                    // Cannot be recovered, requires manual intervention
+	StateDetected      FailureState = iota // Failure observed but not yet classified
+	StateClassified                        // Category assigned
+	StateContained                         // Isolation measures applied
+	StateRecovering                        // Recovery in progress
+	StateRecovered                         // Recovery confirmed successful
+	StateEscalated                         // Escalated to higher authority
+	StateUnrecoverable                     // Cannot be recovered, requires manual intervention
 )
 
 func (s FailureState) String() string {
@@ -154,10 +154,10 @@ func (c CircuitState) String() string {
 type IsolationLevel int32
 
 const (
-	IsolationNone       IsolationLevel = iota // No isolation
-	IsolationSoft                              // Reduce priority, rate-limit
-	IsolationHard                              // Block new requests, complete in-flight
-	IsolationTerminate                         // Force-stop, release all resources
+	IsolationNone      IsolationLevel = iota // No isolation
+	IsolationSoft                            // Reduce priority, rate-limit
+	IsolationHard                            // Block new requests, complete in-flight
+	IsolationTerminate                       // Force-stop, release all resources
 )
 
 func (l IsolationLevel) String() string {
@@ -179,20 +179,20 @@ func (l IsolationLevel) String() string {
 type RecoveryAction int32
 
 const (
-	ActionRetry             RecoveryAction = iota // Retry the failed operation
-	ActionReconnect                                // Re-establish a connection
-	ActionRestart                                  // Restart the component
-	ActionReloadPlugin                             // Reload a plugin
-	ActionReloadConfig                             // Reload configuration
-	ActionReplaceRoute                             // Replace the active route
-	ActionReplaceRelay                             // Replace the active relay
-	ActionReplaceTransport                         // Replace the active transport
-	ActionFallback                                 // Use fallback component
-	ActionIsolate                                  // Isolate the failing component
-	ActionEscalate                                 // Escalate to higher-level handler
-	ActionGracefulShutdown                         // Gracefully shut down
-	ActionSafeTermination                          // Force-terminate safely
-	ActionNoop                                     // No action needed
+	ActionRetry            RecoveryAction = iota // Retry the failed operation
+	ActionReconnect                              // Re-establish a connection
+	ActionRestart                                // Restart the component
+	ActionReloadPlugin                           // Reload a plugin
+	ActionReloadConfig                           // Reload configuration
+	ActionReplaceRoute                           // Replace the active route
+	ActionReplaceRelay                           // Replace the active relay
+	ActionReplaceTransport                       // Replace the active transport
+	ActionFallback                               // Use fallback component
+	ActionIsolate                                // Isolate the failing component
+	ActionEscalate                               // Escalate to higher-level handler
+	ActionGracefulShutdown                       // Gracefully shut down
+	ActionSafeTermination                        // Force-terminate safely
+	ActionNoop                                   // No action needed
 )
 
 func (a RecoveryAction) String() string {
@@ -234,12 +234,12 @@ func (a RecoveryAction) String() string {
 type RecoveryStatus int32
 
 const (
-	RecoveryPending     RecoveryStatus = iota // Plan created, not yet started
-	RecoveryInProgress                        // Execution ongoing
-	RecoverySucceeded                         // All steps completed successfully
-	RecoveryFailed                            // All steps exhausted without success
-	RecoveryRolledBack                        // Changes rolled back
-	RecoveryEscalated                         // Escalated to higher authority
+	RecoveryPending    RecoveryStatus = iota // Plan created, not yet started
+	RecoveryInProgress                       // Execution ongoing
+	RecoverySucceeded                        // All steps completed successfully
+	RecoveryFailed                           // All steps exhausted without success
+	RecoveryRolledBack                       // Changes rolled back
+	RecoveryEscalated                        // Escalated to higher authority
 )
 
 func (s RecoveryStatus) String() string {
@@ -266,15 +266,15 @@ func (s RecoveryStatus) String() string {
 // ──────────────────────────────────────────────
 
 var (
-	ErrCircuitOpen          = errors.New("resilience: circuit breaker is open")
-	ErrIsolationActive      = errors.New("resilience: component is isolated")
-	ErrRecoveryInProgress   = errors.New("resilience: recovery already in progress")
-	ErrRecoveryFailed       = errors.New("resilience: recovery failed")
-	ErrInvalidRecoveryPlan  = errors.New("resilience: invalid recovery plan")
-	ErrEscalationRequired   = errors.New("resilience: escalation required")
+	ErrCircuitOpen           = errors.New("resilience: circuit breaker is open")
+	ErrIsolationActive       = errors.New("resilience: component is isolated")
+	ErrRecoveryInProgress    = errors.New("resilience: recovery already in progress")
+	ErrRecoveryFailed        = errors.New("resilience: recovery failed")
+	ErrInvalidRecoveryPlan   = errors.New("resilience: invalid recovery plan")
+	ErrEscalationRequired    = errors.New("resilience: escalation required")
 	ErrComponentNotMonitored = errors.New("resilience: component is not monitored")
-	ErrIsolationNotActive   = errors.New("resilience: isolation not active for target")
-	ErrCircuitNotFound      = errors.New("resilience: circuit breaker not found for endpoint")
+	ErrIsolationNotActive    = errors.New("resilience: isolation not active for target")
+	ErrCircuitNotFound       = errors.New("resilience: circuit breaker not found for endpoint")
 )
 
 // ──────────────────────────────────────────────
@@ -283,24 +283,24 @@ var (
 
 // FailureReport captures all details of a detected failure.
 type FailureReport struct {
-	ID             string                 `json:"id"`
-	Timestamp      time.Time              `json:"timestamp"`
-	Component      string                 `json:"component"`
-	Severity       FailureSeverity        `json:"severity"`
-	Category       FailureCategory        `json:"category"`
-	State          FailureState           `json:"state"`
-	Symptoms       []string               `json:"symptoms"`
-	RootCause      string                 `json:"root_cause"`
-	ContextSnapshot map[string]string     `json:"context_snapshot"`
-	RepeatCount    int                    `json:"repeat_count"`
+	ID              string            `json:"id"`
+	Timestamp       time.Time         `json:"timestamp"`
+	Component       string            `json:"component"`
+	Severity        FailureSeverity   `json:"severity"`
+	Category        FailureCategory   `json:"category"`
+	State           FailureState      `json:"state"`
+	Symptoms        []string          `json:"symptoms"`
+	RootCause       string            `json:"root_cause"`
+	ContextSnapshot map[string]string `json:"context_snapshot"`
+	RepeatCount     int               `json:"repeat_count"`
 }
 
 // RecoveryPlan defines a sequence of steps to recover from a failure.
 type RecoveryPlan struct {
-	ID               string          `json:"id"`
-	FailureID        string          `json:"failure_id"`
-	Steps            []RecoveryStep  `json:"steps"`
-	Created          time.Time       `json:"created"`
+	ID                string         `json:"id"`
+	FailureID         string         `json:"failure_id"`
+	Steps             []RecoveryStep `json:"steps"`
+	Created           time.Time      `json:"created"`
 	EstimatedDuration time.Duration  `json:"estimated_duration"`
 }
 
@@ -351,66 +351,66 @@ type IsolationState struct {
 
 // HealthProbeResult captures the outcome of a single health probe.
 type HealthProbeResult struct {
-	Component string           `json:"component"`
+	Component string            `json:"component"`
 	Status    core.HealthStatus `json:"status"`
-	Latency   time.Duration    `json:"latency"`
-	Error     string           `json:"error"`
+	Latency   time.Duration     `json:"latency"`
+	Error     string            `json:"error"`
 	Details   map[string]string `json:"details"`
 }
 
 // FailureRecord is a persisted failure history entry.
 type FailureRecord struct {
-	ID               string            `json:"id"`
-	Timestamp        time.Time         `json:"timestamp"`
-	Component        string            `json:"component"`
-	Severity         FailureSeverity   `json:"severity"`
-	Category         FailureCategory   `json:"category"`
-	Symptoms         []string          `json:"symptoms"`
-	RootCause        string            `json:"root_cause"`
-	ContextSnapshot  map[string]string `json:"context_snapshot"`
-	RepeatCount      int               `json:"repeat_count"`
+	ID              string            `json:"id"`
+	Timestamp       time.Time         `json:"timestamp"`
+	Component       string            `json:"component"`
+	Severity        FailureSeverity   `json:"severity"`
+	Category        FailureCategory   `json:"category"`
+	Symptoms        []string          `json:"symptoms"`
+	RootCause       string            `json:"root_cause"`
+	ContextSnapshot map[string]string `json:"context_snapshot"`
+	RepeatCount     int               `json:"repeat_count"`
 }
 
 // RecoveryRecord is a persisted recovery history entry.
 type RecoveryRecord struct {
-	ID                string         `json:"id"`
-	FailureID         string         `json:"failure_id"`
-	PlanID            string         `json:"plan_id"`
-	Actions           []string       `json:"actions"`
-	Status            RecoveryStatus `json:"status"`
-	StartedAt         time.Time      `json:"started_at"`
-	CompletedAt       time.Time      `json:"completed_at"`
-	Duration          time.Duration  `json:"duration"`
-	Error             string         `json:"error"`
-	VerificationResult string        `json:"verification_result"`
+	ID                 string         `json:"id"`
+	FailureID          string         `json:"failure_id"`
+	PlanID             string         `json:"plan_id"`
+	Actions            []string       `json:"actions"`
+	Status             RecoveryStatus `json:"status"`
+	StartedAt          time.Time      `json:"started_at"`
+	CompletedAt        time.Time      `json:"completed_at"`
+	Duration           time.Duration  `json:"duration"`
+	Error              string         `json:"error"`
+	VerificationResult string         `json:"verification_result"`
 }
 
 // FailureStats provides aggregated failure statistics.
 type FailureStats struct {
-	TotalFailures   int                        `json:"total_failures"`
-	BySeverity      map[FailureSeverity]int    `json:"by_severity"`
-	ByCategory      map[FailureCategory]int    `json:"by_category"`
-	ByComponent     map[string]int             `json:"by_component"`
-	RepeatCount     map[string]int             `json:"repeat_count"` // component → count
+	TotalFailures int                     `json:"total_failures"`
+	BySeverity    map[FailureSeverity]int `json:"by_severity"`
+	ByCategory    map[FailureCategory]int `json:"by_category"`
+	ByComponent   map[string]int          `json:"by_component"`
+	RepeatCount   map[string]int          `json:"repeat_count"` // component → count
 }
 
 // RecoveryStats provides aggregated recovery statistics.
 type RecoveryStats struct {
-	TotalRecoveries   int            `json:"total_recoveries"`
-	SuccessCount      int            `json:"success_count"`
-	FailedCount       int            `json:"failed_count"`
-	EscalationCount   int            `json:"escalation_count"`
-	SuccessRate       float64        `json:"success_rate"`
-	AvgDuration       time.Duration  `json:"avg_duration"`
-	ByAction          map[string]int `json:"by_action"`
+	TotalRecoveries int            `json:"total_recoveries"`
+	SuccessCount    int            `json:"success_count"`
+	FailedCount     int            `json:"failed_count"`
+	EscalationCount int            `json:"escalation_count"`
+	SuccessRate     float64        `json:"success_rate"`
+	AvgDuration     time.Duration  `json:"avg_duration"`
+	ByAction        map[string]int `json:"by_action"`
 }
 
 // HealthScore represents the computed health of a component on a 0.0-1.0 scale.
 type HealthScore struct {
-	Component string  `json:"component"`
-	Score     float64 `json:"score"`
+	Component string            `json:"component"`
+	Score     float64           `json:"score"`
 	Status    core.HealthStatus `json:"status"`
-	Timestamp time.Time `json:"timestamp"`
+	Timestamp time.Time         `json:"timestamp"`
 }
 
 // ──────────────────────────────────────────────
@@ -541,33 +541,33 @@ type ProbeType int32
 const (
 	ProbeLiveness  ProbeType = iota // Is the process alive? <10ms
 	ProbeReadiness                  // Can it handle requests? <50ms
-	ProbeDeep                      // Full capability verification? <500ms
+	ProbeDeep                       // Full capability verification? <500ms
 )
 
 // HistoryFilter filters history records by various dimensions.
 type HistoryFilter struct {
-	Component      string
-	Severity       FailureSeverity
-	HasSeverity    bool // true if Severity is explicitly set (0 is a valid value)
-	Category       FailureCategory
-	HasCategory    bool // true if Category is explicitly set
-	TimeRangeFrom  time.Time
-	TimeRangeTo    time.Time
-	Limit          int
-	Offset         int
+	Component     string
+	Severity      FailureSeverity
+	HasSeverity   bool // true if Severity is explicitly set (0 is a valid value)
+	Category      FailureCategory
+	HasCategory   bool // true if Category is explicitly set
+	TimeRangeFrom time.Time
+	TimeRangeTo   time.Time
+	Limit         int
+	Offset        int
 }
 
 // Config configures the resilience subsystem.
 type Config struct {
-	Enabled              bool          `json:"enabled"`
-	DetectInterval       time.Duration `json:"detect_interval"`
-	ClassifyMaxRepeats   int           `json:"classify_max_repeats"`
-	CircuitThreshold     int           `json:"circuit_threshold"`
-	CircuitTimeout       time.Duration `json:"circuit_timeout"`
-	IsolateMaxLevel      IsolationLevel `json:"isolate_max_level"`
-	HistoryRetention     time.Duration `json:"history_retention"`
-	RecoveryMaxConcurrent int          `json:"recovery_max_concurrent"`
-	ProbeInterval        time.Duration `json:"probe_interval"`
+	Enabled               bool           `json:"enabled"`
+	DetectInterval        time.Duration  `json:"detect_interval"`
+	ClassifyMaxRepeats    int            `json:"classify_max_repeats"`
+	CircuitThreshold      int            `json:"circuit_threshold"`
+	CircuitTimeout        time.Duration  `json:"circuit_timeout"`
+	IsolateMaxLevel       IsolationLevel `json:"isolate_max_level"`
+	HistoryRetention      time.Duration  `json:"history_retention"`
+	RecoveryMaxConcurrent int            `json:"recovery_max_concurrent"`
+	ProbeInterval         time.Duration  `json:"probe_interval"`
 }
 
 // DefaultConfig returns sensible defaults for the resilience subsystem.
@@ -641,9 +641,9 @@ var _ HealthMonitor = (*noopHealthMonitor)(nil)
 type noopDetector struct{}
 
 func (n *noopDetector) Register(component string, config interface{}) error { return nil }
-func (n *noopDetector) Unregister(component string)                        {}
-func (n *noopDetector) ReportFailure(report *FailureReport)                {}
-func (n *noopDetector) Subscribe() <-chan *FailureReport                   { return nil }
+func (n *noopDetector) Unregister(component string)                         {}
+func (n *noopDetector) ReportFailure(report *FailureReport)                 {}
+func (n *noopDetector) Subscribe() <-chan *FailureReport                    { return nil }
 func (n *noopDetector) Start(ctx context.Context) error                     { return nil }
 func (n *noopDetector) Stop() error                                         { return nil }
 
@@ -654,27 +654,27 @@ func (n *noopClassifier) Classify(symptoms []string, ctx map[string]string) (Fai
 	return CategoryTransient, 0.5, "noop classifier"
 }
 func (n *noopClassifier) IsRecoverable(category FailureCategory, repeatCount int) bool { return true }
-func (n *noopClassifier) ResetRepeatCount(component string)                           {}
+func (n *noopClassifier) ResetRepeatCount(component string)                            {}
 
 // noopCircuitBreaker is a no-op implementation of CircuitBreaker.
 type noopCircuitBreaker struct{}
 
 func (n *noopCircuitBreaker) Execute(endpoint string, fn func() error) error { return fn() }
 func (n *noopCircuitBreaker) State(endpoint string) (CircuitState, bool)     { return CircuitClosed, true }
-func (n *noopCircuitBreaker) States() map[string]CircuitState                 { return nil }
+func (n *noopCircuitBreaker) States() map[string]CircuitState                { return nil }
 func (n *noopCircuitBreaker) OnStateChange(fn func(CircuitStateChange))      {}
 
 // noopIsolation is a no-op implementation of IsolationManager.
 type noopIsolation struct{}
 
 func (n *noopIsolation) Isolate(target string, level IsolationLevel, reason string) error { return nil }
-func (n *noopIsolation) Release(target string) error                                       { return nil }
+func (n *noopIsolation) Release(target string) error                                      { return nil }
 func (n *noopIsolation) GetState(target string) (IsolationState, error) {
 	return IsolationState{Target: target, Level: IsolationNone}, nil
 }
-func (n *noopIsolation) List() []IsolationState               { return nil }
-func (n *noopIsolation) Start(ctx context.Context) error       { return nil }
-func (n *noopIsolation) Stop() error                           { return nil }
+func (n *noopIsolation) List() []IsolationState          { return nil }
+func (n *noopIsolation) Start(ctx context.Context) error { return nil }
+func (n *noopIsolation) Stop() error                     { return nil }
 
 // noopPlanner is a no-op implementation of RecoveryPlanner.
 type noopPlanner struct{}
@@ -707,9 +707,9 @@ func (n *noopValidator) SetEscalationHandler(fn func(report *FailureReport)) {}
 // noopHistoryStore is a no-op implementation of HistoryStore.
 type noopHistoryStore struct{}
 
-func (n *noopHistoryStore) RecordFailure(record *FailureRecord) string        { return "" }
-func (n *noopHistoryStore) RecordRecovery(record *RecoveryRecord) string      { return "" }
-func (n *noopHistoryStore) QueryFailures(filter HistoryFilter) []*FailureRecord { return nil }
+func (n *noopHistoryStore) RecordFailure(record *FailureRecord) string             { return "" }
+func (n *noopHistoryStore) RecordRecovery(record *RecoveryRecord) string           { return "" }
+func (n *noopHistoryStore) QueryFailures(filter HistoryFilter) []*FailureRecord    { return nil }
 func (n *noopHistoryStore) QueryRecoveries(filter HistoryFilter) []*RecoveryRecord { return nil }
 func (n *noopHistoryStore) GetFailureStats() *FailureStats {
 	return &FailureStats{
@@ -731,11 +731,10 @@ func (n *noopHistoryStore) Stop() error                     { return nil }
 type noopHealthMonitor struct{}
 
 func (n *noopHealthMonitor) RegisterProbe(component string, probe Probe) error { return nil }
-func (n *noopHealthMonitor) UnregisterProbe(component string)                   {}
-func (n *noopHealthMonitor) Health() core.HealthStatus                          { return core.HealthOK }
-func (n *noopHealthMonitor) HealthScores() map[string]HealthScore               { return nil }
-func (n *noopHealthMonitor) Start(ctx context.Context) error                    { return nil }
-func (n *noopHealthMonitor) Stop() error                                        { return nil }
+func (n *noopHealthMonitor) UnregisterProbe(component string)                  {}
+func (n *noopHealthMonitor) Health() core.HealthStatus                         { return core.HealthOK }
+func (n *noopHealthMonitor) HealthScores() map[string]HealthScore              { return nil }
+func (n *noopHealthMonitor) Start(ctx context.Context) error                   { return nil }
+func (n *noopHealthMonitor) Stop() error                                       { return nil }
 
 // Ensure core import is used.
-var _ = core.HealthOK

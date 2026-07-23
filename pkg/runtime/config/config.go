@@ -130,9 +130,9 @@ func (s *ConfigSnapshot) GetBool(key string, def bool) bool {
 
 // ConfigSchema defines validation rules for a component's configuration.
 type ConfigSchema struct {
-	Component  string
-	Fields     map[string]FieldSchema
-	Validator  func(*ConfigSnapshot) error // optional whole-config validator
+	Component string
+	Fields    map[string]FieldSchema
+	Validator func(*ConfigSnapshot) error // optional whole-config validator
 }
 
 // FieldSchema describes a single configuration field.
@@ -164,7 +164,7 @@ type Manager struct {
 	filePath   string
 	reloadTick chan struct{}
 	done       chan struct{}
-	history    *ConfigHistory    // optional version history, set via InitHistory
+	history    *ConfigHistory // optional version history, set via InitHistory
 }
 
 // ManagerState holds mutable manager state.

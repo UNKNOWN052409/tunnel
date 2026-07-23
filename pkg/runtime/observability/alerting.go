@@ -2,8 +2,6 @@ package observability
 
 import (
 	"fmt"
-	"math"
-	"strings"
 	"sync"
 	"sync/atomic"
 	"time"
@@ -52,8 +50,8 @@ type AlertRule struct {
 	Threshold float64 `json:"threshold,omitempty"`
 
 	// Rate tracking for "repeated failures" style alerts.
-	WindowSize  time.Duration `json:"window_size,omitempty"`
-	MinEvents   int           `json:"min_events,omitempty"`
+	WindowSize time.Duration `json:"window_size,omitempty"`
+	MinEvents  int           `json:"min_events,omitempty"`
 
 	// EvaluateFn is called when the rule is evaluated.
 	// Return true to fire the alert.
@@ -65,14 +63,14 @@ type AlertRule struct {
 
 // AlertEvent represents a single alert firing.
 type AlertEvent struct {
-	RuleName    string            `json:"rule_name"`
-	Severity    AlertSeverity     `json:"severity"`
-	Message     string            `json:"message"`
-	Tags        map[string]string `json:"tags,omitempty"`
-	FiredAt     time.Time         `json:"fired_at"`
-	ResolvedAt  *time.Time        `json:"resolved_at,omitempty"`
-	Resolved    bool              `json:"resolved"`
-	Sequence    uint64            `json:"sequence"`
+	RuleName   string            `json:"rule_name"`
+	Severity   AlertSeverity     `json:"severity"`
+	Message    string            `json:"message"`
+	Tags       map[string]string `json:"tags,omitempty"`
+	FiredAt    time.Time         `json:"fired_at"`
+	ResolvedAt *time.Time        `json:"resolved_at,omitempty"`
+	Resolved   bool              `json:"resolved"`
+	Sequence   uint64            `json:"sequence"`
 }
 
 // ──────────────────────────────────────────────
@@ -94,13 +92,13 @@ func (f AlertSinkFunc) SendAlert(evt AlertEvent) { f(evt) }
 
 // AlertStore is an in-memory ring buffer of alert events for querying.
 type AlertStore struct {
-	mu       sync.RWMutex
-	alerts   []AlertEvent
-	maxSize  int
-	nextIdx  int
-	count    int
-	emitted  atomic.Int64
-	dropped  atomic.Int64
+	mu      sync.RWMutex
+	alerts  []AlertEvent
+	maxSize int
+	nextIdx int
+	count   int
+	emitted atomic.Int64
+	dropped atomic.Int64
 }
 
 // NewAlertStore creates an alert store with the given capacity.
@@ -172,15 +170,15 @@ func (as *AlertStore) Stats() (stored, emitted, dropped int64) {
 // AlertManager manages rule registration, evaluation, deduplication,
 // cooldowns, and notification dispatch.
 type AlertManager struct {
-	mu         sync.RWMutex
-	rules      map[string]*AlertRule
-	lastFired  map[string]time.Time // rule name -> last fire time
-	sinks      []AlertSink
-	store      *AlertStore
-	sequence   atomic.Uint64
-	running    atomic.Bool
-	stopCh     chan struct{}
-	evalTick   time.Duration
+	mu        sync.RWMutex
+	rules     map[string]*AlertRule
+	lastFired map[string]time.Time // rule name -> last fire time
+	sinks     []AlertSink
+	store     *AlertStore
+	sequence  atomic.Uint64
+	running   atomic.Bool
+	stopCh    chan struct{}
+	evalTick  time.Duration
 }
 
 // NewAlertManager creates an alert manager.
@@ -453,9 +451,9 @@ func NewBooleanAlertRule(name, description, category string,
 // ErrorRateTracker tracks error events in a sliding window for
 // "repeated failures" style alerting.
 type ErrorRateTracker struct {
-	mu       sync.Mutex
-	events   []time.Time
-	window   time.Duration
+	mu     sync.Mutex
+	events []time.Time
+	window time.Duration
 }
 
 // NewErrorRateTracker creates an error rate tracker.
@@ -548,5 +546,3 @@ func (s *LogAlertSink) SendAlert(evt AlertEvent) {
 }
 
 // Ensure no unused imports.
-var _ = math.Floor
-var _ = strings.Builder{}

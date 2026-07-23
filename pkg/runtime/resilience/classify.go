@@ -1,16 +1,14 @@
 package resilience
 
 import (
-	"fmt"
 	"sync"
-	"time"
 )
 
 // ClassificationRule maps symptom patterns to failure categories.
 type ClassificationRule struct {
-	Pattern     string          // symptom substring to match
+	Pattern     string // symptom substring to match
 	Category    FailureCategory
-	Confidence  float64         // 0.0-1.0
+	Confidence  float64 // 0.0-1.0
 	Description string
 }
 
@@ -24,11 +22,11 @@ type ClassifierResult struct {
 
 // classificationEngine classifies failures by symptom pattern matching.
 type classificationEngine struct {
-	mu           sync.RWMutex
-	rules        []ClassificationRule
-	repeatCount  map[string]int        // component → consecutive failure count
-	maxRepeats   int                   // auto-downgrade after this many repeats
-	maxEntries   int                   // max entries in repeatCount to prevent leak
+	mu          sync.RWMutex
+	rules       []ClassificationRule
+	repeatCount map[string]int // component → consecutive failure count
+	maxRepeats  int            // auto-downgrade after this many repeats
+	maxEntries  int            // max entries in repeatCount to prevent leak
 }
 
 // NewFailureClassifier creates a classifier with default rules.
@@ -229,5 +227,3 @@ func toLower(s string) string {
 }
 
 // Ensure time import is used.
-var _ = time.Now
-var _ = fmt.Sprintf

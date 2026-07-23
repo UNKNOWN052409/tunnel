@@ -22,8 +22,6 @@ import (
 	"sync"
 	"sync/atomic"
 	"time"
-
-	"github.com/fabric/fabric-runtime/pkg/runtime/core"
 )
 
 // Ensure no unused imports.
@@ -40,12 +38,12 @@ type CognitiveID string
 type CognitivePhase int32
 
 const (
-	CogPhaseCreated       CognitivePhase = iota // Allocated, not started
-	CogPhaseInitializing                        // Bus wiring in progress
-	CogPhaseRunning                             // CognitiveLoop active
-	CogPhaseDraining                            // Loop stopping, draining in-flight cycles
-	CogPhaseStopped                             // Clean shutdown complete
-	CogPhaseFailed                              // Unrecoverable CCF error
+	CogPhaseCreated      CognitivePhase = iota // Allocated, not started
+	CogPhaseInitializing                       // Bus wiring in progress
+	CogPhaseRunning                            // CognitiveLoop active
+	CogPhaseDraining                           // Loop stopping, draining in-flight cycles
+	CogPhaseStopped                            // Clean shutdown complete
+	CogPhaseFailed                             // Unrecoverable CCF error
 )
 
 func (p CognitivePhase) String() string {
@@ -164,13 +162,13 @@ const (
 
 // DecisionMeta carries the explainability metadata required for every decision.
 type DecisionMeta struct {
-	Reason            string         `json:"reason"`
-	Evidence          string         `json:"evidence"`          // source file/line or reference
-	Confidence        float64        `json:"confidence"`        // 0.0-1.0
+	Reason             string        `json:"reason"`
+	Evidence           string        `json:"evidence"`   // source file/line or reference
+	Confidence         float64       `json:"confidence"` // 0.0-1.0
 	AffectedComponents []SubsystemID `json:"affected_components"`
-	RollbackStrategy  string         `json:"rollback_strategy"`
-	Timestamp         time.Time      `json:"timestamp"`
-	Decider           string         `json:"decider"`           // which bus/engine made the decision
+	RollbackStrategy   string        `json:"rollback_strategy"`
+	Timestamp          time.Time     `json:"timestamp"`
+	Decider            string        `json:"decider"` // which bus/engine made the decision
 }
 
 // NewDecisionMeta creates a DecisionMeta with required fields.
@@ -226,8 +224,8 @@ var (
 
 // CognitiveError is a structured error from the CCF subsystem.
 type CognitiveError struct {
-	Code    string `json:"code"`
-	Message string `json:"message"`
+	Code    string        `json:"code"`
+	Message string        `json:"message"`
 	Meta    *DecisionMeta `json:"meta,omitempty"`
 }
 
@@ -253,8 +251,8 @@ type CognitiveRuntime struct {
 	buses *BusRegistry
 
 	// Loop control
-	loop    *CognitiveLoop
-	memory  *CognitiveMemory
+	loop     *CognitiveLoop
+	memory   *CognitiveMemory
 	pipeline *CognitivePipeline
 
 	// Configuration
@@ -271,22 +269,22 @@ type CognitiveRuntime struct {
 	doneCh chan struct{}
 
 	// Metrics / observability hooks
-	cyclesCompleted  atomic.Int64
-	cyclesFailed     atomic.Int64
-	lastCycleStart   atomic.Int64 // UnixNano
-	lastCycleEnd     atomic.Int64
+	cyclesCompleted atomic.Int64
+	cyclesFailed    atomic.Int64
+	lastCycleStart  atomic.Int64 // UnixNano
+	lastCycleEnd    atomic.Int64
 
 	logger func(format string, args ...interface{})
 }
 
 // Config configures the CCF.
 type Config struct {
-	LoopInterval       time.Duration // interval between cognitive loop iterations
-	MemoryCapacity     int           // max entries in cognitive memory
-	PipelineTimeout    time.Duration // max time for a single pipeline execution
-	EnableSimulation   bool          // enable the optional simulation stage
-	RetentionDuration  time.Duration // how long to retain memory entries
-	LogLevel           string        // "debug", "info", "warn", "error"
+	LoopInterval      time.Duration // interval between cognitive loop iterations
+	MemoryCapacity    int           // max entries in cognitive memory
+	PipelineTimeout   time.Duration // max time for a single pipeline execution
+	EnableSimulation  bool          // enable the optional simulation stage
+	RetentionDuration time.Duration // how long to retain memory entries
+	LogLevel          string        // "debug", "info", "warn", "error"
 }
 
 // DefaultConfig returns sensible defaults for the CCF.
@@ -477,4 +475,3 @@ func (cr *CognitiveRuntime) LastCycleDuration() time.Duration {
 }
 
 // Ensure unused import silencer.
-var _ = core.PhaseRunning

@@ -51,10 +51,10 @@ func (ie *IntentEngine) RegisterConfig(kind IntentKind, thresholds map[string]fl
 func (ie *IntentEngine) Classify(signals []IntentSignal) *IntentClassification {
 	if len(signals) == 0 {
 		return &IntentClassification{
-			Primary: IntentCustom,
+			Primary:    IntentCustom,
 			Confidence: NewConfidence(0, nil, []string{"no signals available"}),
-			Evidence: nil,
-			Timestamp: time.Now(),
+			Evidence:   nil,
+			Timestamp:  time.Now(),
 		}
 	}
 
@@ -79,9 +79,9 @@ func (ie *IntentEngine) Classify(signals []IntentSignal) *IntentClassification {
 
 	if len(results) == 0 {
 		return &IntentClassification{
-			Primary: IntentCustom,
+			Primary:    IntentCustom,
 			Confidence: NewConfidence(0.1, nil, []string{"no intent match found"}),
-			Timestamp: time.Now(),
+			Timestamp:  time.Now(),
 		}
 	}
 

@@ -18,31 +18,31 @@ import (
 
 // TrustStore manages trust relationships and keys for federation security.
 type TrustStore struct {
-	mu       sync.RWMutex
-	nodes    map[NodeID]NodeTrustEntry
-	roots    map[string][]byte // root key ID -> key material
-	tokens   map[string]time.Time // token -> expiry
-	policy   TrustPolicy
+	mu     sync.RWMutex
+	nodes  map[NodeID]NodeTrustEntry
+	roots  map[string][]byte    // root key ID -> key material
+	tokens map[string]time.Time // token -> expiry
+	policy TrustPolicy
 }
 
 // NodeTrustEntry holds trust information for a node.
 type NodeTrustEntry struct {
-	NodeID      NodeID      `json:"node_id"`
-	TrustLevel  TrustLevel  `json:"trust_level"`
-	PublicKey   []byte      `json:"public_key"`
-	Certificate string      `json:"certificate"`
-	Fingerprint string      `json:"fingerprint"`
-	Established time.Time   `json:"established"`
+	NodeID       NodeID     `json:"node_id"`
+	TrustLevel   TrustLevel `json:"trust_level"`
+	PublicKey    []byte     `json:"public_key"`
+	Certificate  string     `json:"certificate"`
+	Fingerprint  string     `json:"fingerprint"`
+	Established  time.Time  `json:"established"`
 	LastVerified time.Time  `json:"last_verified"`
-	ExpiresAt   time.Time   `json:"expires_at"`
+	ExpiresAt    time.Time  `json:"expires_at"`
 }
 
 // TrustPolicy defines the trust policy for the store.
 type TrustPolicy struct {
-	DefaultLevel   TrustLevel `json:"default_level"`
-	RequireExpiry  bool       `json:"require_expiry"`
-	MaxValidity    time.Duration `json:"max_validity"`
-	RequireVerify  bool       `json:"require_verify"`
+	DefaultLevel  TrustLevel    `json:"default_level"`
+	RequireExpiry bool          `json:"require_expiry"`
+	MaxValidity   time.Duration `json:"max_validity"`
+	RequireVerify bool          `json:"require_verify"`
 }
 
 // DefaultTrustPolicy returns a sensible trust policy.
@@ -73,7 +73,7 @@ func (ts *TrustStore) SetTrustLevel(nodeID NodeID, level TrustLevel) {
 	entry, exists := ts.nodes[nodeID]
 	if !exists {
 		entry = NodeTrustEntry{
-			NodeID:     nodeID,
+			NodeID:      nodeID,
 			Established: time.Now(),
 		}
 	}
@@ -305,4 +305,3 @@ func abs(x int) int {
 }
 
 // Ensure imports are used.
-var _ = fmt.Sprintf

@@ -90,18 +90,18 @@ type Component interface {
 
 // ComponentDescriptor is the registry view of a component.
 type ComponentDescriptor struct {
-	ID           ComponentID
-	Version      string
-	Capabilities []string
-	Dependencies []ComponentID
-	Priority     int
-	Health       core.HealthStatus
-	State        LifecycleState
-	MetricsPath  string
-	Config       map[string]string
-	LastError    string
-	FailureCount int64
-	RestartCount int64
+	ID            ComponentID
+	Version       string
+	Capabilities  []string
+	Dependencies  []ComponentID
+	Priority      int
+	Health        core.HealthStatus
+	State         LifecycleState
+	MetricsPath   string
+	Config        map[string]string
+	LastError     string
+	FailureCount  int64
+	RestartCount  int64
 	LastHeartbeat time.Time
 	LastLatency   time.Duration
 	Isolated      bool
@@ -209,9 +209,9 @@ func NewFuncComponent(id ComponentID, opts ...FuncComponentOption) *FuncComponen
 	return c
 }
 
-func (c *FuncComponent) ID() ComponentID          { return c.id }
-func (c *FuncComponent) Version() string          { return c.version }
-func (c *FuncComponent) Capabilities() []string   { return append([]string(nil), c.capabilities...) }
+func (c *FuncComponent) ID() ComponentID        { return c.id }
+func (c *FuncComponent) Version() string        { return c.version }
+func (c *FuncComponent) Capabilities() []string { return append([]string(nil), c.capabilities...) }
 func (c *FuncComponent) Dependencies() []ComponentID {
 	return append([]ComponentID(nil), c.deps...)
 }

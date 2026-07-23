@@ -15,11 +15,11 @@ import (
 
 // InMemoryKnowledgeStore implements knowledge.KnowledgeStore.
 type InMemoryKnowledgeStore struct {
-	mu       sync.RWMutex
-	entries  map[knowledge.KnowledgeID]*knowledge.KnowledgeEntry
-	byCat    map[knowledge.KnowledgeCategory]map[knowledge.KnowledgeID]struct{}
-	bySrc    map[string]map[knowledge.KnowledgeID]struct{}
-	expHeap  expiryHeap
+	mu      sync.RWMutex
+	entries map[knowledge.KnowledgeID]*knowledge.KnowledgeEntry
+	byCat   map[knowledge.KnowledgeCategory]map[knowledge.KnowledgeID]struct{}
+	bySrc   map[string]map[knowledge.KnowledgeID]struct{}
+	expHeap expiryHeap
 }
 
 // NewInMemoryKnowledgeStore creates a new in-memory knowledge store.

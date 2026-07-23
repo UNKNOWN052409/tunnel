@@ -19,7 +19,7 @@ import (
 type DeployPhase int8
 
 const (
-	DeployNone     DeployPhase = iota
+	DeployNone DeployPhase = iota
 	DeployInstalling
 	DeployInitializing
 	DeployRunning

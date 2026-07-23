@@ -29,24 +29,24 @@ type SimulationEngine struct {
 type SimulationKind string
 
 const (
-	SimPolicy    SimulationKind = "policy"
-	SimRoute     SimulationKind = "route"
-	SimRecovery  SimulationKind = "recovery"
-	SimResource  SimulationKind = "resource"
+	SimPolicy   SimulationKind = "policy"
+	SimRoute    SimulationKind = "route"
+	SimRecovery SimulationKind = "recovery"
+	SimResource SimulationKind = "resource"
 )
 
 // SimulationResult captures the outcome of a simulation.
 type SimulationResult struct {
-	Kind        SimulationKind         `json:"kind"`
-	EntityID    NodeID                 `json:"entity_id"`
-	Actions     []string               `json:"actions"`
-	InitialState map[string]float64    `json:"initial_state"`
-	FinalState   map[string]float64    `json:"final_state"`
-	Confidence  Confidence             `json:"confidence"`
-	Duration    time.Duration          `json:"duration"` // simulated duration
-	Timestamp   time.Time              `json:"timestamp"`
-	Changes     map[string]float64     `json:"changes"` // metric → delta
-	Warnings    []string               `json:"warnings,omitempty"`
+	Kind         SimulationKind     `json:"kind"`
+	EntityID     NodeID             `json:"entity_id"`
+	Actions      []string           `json:"actions"`
+	InitialState map[string]float64 `json:"initial_state"`
+	FinalState   map[string]float64 `json:"final_state"`
+	Confidence   Confidence         `json:"confidence"`
+	Duration     time.Duration      `json:"duration"` // simulated duration
+	Timestamp    time.Time          `json:"timestamp"`
+	Changes      map[string]float64 `json:"changes"` // metric → delta
+	Warnings     []string           `json:"warnings,omitempty"`
 }
 
 // NewSimulationEngine creates a new SimulationEngine.
@@ -195,6 +195,4 @@ func (se *SimulationEngine) Count() int64 {
 }
 
 // Ensure fmt and math are used.
-var _ = fmt.Sprintf
-var _ = math.Pi
 var _ sync.Cond

@@ -20,10 +20,10 @@ import (
 type EventPriority int8
 
 const (
-	EventPriorityCritical EventPriority = 0 // Must not be dropped; immediate attention
-	EventPriorityHigh     EventPriority = 1 // Important; should be processed quickly
-	EventPriorityNormal   EventPriority = 2 // Default priority
-	EventPriorityLow      EventPriority = 3 // Informational; can be sampled
+	EventPriorityCritical   EventPriority = 0 // Must not be dropped; immediate attention
+	EventPriorityHigh       EventPriority = 1 // Important; should be processed quickly
+	EventPriorityNormal     EventPriority = 2 // Default priority
+	EventPriorityLow        EventPriority = 3 // Informational; can be sampled
 	EventPriorityBackground EventPriority = 4 // Best-effort; may be dropped under load
 )
 
@@ -50,12 +50,12 @@ func (p EventPriority) String() string {
 
 // EventTypeInfo describes a registered event type.
 type EventTypeInfo struct {
-	Type        EventType      `json:"type"`
-	Name        string         `json:"name"`
-	Description string         `json:"description"`
-	Source      string         `json:"source"`   // subsystem that emits this type
-	Priority    EventPriority  `json:"priority"`
-	Retention   time.Duration  `json:"retention"` // how long to keep in retention buffer
+	Type        EventType     `json:"type"`
+	Name        string        `json:"name"`
+	Description string        `json:"description"`
+	Source      string        `json:"source"` // subsystem that emits this type
+	Priority    EventPriority `json:"priority"`
+	Retention   time.Duration `json:"retention"` // how long to keep in retention buffer
 }
 
 // EventRegistry maintains metadata about all event types.
@@ -127,21 +127,21 @@ func (er *EventRegistry) List() []EventTypeInfo {
 // component identity fields. It is backward-compatible — the original
 // Event struct remains unchanged, and new code uses ExtendedEvent.
 type ExtendedEvent struct {
-	Type          EventType      `json:"type"`
-	Source        string         `json:"source"`
-	Timestamp     time.Time      `json:"timestamp"`
-	Payload       interface{}    `json:"payload,omitempty"`
+	Type      EventType   `json:"type"`
+	Source    string      `json:"source"`
+	Timestamp time.Time   `json:"timestamp"`
+	Payload   interface{} `json:"payload,omitempty"`
 
 	// New fields (Phase 14)
-	Priority      EventPriority  `json:"priority,omitempty"`
-	CorrelationID string         `json:"correlation_id,omitempty"`
-	ComponentID   string         `json:"component_id,omitempty"`
-	NodeID        string         `json:"node_id,omitempty"`
-	PluginID      string         `json:"plugin_id,omitempty"`
-	SessionID     string         `json:"session_id,omitempty"`
-	RequestID     string         `json:"request_id,omitempty"`
-	TraceID       string         `json:"trace_id,omitempty"`
-	SpanID        string         `json:"span_id,omitempty"`
+	Priority      EventPriority `json:"priority,omitempty"`
+	CorrelationID string        `json:"correlation_id,omitempty"`
+	ComponentID   string        `json:"component_id,omitempty"`
+	NodeID        string        `json:"node_id,omitempty"`
+	PluginID      string        `json:"plugin_id,omitempty"`
+	SessionID     string        `json:"session_id,omitempty"`
+	RequestID     string        `json:"request_id,omitempty"`
+	TraceID       string        `json:"trace_id,omitempty"`
+	SpanID        string        `json:"span_id,omitempty"`
 }
 
 // ToEvent converts an ExtendedEvent to a basic Event for backward compatibility.
@@ -160,17 +160,17 @@ func (ee *ExtendedEvent) ToEvent() Event {
 
 // EventFilter defines criteria for filtering events.
 type EventFilter struct {
-	Types         []EventType      `json:"types,omitempty"`
-	MinPriority   EventPriority    `json:"min_priority,omitempty"`
-	MaxPriority   EventPriority    `json:"max_priority,omitempty"`
-	Sources       []string         `json:"sources,omitempty"`
-	ComponentIDs  []string         `json:"component_ids,omitempty"`
-	NodeIDs       []string         `json:"node_ids,omitempty"`
-	PluginIDs     []string         `json:"plugin_ids,omitempty"`
-	CorrelationID string           `json:"correlation_id,omitempty"`
-	Since         time.Time        `json:"since,omitempty"`
-	Until         time.Time        `json:"until,omitempty"`
-	Search        string           `json:"search,omitempty"`
+	Types         []EventType   `json:"types,omitempty"`
+	MinPriority   EventPriority `json:"min_priority,omitempty"`
+	MaxPriority   EventPriority `json:"max_priority,omitempty"`
+	Sources       []string      `json:"sources,omitempty"`
+	ComponentIDs  []string      `json:"component_ids,omitempty"`
+	NodeIDs       []string      `json:"node_ids,omitempty"`
+	PluginIDs     []string      `json:"plugin_ids,omitempty"`
+	CorrelationID string        `json:"correlation_id,omitempty"`
+	Since         time.Time     `json:"since,omitempty"`
+	Until         time.Time     `json:"until,omitempty"`
+	Search        string        `json:"search,omitempty"`
 }
 
 // Matches returns true if the extended event matches all filter criteria.
@@ -223,16 +223,16 @@ func (ef *EventFilter) Matches(ee ExtendedEvent) bool {
 
 // EventRetention maintains a ring buffer with per-type max counts and TTL.
 type EventRetention struct {
-	mu       sync.RWMutex
-	events   []ExtendedEvent
-	maxSize  int
-	nextIdx  int
-	count    int
-	perType  map[EventType]int  // per-type count for quota enforcement
-	typeMax  map[EventType]int  // per-type max (0 = unlimited)
-	ttl      time.Duration
-	emitted  atomic.Int64
-	dropped  atomic.Int64
+	mu      sync.RWMutex
+	events  []ExtendedEvent
+	maxSize int
+	nextIdx int
+	count   int
+	perType map[EventType]int // per-type count for quota enforcement
+	typeMax map[EventType]int // per-type max (0 = unlimited)
+	ttl     time.Duration
+	emitted atomic.Int64
+	dropped atomic.Int64
 }
 
 // NewEventRetention creates an event retention buffer.
@@ -367,7 +367,7 @@ func (er *EventReplay) ReplayByCorrelationID(correlationID string, handler func(
 
 const (
 	// Observability & Telemetry events (400-499)
-	EventSpanStarted    EventType = 400 + iota
+	EventSpanStarted EventType = 400 + iota
 	EventSpanEnded
 	EventTraceSampled
 	EventLogFlushed
@@ -375,18 +375,18 @@ const (
 	EventLogLevelChanged
 
 	// Profiling events (500-599)
-	EventProfileCaptured   EventType = 500 + iota
+	EventProfileCaptured EventType = 500 + iota
 	EventProfileTriggered
 	EventProfileStoreFull
 
 	// Diagnostics events (600-699)
-	EventSnapshotTaken     EventType = 600 + iota
+	EventSnapshotTaken EventType = 600 + iota
 	EventCrashDetected
 	EventDiagnosticError
 	EventStateDumpCreated
 
 	// Alerting events (700-799)
-	EventAlertFired        EventType = 700 + iota
+	EventAlertFired EventType = 700 + iota
 	EventAlertResolved
 	EventAlertRuleAdded
 	EventAlertRuleRemoved
@@ -399,7 +399,7 @@ const (
 	EventThresholdExceeded
 
 	// Tracing extension events (900-999)
-	EventSecurityTrace     EventType = 900 + iota
+	EventSecurityTrace EventType = 900 + iota
 	EventAccessAudit
 )
 
@@ -523,4 +523,3 @@ func (ec *EventCorrelator) Prune(ttl time.Duration) int {
 
 // Ensure imported types are used.
 var _ core.LogLevel
-var _ = sort.Slice

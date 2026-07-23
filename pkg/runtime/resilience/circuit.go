@@ -14,8 +14,8 @@ import (
 type CircuitConfig struct {
 	FailureThreshold int           // failures before opening circuit (default 5)
 	SuccessThreshold int           // successes in half-open before closing (default 2)
-	Timeout           time.Duration // time before moving from open to half-open (default 30s)
-	MaxHalfOpen       int          // max concurrent calls in half-open state (default 1)
+	Timeout          time.Duration // time before moving from open to half-open (default 30s)
+	MaxHalfOpen      int           // max concurrent calls in half-open state (default 1)
 }
 
 // DefaultCircuitConfig returns sensible defaults.
@@ -30,11 +30,11 @@ func DefaultCircuitConfig() CircuitConfig {
 
 // circuitState tracks the mutable state of a single circuit.
 type circuitState struct {
-	state            CircuitState
-	consecutiveFailures int
+	state                CircuitState
+	consecutiveFailures  int
 	consecutiveSuccesses int
-	lastFailureTime  time.Time
-	halfOpenCount    int32 // atomic semaphore for half-open calls
+	lastFailureTime      time.Time
+	halfOpenCount        int32 // atomic semaphore for half-open calls
 }
 
 // circuitBreaker wraps a single endpoint's circuit logic.

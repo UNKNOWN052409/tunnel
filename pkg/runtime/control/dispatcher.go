@@ -13,7 +13,7 @@ import (
 // ManagementRequest is a versioned request to the Control Plane.
 type ManagementRequest struct {
 	Command   string      `json:"command"`
-	Version   string      `json:"version"`   // API version
+	Version   string      `json:"version"` // API version
 	Payload   interface{} `json:"payload,omitempty"`
 	RequestID string      `json:"request_id,omitempty"`
 	Identity  string      `json:"-"`
@@ -21,7 +21,7 @@ type ManagementRequest struct {
 
 // ManagementResponse is a versioned response from the Control Plane.
 type ManagementResponse struct {
-	Status    string      `json:"status"`   // "ok", "error"
+	Status    string      `json:"status"` // "ok", "error"
 	Payload   interface{} `json:"payload,omitempty"`
 	RequestID string      `json:"request_id,omitempty"`
 	Error     string      `json:"error,omitempty"`
@@ -110,10 +110,10 @@ func (d *CommandDispatcher) ListCommands() []string {
 
 // RateLimiter implements a per-identity token bucket rate limiter.
 type RateLimiter struct {
-	mu       sync.Mutex
-	buckets  map[string]*tokenBucket
-	rate     int     // tokens per second
-	burst    int     // max burst
+	mu      sync.Mutex
+	buckets map[string]*tokenBucket
+	rate    int // tokens per second
+	burst   int // max burst
 }
 
 type tokenBucket struct {

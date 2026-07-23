@@ -28,10 +28,10 @@ type SessionToken struct {
 // and verification. Replaces the static shared-secret model with
 // time-bound, rotated credentials.
 type SessionManager struct {
-	mu             sync.RWMutex
-	activeKeys     map[string]*sessionKey   // keyID -> key material
-	expiredKeys    map[string]*sessionKey   // recently expired (grace period)
-	issuedTokens   map[string]*SessionToken // token -> session
+	mu           sync.RWMutex
+	activeKeys   map[string]*sessionKey   // keyID -> key material
+	expiredKeys  map[string]*sessionKey   // recently expired (grace period)
+	issuedTokens map[string]*SessionToken // token -> session
 
 	// Configuration
 	rotationInterval time.Duration
@@ -363,4 +363,3 @@ func generateTokenID() string {
 }
 
 // Ensure rand is used
-var _ = rand.Read

@@ -48,14 +48,14 @@ func (t TokenType) String() string {
 
 // Token represents a signed credential with claims.
 type Token struct {
-	ID         IdentityID `json:"id"`
-	Type       TokenType  `json:"type"`
-	IdentityID IdentityID `json:"identity_id"`
+	ID         IdentityID        `json:"id"`
+	Type       TokenType         `json:"type"`
+	IdentityID IdentityID        `json:"identity_id"`
 	Claims     map[string]string `json:"claims"`
-	IssuedAt   time.Time  `json:"issued_at"`
-	ExpiresAt  time.Time  `json:"expires_at"`
-	Signature  string     `json:"signature"`
-	Version    int        `json:"version"`
+	IssuedAt   time.Time         `json:"issued_at"`
+	ExpiresAt  time.Time         `json:"expires_at"`
+	Signature  string            `json:"signature"`
+	Version    int               `json:"version"`
 }
 
 // Clone returns a deep copy.
@@ -95,11 +95,11 @@ func (t *Token) IsValid() bool {
 
 // TokenManager issues, verifies, and revokes tokens.
 type TokenManager struct {
-	mu       sync.RWMutex
-	signing  []byte // HMAC signing key
-	tokens   map[string]*Token
-	revoked  map[IdentityID]time.Time
-	version  int
+	mu      sync.RWMutex
+	signing []byte // HMAC signing key
+	tokens  map[string]*Token
+	revoked map[IdentityID]time.Time
+	version int
 }
 
 // NewTokenManager creates a token manager with a random signing key.
@@ -228,22 +228,22 @@ func (tm *TokenManager) sign(token *Token) (string, error) {
 
 // APIKey represents a pre-shared API key.
 type APIKey struct {
-	ID          string         `json:"id"`
-	Name        string         `json:"name"`
-	Hash        string         `json:"hash"` // SHA-256 of the raw key
-	Prefix      string         `json:"prefix"` // First 8 chars of raw key for display
-	Permissions []Permission   `json:"permissions"`
-	Roles       []string       `json:"roles"`
-	Created     time.Time      `json:"created"`
-	Expires     time.Time      `json:"expires"`
-	Revoked     bool           `json:"revoked"`
-	LastUsed    time.Time      `json:"last_used"`
+	ID          string       `json:"id"`
+	Name        string       `json:"name"`
+	Hash        string       `json:"hash"`   // SHA-256 of the raw key
+	Prefix      string       `json:"prefix"` // First 8 chars of raw key for display
+	Permissions []Permission `json:"permissions"`
+	Roles       []string     `json:"roles"`
+	Created     time.Time    `json:"created"`
+	Expires     time.Time    `json:"expires"`
+	Revoked     bool         `json:"revoked"`
+	LastUsed    time.Time    `json:"last_used"`
 }
 
 // APIKeyManager manages pre-shared API keys.
 type APIKeyManager struct {
-	mu    sync.RWMutex
-	keys  map[string]*APIKey // hash -> key
+	mu   sync.RWMutex
+	keys map[string]*APIKey // hash -> key
 }
 
 // NewAPIKeyManager creates an API key manager.

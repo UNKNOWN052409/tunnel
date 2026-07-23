@@ -16,13 +16,13 @@ type ExperienceEngine struct {
 	mu sync.Mutex
 
 	cfg struct {
-		maxRecords int
-		ttl        time.Duration
+		maxRecords    int
+		ttl           time.Duration
 		defaultThresh float64
 	}
 
-	records   map[ExperienceCategory][]*ExperienceRecord
-	nextID    uint64
+	records map[ExperienceCategory][]*ExperienceRecord
+	nextID  uint64
 }
 
 // NewExperienceEngine creates an ExperienceEngine.
@@ -40,8 +40,8 @@ func NewExperienceEngine(maxRecords int, ttl time.Duration, defaultThresh float6
 	return &ExperienceEngine{
 		records: make(map[ExperienceCategory][]*ExperienceRecord),
 		cfg: struct {
-			maxRecords int
-			ttl        time.Duration
+			maxRecords    int
+			ttl           time.Duration
 			defaultThresh float64
 		}{
 			maxRecords:    maxRecords,

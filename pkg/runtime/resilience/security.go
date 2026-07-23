@@ -143,12 +143,12 @@ func (t *ComponentRecoveryTracker) Reset(component string) {
 
 // LoopRecord stores information about a potential recovery loop.
 type LoopRecord struct {
-	Component   string    `json:"component"`
-	FirstSeen   time.Time `json:"first_seen"`
-	LastSeen    time.Time `json:"last_seen"`
-	Attempts    int       `json:"attempts"`
-	Actions     []string  `json:"actions"`
-	Escalated   bool      `json:"escalated"`
+	Component string    `json:"component"`
+	FirstSeen time.Time `json:"first_seen"`
+	LastSeen  time.Time `json:"last_seen"`
+	Attempts  int       `json:"attempts"`
+	Actions   []string  `json:"actions"`
+	Escalated bool      `json:"escalated"`
 }
 
 // RecoveryLoopDetector detects repeated recovery attempts for the same failure
@@ -156,8 +156,8 @@ type LoopRecord struct {
 type RecoveryLoopDetector struct {
 	mu        sync.Mutex
 	loops     map[string]*LoopRecord // component → loop tracking
-	threshold int                     // attempts before escalation
-	window    time.Duration           // sliding window
+	threshold int                    // attempts before escalation
+	window    time.Duration          // sliding window
 }
 
 // NewRecoveryLoopDetector creates a recovery loop detector.

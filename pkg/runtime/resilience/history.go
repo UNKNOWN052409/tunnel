@@ -17,14 +17,14 @@ import (
 
 // historyStore is an append-only ring buffer with periodic GC and JSON persistence.
 type historyStore struct {
-	mu              sync.RWMutex
-	failures        []*FailureRecord
-	recoveries      []*RecoveryRecord
-	maxRecords      int
-	retention       time.Duration
-	ticker          *time.Ticker
-	done            chan struct{}
-	persistPath     string // empty = no persistence
+	mu          sync.RWMutex
+	failures    []*FailureRecord
+	recoveries  []*RecoveryRecord
+	maxRecords  int
+	retention   time.Duration
+	ticker      *time.Ticker
+	done        chan struct{}
+	persistPath string // empty = no persistence
 }
 
 // NewHistoryStore creates a history store with the given capacity and retention.
@@ -330,7 +330,7 @@ func (s *historyStore) LoadSnapshot(path string) error {
 }
 
 type historySnapshot struct {
-	Failures   []*FailureRecord   `json:"failures"`
+	Failures   []*FailureRecord  `json:"failures"`
 	Recoveries []*RecoveryRecord `json:"recoveries"`
 }
 

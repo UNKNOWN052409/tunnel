@@ -21,7 +21,7 @@ import (
 type TaskState int8
 
 const (
-	TaskPending    TaskState = iota
+	TaskPending TaskState = iota
 	TaskRunning
 	TaskCancelling
 	TaskCompleted
@@ -135,8 +135,8 @@ func DefaultConfig() Config {
 
 // Scheduler is a hybrid work-stealing task scheduler.
 type Scheduler struct {
-	cfg    Config
-	phase  func() core.RuntimePhase
+	cfg   Config
+	phase func() core.RuntimePhase
 
 	workers  []*worker
 	shardedQ *ShardedQueue

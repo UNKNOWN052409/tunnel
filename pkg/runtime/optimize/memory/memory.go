@@ -14,18 +14,18 @@ import (
 
 // PoolBucketStats contains statistics for a single size bucket.
 type PoolBucketStats struct {
-	Size       int
-	Capacity   int
-	AllocCount int64
-	FreeCount  int64
-	HitCount   int64
-	MissCount  int64
+	Size        int
+	Capacity    int
+	AllocCount  int64
+	FreeCount   int64
+	HitCount    int64
+	MissCount   int64
 	Utilization float64
 }
 
 // PoolStats contains statistics for the entire memory pool.
 type PoolStats struct {
-	Buckets []PoolBucketStats
+	Buckets     []PoolBucketStats
 	TotalAllocs int64
 	TotalFrees  int64
 	TotalHits   int64
@@ -35,11 +35,11 @@ type PoolStats struct {
 // MemoryPool is a generic typed pool with slab-class-inspired size buckets.
 // Each bucket pre-allocates elements and tracks usage statistics.
 type MemoryPool struct {
-	name     string
-	buckets  []*poolBucket
-	minSize  int
-	maxSize  int
-	mu       sync.RWMutex
+	name    string
+	buckets []*poolBucket
+	minSize int
+	maxSize int
+	mu      sync.RWMutex
 }
 
 // poolBucket manages elements of a specific size class.
@@ -192,10 +192,10 @@ type BufferPoolManager struct {
 }
 
 type bufferPoolEntry struct {
-	minSize   int
-	maxSize   int
+	minSize     int
+	maxSize     int
 	currentSize int
-	pool      interface{} // reference to memory.BufferPool-like pool
+	pool        interface{} // reference to memory.BufferPool-like pool
 }
 
 // NewBufferPoolManager creates a new buffer pool manager.
@@ -222,8 +222,8 @@ func (bpm *BufferPoolManager) RegisterPool(name string, pool interface{}) {
 // ObjectReusePool provides zero-GC reuse of common objects.
 // It is a sync.Pool-like pool backed by a MemoryPool for actual allocation.
 type ObjectReusePool struct {
-	name   string
-	pool   sync.Pool
+	name    string
+	pool    sync.Pool
 	resetFn func(interface{}) interface{}
 }
 
@@ -234,8 +234,8 @@ func NewObjectReusePool(name string, newFn func() interface{}, resetFn func(inte
 		resetFn = func(v interface{}) interface{} { return v }
 	}
 	return &ObjectReusePool{
-		name: name,
-		pool: sync.Pool{New: newFn},
+		name:    name,
+		pool:    sync.Pool{New: newFn},
 		resetFn: resetFn,
 	}
 }
@@ -252,10 +252,10 @@ func (orp *ObjectReusePool) Put(obj interface{}) {
 
 // Optimizer is the memory optimizer implementing optimize.Optimizer.
 type Optimizer struct {
-	memoryPool      *MemoryPool
-	bufferMgr       *BufferPoolManager
-	reusePools      []*ObjectReusePool
-	hitThreshold    float64 // if hit rate below this, suggest pre-warming
+	memoryPool   *MemoryPool
+	bufferMgr    *BufferPoolManager
+	reusePools   []*ObjectReusePool
+	hitThreshold float64 // if hit rate below this, suggest pre-warming
 }
 
 // NewOptimizer creates a new memory optimizer.

@@ -50,12 +50,12 @@ func GenerateNodeID(hint string) NodeID {
 
 // Valid state transitions for WorkflowStatus.
 var validTransitions = map[WorkflowStatus][]WorkflowStatus{
-	WorkflowPending:   {WorkflowRunning},
-	WorkflowRunning:   {WorkflowSucceeded, WorkflowFailed, WorkflowCancelled, WorkflowTimedOut, WorkflowRolledBack},
-	WorkflowSucceeded: {}, // terminal
-	WorkflowFailed:    {WorkflowRolledBack},
-	WorkflowCancelled: {WorkflowRolledBack},
-	WorkflowTimedOut:  {WorkflowRolledBack},
+	WorkflowPending:    {WorkflowRunning},
+	WorkflowRunning:    {WorkflowSucceeded, WorkflowFailed, WorkflowCancelled, WorkflowTimedOut, WorkflowRolledBack},
+	WorkflowSucceeded:  {}, // terminal
+	WorkflowFailed:     {WorkflowRolledBack},
+	WorkflowCancelled:  {WorkflowRolledBack},
+	WorkflowTimedOut:   {WorkflowRolledBack},
 	WorkflowRolledBack: {}, // terminal
 }
 
@@ -265,4 +265,3 @@ func GetMetadata(ctx *ExecutionContext, key string) (string, bool) {
 }
 
 // Ensure unused import silence.
-var _ = context.Background

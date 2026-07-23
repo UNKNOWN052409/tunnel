@@ -10,16 +10,16 @@ import (
 // It wires together RouteRegistry, RouteSelectionEngine, PolicyEngine, FallbackEngine,
 // and PathManager into a single coherent interface.
 type RoutingEngine struct {
-	mu           sync.RWMutex
-	registry     *RouteRegistry
-	selection    *RouteSelectionEngine
-	policy       *PolicyEngine
-	fallback     *FallbackEngine
-	pathMgr      *PathManager
-	relays       *RelayRegistry
-	traceFn      TraceCallback
-	decisionLog  []TraceEvent
-	maxLogSize   int
+	mu          sync.RWMutex
+	registry    *RouteRegistry
+	selection   *RouteSelectionEngine
+	policy      *PolicyEngine
+	fallback    *FallbackEngine
+	pathMgr     *PathManager
+	relays      *RelayRegistry
+	traceFn     TraceCallback
+	decisionLog []TraceEvent
+	maxLogSize  int
 }
 
 // NewRoutingEngine creates a new routing engine with all subsystems.
@@ -30,10 +30,10 @@ func NewRoutingEngine() *RoutingEngine {
 	pathCfg := DefaultPathManagerConfig()
 
 	re := &RoutingEngine{
-		registry:  registry,
-		selection: selection,
-		policy:    NewPolicyEngine(),
-		relays:    NewRelayRegistry(),
+		registry:   registry,
+		selection:  selection,
+		policy:     NewPolicyEngine(),
+		relays:     NewRelayRegistry(),
 		maxLogSize: 1000,
 	}
 
@@ -75,10 +75,10 @@ func (re *RoutingEngine) Route(ctx context.Context, req RouteRequirements) (*Rou
 	denied, decision, reasons := re.policy.Evaluate(ctx, *route, pc)
 	if denied {
 		re.trace(TraceEvent{
-			Type:   "route_selected",
-			RouteID: string(route.ID),
+			Type:     "route_selected",
+			RouteID:  string(route.ID),
 			Decision: "denied",
-			Reason: "policy rejection",
+			Reason:   "policy rejection",
 		})
 		return nil, nil, ErrPolicyRejected
 	}

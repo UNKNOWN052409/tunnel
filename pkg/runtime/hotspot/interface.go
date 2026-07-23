@@ -17,7 +17,7 @@ type InterfaceManager struct {
 	hm *HotspotManager
 
 	// Probes
-	bwProbes    []BandwidthProbe
+	bwProbes     []BandwidthProbe
 	thermalProbe ThermalProbe
 	powerProbe   PowerProbe
 
@@ -27,9 +27,9 @@ type InterfaceManager struct {
 
 func newInterfaceManager(hm *HotspotManager) *InterfaceManager {
 	return &InterfaceManager{
-		hm:          hm,
-		bwProbes:    make([]BandwidthProbe, 0),
-		ifaceTypes:  make(map[InterfaceID]InterfaceType),
+		hm:           hm,
+		bwProbes:     make([]BandwidthProbe, 0),
+		ifaceTypes:   make(map[InterfaceID]InterfaceType),
 		thermalProbe: NewSoftwareThermalProbe(),
 		powerProbe:   NewSoftwarePowerProbe(),
 	}

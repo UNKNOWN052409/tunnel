@@ -10,12 +10,12 @@ import (
 
 // FallbackConfig configures the fallback engine behavior.
 type FallbackConfig struct {
-	BaseBackoff      time.Duration
-	MaxBackoff       time.Duration
+	BaseBackoff       time.Duration
+	MaxBackoff        time.Duration
 	BackoffMultiplier float64
-	JitterFraction   float64
-	CooldownPeriod   time.Duration
-	MaxRetries       int
+	JitterFraction    float64
+	CooldownPeriod    time.Duration
+	MaxRetries        int
 }
 
 // DefaultFallbackConfig returns sensible defaults.
@@ -143,7 +143,7 @@ func (fe *FallbackEngine) ReportFailure(ctx context.Context, id RouteID, err err
 		}
 
 		// Apply jitter
-		jitter := time.Duration(float64(backoff) * fe.config.JitterFraction * (2 * rand.Float64() - 1))
+		jitter := time.Duration(float64(backoff) * fe.config.JitterFraction * (2*rand.Float64() - 1))
 		backoff += jitter
 		if backoff < 0 {
 			backoff = 0
@@ -248,8 +248,8 @@ func (fe *FallbackEngine) traceEvent(evt TraceEvent) {
 
 // RelayRegistry stores and selects relays.
 type RelayRegistry struct {
-	mu      sync.RWMutex
-	relays  map[string]*Relay
+	mu     sync.RWMutex
+	relays map[string]*Relay
 }
 
 // NewRelayRegistry creates a new relay registry.

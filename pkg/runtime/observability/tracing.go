@@ -51,10 +51,10 @@ func (k SpanKind) String() string {
 
 // TraceContext carries trace propagation metadata.
 type TraceContext struct {
-	TraceID    string `json:"trace_id"`
-	SpanID     string `json:"span_id"`
+	TraceID      string `json:"trace_id"`
+	SpanID       string `json:"span_id"`
 	ParentSpanID string `json:"parent_span_id,omitempty"`
-	Sampled    bool   `json:"sampled"`
+	Sampled      bool   `json:"sampled"`
 }
 
 // IsValid returns true if the trace context has both trace and span IDs.
@@ -65,15 +65,15 @@ func (t *TraceContext) IsValid() bool {
 // TraceSpan represents a single span within a trace.
 type TraceSpan struct {
 	TraceContext
-	StartTime time.Time            `json:"start_time"`
-	EndTime   time.Time            `json:"end_time,omitempty"`
-	Name      string               `json:"name"`
-	Kind      SpanKind             `json:"kind"`
-	Component string               `json:"component"`
-	Tags      map[string]string    `json:"tags,omitempty"`
-	Events    []SpanEvent          `json:"events,omitempty"`
-	Status    SpanStatus           `json:"status"`
-	Duration  time.Duration        `json:"duration_ns,omitempty"`
+	StartTime time.Time         `json:"start_time"`
+	EndTime   time.Time         `json:"end_time,omitempty"`
+	Name      string            `json:"name"`
+	Kind      SpanKind          `json:"kind"`
+	Component string            `json:"component"`
+	Tags      map[string]string `json:"tags,omitempty"`
+	Events    []SpanEvent       `json:"events,omitempty"`
+	Status    SpanStatus        `json:"status"`
+	Duration  time.Duration     `json:"duration_ns,omitempty"`
 }
 
 // SpanStatus represents the completion status of a span.
@@ -97,9 +97,9 @@ func (s SpanStatus) String() string {
 
 // SpanEvent is a timestamped annotation on a span.
 type SpanEvent struct {
-	Time    time.Time              `json:"time"`
-	Name    string                 `json:"name"`
-	Tags    map[string]string      `json:"tags,omitempty"`
+	Time time.Time         `json:"time"`
+	Name string            `json:"name"`
+	Tags map[string]string `json:"tags,omitempty"`
 }
 
 // ──────────────────────────────────────────────
@@ -323,13 +323,13 @@ func (s *RateLimitingSampler) Sample(traceID string) bool {
 
 // TraceStore maintains a ring buffer of completed spans.
 type TraceStore struct {
-	mu       sync.RWMutex
-	spans    []*TraceSpan
-	maxSize  int
-	nextIdx  int
-	count    int
-	emitted  atomic.Int64
-	dropped  atomic.Int64
+	mu      sync.RWMutex
+	spans   []*TraceSpan
+	maxSize int
+	nextIdx int
+	count   int
+	emitted atomic.Int64
+	dropped atomic.Int64
 }
 
 // NewTraceStore creates a trace store with a max ring buffer size.
@@ -651,7 +651,7 @@ func (r *RingBufferSink) FilteredEntries(level core.LogLevel, component string, 
 // and ERROR entries through.
 type SampledLogSink struct {
 	wrapped    Sink
-	sampleRate float64   // 0.0 = none, 1.0 = all
+	sampleRate float64       // 0.0 = none, 1.0 = all
 	threshold  core.LogLevel // entries below this level are sampled
 	count      atomic.Int64
 	dropped    atomic.Int64
@@ -693,8 +693,8 @@ func (s *SampledLogSink) Write(entry LogEntry) error {
 	return nil
 }
 
-func (s *SampledLogSink) Flush() error  { return s.wrapped.Flush() }
-func (s *SampledLogSink) Close() error  { return s.wrapped.Close() }
+func (s *SampledLogSink) Flush() error { return s.wrapped.Flush() }
+func (s *SampledLogSink) Close() error { return s.wrapped.Close() }
 
 // Stats returns processed and dropped counts.
 func (s *SampledLogSink) Stats() (total, dropped int64) {
@@ -708,7 +708,7 @@ func (s *SampledLogSink) Stats() (total, dropped int64) {
 // SensitiveDataFilter wraps a Sink and redacts sensitive fields
 // from log entries before passing them through.
 type SensitiveDataFilter struct {
-	wrapped Sink
+	wrapped  Sink
 	patterns []string // field name patterns to redact
 }
 
@@ -756,8 +756,8 @@ func (f *SensitiveDataFilter) Write(entry LogEntry) error {
 	return f.wrapped.Write(entry)
 }
 
-func (f *SensitiveDataFilter) Flush() error  { return f.wrapped.Flush() }
-func (f *SensitiveDataFilter) Close() error  { return f.wrapped.Close() }
+func (f *SensitiveDataFilter) Flush() error { return f.wrapped.Flush() }
+func (f *SensitiveDataFilter) Close() error { return f.wrapped.Close() }
 
 // ──────────────────────────────────────────────
 // NoopSink for testing
@@ -765,11 +765,11 @@ func (f *SensitiveDataFilter) Close() error  { return f.wrapped.Close() }
 
 // NoopSink discards all log entries.
 func NewNoopSink() *NoopSink { return &NoopSink{} }
+
 type NoopSink struct{}
 
 func (n *NoopSink) Write(entry LogEntry) error { return nil }
-func (n *NoopSink) Flush() error                { return nil }
-func (n *NoopSink) Close() error                { return nil }
+func (n *NoopSink) Flush() error               { return nil }
+func (n *NoopSink) Close() error               { return nil }
 
 // Ensure imports used across files in this package.
-var _ = ContextData{}

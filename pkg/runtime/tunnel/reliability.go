@@ -22,13 +22,13 @@ type ReliableConn struct {
 	conn Conn
 
 	// Keepalive
-	interval time.Duration
-	timeout  time.Duration
+	interval    time.Duration
+	timeout     time.Duration
 	missedLimit int
 
 	// Heartbeat tracking
-	lastReceived     int64 // atomic: unix nano timestamp
-	missedHeartbeats int32 // atomic
+	lastReceived     int64  // atomic: unix nano timestamp
+	missedHeartbeats int32  // atomic
 	heartbeatSeq     uint32 // atomic: last sequence sent/received
 
 	// Reconnect
@@ -52,7 +52,7 @@ type ReliableConn struct {
 func NewReliableConn(conn Conn, opts ...ReliableOption) *ReliableConn {
 	ctx, cancel := context.WithCancel(context.Background())
 	rc := &ReliableConn{
-		conn:         conn,
+		conn:        conn,
 		interval:    defaultKeepaliveInterval,
 		timeout:     defaultKeepaliveTimeout,
 		missedLimit: defaultMissedLimit,
@@ -316,4 +316,3 @@ func searchString(s, substr string) bool {
 }
 
 // net.Addr is imported in tunnel.go; ensure compile
-var _ = net.Addr(nil)

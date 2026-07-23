@@ -51,10 +51,10 @@ func CallerFromContext(ctx context.Context) (IdentityID, bool) {
 
 // RequestVerification is the result of a zero-trust verification.
 type RequestVerification struct {
-	Identity *Identity `json:"identity"`
-	Token    *Token    `json:"token"`
-	Decision string    `json:"decision"` // "allow" or "deny"
-	Reason   string    `json:"reason,omitempty"`
+	Identity *Identity     `json:"identity"`
+	Token    *Token        `json:"token"`
+	Decision string        `json:"decision"` // "allow" or "deny"
+	Reason   string        `json:"reason,omitempty"`
 	Duration time.Duration `json:"duration_ns"`
 }
 
@@ -64,11 +64,11 @@ type RequestVerification struct {
 
 // ZTEngineConfig configures the zero trust engine.
 type ZTEngineConfig struct {
-	Enabled          bool          `json:"enabled"`
-	RequireAuth      bool          `json:"require_auth"`       // Reject unauthenticated requests
-	RequireIdentity  bool          `json:"require_identity"`   // Reject requests without identity
-	CacheTTL         time.Duration `json:"cache_ttl"`          // Verification cache TTL
-	CacheMaxEntries  int           `json:"cache_max_entries"`  // Max cached verifications
+	Enabled         bool          `json:"enabled"`
+	RequireAuth     bool          `json:"require_auth"`      // Reject unauthenticated requests
+	RequireIdentity bool          `json:"require_identity"`  // Reject requests without identity
+	CacheTTL        time.Duration `json:"cache_ttl"`         // Verification cache TTL
+	CacheMaxEntries int           `json:"cache_max_entries"` // Max cached verifications
 }
 
 // MetricsCollector is an interface for recording security metrics.
@@ -102,8 +102,8 @@ type ZTEngine struct {
 	audit      *AuditLog
 	metrics    MetricsCollector
 
-	mu     sync.RWMutex
-	cache  map[string]*cachedVerification // token string -> cached result
+	mu    sync.RWMutex
+	cache map[string]*cachedVerification // token string -> cached result
 }
 
 type cachedVerification struct {

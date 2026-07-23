@@ -20,7 +20,7 @@ import (
 type ReleaseChannel int8
 
 const (
-	ChannelDev     ReleaseChannel = iota
+	ChannelDev ReleaseChannel = iota
 	ChannelTest
 	ChannelBeta
 	ChannelStable
@@ -64,11 +64,11 @@ func ParseReleaseChannel(s string) (ReleaseChannel, bool) {
 
 // ChannelSafety holds safety checks for channel transitions.
 type ChannelSafety struct {
-	From        ReleaseChannel `json:"from"`
-	To          ReleaseChannel `json:"to"`
-	RequireBackup bool         `json:"require_backup"`
-	RequireDryRun bool         `json:"require_dry_run"`
-	RequireConfirm bool        `json:"require_confirm"`
+	From           ReleaseChannel `json:"from"`
+	To             ReleaseChannel `json:"to"`
+	RequireBackup  bool           `json:"require_backup"`
+	RequireDryRun  bool           `json:"require_dry_run"`
+	RequireConfirm bool           `json:"require_confirm"`
 }
 
 // ChannelTransitionAllowed checks whether a channel switch is safe.
@@ -77,8 +77,8 @@ func ChannelTransitionAllowed(from, to ReleaseChannel) *ChannelSafety {
 	if to >= from {
 		return &ChannelSafety{
 			From: from, To: to,
-			RequireBackup: false,
-			RequireDryRun: false,
+			RequireBackup:  false,
+			RequireDryRun:  false,
 			RequireConfirm: false,
 		}
 	}
@@ -194,22 +194,22 @@ func (v Version) Compare(other Version) int {
 
 // PackageManifest describes a single software release artifact.
 type PackageManifest struct {
-	Name         string            `json:"name"`
-	Version      Version           `json:"version"`
-	Channel      ReleaseChannel    `json:"channel"`
-	Platform     string            `json:"platform"`     // e.g., "linux/amd64"
-	BuildTime    time.Time         `json:"build_time"`
-	ChecksumSHA256 string          `json:"checksum_sha256"`
-	Size         int64             `json:"size"`
-	Dependencies []PackageDependency `json:"dependencies,omitempty"`
-	Metadata     map[string]string `json:"metadata,omitempty"`
+	Name           string              `json:"name"`
+	Version        Version             `json:"version"`
+	Channel        ReleaseChannel      `json:"channel"`
+	Platform       string              `json:"platform"` // e.g., "linux/amd64"
+	BuildTime      time.Time           `json:"build_time"`
+	ChecksumSHA256 string              `json:"checksum_sha256"`
+	Size           int64               `json:"size"`
+	Dependencies   []PackageDependency `json:"dependencies,omitempty"`
+	Metadata       map[string]string   `json:"metadata,omitempty"`
 }
 
 // PackageDependency defines a dependency on another package.
 type PackageDependency struct {
-	Name    string  `json:"name"`
-	Version Version `json:"version"`
-	Optional bool   `json:"optional,omitempty"`
+	Name     string  `json:"name"`
+	Version  Version `json:"version"`
+	Optional bool    `json:"optional,omitempty"`
 }
 
 // ──────────────────────────────────────────────
@@ -385,10 +385,10 @@ func GenerateChecksum(path string) (string, error) {
 
 // ArchiveEntry represents a single file in a release archive.
 type ArchiveEntry struct {
-	Path     string `json:"path"`
-	Content  []byte `json:"-"`
+	Path     string      `json:"path"`
+	Content  []byte      `json:"-"`
 	Mode     os.FileMode `json:"mode"`
-	Checksum string `json:"checksum,omitempty"`
+	Checksum string      `json:"checksum,omitempty"`
 }
 
 // BuildReleaseArchive constructs a release package from entries.
@@ -402,15 +402,15 @@ func BuildReleaseArchive(name string, version Version, channel ReleaseChannel, e
 	}
 
 	manifest := &PackageManifest{
-		Name:         name,
-		Version:      version,
-		Channel:      channel,
-		Platform:     fmt.Sprintf("%s/%s", runtimeOS, runtimeArch),
-		BuildTime:    time.Now(),
-		Size:         totalSize,
+		Name:           name,
+		Version:        version,
+		Channel:        channel,
+		Platform:       fmt.Sprintf("%s/%s", runtimeOS, runtimeArch),
+		BuildTime:      time.Now(),
+		Size:           totalSize,
 		ChecksumSHA256: "", // computed after archive serialization
-		Dependencies: make([]PackageDependency, 0),
-		Metadata:     make(map[string]string),
+		Dependencies:   make([]PackageDependency, 0),
+		Metadata:       make(map[string]string),
 	}
 
 	return manifest, nil

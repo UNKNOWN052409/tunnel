@@ -1,7 +1,6 @@
 package distributed
 
 import (
-	"fmt"
 	"sort"
 	"sync"
 	"sync/atomic"
@@ -16,7 +15,7 @@ import (
 type LeaderState int32
 
 const (
-	LeaderUnknown   LeaderState = iota
+	LeaderUnknown LeaderState = iota
 	LeaderCampaigning
 	LeaderElected
 	LeaderSteppingDown
@@ -49,29 +48,29 @@ type LeaderEvent struct {
 // Each node has a priority (default: NodeID lexical order, higher wins).
 // When the current leader is suspected failed, any node can start a campaign.
 type LeaderElection struct {
-	mu        sync.RWMutex
-	state     LeaderState
-	leaderID  NodeID
+	mu          sync.RWMutex
+	state       LeaderState
+	leaderID    NodeID
 	leaderEpoch atomic.Uint64
-	selfID    NodeID
-	priority  uint64 // higher = more likely to be leader
+	selfID      NodeID
+	priority    uint64 // higher = more likely to be leader
 
 	// Leadership tracking
 	lastCampaign time.Time
 	campaigns    int
 
 	// Cluster view (injected)
-	registry *NodeRegistry
+	registry   *NodeRegistry
 	membership *MembershipManager
-	sync      *SyncEngine
+	sync       *SyncEngine
 
 	// Configurable check interval (for testing)
 	checkLoopInterval time.Duration
 
 	// Events
-	events   []chan LeaderEvent
-	stopCh   chan struct{}
-	wg       sync.WaitGroup
+	events []chan LeaderEvent
+	stopCh chan struct{}
+	wg     sync.WaitGroup
 }
 
 // NewLeaderElection creates a new Bully leader election instance.
@@ -86,15 +85,15 @@ func NewLeaderElection(selfID NodeID, registry *NodeRegistry, membership *Member
 	}
 
 	return &LeaderElection{
-		state:      LeaderUnknown,
-		selfID:     selfID,
-		priority:   priority,
-		registry:   registry,
-		membership: membership,
-		sync:       sync,
+		state:             LeaderUnknown,
+		selfID:            selfID,
+		priority:          priority,
+		registry:          registry,
+		membership:        membership,
+		sync:              sync,
 		checkLoopInterval: 2 * time.Second,
-		events:     make([]chan LeaderEvent, 0),
-		stopCh:     make(chan struct{}),
+		events:            make([]chan LeaderEvent, 0),
+		stopCh:            make(chan struct{}),
 	}
 }
 
@@ -379,4 +378,3 @@ func (le *LeaderElection) AllPriorities() []NodeID {
 }
 
 // Ensure imports used.
-var _ = fmt.Sprintf

@@ -81,12 +81,12 @@ func (s TunnelState) String() string {
 type SessionState int8
 
 const (
-	SessionStateCreated  SessionState = 0
-	SessionStateOpen     SessionState = 1
-	SessionStateActive   SessionState = 2
-	SessionStateIdle     SessionState = 3
-	SessionStateExpiring SessionState = 4
-	SessionStateClosed   SessionState = 5
+	SessionStateCreated   SessionState = 0
+	SessionStateOpen      SessionState = 1
+	SessionStateActive    SessionState = 2
+	SessionStateIdle      SessionState = 3
+	SessionStateExpiring  SessionState = 4
+	SessionStateClosed    SessionState = 5
 	SessionStateMigrating SessionState = 6
 )
 
@@ -115,10 +115,10 @@ func (s SessionState) String() string {
 type ChannelState int8
 
 const (
-	ChannelStateNew   ChannelState = 0
-	ChannelStateOpen  ChannelState = 1
+	ChannelStateNew    ChannelState = 0
+	ChannelStateOpen   ChannelState = 1
 	ChannelStateClosed ChannelState = 2
-	ChannelStateReset ChannelState = 3
+	ChannelStateReset  ChannelState = 3
 )
 
 func (s ChannelState) String() string {
@@ -167,15 +167,15 @@ type TunnelEndpoint struct {
 
 // TunnelInfo describes a tunnel implementation.
 type TunnelInfo struct {
-	Name        string
-	Version     string
-	TunnelType  string // "client", "server", "reverse", etc.
-	State       TunnelState
-	Transport   string // underlying transport name
-	LocalID     TunnelID
-	RemoteID    string
-	CreatedAt   time.Time
-	Platforms   []string
+	Name       string
+	Version    string
+	TunnelType string // "client", "server", "reverse", etc.
+	State      TunnelState
+	Transport  string // underlying transport name
+	LocalID    TunnelID
+	RemoteID   string
+	CreatedAt  time.Time
+	Platforms  []string
 }
 
 // TunnelCapabilities describes the features of a tunnel.
@@ -223,8 +223,8 @@ type SessionHealth struct {
 type ChannelOption func(*channelConfig)
 
 type channelConfig struct {
-	bufferSize  int
-	priority    int
+	bufferSize int
+	priority   int
 }
 
 // WithChannelBufferSize sets the channel's read buffer size.

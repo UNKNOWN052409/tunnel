@@ -132,9 +132,9 @@ func (p *DynamicPolicy) Evaluate(ctx *knowledge.PolicyContext) *knowledge.Policy
 
 // SecurityPolicy checks capabilities and source whitelist.
 type SecurityPolicy struct {
-	name          string
-	requiredCaps  []string
-	sourceWhitelist  []string
+	name            string
+	requiredCaps    []string
+	sourceWhitelist []string
 }
 
 // NewSecurityPolicy creates a security policy.
@@ -149,9 +149,9 @@ func (p *SecurityPolicy) Evaluate(ctx *knowledge.PolicyContext) *knowledge.Polic
 	for _, cap := range p.requiredCaps {
 		if !ctx.Capabilities[cap] {
 			return &knowledge.PolicyResult{
-				Decision:   knowledge.VerdictDeny,
-				Reason:     fmt.Sprintf("missing required capability: %s", cap),
-				Confidence: 0.95,
+				Decision:     knowledge.VerdictDeny,
+				Reason:       fmt.Sprintf("missing required capability: %s", cap),
+				Confidence:   0.95,
 				MatchedRules: []string{fmt.Sprintf("security:require_cap_%s", cap)},
 			}
 		}
@@ -184,9 +184,9 @@ func (p *SecurityPolicy) Evaluate(ctx *knowledge.PolicyContext) *knowledge.Polic
 
 // RoutingPolicy checks latency and reliability thresholds.
 type RoutingPolicy struct {
-	name            string
-	maxLatency      float64 // in milliseconds
-	minReliability  float64 // 0-1
+	name           string
+	maxLatency     float64 // in milliseconds
+	minReliability float64 // 0-1
 }
 
 // NewRoutingPolicy creates a routing policy.
@@ -255,16 +255,16 @@ func (p *ResourcePolicy) Evaluate(ctx *knowledge.PolicyContext) *knowledge.Polic
 
 // EmergencyPolicy detects overload conditions.
 type EmergencyPolicy struct {
-	name     string
-	thresholdPhase core.RuntimePhase
+	name             string
+	thresholdPhase   core.RuntimePhase
 	thresholdMetrics map[string]float64
 }
 
 // NewEmergencyPolicy creates an emergency policy.
 func NewEmergencyPolicy(name string, thresholdPhase core.RuntimePhase) *EmergencyPolicy {
 	return &EmergencyPolicy{
-		name:            name,
-		thresholdPhase:  thresholdPhase,
+		name:             name,
+		thresholdPhase:   thresholdPhase,
 		thresholdMetrics: make(map[string]float64),
 	}
 }

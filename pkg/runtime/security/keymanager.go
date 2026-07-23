@@ -26,11 +26,11 @@ import (
 type KeyPurpose int8
 
 const (
-	KeyPurposeSigning       KeyPurpose = iota // Digital signatures
-	KeyPurposeEncryption                      // Data encryption
-	KeyPurposeAuthentication                  // Authentication proofs
-	KeyPurposeSession                         // Session key derivation
-	KeyPurposeCA                              // Certificate Authority signing
+	KeyPurposeSigning        KeyPurpose = iota // Digital signatures
+	KeyPurposeEncryption                       // Data encryption
+	KeyPurposeAuthentication                   // Authentication proofs
+	KeyPurposeSession                          // Session key derivation
+	KeyPurposeCA                               // Certificate Authority signing
 )
 
 func (p KeyPurpose) String() string {
@@ -58,7 +58,7 @@ func (p KeyPurpose) String() string {
 type KeyAlgorithm int8
 
 const (
-	KeyAlgorithmEd25519  KeyAlgorithm = iota
+	KeyAlgorithmEd25519 KeyAlgorithm = iota
 	KeyAlgorithmECDSA256
 	KeyAlgorithmECDSA384
 	KeyAlgorithmECDSA521
@@ -104,17 +104,17 @@ func GenerateKeyID(purpose KeyPurpose) KeyID {
 
 // KeyEntry represents a managed cryptographic key.
 type KeyEntry struct {
-	ID        KeyID         `json:"id"`
-	Purpose   KeyPurpose    `json:"purpose"`
-	Algorithm KeyAlgorithm  `json:"algorithm"`
-	Material  crypto.Signer `json:"-"`         // The private key material
-	Public    crypto.PublicKey `json:"public"` // The public key
-	Created   time.Time     `json:"created"`
-	Expires   time.Time     `json:"expires"`
-	Revoked   bool          `json:"revoked"`
-	RevokedAt time.Time     `json:"revoked_at"`
-	Label     string        `json:"label"`
-	Fingerprint string      `json:"fingerprint"` // SHA-256 of DER public key
+	ID          KeyID            `json:"id"`
+	Purpose     KeyPurpose       `json:"purpose"`
+	Algorithm   KeyAlgorithm     `json:"algorithm"`
+	Material    crypto.Signer    `json:"-"`      // The private key material
+	Public      crypto.PublicKey `json:"public"` // The public key
+	Created     time.Time        `json:"created"`
+	Expires     time.Time        `json:"expires"`
+	Revoked     bool             `json:"revoked"`
+	RevokedAt   time.Time        `json:"revoked_at"`
+	Label       string           `json:"label"`
+	Fingerprint string           `json:"fingerprint"` // SHA-256 of DER public key
 }
 
 // Clone returns a deep copy of the key entry metadata (not the private key material).
@@ -509,4 +509,3 @@ func (h *hmacSigner) Sign(rand io.Reader, digest []byte, opts crypto.SignerOpts)
 
 // Ensure imports are used
 var _ crypto.Signer = &hmacSigner{}
-var _ = x509.EncryptPEMBlock

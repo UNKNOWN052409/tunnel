@@ -14,9 +14,9 @@ import (
 // SessionContinuity manages overlay session continuity across
 // physical interface changes.
 type SessionContinuity struct {
-	mu           sync.RWMutex
-	hm           *HotspotManager
-	selector     *AdaptiveRouteSelector
+	mu       sync.RWMutex
+	hm       *HotspotManager
+	selector *AdaptiveRouteSelector
 
 	// Migration tracking
 	pendingMigrations map[OverlayID]*MigrationState
@@ -50,25 +50,25 @@ func DefaultContinuityConfig() ContinuityConfig {
 
 // MigrationState tracks an in-progress migration.
 type MigrationState struct {
-	OverlayID   OverlayID      `json:"overlay_id"`
-	From        InterfaceID    `json:"from"`
-	To          InterfaceID    `json:"to"`
-	StartedAt   time.Time      `json:"started_at"`
-	Deadline    time.Time      `json:"deadline"`
-	State       MigrationStep  `json:"state"`
-	Error       string         `json:"error,omitempty"`
-	Reconnected bool           `json:"reconnected"`
+	OverlayID   OverlayID     `json:"overlay_id"`
+	From        InterfaceID   `json:"from"`
+	To          InterfaceID   `json:"to"`
+	StartedAt   time.Time     `json:"started_at"`
+	Deadline    time.Time     `json:"deadline"`
+	State       MigrationStep `json:"state"`
+	Error       string        `json:"error,omitempty"`
+	Reconnected bool          `json:"reconnected"`
 }
 
 // MigrationStep tracks which phase of migration we're in.
 type MigrationStep int8
 
 const (
-	MigPrepare   MigrationStep = iota // Prepare destination
-	MigSwitch                         // Switch traffic to destination
-	MigVerify                         // Verify session on destination
-	MigRollback                       // Failed — roll back to source
-	MigComplete                       // Migration successful
+	MigPrepare  MigrationStep = iota // Prepare destination
+	MigSwitch                        // Switch traffic to destination
+	MigVerify                        // Verify session on destination
+	MigRollback                      // Failed — roll back to source
+	MigComplete                      // Migration successful
 )
 
 func (s MigrationStep) String() string {
@@ -102,11 +102,11 @@ type ReconnectState struct {
 type ReconnectPhase int8
 
 const (
-	RecWaiting ReconnectPhase = iota // Waiting to retry
-	RecConnecting                    // Attempting connection
-	RecConnected                     // Successfully reconnected
-	RecFailed                        // All attempts exhausted
-	RecCancelled                     // Cancelled by operator
+	RecWaiting    ReconnectPhase = iota // Waiting to retry
+	RecConnecting                       // Attempting connection
+	RecConnected                        // Successfully reconnected
+	RecFailed                           // All attempts exhausted
+	RecCancelled                        // Cancelled by operator
 )
 
 func newSessionContinuity(hm *HotspotManager) *SessionContinuity {
@@ -204,7 +204,7 @@ func (sc *SessionContinuity) reconnectOverlay(os *OverlaySession) {
 				Reason:    "session reconnected",
 				Timestamp: time.Now(),
 				Details: map[string]string{
-					"attempts": fmt.Sprintf("%d", rs.Attempts),
+					"attempts":  fmt.Sprintf("%d", rs.Attempts),
 					"interface": string(best.InterfaceID),
 				},
 			})

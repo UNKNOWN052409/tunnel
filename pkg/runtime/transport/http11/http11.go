@@ -19,10 +19,10 @@ import (
 // Transport implements transport.Transport for HTTP/1.1.
 // Supports HTTP and HTTPS (via TLS config).
 type Transport struct {
-	client         *http.Client
-	tlsConfig      *tls.Config
-	proxyURL       *url.URL
-	httpTransport  *http.Transport
+	client        *http.Client
+	tlsConfig     *tls.Config
+	proxyURL      *url.URL
+	httpTransport *http.Transport
 }
 
 // Option configures the HTTP transport.
@@ -173,7 +173,7 @@ func (l *listener) Accept(ctx context.Context) (transport.Conn, error) {
 	return &transport.ConnWrapper{Conn: conn}, nil
 }
 
-func (l *listener) Close() error { return l.ln.Close() }
+func (l *listener) Close() error   { return l.ln.Close() }
 func (l *listener) Addr() net.Addr { return l.ln.Addr() }
 
 var _ transport.Transport = (*Transport)(nil)

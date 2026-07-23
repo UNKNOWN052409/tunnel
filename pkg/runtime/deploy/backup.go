@@ -20,7 +20,7 @@ import (
 type BackupDataType int8
 
 const (
-	BackupConfig    BackupDataType = iota
+	BackupConfig BackupDataType = iota
 	BackupPolicies
 	BackupKnowledge
 	BackupPlugins
@@ -72,12 +72,12 @@ type BackupEntry struct {
 
 // Backup represents a complete backup at a point in time.
 type Backup struct {
-	ID          string         `json:"id"`
-	Version     Version        `json:"version"`
-	CreatedAt   time.Time      `json:"created_at"`
-	Entries     []BackupEntry  `json:"entries"`
-	Compressed  bool           `json:"compressed"`
-	Description string         `json:"description,omitempty"`
+	ID          string        `json:"id"`
+	Version     Version       `json:"version"`
+	CreatedAt   time.Time     `json:"created_at"`
+	Entries     []BackupEntry `json:"entries"`
+	Compressed  bool          `json:"compressed"`
+	Description string        `json:"description,omitempty"`
 }
 
 // ──────────────────────────────────────────────
@@ -86,8 +86,8 @@ type Backup struct {
 
 // BackupManager handles backup creation, restore, versioning, and pruning.
 type BackupManager struct {
-	mu        sync.RWMutex
-	backups   map[string]*Backup
+	mu         sync.RWMutex
+	backups    map[string]*Backup
 	maxBackups int
 	compressor *Compressor
 }
@@ -98,9 +98,9 @@ func NewBackupManager(maxBackups int) *BackupManager {
 		maxBackups = 10
 	}
 	return &BackupManager{
-		backups:     make(map[string]*Backup),
-		maxBackups:  maxBackups,
-		compressor:  &Compressor{},
+		backups:    make(map[string]*Backup),
+		maxBackups: maxBackups,
+		compressor: &Compressor{},
 	}
 }
 

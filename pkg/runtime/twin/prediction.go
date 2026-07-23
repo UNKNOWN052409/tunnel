@@ -2,7 +2,6 @@ package twin
 
 import (
 	"math"
-	"sort"
 	"sync"
 	"time"
 )
@@ -42,22 +41,22 @@ const (
 
 // Prediction is the result of a prediction operation.
 type Prediction struct {
-	Kind       PredictionKind      `json:"kind"`
-	EntityID   NodeID              `json:"entity_id"`
-	Metric     string              `json:"metric"`
-	Current    float64             `json:"current"`
-	Forecast   float64             `json:"forecast"`    // predicted value after horizon
-	Horizon    time.Duration       `json:"horizon"`
-	Confidence Confidence          `json:"confidence"`
-	Trend      string              `json:"trend"`       // "improving", "degrading", "stable", "unknown"
-	Details    map[string]float64  `json:"details,omitempty"`
-	Timestamp  int64               `json:"timestamp"`
+	Kind       PredictionKind     `json:"kind"`
+	EntityID   NodeID             `json:"entity_id"`
+	Metric     string             `json:"metric"`
+	Current    float64            `json:"current"`
+	Forecast   float64            `json:"forecast"` // predicted value after horizon
+	Horizon    time.Duration      `json:"horizon"`
+	Confidence Confidence         `json:"confidence"`
+	Trend      string             `json:"trend"` // "improving", "degrading", "stable", "unknown"
+	Details    map[string]float64 `json:"details,omitempty"`
+	Timestamp  int64              `json:"timestamp"`
 }
 
 // NewPredictionEngine creates a new PredictionEngine.
 func NewPredictionEngine(engine *DigitalTwinEngine) *PredictionEngine {
 	return &PredictionEngine{
-		engine:            engine,
+		engine:             engine,
 		recentObservations: make(map[string][]Observation),
 		maxObservations:    50,
 	}
@@ -154,9 +153,9 @@ func (pe *PredictionEngine) PredictCongestion(entityID NodeID, horizon time.Dura
 		Confidence: confidence,
 		Trend:      trend,
 		Details: map[string]float64{
-			"baseline":    baseline,
-			"adjustment":  adjustment,
-			"samples":     float64(state.Confidence.Samples),
+			"baseline":   baseline,
+			"adjustment": adjustment,
+			"samples":    float64(state.Confidence.Samples),
 		},
 		Timestamp: time.Now().UnixNano(),
 	}
@@ -487,5 +486,3 @@ func (pe *PredictionEngine) Stats() int {
 }
 
 // Ensure math and sort are used.
-var _ = math.Pi
-var _ = sort.Strings

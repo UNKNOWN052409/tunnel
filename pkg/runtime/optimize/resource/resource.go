@@ -14,14 +14,14 @@ import (
 
 // ResourcePool manages lifecycle of bounded resources.
 type ResourcePool struct {
-	name     string
-	maxSoft  int // warning threshold
-	maxHard  int // blocking threshold
-	mu       sync.Mutex
-	active   map[string]int
-	total    atomic.Int64
-	peek     atomic.Int64
-	denied   atomic.Int64
+	name    string
+	maxSoft int // warning threshold
+	maxHard int // blocking threshold
+	mu      sync.Mutex
+	active  map[string]int
+	total   atomic.Int64
+	peek    atomic.Int64
+	denied  atomic.Int64
 }
 
 // NewResourcePool creates a new resource pool.
@@ -99,10 +99,10 @@ func (rp *ResourcePool) Stats() (total, peek, denied int64) {
 
 // CacheOptimizer provides locality-aware object management.
 type CacheOptimizer struct {
-	mu            sync.Mutex
-	frequency     map[string]int64 // object type → access count
-	sampleRate    float64          // 0.0–1.0 sampling probability
-	promoted      atomic.Int64
+	mu         sync.Mutex
+	frequency  map[string]int64 // object type → access count
+	sampleRate float64          // 0.0–1.0 sampling probability
+	promoted   atomic.Int64
 }
 
 // NewCacheOptimizer creates a new cache optimizer with the given sample rate.
@@ -171,10 +171,10 @@ type AllocationOptimizer struct {
 }
 
 type allocPath struct {
-	Name      string
-	AllocRate float64 // allocations per second
+	Name       string
+	AllocRate  float64 // allocations per second
 	TotalBytes int64
-	MissRate  float64 // 0-1, how often pool misses
+	MissRate   float64 // 0-1, how often pool misses
 }
 
 // NewAllocationOptimizer creates a new allocation optimizer.
@@ -330,10 +330,10 @@ func (bso *BufferStrategyOptimizer) Strategy() (BufferStrategy, string, float64)
 // Optimizer is the Resource, Cache, Allocation & Buffer optimizer.
 // Implements optimize.Optimizer.
 type Optimizer struct {
-	resource  *ResourcePool
-	cache     *CacheOptimizer
-	alloc     *AllocationOptimizer
-	buffer    *BufferStrategyOptimizer
+	resource *ResourcePool
+	cache    *CacheOptimizer
+	alloc    *AllocationOptimizer
+	buffer   *BufferStrategyOptimizer
 }
 
 // NewOptimizer creates a new resource optimizer.

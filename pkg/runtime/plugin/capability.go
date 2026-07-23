@@ -17,18 +17,18 @@ type CapabilityID string
 
 // CapabilityDecl declares a capability with metadata and requirements.
 type CapabilityDecl struct {
-	ID                     CapabilityID            `json:"id"`
-	Version                string                  `json:"version"`
-	Description            string                  `json:"description"`
-	Dependencies           []CapabilityID          `json:"dependencies,omitempty"`
-	PermissionRequirements []security.Permission   `json:"permission_requirements,omitempty"`
+	ID                     CapabilityID          `json:"id"`
+	Version                string                `json:"version"`
+	Description            string                `json:"description"`
+	Dependencies           []CapabilityID        `json:"dependencies,omitempty"`
+	PermissionRequirements []security.Permission `json:"permission_requirements,omitempty"`
 }
 
 // CapabilityProvider binds a capability to a concrete provider function.
 type CapabilityProvider struct {
-	CapabilityID CapabilityID            `json:"capability_id"`
-	Priority     int                     `json:"priority"`
-	Provider     func() interface{}      `json:"-"`
+	CapabilityID CapabilityID       `json:"capability_id"`
+	Priority     int                `json:"priority"`
+	Provider     func() interface{} `json:"-"`
 }
 
 // CapabilityRegistry manages capability declaration and resolution.

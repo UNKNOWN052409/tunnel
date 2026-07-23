@@ -11,7 +11,7 @@ type EventType int32
 
 const (
 	// DCFE events
-	EventNodeJoined     EventType = 100 + iota
+	EventNodeJoined EventType = 100 + iota
 	EventNodeLeft
 	EventNodeFailed
 	EventNodeRecovered
@@ -27,7 +27,7 @@ const (
 	EventSyncFailed
 
 	// Resilience events
-	EventFailureDetected      EventType = 200 + iota
+	EventFailureDetected EventType = 200 + iota
 	EventCircuitOpened
 	EventCircuitClosed
 	EventCircuitHalfOpen
@@ -39,7 +39,7 @@ const (
 	EventModeChanged
 
 	// Orchestration events
-	EventWorkflowStarted   EventType = 300 + iota
+	EventWorkflowStarted EventType = 300 + iota
 	EventWorkflowCompleted
 	EventWorkflowFailed
 	EventWorkflowCancelled
@@ -157,12 +157,12 @@ type EventHandler func(Event)
 
 // EventSubscription represents a subscription to the event bus.
 type EventSubscription struct {
-	id       uint64
-	types    []EventType // nil means all types
-	handler  EventHandler
-	ch       chan Event // if non-nil, events are sent here
-	bufSize  int
-	dropped  atomic.Int64
+	id      uint64
+	types   []EventType // nil means all types
+	handler EventHandler
+	ch      chan Event // if non-nil, events are sent here
+	bufSize int
+	dropped atomic.Int64
 }
 
 // EventBus is a non-blocking typed event bus with per-subscriber ring buffers.

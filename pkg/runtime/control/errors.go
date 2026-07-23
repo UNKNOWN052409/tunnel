@@ -32,16 +32,16 @@ import (
 type ErrorCode uint32
 
 const (
-	ErrManagementAuth          ErrorCode = 9000
-	ErrManagementForbidden     ErrorCode = 9001
-	ErrManagementRateLimit     ErrorCode = 9002
-	ErrManagementValidation    ErrorCode = 9003
-	ErrManagementNotFound      ErrorCode = 9004
-	ErrManagementConflict      ErrorCode = 9005
-	ErrManagementInternal      ErrorCode = 9006
-	ErrManagementTimeout       ErrorCode = 9007
+	ErrManagementAuth            ErrorCode = 9000
+	ErrManagementForbidden       ErrorCode = 9001
+	ErrManagementRateLimit       ErrorCode = 9002
+	ErrManagementValidation      ErrorCode = 9003
+	ErrManagementNotFound        ErrorCode = 9004
+	ErrManagementConflict        ErrorCode = 9005
+	ErrManagementInternal        ErrorCode = 9006
+	ErrManagementTimeout         ErrorCode = 9007
 	ErrManagementVersionMismatch ErrorCode = 9008
-	ErrManagementNotImplemented ErrorCode = 9009
+	ErrManagementNotImplemented  ErrorCode = 9009
 )
 
 func (c ErrorCode) String() string {
@@ -74,8 +74,8 @@ func (c ErrorCode) String() string {
 // ManagementError is the canonical error type for the Control Plane.
 type ManagementError struct {
 	Code    ErrorCode `json:"code"`
-	Message string   `json:"message"`
-	Detail  string   `json:"detail,omitempty"`
+	Message string    `json:"message"`
+	Detail  string    `json:"detail,omitempty"`
 }
 
 func (e *ManagementError) Error() string {
@@ -137,26 +137,26 @@ func (s State) String() string {
 
 // ComponentStatus provides a snapshot of a subsystem's health.
 type ComponentStatus struct {
-	Name      string `json:"name"`
-	Health    string `json:"health"` // "ok", "degraded", "critical"
-	State     string `json:"state"`
-	Uptime    string `json:"uptime,omitempty"`
-	Version   string `json:"version,omitempty"`
-	Error     string `json:"error,omitempty"`
+	Name    string `json:"name"`
+	Health  string `json:"health"` // "ok", "degraded", "critical"
+	State   string `json:"state"`
+	Uptime  string `json:"uptime,omitempty"`
+	Version string `json:"version,omitempty"`
+	Error   string `json:"error,omitempty"`
 }
 
 // RuntimeStatus provides a full snapshot of runtime health.
 type RuntimeStatus struct {
-	Name           string             `json:"name"`
-	State          string             `json:"state"`
-	Uptime         string             `json:"uptime,omitempty"`
-	Version        string             `json:"version"`
-	GoVersion      string             `json:"go_version"`
-	Components     []ComponentStatus  `json:"components"`
-	Plugins        int                `json:"plugins"`
-	ActiveTasks    int                `json:"active_tasks"`
-	QueueDepth     int                `json:"queue_depth"`
-	DCFENodes      int                `json:"dcfe_nodes,omitempty"`
+	Name        string            `json:"name"`
+	State       string            `json:"state"`
+	Uptime      string            `json:"uptime,omitempty"`
+	Version     string            `json:"version"`
+	GoVersion   string            `json:"go_version"`
+	Components  []ComponentStatus `json:"components"`
+	Plugins     int               `json:"plugins"`
+	ActiveTasks int               `json:"active_tasks"`
+	QueueDepth  int               `json:"queue_depth"`
+	DCFENodes   int               `json:"dcfe_nodes,omitempty"`
 }
 
 // ──────────────────────────────────────────────
@@ -165,35 +165,35 @@ type RuntimeStatus struct {
 
 // Config controls Control Plane behavior.
 type Config struct {
-	APIVersion      string        `json:"api_version"`
-	APIAddr         string        `json:"api_addr,omitempty"`       // REST API listen address
-	APIPort         int           `json:"api_port,omitempty"`        // REST API port
-	APITLSEnabled   bool          `json:"api_tls_enabled,omitempty"`
-	APITLSCert      string        `json:"api_tls_cert,omitempty"`
-	APITLSKey       string        `json:"api_tls_key,omitempty"`
-	RateLimitPerSec int           `json:"rate_limit_per_sec"`
-	RateLimitBurst  int           `json:"rate_limit_burst"`
-	AuditEnabled    bool          `json:"audit_enabled"`
-	HistoryMax      int           `json:"history_max"` // max config history versions
-	CLIEnabled      bool          `json:"cli_enabled"`
-	AutomationEnabled bool        `json:"automation_enabled"`
-	ShutdownTimeout time.Duration `json:"shutdown_timeout"`
-	HealthInterval  time.Duration `json:"health_interval"`
+	APIVersion        string        `json:"api_version"`
+	APIAddr           string        `json:"api_addr,omitempty"` // REST API listen address
+	APIPort           int           `json:"api_port,omitempty"` // REST API port
+	APITLSEnabled     bool          `json:"api_tls_enabled,omitempty"`
+	APITLSCert        string        `json:"api_tls_cert,omitempty"`
+	APITLSKey         string        `json:"api_tls_key,omitempty"`
+	RateLimitPerSec   int           `json:"rate_limit_per_sec"`
+	RateLimitBurst    int           `json:"rate_limit_burst"`
+	AuditEnabled      bool          `json:"audit_enabled"`
+	HistoryMax        int           `json:"history_max"` // max config history versions
+	CLIEnabled        bool          `json:"cli_enabled"`
+	AutomationEnabled bool          `json:"automation_enabled"`
+	ShutdownTimeout   time.Duration `json:"shutdown_timeout"`
+	HealthInterval    time.Duration `json:"health_interval"`
 }
 
 // DefaultConfig returns sensible defaults for the Control Plane.
 func DefaultConfig() Config {
 	return Config{
-		APIVersion:      "v1",
-		APIAddr:         "127.0.0.1",
-		APIPort:         8443,
-		RateLimitPerSec: 100,
-		RateLimitBurst:  200,
-		AuditEnabled:    true,
-		HistoryMax:      50,
-		CLIEnabled:      true,
+		APIVersion:        "v1",
+		APIAddr:           "127.0.0.1",
+		APIPort:           8443,
+		RateLimitPerSec:   100,
+		RateLimitBurst:    200,
+		AuditEnabled:      true,
+		HistoryMax:        50,
+		CLIEnabled:        true,
 		AutomationEnabled: true,
-		ShutdownTimeout: 30 * time.Second,
-		HealthInterval:  10 * time.Second,
+		ShutdownTimeout:   30 * time.Second,
+		HealthInterval:    10 * time.Second,
 	}
 }

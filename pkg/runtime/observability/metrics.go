@@ -24,11 +24,11 @@ type MetricLabel struct {
 
 // MetricDescriptor defines a metric's metadata.
 type MetricDescriptor struct {
-	Name        string
-	MetricType  string
-	Help        string
-	LabelNames  []string
-	Buckets     []float64 // only for histograms
+	Name       string
+	MetricType string
+	Help       string
+	LabelNames []string
+	Buckets    []float64 // only for histograms
 }
 
 // CounterMetric is an increment-only counter.

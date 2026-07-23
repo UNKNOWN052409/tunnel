@@ -103,7 +103,7 @@ func (l *listener) Accept(ctx context.Context) (transport.Conn, error) {
 	return &transport.ConnWrapper{Conn: conn}, nil
 }
 
-func (l *listener) Close() error { return l.ln.Close() }
+func (l *listener) Close() error   { return l.ln.Close() }
 func (l *listener) Addr() net.Addr { return l.ln.Addr() }
 
 func mapTLSError(err error) error {

@@ -24,18 +24,18 @@ type Edge struct {
 type EdgeType string
 
 const (
-	EdgeConnectsTo         EdgeType = "connects_to"
-	EdgeDependsOn           EdgeType = "depends_on"
-	EdgeCarries             EdgeType = "carries"
-	EdgeRoutesTo            EdgeType = "routes_to"
-	EdgeTrusts              EdgeType = "trusts"
-	EdgeHasCapability       EdgeType = "has_capability"
-	EdgeMemberOf            EdgeType = "member_of"
-	EdgePolicyApplies       EdgeType = "policy_applies"
-	EdgeObserves            EdgeType = "observes"
-	EdgeBackupOf            EdgeType = "backup_of"
-	EdgeMigratedFrom        EdgeType = "migrated_from"
-	EdgeRecoveredFrom       EdgeType = "recovered_from"
+	EdgeConnectsTo    EdgeType = "connects_to"
+	EdgeDependsOn     EdgeType = "depends_on"
+	EdgeCarries       EdgeType = "carries"
+	EdgeRoutesTo      EdgeType = "routes_to"
+	EdgeTrusts        EdgeType = "trusts"
+	EdgeHasCapability EdgeType = "has_capability"
+	EdgeMemberOf      EdgeType = "member_of"
+	EdgePolicyApplies EdgeType = "policy_applies"
+	EdgeObserves      EdgeType = "observes"
+	EdgeBackupOf      EdgeType = "backup_of"
+	EdgeMigratedFrom  EdgeType = "migrated_from"
+	EdgeRecoveredFrom EdgeType = "recovered_from"
 )
 
 // ──────────────────────────────────────────────
@@ -76,8 +76,8 @@ type GraphNode struct {
 // NewNetworkGraph creates an empty network graph.
 func NewNetworkGraph() *NetworkGraph {
 	return &NetworkGraph{
-		nodes:   make(map[NodeID]*GraphNode),
-		edges:   make(map[LinkID]*Edge),
+		nodes:    make(map[NodeID]*GraphNode),
+		edges:    make(map[LinkID]*Edge),
 		outEdges: make(map[NodeID]map[LinkID]bool),
 		inEdges:  make(map[NodeID]map[LinkID]bool),
 	}
@@ -365,4 +365,3 @@ func (g *NetworkGraph) Clear() {
 }
 
 // Ensure fmt is used.
-var _ = fmt.Sprintf

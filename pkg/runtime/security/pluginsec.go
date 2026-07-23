@@ -4,7 +4,6 @@ import (
 	"crypto/hmac"
 	"crypto/sha256"
 	"encoding/hex"
-	"encoding/json"
 	"fmt"
 	"os"
 	"sync"
@@ -165,9 +164,9 @@ func (ps *PluginSandbox) HasCapability(cap string) bool {
 
 // ConfigProtector seals and verifies configuration data.
 type ConfigProtector struct {
-	sealingKey []byte
+	sealingKey   []byte
 	integrityKey []byte
-	mu         sync.RWMutex
+	mu           sync.RWMutex
 }
 
 // NewConfigProtector creates a config protector.
@@ -278,7 +277,7 @@ func (cp *ConfigProtector) SignConfig(config []byte) string {
 // Secret stores a single secret value with metadata.
 type Secret struct {
 	ID        string    `json:"id"`
-	Value     []byte    `json:"-"` // decrypted in memory
+	Value     []byte    `json:"-"`         // decrypted in memory
 	Encrypted []byte    `json:"encrypted"` // encrypted form
 	Created   time.Time `json:"created"`
 	RotatesAt time.Time `json:"rotates_at"`
@@ -367,4 +366,3 @@ func (ss *SecretStore) NeedsRotation() []*Secret {
 }
 
 // Ensure json is used
-var _ = json.Marshal

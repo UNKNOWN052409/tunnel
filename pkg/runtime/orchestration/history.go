@@ -12,10 +12,10 @@ import (
 
 // ExecutionHistory stores execution results with query capabilities.
 type ExecutionHistory struct {
-	mu           sync.RWMutex
-	records      []*ExecutionResult
-	capacity     int
-	compacting   bool
+	mu         sync.RWMutex
+	records    []*ExecutionResult
+	capacity   int
+	compacting bool
 }
 
 // NewExecutionHistory creates a ring-buffer execution history.
@@ -117,27 +117,27 @@ func (h *ExecutionHistory) Stats() *ExecutionStats {
 
 // ExecutionStats provides aggregated execution statistics.
 type ExecutionStats struct {
-	Total       int                      `json:"total"`
-	Succeeded   int                      `json:"succeeded"`
-	Failed      int                      `json:"failed"`
-	Cancelled   int                      `json:"cancelled"`
-	TimedOut    int                      `json:"timed_out"`
-	RolledBack  int                      `json:"rolled_back"`
-	SuccessRate float64                  `json:"success_rate"`
-	AvgDuration time.Duration            `json:"avg_duration"`
-	ByStatus    map[WorkflowStatus]int   `json:"by_status"`
+	Total       int                    `json:"total"`
+	Succeeded   int                    `json:"succeeded"`
+	Failed      int                    `json:"failed"`
+	Cancelled   int                    `json:"cancelled"`
+	TimedOut    int                    `json:"timed_out"`
+	RolledBack  int                    `json:"rolled_back"`
+	SuccessRate float64                `json:"success_rate"`
+	AvgDuration time.Duration          `json:"avg_duration"`
+	ByStatus    map[WorkflowStatus]int `json:"by_status"`
 }
 
 // HistoryFilter filters execution history.
 type HistoryFilter struct {
-	ID         string
-	Component  string
-	Status     WorkflowStatus
-	HasStatus  bool
+	ID            string
+	Component     string
+	Status        WorkflowStatus
+	HasStatus     bool
 	TimeRangeFrom time.Time
 	TimeRangeTo   time.Time
-	Limit      int
-	Offset     int
+	Limit         int
+	Offset        int
 }
 
 // Snapshot returns a JSON-serializable snapshot of the history.
@@ -146,12 +146,12 @@ func (h *ExecutionHistory) Snapshot() ([]byte, error) {
 	defer h.mu.RUnlock()
 
 	type snapshotEntry struct {
-		ExecutionID  ExecutionID    `json:"execution_id"`
-		WorkflowID   WorkflowID     `json:"workflow_id"`
-		Status       WorkflowStatus `json:"status"`
-		StartedAt    time.Time      `json:"started_at"`
-		Duration     time.Duration  `json:"duration"`
-		Error        string         `json:"error,omitempty"`
+		ExecutionID ExecutionID    `json:"execution_id"`
+		WorkflowID  WorkflowID     `json:"workflow_id"`
+		Status      WorkflowStatus `json:"status"`
+		StartedAt   time.Time      `json:"started_at"`
+		Duration    time.Duration  `json:"duration"`
+		Error       string         `json:"error,omitempty"`
 	}
 
 	entries := make([]snapshotEntry, len(h.records))

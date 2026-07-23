@@ -9,13 +9,13 @@ import (
 
 // NodeRegistry manages cluster node membership and lifecycle.
 type NodeRegistry struct {
-	mu        sync.RWMutex
-	nodes     map[NodeID]*NodeInfo
-	events    []chan NodeEvent
-	clock     *sync.RWMutex // for version vector
-	version   *VersionVector
-	cfg       Config
-	selfID    NodeID
+	mu      sync.RWMutex
+	nodes   map[NodeID]*NodeInfo
+	events  []chan NodeEvent
+	clock   *sync.RWMutex // for version vector
+	version *VersionVector
+	cfg     Config
+	selfID  NodeID
 }
 
 // NewNodeRegistry creates a new node registry.
@@ -60,10 +60,10 @@ func (nr *NodeRegistry) Register(node *NodeInfo) error {
 	nr.version.Increment(nr.selfID)
 
 	nr.emit(NodeEvent{
-		Type:   NodeJoined,
-		NodeID: node.ID,
-		State:  node.State,
-		Time:   now,
+		Type:    NodeJoined,
+		NodeID:  node.ID,
+		State:   node.State,
+		Time:    now,
 		Message: fmt.Sprintf("node %s registered in state %s", node.Name, node.State),
 	})
 

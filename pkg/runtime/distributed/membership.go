@@ -234,12 +234,12 @@ type SuspectState struct {
 
 // MembershipManager manages cluster membership with failure detection.
 type MembershipManager struct {
-	registry   *NodeRegistry
-	detectors  map[NodeID]FailureDetector
-	suspects   map[NodeID]SuspectState
-	cfg        Config
-	mu         sync.RWMutex
-	stopCh     chan struct{}
+	registry  *NodeRegistry
+	detectors map[NodeID]FailureDetector
+	suspects  map[NodeID]SuspectState
+	cfg       Config
+	mu        sync.RWMutex
+	stopCh    chan struct{}
 }
 
 // NewMembershipManager creates a new membership manager.

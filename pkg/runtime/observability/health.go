@@ -20,7 +20,7 @@ type HealthCheckFn struct {
 	fn   func(context.Context) core.HealthStatus
 }
 
-func (h HealthCheckFn) Name() string                                  { return h.name }
+func (h HealthCheckFn) Name() string                                { return h.name }
 func (h HealthCheckFn) Check(ctx context.Context) core.HealthStatus { return h.fn(ctx) }
 
 // NewHealthCheckFn creates a named health check from a function.
@@ -30,13 +30,13 @@ func NewHealthCheckFn(name string, fn func(context.Context) core.HealthStatus) H
 
 // HealthRegistry manages periodic health checks and provides aggregate status.
 type HealthRegistry struct {
-	mu         sync.RWMutex
-	checks     map[string]HealthCheck
-	statuses   map[string]core.HealthStatus
-	interval   time.Duration
-	aggregate  core.HealthStatus
-	aggMu      sync.RWMutex
-	done       chan struct{}
+	mu        sync.RWMutex
+	checks    map[string]HealthCheck
+	statuses  map[string]core.HealthStatus
+	interval  time.Duration
+	aggregate core.HealthStatus
+	aggMu     sync.RWMutex
+	done      chan struct{}
 }
 
 // NewHealthRegistry creates a new health registry.

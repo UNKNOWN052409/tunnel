@@ -80,10 +80,10 @@ type CognitiveMemory struct {
 }
 
 type memoryRing struct {
-	buffer  []*MemoryEntry
-	next    int
-	count   int
-	oldest  time.Time
+	buffer []*MemoryEntry
+	next   int
+	count  int
+	oldest time.Time
 }
 
 func newMemoryRing(capacity int) *memoryRing {

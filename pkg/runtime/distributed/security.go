@@ -16,8 +16,8 @@ import (
 
 // NodeAuthenticator verifies node identity via challenge-response.
 type NodeAuthenticator struct {
-	trust *TrustStore
-	mu    sync.Mutex
+	trust      *TrustStore
+	mu         sync.Mutex
 	challenges map[NodeID]string // pending challenges
 }
 
@@ -74,10 +74,10 @@ func computeResponse(challenge string, nodeID NodeID) string {
 
 // FederationGuard protects against federation-level attacks.
 type FederationGuard struct {
-	trust    *TrustStore
-	signer   *MetadataSigner
-	cfg      Config
-	mu       sync.RWMutex
+	trust     *TrustStore
+	signer    *MetadataSigner
+	cfg       Config
+	mu        sync.RWMutex
 	blacklist map[NodeID]time.Time
 	whitelist map[NodeID]bool
 }
@@ -288,12 +288,12 @@ func healthScoreToStatus(score float64) HealthStatus {
 
 // DCFEObservability exposes all DCFE metrics and state for monitoring.
 type DCFEObservability struct {
-	registry  *NodeRegistry
-	fedMgr    *FederationManager
-	state     *ClusterState
-	sync      *SyncEngine
-	health    *DistributedHealth
-	caps      *CapabilityDiscovery
+	registry *NodeRegistry
+	fedMgr   *FederationManager
+	state    *ClusterState
+	sync     *SyncEngine
+	health   *DistributedHealth
+	caps     *CapabilityDiscovery
 }
 
 // NewDCFEObservability creates a new DCFE observability helper.
@@ -342,9 +342,9 @@ func (o *DCFEObservability) ClusterStateSnapshot() ClusterState {
 // SyncMetrics returns synchronization metrics.
 func (o *DCFEObservability) SyncMetrics() map[string]interface{} {
 	return map[string]interface{}{
-		"total_syncs":  o.sync.SyncCount(),
-		"sync_errors":  o.sync.SyncErrors(),
-		"last_sync":    o.sync.LastSyncTime(),
+		"total_syncs": o.sync.SyncCount(),
+		"sync_errors": o.sync.SyncErrors(),
+		"last_sync":   o.sync.LastSyncTime(),
 	}
 }
 

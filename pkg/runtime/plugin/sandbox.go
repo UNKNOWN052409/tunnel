@@ -17,11 +17,11 @@ import (
 
 // ResourceUsage tracks resource consumption for a plugin.
 type ResourceUsage struct {
-	MemoryBytes    int64         `json:"memory_bytes"`
-	CPUAccumulated time.Duration `json:"cpu_accumulated"`
-	Connections    int32         `json:"connections"`
-	FileDescriptors int32        `json:"file_descriptors"`
-	Goroutines     int32         `json:"goroutines"`
+	MemoryBytes     int64         `json:"memory_bytes"`
+	CPUAccumulated  time.Duration `json:"cpu_accumulated"`
+	Connections     int32         `json:"connections"`
+	FileDescriptors int32         `json:"file_descriptors"`
+	Goroutines      int32         `json:"goroutines"`
 }
 
 // ResourceManager tracks and enforces resource limits for plugins.
@@ -34,19 +34,19 @@ type ResourceManager struct {
 
 // ResourceLimits defines maximum resource usage for a plugin.
 type ResourceLimits struct {
-	MaxMemoryBytes    int64 `json:"max_memory_bytes"`
-	MaxConnections    int32 `json:"max_connections"`
+	MaxMemoryBytes     int64 `json:"max_memory_bytes"`
+	MaxConnections     int32 `json:"max_connections"`
 	MaxFileDescriptors int32 `json:"max_file_descriptors"`
-	MaxGoroutines     int32 `json:"max_goroutines"`
+	MaxGoroutines      int32 `json:"max_goroutines"`
 }
 
 // DefaultResourceLimits returns sensible default limits.
 func DefaultResourceLimits() ResourceLimits {
 	return ResourceLimits{
-		MaxMemoryBytes:    100 * 1024 * 1024, // 100MB
-		MaxConnections:    50,
+		MaxMemoryBytes:     100 * 1024 * 1024, // 100MB
+		MaxConnections:     50,
 		MaxFileDescriptors: 100,
-		MaxGoroutines:     50,
+		MaxGoroutines:      50,
 	}
 }
 
@@ -147,10 +147,10 @@ func (rm *ResourceManager) GetUsage(name string) (ResourceUsage, error) {
 
 	return ResourceUsage{
 		MemoryBytes:     atomic.LoadInt64(&tracker.usage.MemoryBytes),
-		CPUAccumulated: time.Duration(atomic.LoadInt64((*int64)(&tracker.usage.CPUAccumulated))),
-		Connections:    atomic.LoadInt32(&tracker.usage.Connections),
+		CPUAccumulated:  time.Duration(atomic.LoadInt64((*int64)(&tracker.usage.CPUAccumulated))),
+		Connections:     atomic.LoadInt32(&tracker.usage.Connections),
 		FileDescriptors: atomic.LoadInt32(&tracker.usage.FileDescriptors),
-		Goroutines:     atomic.LoadInt32(&tracker.usage.Goroutines),
+		Goroutines:      atomic.LoadInt32(&tracker.usage.Goroutines),
 	}, nil
 }
 
@@ -372,4 +372,3 @@ func (pg *PermissionGuard) CheckPermission(identityID string, action, resource s
 }
 
 // Ensure core is used.
-var _ = core.HealthOK

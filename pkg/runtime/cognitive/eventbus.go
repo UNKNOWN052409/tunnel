@@ -14,12 +14,12 @@ import (
 type EventPriority int32
 
 const (
-	EvPriorityEmergency EventPriority = iota // Must be delivered immediately
-	EvPriorityCritical                       // Critical subsystem events
-	EvPriorityHigh                           // Important operational events
-	EvPriorityNormal                         // Standard operational events
-	EvPriorityLow                            // Informational events
-	EvPriorityBackground                     // Metrics, periodic updates
+	EvPriorityEmergency  EventPriority = iota // Must be delivered immediately
+	EvPriorityCritical                        // Critical subsystem events
+	EvPriorityHigh                            // Important operational events
+	EvPriorityNormal                          // Standard operational events
+	EvPriorityLow                             // Informational events
+	EvPriorityBackground                      // Metrics, periodic updates
 )
 
 func (p EventPriority) String() string {
@@ -43,15 +43,15 @@ func (p EventPriority) String() string {
 
 // CognitiveEvent is a CCF event with priority, versioning, and correlation support.
 type CognitiveEvent struct {
-	ID            string            `json:"id"`
-	Type          string            `json:"type"`
-	Source        SubsystemID       `json:"source"`
-	Priority      EventPriority     `json:"priority"`
-	Version       int               `json:"version"`       // event schema version
-	CorrelationID string            `json:"correlation_id"` // cross-subsystem correlation
-	Timestamp     time.Time         `json:"timestamp"`
-	Payload       interface{}       `json:"payload,omitempty"`
-	Meta          *DecisionMeta     `json:"meta,omitempty"`
+	ID            string        `json:"id"`
+	Type          string        `json:"type"`
+	Source        SubsystemID   `json:"source"`
+	Priority      EventPriority `json:"priority"`
+	Version       int           `json:"version"`        // event schema version
+	CorrelationID string        `json:"correlation_id"` // cross-subsystem correlation
+	Timestamp     time.Time     `json:"timestamp"`
+	Payload       interface{}   `json:"payload,omitempty"`
+	Meta          *DecisionMeta `json:"meta,omitempty"`
 }
 
 // EventHandler processes events from the event bus.
@@ -59,14 +59,14 @@ type EventHandler func(evt *CognitiveEvent)
 
 // EventSubscription represents a subscription to CCF events.
 type EventSubscription struct {
-	id          uint64
-	eventTypes  []string // nil/empty = all types
-	priorities  []EventPriority
-	sources     []SubsystemID
-	handler     EventHandler
-	channel     chan *CognitiveEvent // non-nil for channel-based delivery
-	bufSize     int
-	dropped     atomic.Int64
+	id         uint64
+	eventTypes []string // nil/empty = all types
+	priorities []EventPriority
+	sources    []SubsystemID
+	handler    EventHandler
+	channel    chan *CognitiveEvent // non-nil for channel-based delivery
+	bufSize    int
+	dropped    atomic.Int64
 }
 
 // EventBus is the CCF global event bus with priority, filtering, versioning,
@@ -76,9 +76,9 @@ type EventSubscription struct {
 type EventBus struct {
 	name string
 
-	mu       sync.RWMutex
-	subs     map[uint64]*EventSubscription
-	nextID   atomic.Uint64
+	mu     sync.RWMutex
+	subs   map[uint64]*EventSubscription
+	nextID atomic.Uint64
 
 	// Replay log (ring buffer of recent events)
 	replayLog  []*CognitiveEvent
@@ -131,7 +131,7 @@ func (eb *EventBus) Stats() BusStats {
 		MessagesProcessed: eb.emittedTotal.Load(),
 		MessagesDropped:   eb.droppedTotal.Load(),
 		DecisionsEmitted:  0,
-		Errors:           0,
+		Errors:            0,
 	}
 }
 

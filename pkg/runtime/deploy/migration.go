@@ -16,7 +16,7 @@ import (
 type MigrationKind int8
 
 const (
-	MigrationConfig   MigrationKind = iota
+	MigrationConfig MigrationKind = iota
 	MigrationVersion
 	MigrationSchema
 	MigrationPlugin
@@ -49,10 +49,10 @@ func (k MigrationKind) String() string {
 
 // MigrationStep defines a single migration operation with rollback.
 type MigrationStep struct {
-	Name        string        `json:"name"`
-	Kind        MigrationKind `json:"kind"`
-	Description string        `json:"description,omitempty"`
-	Version     Version       `json:"version"`
+	Name        string                          `json:"name"`
+	Kind        MigrationKind                   `json:"kind"`
+	Description string                          `json:"description,omitempty"`
+	Version     Version                         `json:"version"`
 	Up          func(ctx context.Context) error `json:"-"`
 	Down        func(ctx context.Context) error `json:"-"` // Rollback
 }
@@ -91,7 +91,7 @@ type MigrationResult struct {
 type MigrationManager struct {
 	mu             sync.Mutex
 	migrations     []MigrationStep
-	applied        map[string]bool // "name@version" -> applied
+	applied        map[string]bool    // "name@version" -> applied
 	versionTracker map[string]Version // component -> current schema version
 }
 
@@ -163,9 +163,9 @@ func (mm *MigrationManager) Migrate(ctx context.Context, targetVersion Version, 
 
 	result := &MigrationResult{
 		Plan: &MigrationPlan{
-			Name:        fmt.Sprintf("migrate-to-%s", targetVersion),
-			ToVersion:   targetVersion,
-			Steps:       pending,
+			Name:      fmt.Sprintf("migrate-to-%s", targetVersion),
+			ToVersion: targetVersion,
+			Steps:     pending,
 		},
 		AppliedSteps: make([]string, 0),
 	}

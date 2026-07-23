@@ -9,15 +9,16 @@ import (
 	"os"
 	"time"
 
+	"github.com/fabric/fabric-runtime/pkg/runtime/acceleration"
+	"github.com/fabric/fabric-runtime/pkg/runtime/capabilities"
 	"github.com/fabric/fabric-runtime/pkg/runtime/config"
 	"github.com/fabric/fabric-runtime/pkg/runtime/core"
 	"github.com/fabric/fabric-runtime/pkg/runtime/distributed"
-	"github.com/fabric/fabric-runtime/pkg/runtime/errors"
-	"github.com/fabric/fabric-runtime/pkg/runtime/hotspot"
-	"github.com/fabric/fabric-runtime/pkg/runtime/knowledge"
-	"github.com/fabric/fabric-runtime/pkg/runtime/twin"
-	"github.com/fabric/fabric-runtime/pkg/runtime/icee"
 	"github.com/fabric/fabric-runtime/pkg/runtime/genome"
+	"github.com/fabric/fabric-runtime/pkg/runtime/hardware"
+	"github.com/fabric/fabric-runtime/pkg/runtime/hotspot"
+	"github.com/fabric/fabric-runtime/pkg/runtime/icee"
+	"github.com/fabric/fabric-runtime/pkg/runtime/knowledge"
 	"github.com/fabric/fabric-runtime/pkg/runtime/knowledge/conflict"
 	"github.com/fabric/fabric-runtime/pkg/runtime/knowledge/decision"
 	"github.com/fabric/fabric-runtime/pkg/runtime/knowledge/experience"
@@ -27,45 +28,43 @@ import (
 	"github.com/fabric/fabric-runtime/pkg/runtime/observability"
 	"github.com/fabric/fabric-runtime/pkg/runtime/optimize"
 	"github.com/fabric/fabric-runtime/pkg/runtime/orchestration"
+	"github.com/fabric/fabric-runtime/pkg/runtime/orchestrator"
 	"github.com/fabric/fabric-runtime/pkg/runtime/platform"
-	"github.com/fabric/fabric-runtime/pkg/runtime/hardware"
-	"github.com/fabric/fabric-runtime/pkg/runtime/acceleration"
-	"github.com/fabric/fabric-runtime/pkg/runtime/capabilities"
 	"github.com/fabric/fabric-runtime/pkg/runtime/resilience"
 	"github.com/fabric/fabric-runtime/pkg/runtime/router"
 	"github.com/fabric/fabric-runtime/pkg/runtime/scheduler"
 	"github.com/fabric/fabric-runtime/pkg/runtime/transport"
 	"github.com/fabric/fabric-runtime/pkg/runtime/tunnel"
-	"github.com/fabric/fabric-runtime/pkg/runtime/orchestrator"
-) 
+	"github.com/fabric/fabric-runtime/pkg/runtime/twin"
+)
 
 // RuntimeBuilder constructs a Runtime with the desired configuration.
 type RuntimeBuilder struct {
-	name         string
-	configPath   string
-	debug        bool
-	logLevel     core.LogLevel
-	withRouter   bool
-	withOptimize bool
-	optimizeCfg  optimize.Config
-	withKnowledge bool
-	knowledgeCfg  knowledge.Config
-	withResilience bool
-	resilienceCfg  resilience.Config
+	name              string
+	configPath        string
+	debug             bool
+	logLevel          core.LogLevel
+	withRouter        bool
+	withOptimize      bool
+	optimizeCfg       optimize.Config
+	withKnowledge     bool
+	knowledgeCfg      knowledge.Config
+	withResilience    bool
+	resilienceCfg     resilience.Config
 	withOrchestration bool
 	orchestrationCfg  orchestration.WorkflowConfig
-	withFederation bool
-	federationCfg   distributed.Config
-	withHotspot   bool
-	hotspotCfg    hotspot.HotspotConfig
-	withDigitalTwin bool
-	withICEE       bool
-	withFGTGE      bool
-	withPlatform   bool
+	withFederation    bool
+	federationCfg     distributed.Config
+	withHotspot       bool
+	hotspotCfg        hotspot.HotspotConfig
+	withDigitalTwin   bool
+	withICEE          bool
+	withFGTGE         bool
+	withPlatform      bool
 	withHardwareAccel bool
-	withTransport bool
-	withTunnel    bool
-	withRuntimeOrch bool
+	withTransport     bool
+	withTunnel        bool
+	withRuntimeOrch   bool
 }
 
 // NewRuntimeBuilder creates a new builder with defaults.
@@ -770,24 +769,24 @@ func (fr *FabricRuntime) wireMissingHealthChecks() {
 
 // FabricRuntime is the top-level runtime handle exposed to users.
 type FabricRuntime struct {
-	name       string
-	cfg        *config.Manager
-	logger     *observability.Logger
-	metrics    *observability.MetricsRegistry
-	health     *observability.HealthRegistry
-	sched      *scheduler.Scheduler
-	phase      *core.RuntimePhase
-	transport  *transport.Manager
-	tunnelMgr  *tunnel.Manager
-	router     *router.RoutingEngine
-	optimizer  *optimize.AdaptiveFramework
-	knowledge  *knowledge.KnowledgeEngine
-	resilience resilience.ResilienceManager
-	orch       *orchestration.WorkflowEngine
-	dcfe       *distributed.DCFE
-	dcfeErr    error
-	eventBus   *observability.EventBus
-	metricsCol *observability.MetricsCollector
+	name        string
+	cfg         *config.Manager
+	logger      *observability.Logger
+	metrics     *observability.MetricsRegistry
+	health      *observability.HealthRegistry
+	sched       *scheduler.Scheduler
+	phase       *core.RuntimePhase
+	transport   *transport.Manager
+	tunnelMgr   *tunnel.Manager
+	router      *router.RoutingEngine
+	optimizer   *optimize.AdaptiveFramework
+	knowledge   *knowledge.KnowledgeEngine
+	resilience  resilience.ResilienceManager
+	orch        *orchestration.WorkflowEngine
+	dcfe        *distributed.DCFE
+	dcfeErr     error
+	eventBus    *observability.EventBus
+	metricsCol  *observability.MetricsCollector
 	recoveryInj *resilience.RecoveryActionInjector
 
 	// Phase 18.7.1 — Runtime Orchestrator
@@ -821,11 +820,11 @@ type FabricRuntime struct {
 	genomeEngine *genome.Engine
 
 	// Phase 16 — CPHAPF cross-platform, hardware & acceleration
-	platformInfo   *platform.PlatformInfo
+	platformInfo    *platform.PlatformInfo
 	hardwareProfile *hardware.HardwareProfile
-	accelMgr       *acceleration.AccelerationManager
-	capDetector    *capabilities.Detector
-	capNegotiator  *capabilities.FeatureNegotiator
+	accelMgr        *acceleration.AccelerationManager
+	capDetector     *capabilities.Detector
+	capNegotiator   *capabilities.FeatureNegotiator
 }
 
 // Init initializes the runtime.
@@ -1162,7 +1161,9 @@ func (fr *FabricRuntime) Profiler() *observability.Profiler { return fr.profiler
 func (fr *FabricRuntime) AlertManager() *observability.AlertManager { return fr.alertMgr }
 
 // PerformanceRecorder returns the performance recorder.
-func (fr *FabricRuntime) PerformanceRecorder() *observability.PerformanceRecorder { return fr.perfRecorder }
+func (fr *FabricRuntime) PerformanceRecorder() *observability.PerformanceRecorder {
+	return fr.perfRecorder
+}
 
 // TraceStore returns the trace store.
 func (fr *FabricRuntime) TraceStore() *observability.TraceStore { return fr.traceStore }
@@ -1339,4 +1340,3 @@ func (fr *FabricRuntime) registerDefaultAlertRules() {
 }
 
 // Ensure all imports are used.
-var _ = errors.SentinelNotInitialized

@@ -31,7 +31,7 @@ type WorkflowConfig struct {
 	DefaultNodeTimeout     time.Duration // default per-node timeout
 	DefaultWorkflowTimeout time.Duration // default per-workflow timeout
 	EnableRecovery         bool          // attempt recovery on failure
-	EnableResourceTracking  bool         // track resource usage
+	EnableResourceTracking bool          // track resource usage
 }
 
 // DefaultWorkflowConfig returns sensible defaults.
@@ -41,7 +41,7 @@ func DefaultWorkflowConfig() WorkflowConfig {
 		DefaultNodeTimeout:     5 * time.Minute,
 		DefaultWorkflowTimeout: 30 * time.Minute,
 		EnableRecovery:         true,
-		EnableResourceTracking:  true,
+		EnableResourceTracking: true,
 	}
 }
 
@@ -58,13 +58,13 @@ type WorkflowEngine struct {
 	definitions map[WorkflowID]*WorkflowDefinition
 	defMu       sync.RWMutex
 
-	running   atomic.Bool
-	started   atomic.Bool
-	cancel    context.CancelFunc
-	done      chan struct{}
+	running atomic.Bool
+	started atomic.Bool
+	cancel  context.CancelFunc
+	done    chan struct{}
 
-	ctxMgr    *ContextManager
-	history   *ExecutionHistory
+	ctxMgr  *ContextManager
+	history *ExecutionHistory
 
 	// Active executions
 	activeMu    sync.RWMutex
@@ -92,14 +92,14 @@ type WorkflowEngine struct {
 }
 
 type activeExecution struct {
-	workflowID   WorkflowID
-	executionID  ExecutionID
-	graph        *ExecutionGraph
-	results      map[NodeID]*NodeResult
-	resultsMu    sync.Mutex
-	cancel       context.CancelFunc
-	completed    chan struct{}
-	startedAt    time.Time
+	workflowID  WorkflowID
+	executionID ExecutionID
+	graph       *ExecutionGraph
+	results     map[NodeID]*NodeResult
+	resultsMu   sync.Mutex
+	cancel      context.CancelFunc
+	completed   chan struct{}
+	startedAt   time.Time
 }
 
 // NewWorkflowEngine creates a workflow engine.
@@ -115,15 +115,15 @@ func NewWorkflowEngine(cfg WorkflowConfig, sched *scheduler.Scheduler) *Workflow
 	}
 
 	return &WorkflowEngine{
-		cfg:         cfg,
-		scheduler:   sched,
-		definitions: make(map[WorkflowID]*WorkflowDefinition),
-		ctxMgr:      NewContextManager(24 * time.Hour),
-		history:     NewExecutionHistory(10000),
-		active:      make(map[ExecutionID]*activeExecution),
-		maxActive:   int64(cfg.MaxConcurrentWorkflows),
+		cfg:          cfg,
+		scheduler:    sched,
+		definitions:  make(map[WorkflowID]*WorkflowDefinition),
+		ctxMgr:       NewContextManager(24 * time.Hour),
+		history:      NewExecutionHistory(10000),
+		active:       make(map[ExecutionID]*activeExecution),
+		maxActive:    int64(cfg.MaxConcurrentWorkflows),
 		trustedNodes: make(map[NodeID]bool),
-		done:        make(chan struct{}),
+		done:         make(chan struct{}),
 	}
 }
 

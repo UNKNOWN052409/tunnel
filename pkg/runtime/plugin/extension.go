@@ -5,8 +5,6 @@ import (
 	"fmt"
 	"sort"
 	"sync"
-
-	"github.com/fabric/fabric-runtime/pkg/runtime/core"
 )
 
 // ──────────────────────────────────────────────
@@ -17,18 +15,18 @@ import (
 type ExtensionType int8
 
 const (
-	ExtCLI          ExtensionType = iota // CLI commands
-	ExtManagement                        // Management/dashboard UI
-	ExtProtocol                          // Protocol handler
-	ExtTelemetryBackend                  // Telemetry/observability backend
-	ExtStorageBackend                    // Storage engine
-	ExtAuthProvider                      // Authentication provider
-	ExtTransport                         // Transport protocol
-	ExtTunnel                            // Tunnel protocol
-	ExtRouting                           // Routing algorithm
-	ExtSecurity                          // Security/authentication module
-	ExtKnowledge                         // Knowledge/policy engine
-	ExtOptimization                      // Optimization module
+	ExtCLI              ExtensionType = iota // CLI commands
+	ExtManagement                            // Management/dashboard UI
+	ExtProtocol                              // Protocol handler
+	ExtTelemetryBackend                      // Telemetry/observability backend
+	ExtStorageBackend                        // Storage engine
+	ExtAuthProvider                          // Authentication provider
+	ExtTransport                             // Transport protocol
+	ExtTunnel                                // Tunnel protocol
+	ExtRouting                               // Routing algorithm
+	ExtSecurity                              // Security/authentication module
+	ExtKnowledge                             // Knowledge/policy engine
+	ExtOptimization                          // Optimization module
 )
 
 func (et ExtensionType) String() string {
@@ -254,4 +252,3 @@ func (er *ExtensionRegistry) ExtractCLICommands() []CLICommand {
 }
 
 // Ensure core is used.
-var _ = core.HealthOK

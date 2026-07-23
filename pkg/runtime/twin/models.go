@@ -1,7 +1,6 @@
 package twin
 
 import (
-	"sort"
 	"sync"
 )
 
@@ -13,15 +12,15 @@ import (
 type LinkModel struct {
 	mu sync.RWMutex
 
-	EntityID    NodeID
-	Latency     float64 `json:"latency_ms"`
-	Jitter      float64 `json:"jitter_ms"`
-	PacketLoss  float64 `json:"packet_loss"`  // 0.0-1.0
-	Bandwidth   float64 `json:"bandwidth_mbps"`
-	Signal      float64 `json:"signal_quality"` // 0.0-1.0
-	Congestion  float64 `json:"congestion"`      // 0.0-1.0
-	Saturation  float64 `json:"saturation"`      // 0.0-1.0
-	Confidence  Confidence
+	EntityID   NodeID
+	Latency    float64 `json:"latency_ms"`
+	Jitter     float64 `json:"jitter_ms"`
+	PacketLoss float64 `json:"packet_loss"` // 0.0-1.0
+	Bandwidth  float64 `json:"bandwidth_mbps"`
+	Signal     float64 `json:"signal_quality"` // 0.0-1.0
+	Congestion float64 `json:"congestion"`     // 0.0-1.0
+	Saturation float64 `json:"saturation"`     // 0.0-1.0
+	Confidence Confidence
 }
 
 // Snapshot returns a point-in-time copy of the link model.
@@ -58,18 +57,18 @@ const (
 type FlowModel struct {
 	mu sync.RWMutex
 
-	EntityID     NodeID
-	FlowClass    FlowClass
-	Bitrate      float64 `json:"bitrate_mbps"`
-	Goodput      float64 `json:"goodput_mbps"`
-	Latency      float64 `json:"latency_ms"`
-	Jitter       float64 `json:"jitter_ms"`
-	PacketLoss   float64 `json:"packet_loss"`
-	Retransmits  float64 `json:"retransmit_count"`
-	WindowSize   float64 `json:"window_size"`
+	EntityID         NodeID
+	FlowClass        FlowClass
+	Bitrate          float64 `json:"bitrate_mbps"`
+	Goodput          float64 `json:"goodput_mbps"`
+	Latency          float64 `json:"latency_ms"`
+	Jitter           float64 `json:"jitter_ms"`
+	PacketLoss       float64 `json:"packet_loss"`
+	Retransmits      float64 `json:"retransmit_count"`
+	WindowSize       float64 `json:"window_size"`
 	CongestionWindow float64 `json:"congestion_window"`
-	RTTEstimate  float64 `json:"rtt_estimate_ms"`
-	Confidence   Confidence
+	RTTEstimate      float64 `json:"rtt_estimate_ms"`
+	Confidence       Confidence
 }
 
 // Snapshot returns a point-in-time copy of the flow model.
@@ -77,15 +76,15 @@ func (fm *FlowModel) Snapshot() map[string]float64 {
 	fm.mu.RLock()
 	defer fm.mu.RUnlock()
 	return map[string]float64{
-		"bitrate_mbps":   fm.Bitrate,
-		"goodput_mbps":   fm.Goodput,
-		"latency_ms":     fm.Latency,
-		"jitter_ms":      fm.Jitter,
-		"packet_loss":    fm.PacketLoss,
-		"retransmit_count": fm.Retransmits,
-		"window_size":    fm.WindowSize,
+		"bitrate_mbps":      fm.Bitrate,
+		"goodput_mbps":      fm.Goodput,
+		"latency_ms":        fm.Latency,
+		"jitter_ms":         fm.Jitter,
+		"packet_loss":       fm.PacketLoss,
+		"retransmit_count":  fm.Retransmits,
+		"window_size":       fm.WindowSize,
 		"congestion_window": fm.CongestionWindow,
-		"rtt_estimate_ms":  fm.RTTEstimate,
+		"rtt_estimate_ms":   fm.RTTEstimate,
 	}
 }
 
@@ -97,13 +96,13 @@ func (fm *FlowModel) Snapshot() map[string]float64 {
 type SessionState string
 
 const (
-	SessionCreating    SessionState = "creating"
-	SessionActive      SessionState = "active"
-	SessionMigrating   SessionState = "migrating"
-	SessionDegraded    SessionState = "degraded"
-	SessionRecovering  SessionState = "recovering"
-	SessionClosed      SessionState = "closed"
-	SessionFailed      SessionState = "failed"
+	SessionCreating   SessionState = "creating"
+	SessionActive     SessionState = "active"
+	SessionMigrating  SessionState = "migrating"
+	SessionDegraded   SessionState = "degraded"
+	SessionRecovering SessionState = "recovering"
+	SessionClosed     SessionState = "closed"
+	SessionFailed     SessionState = "failed"
 )
 
 // SessionModel represents the state of a tunnel or overlay session.
@@ -112,7 +111,7 @@ type SessionModel struct {
 
 	EntityID    NodeID
 	State       SessionState
-	ActiveOn    NodeID // interface ID the session is on
+	ActiveOn    NodeID  // interface ID the session is on
 	Uptime      float64 `json:"uptime_seconds"`
 	Migrations  float64 `json:"migration_count"`
 	Recoveries  float64 `json:"recovery_count"`
@@ -152,19 +151,19 @@ const (
 type TransportModel struct {
 	mu sync.RWMutex
 
-	EntityID   NodeID
-	Protocol   TransportProtocol
-	State      string // "connected", "disconnected", "connecting", "closing"
-	SentBytes  float64 `json:"bytes_sent"`
-	RecvBytes  float64 `json:"bytes_received"`
-	SentPkts   float64 `json:"packets_sent"`
-	RecvPkts   float64 `json:"packets_received"`
+	EntityID    NodeID
+	Protocol    TransportProtocol
+	State       string  // "connected", "disconnected", "connecting", "closing"
+	SentBytes   float64 `json:"bytes_sent"`
+	RecvBytes   float64 `json:"bytes_received"`
+	SentPkts    float64 `json:"packets_sent"`
+	RecvPkts    float64 `json:"packets_received"`
 	Retransmits float64 `json:"retransmit_count"`
-	RTT        float64 `json:"rtt_ms"`
-	RTTVar     float64 `json:"rtt_variance_ms"`
-	CWND       float64 `json:"congestion_window"`
-	SSTHRESH   float64 `json:"ssthresh"`
-	Confidence Confidence
+	RTT         float64 `json:"rtt_ms"`
+	RTTVar      float64 `json:"rtt_variance_ms"`
+	CWND        float64 `json:"congestion_window"`
+	SSTHRESH    float64 `json:"ssthresh"`
+	Confidence  Confidence
 }
 
 // Snapshot returns a point-in-time copy of the transport model.
@@ -193,7 +192,7 @@ type OverlayModel struct {
 	mu sync.RWMutex
 
 	EntityID    NodeID
-	State       string // "active", "migrating", "degraded", "closed"
+	State       string  // "active", "migrating", "degraded", "closed"
 	Members     float64 `json:"member_count"`
 	ActivePaths float64 `json:"active_paths"`
 	Latency     float64 `json:"overlay_latency_ms"`
@@ -207,11 +206,11 @@ func (om *OverlayModel) Snapshot() map[string]float64 {
 	om.mu.RLock()
 	defer om.mu.RUnlock()
 	return map[string]float64{
-		"member_count":        om.Members,
-		"active_paths":        om.ActivePaths,
-		"overlay_latency_ms":  om.Latency,
+		"member_count":           om.Members,
+		"active_paths":           om.ActivePaths,
+		"overlay_latency_ms":     om.Latency,
 		"overlay_bandwidth_mbps": om.Bandwidth,
-		"encryption_overhead": om.EncOverhead,
+		"encryption_overhead":    om.EncOverhead,
 	}
 }
 
@@ -224,11 +223,11 @@ type ResourceModel struct {
 	mu sync.RWMutex
 
 	EntityID     NodeID
-	CPUUsage     float64 `json:"cpu_usage"`      // 0.0-1.0
-	MemoryUsage  float64 `json:"memory_usage"`    // 0.0-1.0
+	CPUUsage     float64 `json:"cpu_usage"`    // 0.0-1.0
+	MemoryUsage  float64 `json:"memory_usage"` // 0.0-1.0
 	QueueDepth   float64 `json:"queue_depth"`
 	RetryCount   float64 `json:"retry_count"`
-	ThermalLoad  float64 `json:"thermal_load"`    // 0.0-1.0 (normalized temperature)
+	ThermalLoad  float64 `json:"thermal_load"`      // 0.0-1.0 (normalized temperature)
 	PowerConsump float64 `json:"power_consumption"` // 0.0-1.0
 	ThermalThrot float64 `json:"thermal_throttle"`  // 0.0-1.0
 	Confidence   Confidence
@@ -239,13 +238,13 @@ func (rm *ResourceModel) Snapshot() map[string]float64 {
 	rm.mu.RLock()
 	defer rm.mu.RUnlock()
 	return map[string]float64{
-		"cpu_usage":          rm.CPUUsage,
-		"memory_usage":       rm.MemoryUsage,
-		"queue_depth":        rm.QueueDepth,
-		"retry_count":        rm.RetryCount,
-		"thermal_load":       rm.ThermalLoad,
-		"power_consumption":  rm.PowerConsump,
-		"thermal_throttle":   rm.ThermalThrot,
+		"cpu_usage":         rm.CPUUsage,
+		"memory_usage":      rm.MemoryUsage,
+		"queue_depth":       rm.QueueDepth,
+		"retry_count":       rm.RetryCount,
+		"thermal_load":      rm.ThermalLoad,
+		"power_consumption": rm.PowerConsump,
+		"thermal_throttle":  rm.ThermalThrot,
 	}
 }
 
@@ -260,11 +259,11 @@ type CapabilityModel struct {
 	EntityID      NodeID
 	MaxBandwidth  float64 `json:"max_bandwidth_mbps"`
 	MinLatency    float64 `json:"min_latency_ms"`
-	SupportQoS    float64 `json:"supports_qos"`      // 0 or 1
-	SupportIPv6   float64 `json:"supports_ipv6"`     // 0 or 1
-	SupportVPN    float64 `json:"supports_vpn"`      // 0 or 1
-	SupportMIMO   float64 `json:"supports_mimo"`     // 0 or 1
-	SecurityLevel float64 `json:"security_level"`     // 0.0-1.0
+	SupportQoS    float64 `json:"supports_qos"`   // 0 or 1
+	SupportIPv6   float64 `json:"supports_ipv6"`  // 0 or 1
+	SupportVPN    float64 `json:"supports_vpn"`   // 0 or 1
+	SupportMIMO   float64 `json:"supports_mimo"`  // 0 or 1
+	SecurityLevel float64 `json:"security_level"` // 0.0-1.0
 	Confidence    Confidence
 }
 
@@ -334,4 +333,3 @@ func (mf *ModelFactory) RegisterCapabilityModel(id NodeID) {
 }
 
 // Ensure sort is used.
-var _ = sort.Strings

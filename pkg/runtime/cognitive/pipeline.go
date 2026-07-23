@@ -12,18 +12,18 @@ import (
 
 // PipelineContext carries state through the cognitive pipeline.
 type PipelineContext struct {
-	Context         context.Context
-	Observations    []Observation
-	Features        map[string]float64
-	ContextSnapshot map[string]interface{}
-	KnowledgeLookup []*KnowledgeRef
-	RiskEvaluation  *RiskEvaluation
-	DecisionPlan    *DecisionPlan
+	Context          context.Context
+	Observations     []Observation
+	Features         map[string]float64
+	ContextSnapshot  map[string]interface{}
+	KnowledgeLookup  []*KnowledgeRef
+	RiskEvaluation   *RiskEvaluation
+	DecisionPlan     *DecisionPlan
 	SimulationResult *SimulationResult
-	ExecutionResult *ExecutionResult
-	LearningOutcome *LearningOutcome
-	Timing          []StageTiming
-	Errors          []string
+	ExecutionResult  *ExecutionResult
+	LearningOutcome  *LearningOutcome
+	Timing           []StageTiming
+	Errors           []string
 }
 
 // Observation is a single observed signal from a subsystem.
@@ -51,16 +51,16 @@ type RiskEvaluation struct {
 
 // DecisionPlan is a proposed plan determined by the pipeline.
 type DecisionPlan struct {
-	Action      string        `json:"action"`
-	Steps       []string      `json:"steps"`
-	Confidence  float64       `json:"confidence"`
-	Simulated   bool          `json:"simulated"`
+	Action     string   `json:"action"`
+	Steps      []string `json:"steps"`
+	Confidence float64  `json:"confidence"`
+	Simulated  bool     `json:"simulated"`
 }
 
 // SimulationResult is the outcome of optional simulation.
 type SimulationResult struct {
-	PredictedOutcome string  `json:"predicted_outcome"`
-	Confidence       float64 `json:"confidence"`
+	PredictedOutcome string        `json:"predicted_outcome"`
+	Confidence       float64       `json:"confidence"`
 	Duration         time.Duration `json:"duration"`
 }
 
@@ -74,8 +74,8 @@ type ExecutionResult struct {
 
 // LearningOutcome captures what was learned from a pipeline execution.
 type LearningOutcome struct {
-	Pattern      string   `json:"pattern"`
-	Confidence   float64   `json:"confidence"`
+	Pattern        string  `json:"pattern"`
+	Confidence     float64 `json:"confidence"`
 	Recommendation string  `json:"recommendation"`
 }
 
@@ -283,8 +283,8 @@ func pipelineValidation(ctx *PipelineContext) error {
 
 func pipelineLearning(ctx *PipelineContext) error {
 	ctx.LearningOutcome = &LearningOutcome{
-		Pattern:      "default",
-		Confidence:   0.5,
+		Pattern:        "default",
+		Confidence:     0.5,
 		Recommendation: "no learning data available",
 	}
 	return nil

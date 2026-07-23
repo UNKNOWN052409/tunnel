@@ -3,8 +3,6 @@ package orchestration
 import (
 	"sync"
 	"sync/atomic"
-
-	"github.com/fabric/fabric-runtime/pkg/runtime/core"
 )
 
 // ──────────────────────────────────────────────
@@ -213,8 +211,8 @@ type ResourceSnapshot struct {
 
 // ResourceCoordinator manages global resource budgets and per-execution tracking.
 type ResourceCoordinator struct {
-	mu     sync.RWMutex
-	limits ResourceLimits
+	mu       sync.RWMutex
+	limits   ResourceLimits
 	trackers map[ExecutionID]*ResourceTracker
 
 	// Global usage
@@ -477,4 +475,3 @@ func maxInt32(a, b int32) int32 {
 }
 
 // Ensure core import is used.
-var _ = core.ResourceMemory

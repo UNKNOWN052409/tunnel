@@ -23,10 +23,10 @@ type DecisionRequest struct {
 
 // DecisionResponse is the result of a decision bus evaluation.
 type DecisionResponse struct {
-	RequestID CognitiveID          `json:"request_id"`
-	Verdict   string               `json:"verdict"` // allow, deny, defer, escalate
-	Reason    string               `json:"reason"`
-	Meta      *DecisionMeta        `json:"meta"`
+	RequestID CognitiveID   `json:"request_id"`
+	Verdict   string        `json:"verdict"` // allow, deny, defer, escalate
+	Reason    string        `json:"reason"`
+	Meta      *DecisionMeta `json:"meta"`
 	Decisions []interface{} `json:"decisions,omitempty"`
 }
 
@@ -142,10 +142,10 @@ type PolicyRequest struct {
 
 // PolicyResponse is the result of policy evaluation.
 type PolicyResponse struct {
-	RequestName string      `json:"request_name"`
-	Decision    string      `json:"decision"` // allow, deny, defer
-	Reason      string      `json:"reason"`
-	Confidence  float64     `json:"confidence"`
+	RequestName string        `json:"request_name"`
+	Decision    string        `json:"decision"` // allow, deny, defer
+	Reason      string        `json:"reason"`
+	Confidence  float64       `json:"confidence"`
 	Meta        *DecisionMeta `json:"meta,omitempty"`
 }
 
@@ -190,7 +190,7 @@ func (pb *PolicyBus) Stats() BusStats {
 		MessagesProcessed: pb.evaluated.Load(),
 		MessagesDropped:   0,
 		DecisionsEmitted:  pb.evaluated.Load(),
-		Errors:           0,
+		Errors:            0,
 	}
 }
 
@@ -230,9 +230,9 @@ type KnowledgeResult struct {
 
 // KnowledgeBus wraps knowledge store with cross-subsystem routing.
 type KnowledgeBus struct {
-	name      string
-	queries   atomic.Int64
-	logger    func(string, ...interface{})
+	name    string
+	queries atomic.Int64
+	logger  func(string, ...interface{})
 }
 
 // NewKnowledgeBus creates a knowledge bus.
@@ -274,17 +274,17 @@ func (kb *KnowledgeBus) Query(q *KnowledgeQuery, querier func(q *KnowledgeQuery)
 
 // ExperienceRequest captures an experience for recording.
 type ExperienceRequest struct {
-	Observation string                 `json:"observation"`
-	Action      string                 `json:"action"`
-	Outcome     string                 `json:"outcome"`
-	Meta        *DecisionMeta          `json:"meta,omitempty"`
+	Observation string        `json:"observation"`
+	Action      string        `json:"action"`
+	Outcome     string        `json:"outcome"`
+	Meta        *DecisionMeta `json:"meta,omitempty"`
 }
 
 // ExperienceBus wraps the experience database with coordination.
 type ExperienceBus struct {
-	name      string
-	recorded  atomic.Int64
-	logger    func(string, ...interface{})
+	name     string
+	recorded atomic.Int64
+	logger   func(string, ...interface{})
 }
 
 // NewExperienceBus creates an experience bus.
@@ -321,4 +321,3 @@ func (eb *ExperienceBus) Record(req *ExperienceRequest, recorder func(req *Exper
 }
 
 // Ensure used imports compile.
-var _ = knowledge.ErrEntryNotFound

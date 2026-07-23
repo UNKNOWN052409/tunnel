@@ -31,12 +31,12 @@ func DefaultBatchingConfig() BatchingConfig {
 
 // WorkBatcher coalesces same-priority tasks into batches before submission.
 type WorkBatcher struct {
-	cfg     BatchingConfig
-	mu      sync.Mutex
-	queues  [][]func(context.Context) error
-	flushCb func([]func(context.Context) error)
-	stopCh  chan struct{}
-	doneCh  chan struct{}
+	cfg              BatchingConfig
+	mu               sync.Mutex
+	queues           [][]func(context.Context) error
+	flushCb          func([]func(context.Context) error)
+	stopCh           chan struct{}
+	doneCh           chan struct{}
 	batchesSubmitted atomic.Int64
 	tasksBatched     atomic.Int64
 }
@@ -160,7 +160,7 @@ func (wb *WorkBatcher) flushLoop() {
 type SchedulerHint int
 
 const (
-	HintDefault     SchedulerHint = 0
+	HintDefault        SchedulerHint = 0
 	HintHighThroughput SchedulerHint = 1
 	HintLowLatency     SchedulerHint = 2
 	HintBackground     SchedulerHint = 3
@@ -310,11 +310,11 @@ func (cam *CPUAffinityManager) PinnedCount() int {
 // and no memory leaks on overflow (unlike slice-slicing which retains
 // the underlying array).
 type LockContentionMonitor struct {
-	mu       sync.Mutex
-	buffer   []BlockingEvent
-	max      int
-	head     int  // next write position
-	count    int  // current number of buffered events (≤ max)
+	mu     sync.Mutex
+	buffer []BlockingEvent
+	max    int
+	head   int // next write position
+	count  int // current number of buffered events (≤ max)
 }
 
 // BlockingEvent records a detected blocking operation.
@@ -402,10 +402,10 @@ func (lcm *LockContentionMonitor) PeakDuration() time.Duration {
 
 // Optimizer is the CPU & Scheduler optimizer implementing optimize.Optimizer.
 type Optimizer struct {
-	batcher      *WorkBatcher
-	hints        *SchedulerHints
-	affinity     *CPUAffinityManager
-	contention   *LockContentionMonitor
+	batcher    *WorkBatcher
+	hints      *SchedulerHints
+	affinity   *CPUAffinityManager
+	contention *LockContentionMonitor
 }
 
 // NewOptimizer creates a new CPU optimizer.

@@ -24,20 +24,20 @@ const (
 	cmdBind         = 2
 	cmdUDPAssociate = 3
 
-	authNone       = 0
-	authGSSAPI     = 1
-	authPassword   = 2
+	authNone         = 0
+	authGSSAPI       = 1
+	authPassword     = 2
 	authNoAcceptable = 255
 
-	repSuccess           = 0
-	repGeneralFailure    = 1
+	repSuccess              = 0
+	repGeneralFailure       = 1
 	repConnectionNotAllowed = 2
 	repNetworkUnreachable   = 3
 	repHostUnreachable      = 4
 	repConnectionRefused    = 5
-	repTTLExpired        = 6
-	repCommandNotSupported = 7
-	repAddressNotSupported = 8
+	repTTLExpired           = 6
+	repCommandNotSupported  = 7
+	repAddressNotSupported  = 8
 
 	atypIPv4   = 1
 	atypDomain = 3
@@ -52,9 +52,9 @@ type ServerConfig struct {
 // Transport implements transport.Transport for SOCKS5.
 // Acts as a SOCKS5 client by default; server mode is activated via Listen.
 type Transport struct {
-	dialTimeout   time.Duration
-	serverConfig  *ServerConfig
-	authMethods   []byte
+	dialTimeout  time.Duration
+	serverConfig *ServerConfig
+	authMethods  []byte
 }
 
 // Option configures the SOCKS5 transport.
@@ -239,8 +239,8 @@ func (t *Transport) Listen(ctx context.Context, address string) (transport.Liste
 		return nil, err
 	}
 	return &listener{
-		ln:       ln,
-		auth:     t.serverConfig,
+		ln:   ln,
+		auth: t.serverConfig,
 	}, nil
 }
 
@@ -285,15 +285,15 @@ func (l *listener) Accept(ctx context.Context) (transport.Conn, error) {
 	}
 	// Perform SOCKS5 handshake in a goroutine; return error as connection close
 	s5conn := &serverConn{
-		Conn:       conn,
-		auth:       l.auth,
-		handshake:  make(chan error, 1),
+		Conn:      conn,
+		auth:      l.auth,
+		handshake: make(chan error, 1),
 	}
 	go s5conn.doHandshake()
 	return s5conn, nil
 }
 
-func (l *listener) Close() error { return l.ln.Close() }
+func (l *listener) Close() error   { return l.ln.Close() }
 func (l *listener) Addr() net.Addr { return l.ln.Addr() }
 
 // serverConn wraps a SOCKS5 server-side connection.

@@ -8,43 +8,43 @@ import "time"
 // DefaultConfig returns a default DCFE configuration.
 func DefaultConfig() Config {
 	return Config{
-		NodeID:                 "",
-		NodeName:               "",
-		ClusterName:            "default",
-		ListenAddr:             "",
-		AdvertiseAddr:          "",
-		HeartbeatInterval:      1 * time.Second,
-		HeartbeatTimeout:       5 * time.Second,
-		PhiThreshold:           8.0,
-		PhiHistorySize:         100,
-		SuspicionMultiplier:    3,
-		SyncInterval:           10 * time.Second,
-		SyncTimeout:            30 * time.Second,
-		FullSyncInterval:       5 * time.Minute,
-		MaxJoinAttempts:        3,
-		LeaveTimeout:           5 * time.Second,
-		RejoinBackoff:          1 * time.Second,
-		RejoinMaxBackoff:       30 * time.Second,
-		FederationPort:         0,
-		TrustToken:             "",
-		EnableMutualTLS:        false,
-		TLSCertFile:            "",
-		TLSKeyFile:             "",
-		TLSRootCAFile:          "",
-		PrivilegeLevel:         PrivilegeStandard,
-		MaxNodes:               256,
-		MaxFederations:         16,
-		MaxSyncBatchSize:       1024 * 1024, // 1MB
-		HealthCheckInterval:    5 * time.Second,
-		StaleNodeTimeout:       30 * time.Second,
+		NodeID:              "",
+		NodeName:            "",
+		ClusterName:         "default",
+		ListenAddr:          "",
+		AdvertiseAddr:       "",
+		HeartbeatInterval:   1 * time.Second,
+		HeartbeatTimeout:    5 * time.Second,
+		PhiThreshold:        8.0,
+		PhiHistorySize:      100,
+		SuspicionMultiplier: 3,
+		SyncInterval:        10 * time.Second,
+		SyncTimeout:         30 * time.Second,
+		FullSyncInterval:    5 * time.Minute,
+		MaxJoinAttempts:     3,
+		LeaveTimeout:        5 * time.Second,
+		RejoinBackoff:       1 * time.Second,
+		RejoinMaxBackoff:    30 * time.Second,
+		FederationPort:      0,
+		TrustToken:          "",
+		EnableMutualTLS:     false,
+		TLSCertFile:         "",
+		TLSKeyFile:          "",
+		TLSRootCAFile:       "",
+		PrivilegeLevel:      PrivilegeStandard,
+		MaxNodes:            256,
+		MaxFederations:      16,
+		MaxSyncBatchSize:    1024 * 1024, // 1MB
+		HealthCheckInterval: 5 * time.Second,
+		StaleNodeTimeout:    30 * time.Second,
 	}
 }
 
 // Config holds DCFE configuration.
 type Config struct {
 	// Node identity
-	NodeID    string
-	NodeName  string
+	NodeID      string
+	NodeName    string
 	ClusterName string
 
 	// Network
@@ -52,10 +52,10 @@ type Config struct {
 	AdvertiseAddr string
 
 	// Heartbeat and failure detection
-	HeartbeatInterval  time.Duration
-	HeartbeatTimeout   time.Duration
-	PhiThreshold       float64
-	PhiHistorySize     int
+	HeartbeatInterval   time.Duration
+	HeartbeatTimeout    time.Duration
+	PhiThreshold        float64
+	PhiHistorySize      int
 	SuspicionMultiplier int
 
 	// Synchronization
@@ -83,9 +83,9 @@ type Config struct {
 	PrivilegeLevel PrivilegeLevel
 
 	// Limits
-	MaxNodes          int
-	MaxFederations    int
-	MaxSyncBatchSize  int
+	MaxNodes         int
+	MaxFederations   int
+	MaxSyncBatchSize int
 
 	// Health
 	HealthCheckInterval time.Duration

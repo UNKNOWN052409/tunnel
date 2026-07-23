@@ -121,16 +121,16 @@ func (br *BusRegistry) StopAll(ctx interface{}) error {
 type LoopStage int32
 
 const (
-	StageObserve  LoopStage = iota // Observe subsystem state
-	StageCollect                   // Collect telemetry from all buses
-	StageNormalize                 // Normalize into unified format
-	StageCorrelate                 // Correlate events across subsystems
-	StagePredict                   // Predict future state (if prediction bus available)
-	StageEvaluate                  // Evaluate current vs desired state
-	StageOptimize                  // Generate optimization suggestions
-	StageValidate                  // Validate optimization safety
-	StageLearn                     // Record outcomes in memory/knowledge
-	StageRecord                    // Persist audit trail
+	StageObserve   LoopStage = iota // Observe subsystem state
+	StageCollect                    // Collect telemetry from all buses
+	StageNormalize                  // Normalize into unified format
+	StageCorrelate                  // Correlate events across subsystems
+	StagePredict                    // Predict future state (if prediction bus available)
+	StageEvaluate                   // Evaluate current vs desired state
+	StageOptimize                   // Generate optimization suggestions
+	StageValidate                   // Validate optimization safety
+	StageLearn                      // Record outcomes in memory/knowledge
+	StageRecord                     // Persist audit trail
 )
 
 func (s LoopStage) String() string {
@@ -162,21 +162,21 @@ func (s LoopStage) String() string {
 
 // LoopResult captures the outcome of a single cognitive loop cycle.
 type LoopResult struct {
-	CycleNumber  int64               `json:"cycle_number"`
-	StartedAt    time.Time           `json:"started_at"`
-	CompletedAt  time.Time           `json:"completed_at"`
-	Duration     time.Duration       `json:"duration"`
-	Stages       []StageResult       `json:"stages"`
-	Decisions    []DecisionMeta      `json:"decisions"`
-	Errors       []string            `json:"errors,omitempty"`
+	CycleNumber int64          `json:"cycle_number"`
+	StartedAt   time.Time      `json:"started_at"`
+	CompletedAt time.Time      `json:"completed_at"`
+	Duration    time.Duration  `json:"duration"`
+	Stages      []StageResult  `json:"stages"`
+	Decisions   []DecisionMeta `json:"decisions"`
+	Errors      []string       `json:"errors,omitempty"`
 }
 
 // StageResult captures the outcome of a single loop stage.
 type StageResult struct {
-	Stage     LoopStage     `json:"stage"`
-	Duration  time.Duration `json:"duration"`
-	Items     int           `json:"items"`
-	Error     string        `json:"error,omitempty"`
+	Stage    LoopStage     `json:"stage"`
+	Duration time.Duration `json:"duration"`
+	Items    int           `json:"items"`
+	Error    string        `json:"error,omitempty"`
 }
 
 // CognitiveLoop implements the continuous Observe→Collect→...→Record cycle.

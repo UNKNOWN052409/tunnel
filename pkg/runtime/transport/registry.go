@@ -145,10 +145,10 @@ func scoreCapabilityMatch(required, actual TransportCapabilities, priority int) 
 
 // Manager manages transport lifecycle and integrates with the runtime.
 type Manager struct {
-	reg          Registry
-	mu           sync.Mutex
-	transports   []Transport
-	observers    []func(string, interface{})
+	reg        Registry
+	mu         sync.Mutex
+	transports []Transport
+	observers  []func(string, interface{})
 }
 
 // NewManager creates a transport manager with the given registry.

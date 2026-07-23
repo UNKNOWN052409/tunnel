@@ -15,7 +15,7 @@ import (
 type UpgradePhase int8
 
 const (
-	UpgradePhaseNone       UpgradePhase = iota
+	UpgradePhaseNone UpgradePhase = iota
 	UpgradePhasePreCheck
 	UpgradePhaseBackup
 	UpgradePhaseStopComponents
@@ -82,7 +82,7 @@ type UpgradePlan struct {
 
 // UpgradeStep is a single step within an upgrade plan.
 type UpgradeStep struct {
-	Name     string `json:"name"`
+	Name     string                          `json:"name"`
 	Action   func(ctx context.Context) error `json:"-"`
 	Rollback func(ctx context.Context) error `json:"-"`
 }
@@ -107,13 +107,13 @@ type UpgradeResult struct {
 
 // UpgradeManager handles runtime upgrades with rollback support.
 type UpgradeManager struct {
-	mu             sync.Mutex
-	pm             *PackageManager
-	versionReg     *VersionRegistry
-	version        Version
-	channel        ReleaseChannel
-	inProgress     bool
-	lastResult     *UpgradeResult
+	mu         sync.Mutex
+	pm         *PackageManager
+	versionReg *VersionRegistry
+	version    Version
+	channel    ReleaseChannel
+	inProgress bool
+	lastResult *UpgradeResult
 }
 
 // NewUpgradeManager creates an upgrade manager.

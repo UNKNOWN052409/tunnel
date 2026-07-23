@@ -8,26 +8,26 @@ import (
 
 // ServiceInstance represents a registered service instance.
 type ServiceInstance struct {
-	ID           string            `json:"id"`
-	Name         string            `json:"name"`
-	Version      string            `json:"version"`
-	Addr         string            `json:"addr"`
-	NodeID       NodeID            `json:"node_id"`
-	Capabilities []string          `json:"capabilities"`
-	Metadata     map[string]string `json:"metadata"`
-	Healthy      bool              `json:"healthy"`
-	RegisteredAt time.Time         `json:"registered_at"`
-	LastHeartbeat time.Time        `json:"last_heartbeat"`
+	ID            string            `json:"id"`
+	Name          string            `json:"name"`
+	Version       string            `json:"version"`
+	Addr          string            `json:"addr"`
+	NodeID        NodeID            `json:"node_id"`
+	Capabilities  []string          `json:"capabilities"`
+	Metadata      map[string]string `json:"metadata"`
+	Healthy       bool              `json:"healthy"`
+	RegisteredAt  time.Time         `json:"registered_at"`
+	LastHeartbeat time.Time         `json:"last_heartbeat"`
 }
 
 // ServiceRegistry manages dynamic service registration and discovery.
 // It builds on top of DCFE's CapabilityDiscovery and MetadataStore to
 // provide a higher-level service abstraction for the mesh gateway.
 type ServiceRegistry struct {
-	mu          sync.RWMutex
-	services    map[string]map[string]*ServiceInstance // name -> id -> instance
-	watchers    map[string][]chan ServiceEvent         // name -> watchers
-	events      *ServiceEventBus
+	mu       sync.RWMutex
+	services map[string]map[string]*ServiceInstance // name -> id -> instance
+	watchers map[string][]chan ServiceEvent         // name -> watchers
+	events   *ServiceEventBus
 }
 
 // ServiceEvent describes a change to a service.
@@ -213,10 +213,10 @@ func (sr *ServiceRegistry) cloneInstance(inst *ServiceInstance) *ServiceInstance
 // and service discovery for the mesh. It wraps DCFE components and the
 // ServiceRegistry into a single integration point.
 type MeshGateway struct {
-	registry   *ServiceRegistry
-	nodeReg    *NodeRegistry
-	cluster    *ClusterState
-	caps       *CapabilityDiscovery
+	registry *ServiceRegistry
+	nodeReg  *NodeRegistry
+	cluster  *ClusterState
+	caps     *CapabilityDiscovery
 }
 
 // NewMeshGateway creates a mesh gateway wrapping DCFE components.
@@ -232,13 +232,13 @@ func NewMeshGateway(registry *ServiceRegistry, nodeReg *NodeRegistry,
 
 // ClusterInfo returns information about the cluster for health/status APIs.
 type ClusterInfo struct {
-	ClusterName    string            `json:"cluster_name"`
-	NodeCount      int               `json:"node_count"`
-	ActiveNodes    int               `json:"active_nodes"`
-	LeaderID       string            `json:"leader_id"`
-	Services       int               `json:"services"`
-	ServiceInstances int             `json:"service_instances"`
-	Capabilities   []string          `json:"capabilities"`
+	ClusterName      string   `json:"cluster_name"`
+	NodeCount        int      `json:"node_count"`
+	ActiveNodes      int      `json:"active_nodes"`
+	LeaderID         string   `json:"leader_id"`
+	Services         int      `json:"services"`
+	ServiceInstances int      `json:"service_instances"`
+	Capabilities     []string `json:"capabilities"`
 }
 
 // Info returns cluster information.

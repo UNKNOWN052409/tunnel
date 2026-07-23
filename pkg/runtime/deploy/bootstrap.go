@@ -20,7 +20,7 @@ import (
 type BootstrapPhase int8
 
 const (
-	BootstrapPhaseNone          BootstrapPhase = iota
+	BootstrapPhaseNone BootstrapPhase = iota
 	BootstrapPhaseConfigLoad
 	BootstrapPhaseConfigValidate
 	BootstrapPhaseDependencyCheck
@@ -71,13 +71,13 @@ type BootstrapCheckpoint struct {
 
 // BootstrapResult contains the outcome of bootstrap.
 type BootstrapResult struct {
-	Success      bool                 `json:"success"`
-	Phase        BootstrapPhase       `json:"phase"`
-	Checkpoints  []BootstrapCheckpoint `json:"checkpoints,omitempty"`
-	Message      string               `json:"message,omitempty"`
-	Errors       []string             `json:"errors,omitempty"`
-	Duration     time.Duration        `json:"duration"`
-	Profile      *EnvironmentProfile  `json:"profile,omitempty"`
+	Success     bool                  `json:"success"`
+	Phase       BootstrapPhase        `json:"phase"`
+	Checkpoints []BootstrapCheckpoint `json:"checkpoints,omitempty"`
+	Message     string                `json:"message,omitempty"`
+	Errors      []string              `json:"errors,omitempty"`
+	Duration    time.Duration         `json:"duration"`
+	Profile     *EnvironmentProfile   `json:"profile,omitempty"`
 }
 
 // ──────────────────────────────────────────────
@@ -173,13 +173,13 @@ func RunDependencyChecks(profile *EnvironmentProfile) []DependencyCheck {
 
 // BootstrapManager manages the runtime bootstrap process.
 type BootstrapManager struct {
-	mu           sync.Mutex
-	phase        BootstrapPhase
-	checkpoints  []BootstrapCheckpoint
-	errors       []string
-	profile      *EnvironmentProfile
-	configMgr    *config.Manager
-	options      BootstrapOptions
+	mu          sync.Mutex
+	phase       BootstrapPhase
+	checkpoints []BootstrapCheckpoint
+	errors      []string
+	profile     *EnvironmentProfile
+	configMgr   *config.Manager
+	options     BootstrapOptions
 }
 
 // NewBootstrapManager creates a bootstrap manager.

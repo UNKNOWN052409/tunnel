@@ -79,8 +79,8 @@ type Optimizer interface {
 
 // optimizerAdapter wraps an Optimizer to implement the adapt.Optimizer interface.
 type optimizerAdapter struct {
-	opt   Optimizer
-	ring  *adapt.RingBuffer
+	opt  Optimizer
+	ring *adapt.RingBuffer
 }
 
 func (oa *optimizerAdapter) Name() string { return oa.opt.Name() }
@@ -180,11 +180,11 @@ func (fb *frameworkBridge) RollbackOptimization(ctx context.Context, opt adapt.O
 
 // AdaptiveFramework is the central coordinator for all optimizers.
 type AdaptiveFramework struct {
-	cfg      Config
-	mu       sync.RWMutex
+	cfg        Config
+	mu         sync.RWMutex
 	optimizers map[string]*optimizerAdapter
 	observers  []Observer
-	bridge   *frameworkBridge
+	bridge     *frameworkBridge
 
 	registry *observability.MetricsRegistry
 	logger   *observability.Logger
@@ -193,9 +193,9 @@ type AdaptiveFramework struct {
 	evaluator *adapt.Evaluator
 	ringBuf   *adapt.RingBuffer
 
-	running  atomic.Bool
-	stopCh   chan struct{}
-	doneCh   chan struct{}
+	running atomic.Bool
+	stopCh  chan struct{}
+	doneCh  chan struct{}
 
 	totalSamples     atomic.Int64
 	totalEvaluations atomic.Int64

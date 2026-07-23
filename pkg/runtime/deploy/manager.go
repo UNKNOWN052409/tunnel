@@ -18,17 +18,17 @@ import (
 
 // DeploymentStatus provides a snapshot of the current deployment state.
 type DeploymentStatus struct {
-	Phase        DeployPhase             `json:"phase"`
-	Version      Version                 `json:"version"`
-	Channel      ReleaseChannel          `json:"channel"`
-	Profile      *EnvironmentProfile     `json:"profile,omitempty"`
-	StartTime    time.Time               `json:"start_time"`
-	Uptime       time.Duration           `json:"uptime"`
-	Health       map[string]bool         `json:"health,omitempty"`
-	LastUpgrade  *UpgradeResult          `json:"last_upgrade,omitempty"`
-	BackupCount  int                     `json:"backup_count"`
-	ActiveConfig string                  `json:"active_config,omitempty"`
-	ProfileName  string                  `json:"profile_name,omitempty"`
+	Phase        DeployPhase         `json:"phase"`
+	Version      Version             `json:"version"`
+	Channel      ReleaseChannel      `json:"channel"`
+	Profile      *EnvironmentProfile `json:"profile,omitempty"`
+	StartTime    time.Time           `json:"start_time"`
+	Uptime       time.Duration       `json:"uptime"`
+	Health       map[string]bool     `json:"health,omitempty"`
+	LastUpgrade  *UpgradeResult      `json:"last_upgrade,omitempty"`
+	BackupCount  int                 `json:"backup_count"`
+	ActiveConfig string              `json:"active_config,omitempty"`
+	ProfileName  string              `json:"profile_name,omitempty"`
 }
 
 // ──────────────────────────────────────────────
@@ -37,16 +37,16 @@ type DeploymentStatus struct {
 
 // DeploymentConfig configures the DeploymentManager.
 type DeploymentConfig struct {
-	Version          Version
-	Channel          ReleaseChannel
-	ConfigPath       string
-	PluginPaths      []string
-	BootstrapTimeout time.Duration
-	EnableAutoUpgrade bool
+	Version            Version
+	Channel            ReleaseChannel
+	ConfigPath         string
+	PluginPaths        []string
+	BootstrapTimeout   time.Duration
+	EnableAutoUpgrade  bool
 	AutoUpgradeChannel ReleaseChannel
-	MaxBackups       int
-	HealthInterval   time.Duration
-	ProfileName      string
+	MaxBackups         int
+	HealthInterval     time.Duration
+	ProfileName        string
 }
 
 // DefaultDeploymentConfig returns sensible defaults.
@@ -84,13 +84,13 @@ func (dm *DeploymentManager) Diagnose() map[string]interface{} {
 	defer dm.mu.RUnlock()
 
 	return map[string]interface{}{
-		"phase":          dm.phase.String(),
-		"version":        dm.cfg.Version.String(),
-		"channel":        dm.cfg.Channel.String(),
-		"profile":        dm.cfg.ProfileName,
-		"uptime":         time.Since(dm.startTime).String(),
-		"backup_count":   len(dm.backup.ListBackups()),
-		"upgrading":      dm.upgrade.IsUpgrading(),
+		"phase":        dm.phase.String(),
+		"version":      dm.cfg.Version.String(),
+		"channel":      dm.cfg.Channel.String(),
+		"profile":      dm.cfg.ProfileName,
+		"uptime":       time.Since(dm.startTime).String(),
+		"backup_count": len(dm.backup.ListBackups()),
+		"upgrading":    dm.upgrade.IsUpgrading(),
 	}
 }
 
@@ -120,23 +120,23 @@ type DeploymentManager struct {
 	startTime time.Time
 
 	// Sub-managers
-	bootstrap    *BootstrapManager
-	configMgr    *ConfigurationManager
-	packaging    *PackageManager
-	upgrade      *UpgradeManager
-	backup       *BackupManager
-	migration    *MigrationManager
-	lifecycle    *DeployLifecycleManager
+	bootstrap *BootstrapManager
+	configMgr *ConfigurationManager
+	packaging *PackageManager
+	upgrade   *UpgradeManager
+	backup    *BackupManager
+	migration *MigrationManager
+	lifecycle *DeployLifecycleManager
 
 	// Runtime integration
-	eventBus     *observability.EventBus
-	logger       *observability.Logger
-	audit        *security.AuditLog
-	automation   *automation.AutomationEngine
+	eventBus   *observability.EventBus
+	logger     *observability.Logger
+	audit      *security.AuditLog
+	automation *automation.AutomationEngine
 
 	// Phase tracking
-	phase        DeployPhase
-	initialized  bool
+	phase       DeployPhase
+	initialized bool
 }
 
 // NewDeploymentManager creates a fully wired DeploymentManager.
@@ -153,13 +153,13 @@ func NewDeploymentManager(
 	}
 
 	dm := &DeploymentManager{
-		cfg:       cfg,
-		startTime: time.Now(),
-		eventBus:  eventBus,
-		logger:    logger,
-		audit:     audit,
-		automation: auto,
-		phase:     DeployNone,
+		cfg:         cfg,
+		startTime:   time.Now(),
+		eventBus:    eventBus,
+		logger:      logger,
+		audit:       audit,
+		automation:  auto,
+		phase:       DeployNone,
 		initialized: false,
 	}
 
@@ -321,5 +321,3 @@ func (dm *DeploymentManager) emitEvent(action string, detail string) {
 }
 
 // Ensure the automation and security imports are used
-var _ = automation.AutomationEngine{}
-var _ = security.AuditEvent{}

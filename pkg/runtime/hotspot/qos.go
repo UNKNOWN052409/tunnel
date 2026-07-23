@@ -44,14 +44,14 @@ type QoSManager struct {
 	weights QoSWeights
 
 	// Configurable thresholds
-	latencyIdeal    time.Duration
-	latencyMax      time.Duration
-	lossIdeal       float64
-	lossMax         float64
-	jitterIdeal     time.Duration
-	jitterMax       time.Duration
-	bandwidthMin    float64
-	bandwidthIdeal  float64
+	latencyIdeal   time.Duration
+	latencyMax     time.Duration
+	lossIdeal      float64
+	lossMax        float64
+	jitterIdeal    time.Duration
+	jitterMax      time.Duration
+	bandwidthMin   float64
+	bandwidthIdeal float64
 }
 
 // NewQoSManager creates a QoS manager with default thresholds.
@@ -302,9 +302,9 @@ func (qm *QoSManager) ScoreOverlay(os *OverlaySession, ifaceHealth map[Interface
 
 // AdaptiveRouteSelector selects the best interface for an overlay session.
 type AdaptiveRouteSelector struct {
-	mu    sync.RWMutex
-	qos   *QoSManager
-	hm    *HotspotManager
+	mu  sync.RWMutex
+	qos *QoSManager
+	hm  *HotspotManager
 }
 
 // NewAdaptiveRouteSelector creates a new route selector.

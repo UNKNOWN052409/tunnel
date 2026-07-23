@@ -33,20 +33,20 @@ func DefaultScoringWeights() ScoringWeights {
 type SelectionStrategy int8
 
 const (
-	StrategyBalanced     SelectionStrategy = 0
-	StrategyLatencyFirst SelectionStrategy = 1
-	StrategyCostFirst    SelectionStrategy = 2
+	StrategyBalanced      SelectionStrategy = 0
+	StrategyLatencyFirst  SelectionStrategy = 1
+	StrategyCostFirst     SelectionStrategy = 2
 	StrategyCapabilityMax SelectionStrategy = 3
-	StrategySecureOnly   SelectionStrategy = 4
+	StrategySecureOnly    SelectionStrategy = 4
 	StrategyFailoverOrder SelectionStrategy = 5
 )
 
 // RouteSelectionEngine selects routes based on requirements and policies.
 type RouteSelectionEngine struct {
-	mu        sync.RWMutex
-	weights   ScoringWeights
-	strategy  SelectionStrategy
-	registry  *RouteRegistry
+	mu       sync.RWMutex
+	weights  ScoringWeights
+	strategy SelectionStrategy
+	registry *RouteRegistry
 }
 
 // NewRouteSelectionEngine creates a new selection engine.

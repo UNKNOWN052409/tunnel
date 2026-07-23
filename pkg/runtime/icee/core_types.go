@@ -2,7 +2,6 @@ package icee
 
 import (
 	"fmt"
-	"sort"
 	"sync"
 	"sync/atomic"
 	"time"
@@ -34,10 +33,10 @@ type RecommendationID string
 // ConfidenceScore represents the confidence in a classification or recommendation.
 // Range: 0.0 (no confidence) to 1.0 (certain). Immutable after creation.
 type ConfidenceScore struct {
-	Value       float64   `json:"value"`        // 0.0-1.0
-	Factors     []string  `json:"factors"`      // what contributes to this confidence
-	Degraders   []string  `json:"degraders"`    // what reduces confidence
-	Timestamp   time.Time `json:"timestamp"`
+	Value     float64   `json:"value"`     // 0.0-1.0
+	Factors   []string  `json:"factors"`   // what contributes to this confidence
+	Degraders []string  `json:"degraders"` // what reduces confidence
+	Timestamp time.Time `json:"timestamp"`
 }
 
 // NewConfidence creates a confidence score with validation.
@@ -70,18 +69,18 @@ func NewConfidence(value float64, factors, degraders []string) ConfidenceScore {
 type IntentKind int8
 
 const (
-	IntentInteractiveSession   IntentKind = iota // Interactive SSH, terminal, UI
-	IntentBulkTransfer                           // Large data transfer, file sync
-	IntentRealTimeCommunication                  // VoIP, video call, conferencing
-	IntentSoftwareDevelopment                    // Git, build, test, IDE
-	IntentAIWorkloads                            // ML training, inference
-	IntentRemoteAdministration                   // Remote management, monitoring
-	IntentStreaming                              // Audio/video streaming
-	IntentBackgroundSync                         // Background data sync
-	IntentLargeFileTransfer                      // Explicit large file transfer
-	IntentBackup                                 // Backup operations
-	IntentDisasterRecovery                       // Disaster recovery
-	IntentCustom                                 // User-defined custom intent
+	IntentInteractiveSession    IntentKind = iota // Interactive SSH, terminal, UI
+	IntentBulkTransfer                            // Large data transfer, file sync
+	IntentRealTimeCommunication                   // VoIP, video call, conferencing
+	IntentSoftwareDevelopment                     // Git, build, test, IDE
+	IntentAIWorkloads                             // ML training, inference
+	IntentRemoteAdministration                    // Remote management, monitoring
+	IntentStreaming                               // Audio/video streaming
+	IntentBackgroundSync                          // Background data sync
+	IntentLargeFileTransfer                       // Explicit large file transfer
+	IntentBackup                                  // Backup operations
+	IntentDisasterRecovery                        // Disaster recovery
+	IntentCustom                                  // User-defined custom intent
 )
 
 func (k IntentKind) String() string {
@@ -117,18 +116,18 @@ func (k IntentKind) String() string {
 
 // IntentClassification is the output of the IntentEngine.
 type IntentClassification struct {
-	Primary     IntentKind      `json:"primary"`
-	Secondary   []IntentKind    `json:"secondary,omitempty"`  // alternative possibilities
-	Confidence  ConfidenceScore `json:"confidence"`
-	Evidence    []IntentSignal  `json:"evidence"`              // what signals triggered this
-	Timestamp   time.Time       `json:"timestamp"`
+	Primary    IntentKind      `json:"primary"`
+	Secondary  []IntentKind    `json:"secondary,omitempty"` // alternative possibilities
+	Confidence ConfidenceScore `json:"confidence"`
+	Evidence   []IntentSignal  `json:"evidence"` // what signals triggered this
+	Timestamp  time.Time       `json:"timestamp"`
 }
 
 // IntentSignal is a single observable signal used for classification.
 type IntentSignal struct {
-	Name       string  `json:"name"`       // e.g., "avg_throughput", "latency_sensitivity"
-	Value      float64 `json:"value"`
-	Threshold  float64 `json:"threshold"`  // threshold that triggered
+	Name        string  `json:"name"` // e.g., "avg_throughput", "latency_sensitivity"
+	Value       float64 `json:"value"`
+	Threshold   float64 `json:"threshold"`   // threshold that triggered
 	Contributes float64 `json:"contributes"` // contribution weight 0.0-1.0
 }
 
@@ -150,39 +149,39 @@ type NetworkQualitySnapshot struct {
 
 // SystemResourceSnapshot captures current system resource state.
 type SystemResourceSnapshot struct {
-	CPULoadPct      float64 `json:"cpu_load_pct"`
-	MemoryUsedPct   float64 `json:"memory_used_pct"`
-	ThermalLevel    float64 `json:"thermal_level"`   // 0.0-1.0, 1.0 = throttling
-	PowerAvailable  bool    `json:"power_available"`
-	Confidence      float64 `json:"confidence"`
+	CPULoadPct     float64 `json:"cpu_load_pct"`
+	MemoryUsedPct  float64 `json:"memory_used_pct"`
+	ThermalLevel   float64 `json:"thermal_level"` // 0.0-1.0, 1.0 = throttling
+	PowerAvailable bool    `json:"power_available"`
+	Confidence     float64 `json:"confidence"`
 }
 
 // RuntimeStateSnapshot captures runtime health and state.
 type RuntimeStateSnapshot struct {
-	Phase          string  `json:"phase"`           // runtime lifecycle phase
+	Phase          string  `json:"phase"` // runtime lifecycle phase
 	RecoveryActive bool    `json:"recovery_active"`
-	SecurityState  string  `json:"security_state"`  // "secure", "warning", "compromised"
+	SecurityState  string  `json:"security_state"` // "secure", "warning", "compromised"
 	PluginCount    int     `json:"plugin_count"`
-	HealthScore    float64 `json:"health_score"`    // 0.0-1.0
+	HealthScore    float64 `json:"health_score"` // 0.0-1.0
 	Confidence     float64 `json:"confidence"`
 }
 
 // PolicyStateSnapshot captures active policy state.
 type PolicyStateSnapshot struct {
-	ActivePolicies    int      `json:"active_policies"`
-	LastPolicyChange  string   `json:"last_policy_change"`
-	DeploymentEnv     string   `json:"deployment_env"`  // "production", "staging", "development"
-	Confidence        float64  `json:"confidence"`
+	ActivePolicies   int     `json:"active_policies"`
+	LastPolicyChange string  `json:"last_policy_change"`
+	DeploymentEnv    string  `json:"deployment_env"` // "production", "staging", "development"
+	Confidence       float64 `json:"confidence"`
 }
 
 // ContextSnapshot is a comprehensive point-in-time evaluation of runtime context.
 type ContextSnapshot struct {
-	ID            ContextID               `json:"id"`
-	Timestamp     time.Time               `json:"timestamp"`
-	Network       NetworkQualitySnapshot  `json:"network"`
-	System        SystemResourceSnapshot  `json:"system"`
-	Runtime       RuntimeStateSnapshot    `json:"runtime"`
-	Policy        PolicyStateSnapshot     `json:"policy"`
+	ID        ContextID              `json:"id"`
+	Timestamp time.Time              `json:"timestamp"`
+	Network   NetworkQualitySnapshot `json:"network"`
+	System    SystemResourceSnapshot `json:"system"`
+	Runtime   RuntimeStateSnapshot   `json:"runtime"`
+	Policy    PolicyStateSnapshot    `json:"policy"`
 }
 
 // ──────────────────────────────────────────────
@@ -193,15 +192,15 @@ type ContextSnapshot struct {
 type ExperienceCategory int8
 
 const (
-	ExpOptimization  ExperienceCategory = iota // Optimization outcome
-	ExpRecovery                                // Recovery outcome
-	ExpTransport                               // Transport performance
-	ExpHotspot                                 // Hotspot performance
-	ExpNetworkStability                        // Network stability change
-	ExpSystemStability                         // System stability change
-	ExpResourceUsage                           // Resource utilization change
-	ExpPolicyOutcome                           // Policy evaluation outcome
-	ExpConfidenceTrend                         // Confidence trend observation
+	ExpOptimization     ExperienceCategory = iota // Optimization outcome
+	ExpRecovery                                   // Recovery outcome
+	ExpTransport                                  // Transport performance
+	ExpHotspot                                    // Hotspot performance
+	ExpNetworkStability                           // Network stability change
+	ExpSystemStability                            // System stability change
+	ExpResourceUsage                              // Resource utilization change
+	ExpPolicyOutcome                              // Policy evaluation outcome
+	ExpConfidenceTrend                            // Confidence trend observation
 )
 
 func (c ExperienceCategory) String() string {
@@ -231,17 +230,17 @@ func (c ExperienceCategory) String() string {
 
 // ExperienceRecord stores a single historical experience.
 type ExperienceRecord struct {
-	ID           ExperienceID        `json:"id"`
-	Category     ExperienceCategory  `json:"category"`
-	Description  string              `json:"description"`
-	Action       string              `json:"action"`       // what was done
-	Outcome      string              `json:"outcome"`      // "success", "failure", "partial"
-	DurationMs   int64               `json:"duration_ms"`
-	BeforeState  *ContextSnapshot    `json:"before_state,omitempty"`
-	AfterState   *ContextSnapshot    `json:"after_state,omitempty"`
-	Confidence   float64             `json:"confidence"`   // how reliable this record is
-	Success      bool                `json:"success"`
-	Timestamp    time.Time           `json:"timestamp"`
+	ID          ExperienceID       `json:"id"`
+	Category    ExperienceCategory `json:"category"`
+	Description string             `json:"description"`
+	Action      string             `json:"action"`  // what was done
+	Outcome     string             `json:"outcome"` // "success", "failure", "partial"
+	DurationMs  int64              `json:"duration_ms"`
+	BeforeState *ContextSnapshot   `json:"before_state,omitempty"`
+	AfterState  *ContextSnapshot   `json:"after_state,omitempty"`
+	Confidence  float64            `json:"confidence"` // how reliable this record is
+	Success     bool               `json:"success"`
+	Timestamp   time.Time          `json:"timestamp"`
 }
 
 // ──────────────────────────────────────────────
@@ -252,7 +251,7 @@ type ExperienceRecord struct {
 type RecommendationKind int8
 
 const (
-	RecTransportSelection    RecommendationKind = iota // Which transport to use
+	RecTransportSelection   RecommendationKind = iota // Which transport to use
 	RecOverlayConfig                                  // Overlay configuration change
 	RecRecoveryStrategy                               // Recovery action strategy
 	RecResourceAllocation                             // Resource allocation adjustment
@@ -290,44 +289,44 @@ func (k RecommendationKind) String() string {
 
 // AlternativeRecommendation represents an alternative approach considered.
 type AlternativeRecommendation struct {
-	Action    string  `json:"action"`
-	Rationale string  `json:"rationale"`   // why this was considered
+	Action     string  `json:"action"`
+	Rationale  string  `json:"rationale"` // why this was considered
 	Confidence float64 `json:"confidence"`
 }
 
 // Recommendation is the output of the RecommendationEngine.
 type Recommendation struct {
-	ID                RecommendationID           `json:"id"`
-	Kind              RecommendationKind          `json:"kind"`
-	Action            string                      `json:"action"`               // what to do
-	Priority          int                         `json:"priority"`             // 0-100, higher = more urgent
-	Confidence        ConfidenceScore             `json:"confidence"`
-	Evidence          []RecommendationEvidence    `json:"evidence"`
-	Alternatives      []AlternativeRecommendation `json:"alternatives"`         // alternatives considered
-	ExpectedBenefit   string                      `json:"expected_benefit"`
-	EstimatedRisk     string                      `json:"estimated_risk"`
-	RollbackStrategy  string                      `json:"rollback_strategy"`
-	UnknownFactors    []string                    `json:"unknown_factors"`
-	Explainability    Explainability              `json:"explainability"`
-	Timestamp         time.Time                   `json:"timestamp"`
-	ExpiresAt         time.Time                   `json:"expires_at"`          // recommendation freshness
+	ID               RecommendationID            `json:"id"`
+	Kind             RecommendationKind          `json:"kind"`
+	Action           string                      `json:"action"`   // what to do
+	Priority         int                         `json:"priority"` // 0-100, higher = more urgent
+	Confidence       ConfidenceScore             `json:"confidence"`
+	Evidence         []RecommendationEvidence    `json:"evidence"`
+	Alternatives     []AlternativeRecommendation `json:"alternatives"` // alternatives considered
+	ExpectedBenefit  string                      `json:"expected_benefit"`
+	EstimatedRisk    string                      `json:"estimated_risk"`
+	RollbackStrategy string                      `json:"rollback_strategy"`
+	UnknownFactors   []string                    `json:"unknown_factors"`
+	Explainability   Explainability              `json:"explainability"`
+	Timestamp        time.Time                   `json:"timestamp"`
+	ExpiresAt        time.Time                   `json:"expires_at"` // recommendation freshness
 }
 
 // RecommendationEvidence is a single piece of evidence for a recommendation.
 type RecommendationEvidence struct {
-	Type        string `json:"type"`        // "observation", "policy", "experience"
-	Source      string `json:"source"`      // which subsystem/engine
-	Description string `json:"description"`
+	Type        string  `json:"type"`   // "observation", "policy", "experience"
+	Source      string  `json:"source"` // which subsystem/engine
+	Description string  `json:"description"`
 	Confidence  float64 `json:"confidence"` // how reliable this evidence is
 }
 
 // Explainability provides transparency for every recommendation.
 type Explainability struct {
-	Why          string   `json:"why"`           // plain English reason
-	Observations []string `json:"observations"`  // which signals contributed
-	Policies     []string `json:"policies"`      // which policies influenced
-	Evidence     []string `json:"evidence"`      // supporting evidence strings
-	Assumptions  []string `json:"assumptions"`   // what's uncertain
+	Why          string   `json:"why"`          // plain English reason
+	Observations []string `json:"observations"` // which signals contributed
+	Policies     []string `json:"policies"`     // which policies influenced
+	Evidence     []string `json:"evidence"`     // supporting evidence strings
+	Assumptions  []string `json:"assumptions"`  // what's uncertain
 }
 
 // ──────────────────────────────────────────────
@@ -338,7 +337,7 @@ type Explainability struct {
 type ICEEPhase int32
 
 const (
-	ICEEPhaseCreated       ICEEPhase = iota
+	ICEEPhaseCreated ICEEPhase = iota
 	ICEEPhaseInitializing
 	ICEEPhaseRunning
 	ICEEPhaseDraining
@@ -367,13 +366,13 @@ func (p ICEEPhase) String() string {
 
 // ICEEConfig configures the ICEE.
 type ICEEConfig struct {
-	IntentEvalInterval    time.Duration // how often to re-evaluate intent
-	ContextEvalInterval   time.Duration // how often to capture context
-	MaxExperienceRecords  int           // max experience records
-	MaxRecommendations    int           // max stored recommendations
-	MinRecommendPriority  int           // minimum priority to generate (0-100)
-	DefaultConfidenceThresh float64     // minimum confidence to emit
-	ExperienceTTL         time.Duration // how long to keep experience records
+	IntentEvalInterval      time.Duration // how often to re-evaluate intent
+	ContextEvalInterval     time.Duration // how often to capture context
+	MaxExperienceRecords    int           // max experience records
+	MaxRecommendations      int           // max stored recommendations
+	MinRecommendPriority    int           // minimum priority to generate (0-100)
+	DefaultConfidenceThresh float64       // minimum confidence to emit
+	ExperienceTTL           time.Duration // how long to keep experience records
 }
 
 // DefaultICEEConfig returns sensible defaults.
@@ -399,10 +398,10 @@ type ICEE struct {
 	cfg ICEEConfig
 
 	// Sub-engines (lazy-created in Init)
-	intentEngine   *IntentEngine
-	contextEngine  *ContextEngine
-	experienceEng  *ExperienceEngine
-	recEngine      *RecommendationEngine
+	intentEngine  *IntentEngine
+	contextEngine *ContextEngine
+	experienceEng *ExperienceEngine
+	recEngine     *RecommendationEngine
 
 	// Latest results
 	lastIntent        atomic.Value // *IntentClassification
@@ -416,8 +415,8 @@ type ICEE struct {
 	doneCh chan struct{}
 
 	// Stats
-	intentsClassified  atomic.Int64
-	contextsCaptured   atomic.Int64
+	intentsClassified   atomic.Int64
+	contextsCaptured    atomic.Int64
 	experiencesRecorded atomic.Int64
 	recommendationsMade atomic.Int64
 
@@ -702,8 +701,8 @@ func (ice *ICEE) Stats() (intents, contexts, experiences, recs int64) {
 
 var (
 	ErrNotInitialized = &ICEEError{Code: "ICEE_NOT_INIT", Message: "ICEE not initialized"}
-	ErrAlreadyRunning  = &ICEEError{Code: "ICEE_ALREADY_RUNNING", Message: "ICEE already running"}
-	ErrNotRunning      = &ICEEError{Code: "ICEE_NOT_RUNNING", Message: "ICEE not running"}
+	ErrAlreadyRunning = &ICEEError{Code: "ICEE_ALREADY_RUNNING", Message: "ICEE already running"}
+	ErrNotRunning     = &ICEEError{Code: "ICEE_NOT_RUNNING", Message: "ICEE not running"}
 )
 
 // ICEEError is a structured error from the ICEE subsystem.
@@ -725,11 +724,10 @@ type ExperienceStats struct {
 	TotalRecords  int     `json:"total_records"`
 	SuccessCount  int     `json:"success_count"`
 	FailureCount  int     `json:"failure_count"`
-	SuccessRate   float64 `json:"success_rate"`   // 0.0-1.0
+	SuccessRate   float64 `json:"success_rate"` // 0.0-1.0
 	AvgDurationMs float64 `json:"avg_duration_ms"`
 }
 
 // ──────────────────────────────────────────────
 // unused import silencer
 // ──────────────────────────────────────────────
-var _ = sort.Strings

@@ -11,7 +11,7 @@ import (
 type RuntimeEventType int32
 
 const (
-	EventRuntimeStarting      RuntimeEventType = 1 + iota
+	EventRuntimeStarting RuntimeEventType = 1 + iota
 	EventRuntimeReady
 	EventRuntimeStopping
 	EventRuntimeStopped

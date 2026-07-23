@@ -26,7 +26,7 @@ import (
 type OSFamily int8
 
 const (
-	OSUnknown  OSFamily = iota
+	OSUnknown OSFamily = iota
 	OSLinux
 	OSWindows
 	OSDarwin
@@ -93,7 +93,7 @@ func (a ArchFamily) String() string {
 type ContainerRuntime int8
 
 const (
-	ContainerNone          ContainerRuntime = iota
+	ContainerNone ContainerRuntime = iota
 	ContainerDocker
 	ContainerPodman
 	ContainerContainerd
@@ -122,7 +122,7 @@ func (c ContainerRuntime) String() string {
 type VirtualizationType int8
 
 const (
-	VirtNone     VirtualizationType = iota
+	VirtNone VirtualizationType = iota
 	VirtKVM
 	VirtXen
 	VirtVMware
@@ -155,7 +155,7 @@ func (v VirtualizationType) String() string {
 type CPUFeature int8
 
 const (
-	CPUFeatureNone      CPUFeature = iota
+	CPUFeatureNone CPUFeature = iota
 	CPUFeatureAES
 	CPUFeatureAVX
 	CPUFeatureAVX2
@@ -195,35 +195,35 @@ func (f CPUFeature) String() string {
 // EnvironmentProfile contains all detected platform attributes.
 type EnvironmentProfile struct {
 	// Core identity
-	OS             OSFamily     `json:"os"`
-	OSName         string       `json:"os_name,omitempty"`
-	Arch           ArchFamily   `json:"arch"`
-	ArchName       string       `json:"arch_name,omitempty"`
-	NumCPU         int          `json:"num_cpu"`
-	GoVersion      string       `json:"go_version"`
-	Hostname       string       `json:"hostname,omitempty"`
+	OS        OSFamily   `json:"os"`
+	OSName    string     `json:"os_name,omitempty"`
+	Arch      ArchFamily `json:"arch"`
+	ArchName  string     `json:"arch_name,omitempty"`
+	NumCPU    int        `json:"num_cpu"`
+	GoVersion string     `json:"go_version"`
+	Hostname  string     `json:"hostname,omitempty"`
 
 	// Memory
-	TotalMemoryMB  int64        `json:"total_memory_mb"`
-	AvailableMemMB int64        `json:"available_memory_mb"`
+	TotalMemoryMB  int64 `json:"total_memory_mb"`
+	AvailableMemMB int64 `json:"available_memory_mb"`
 
 	// CPU features
-	CPUFeatures    []CPUFeature `json:"cpu_features,omitempty"`
+	CPUFeatures []CPUFeature `json:"cpu_features,omitempty"`
 
 	// Container & virtualization
 	Container      ContainerRuntime   `json:"container_runtime"`
 	Virtualization VirtualizationType `json:"virtualization"`
 
 	// Runtime info
-	BuildInfo      *debug.BuildInfo   `json:"build_info,omitempty"`
-	StartTime      time.Time          `json:"start_time"`
+	BuildInfo *debug.BuildInfo `json:"build_info,omitempty"`
+	StartTime time.Time        `json:"start_time"`
 
 	// Platform constraints
-	IsContainer    bool               `json:"is_container"`
-	IsVM           bool               `json:"is_vm"`
-	IsWSL          bool               `json:"is_wsl"`
-	IsCI           bool               `json:"is_ci"`
-	IsLimited      bool               `json:"is_limited_environment"`
+	IsContainer bool `json:"is_container"`
+	IsVM        bool `json:"is_vm"`
+	IsWSL       bool `json:"is_wsl"`
+	IsCI        bool `json:"is_ci"`
+	IsLimited   bool `json:"is_limited_environment"`
 }
 
 // DetectEnvironment probes the current platform and returns a profile.

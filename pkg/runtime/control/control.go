@@ -11,12 +11,9 @@ import (
 	"github.com/fabric/fabric-runtime/pkg/runtime/core"
 	"github.com/fabric/fabric-runtime/pkg/runtime/observability"
 	"github.com/fabric/fabric-runtime/pkg/runtime/security"
-	"github.com/fabric/fabric-runtime/pkg/runtime/plugin"
 )
 
 // _ unused imports
-var _ = runtime.GOARCH
-var _ = plugin.Registry{}
 
 // ──────────────────────────────────────────────
 // ControlPlane
@@ -37,8 +34,8 @@ type ControlPlane struct {
 	eventBus   *observability.EventBus
 	startTime  time.Time
 
-	mu       sync.Mutex
-	done     chan struct{}
+	mu   sync.Mutex
+	done chan struct{}
 }
 
 // NewControlPlane creates a Control Plane wrapping a FabricRuntime.
@@ -308,11 +305,11 @@ func (cp *ControlPlane) handleSystemStatus(ctx context.Context, req *ManagementR
 	}
 
 	status := RuntimeStatus{
-		Name:      fr.Name(),
-		State:     cp.State().String(),
-		Uptime:    cp.Uptime().Round(time.Second).String(),
-		Version:   "1.0.0",
-		GoVersion: runtime.Version(),
+		Name:       fr.Name(),
+		State:      cp.State().String(),
+		Uptime:     cp.Uptime().Round(time.Second).String(),
+		Version:    "1.0.0",
+		GoVersion:  runtime.Version(),
 		Components: components,
 	}
 
@@ -322,15 +319,15 @@ func (cp *ControlPlane) handleSystemStatus(ctx context.Context, req *ManagementR
 func (cp *ControlPlane) handleSystemInfo(ctx context.Context, req *ManagementRequest) (*ManagementResponse, error) {
 	fr := cp.runtime
 	info := map[string]interface{}{
-		"name":         fr.Name(),
-		"version":      "1.0.0",
-		"go_version":   runtime.Version(),
-		"go_arch":      runtime.GOARCH,
-		"go_os":        runtime.GOOS,
-		"num_cpu":      runtime.NumCPU(),
-		"uptime":       cp.Uptime().Round(time.Second).String(),
-		"api_version":  cp.config.APIVersion,
-		"plugins":      pluginCount(fr),
+		"name":        fr.Name(),
+		"version":     "1.0.0",
+		"go_version":  runtime.Version(),
+		"go_arch":     runtime.GOARCH,
+		"go_os":       runtime.GOOS,
+		"num_cpu":     runtime.NumCPU(),
+		"uptime":      cp.Uptime().Round(time.Second).String(),
+		"api_version": cp.config.APIVersion,
+		"plugins":     pluginCount(fr),
 	}
 	return &ManagementResponse{Status: "ok", Payload: info}, nil
 }
@@ -412,9 +409,9 @@ func (cp *ControlPlane) handleConfigSet(ctx context.Context, req *ManagementRequ
 	// In production, this would call config.Manager.Reload() with updated values.
 	// For now, we record the intent and return an acknowledgement.
 	return &ManagementResponse{Status: "ok", Payload: map[string]string{
-		"key":    key,
-		"value":  value,
-		"note":   "config set recorded — use reload to apply",
+		"key":   key,
+		"value": value,
+		"note":  "config set recorded — use reload to apply",
 	}}, nil
 }
 
@@ -554,8 +551,8 @@ func (cp *ControlPlane) handleSchedulerStats(ctx context.Context, req *Managemen
 	fr := cp.runtime
 	shards := fr.ShardStats()
 	return &ManagementResponse{Status: "ok", Payload: map[string]interface{}{
-		"shards":        shards,
-		"total_shards":  len(shards),
+		"shards":       shards,
+		"total_shards": len(shards),
 	}}, nil
 }
 
@@ -740,4 +737,3 @@ func AuditMiddleware(audit *security.AuditLog) Middleware {
 }
 
 // Ensure imports are used
-var _ = plugin.Registry{}

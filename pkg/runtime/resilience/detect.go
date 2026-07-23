@@ -16,12 +16,12 @@ import (
 
 // TimeoutDetector tracks operation durations and reports timeouts.
 type TimeoutDetector struct {
-	mu          sync.RWMutex
-	thresholds  map[string]time.Duration // component → timeout threshold
-	operations  map[string]int64         // component → current operation count (atomic friendly)
-	ticker      *time.Ticker
-	done        chan struct{}
-	onTimeout   func(*FailureReport)
+	mu         sync.RWMutex
+	thresholds map[string]time.Duration // component → timeout threshold
+	operations map[string]int64         // component → current operation count (atomic friendly)
+	ticker     *time.Ticker
+	done       chan struct{}
+	onTimeout  func(*FailureReport)
 }
 
 // NewTimeoutDetector creates a timeout detector. onTimeout is called when a timeout is detected.
@@ -134,15 +134,15 @@ type errorBucket struct {
 
 // ErrorRateDetector tracks error rates using a sliding window of buckets.
 type ErrorRateDetector struct {
-	mu        sync.RWMutex
-	buckets   map[string][]*errorBucket // component → ring buffer of buckets
-	window    time.Duration
-	threshold float64 // 0.0-1.0, error rate above this triggers detection
-	interval  time.Duration // how often a new bucket is added
+	mu         sync.RWMutex
+	buckets    map[string][]*errorBucket // component → ring buffer of buckets
+	window     time.Duration
+	threshold  float64       // 0.0-1.0, error rate above this triggers detection
+	interval   time.Duration // how often a new bucket is added
 	maxBuckets int
-	ticker    *time.Ticker
-	done      chan struct{}
-	onFailure func(*FailureReport)
+	ticker     *time.Ticker
+	done       chan struct{}
+	onFailure  func(*FailureReport)
 }
 
 // NewErrorRateDetector creates an error rate detector.
@@ -305,14 +305,14 @@ func (d *ErrorRateDetector) check() {
 
 // HeartbeatDetector monitors component heartbeats and detects missed beats.
 type HeartbeatDetector struct {
-	mu          sync.RWMutex
-	lastBeat    map[string]time.Time
-	missCount   map[string]int
-	threshold   int // consecutive misses before reporting failure
-	ticker      *time.Ticker
-	interval    time.Duration
-	done        chan struct{}
-	onMiss      func(*FailureReport)
+	mu        sync.RWMutex
+	lastBeat  map[string]time.Time
+	missCount map[string]int
+	threshold int // consecutive misses before reporting failure
+	ticker    *time.Ticker
+	interval  time.Duration
+	done      chan struct{}
+	onMiss    func(*FailureReport)
 }
 
 // NewHeartbeatDetector creates a heartbeat detector.
@@ -500,19 +500,19 @@ func (r *DetectorRegistry) List() []DetectorConfig {
 
 // MultiDetector combines multiple detection strategies into one FailureDetector.
 type MultiDetector struct {
-	timeout     *TimeoutDetector
-	errorRate   *ErrorRateDetector
-	heartbeat   *HeartbeatDetector
-	panic       *PanicDetector
-	resource    *ResourceExhaustionDetector
-	deadlock    *DeadlockDetector
-	starvation  *StarvationDetector
-	slowResp    *SlowResponseDetector
-	registry    *DetectorRegistry
-	subs        []chan *FailureReport
-	subsMu      sync.RWMutex
-	cancel      atomic.Value // context.CancelFunc
-	running     atomic.Bool
+	timeout    *TimeoutDetector
+	errorRate  *ErrorRateDetector
+	heartbeat  *HeartbeatDetector
+	panic      *PanicDetector
+	resource   *ResourceExhaustionDetector
+	deadlock   *DeadlockDetector
+	starvation *StarvationDetector
+	slowResp   *SlowResponseDetector
+	registry   *DetectorRegistry
+	subs       []chan *FailureReport
+	subsMu     sync.RWMutex
+	cancel     atomic.Value // context.CancelFunc
+	running    atomic.Bool
 }
 
 // NewMultiDetector creates a composite detector with all strategies.

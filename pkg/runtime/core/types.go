@@ -39,11 +39,11 @@ func (p RuntimePhase) String() string {
 type Priority int8
 
 const (
-	PriorityCritical Priority = -2 // Health checks, error escalation, lifecycle
-	PriorityHigh     Priority = -1 // Connection accept, control messages
-	PriorityNormal   Priority = 0  // Data processing, protocol handlers
-	PriorityLow      Priority = 1  // Logging, metrics aggregation
-	PriorityBackground Priority = 2 // GC, maintenance, periodic cleanup
+	PriorityCritical   Priority = -2 // Health checks, error escalation, lifecycle
+	PriorityHigh       Priority = -1 // Connection accept, control messages
+	PriorityNormal     Priority = 0  // Data processing, protocol handlers
+	PriorityLow        Priority = 1  // Logging, metrics aggregation
+	PriorityBackground Priority = 2  // GC, maintenance, periodic cleanup
 )
 
 func (p Priority) String() string {
@@ -67,13 +67,13 @@ func (p Priority) String() string {
 type TaskState int8
 
 const (
-	TaskPending   TaskState = iota // Queued, not yet executing
-	TaskRunning                    // Currently executing on a worker
-	TaskCancelling                 // Cancel requested, still running
-	TaskCompleted                  // Finished successfully
-	TaskFailed                     // Finished with error
-	TaskCancelled                  // Cancelled before or during execution
-	TaskTimedOut                   // Deadline exceeded
+	TaskPending    TaskState = iota // Queued, not yet executing
+	TaskRunning                     // Currently executing on a worker
+	TaskCancelling                  // Cancel requested, still running
+	TaskCompleted                   // Finished successfully
+	TaskFailed                      // Finished with error
+	TaskCancelled                   // Cancelled before or during execution
+	TaskTimedOut                    // Deadline exceeded
 )
 
 func (s TaskState) String() string {
@@ -198,13 +198,13 @@ func (r ResourceType) String() string {
 type Capability string
 
 const (
-	CapIOUring       Capability = "io_uring"
-	CapEpoll         Capability = "epoll"
-	CapKqueue        Capability = "kqueue"
-	CapIOCP          Capability = "iocp"
-	CapMPTCP         Capability = "mptcp"
-	CapReusePort     Capability = "reuse_port"
-	CapTCPFastOpen   Capability = "tcp_fast_open"
+	CapIOUring        Capability = "io_uring"
+	CapEpoll          Capability = "epoll"
+	CapKqueue         Capability = "kqueue"
+	CapIOCP           Capability = "iocp"
+	CapMPTCP          Capability = "mptcp"
+	CapReusePort      Capability = "reuse_port"
+	CapTCPFastOpen    Capability = "tcp_fast_open"
 	CapUnixDomainSock Capability = "unix_domain_sock"
-	CapUnixFdPassing Capability = "unix_fd_passing"
+	CapUnixFdPassing  Capability = "unix_fd_passing"
 )

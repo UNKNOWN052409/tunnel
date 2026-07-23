@@ -13,9 +13,9 @@ import (
 )
 
 const (
-	sessionIDAlphabet = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"
-	sessionIDLength   = 21
-	maxSessionsPerTunnel = 1024
+	sessionIDAlphabet     = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"
+	sessionIDLength       = 21
+	maxSessionsPerTunnel  = 1024
 	maxChannelsPerSession = 64
 )
 
@@ -45,10 +45,10 @@ func generateTunnelID() (TunnelID, error) {
 type SessionManager struct {
 	mu sync.RWMutex
 
-	sessions      map[SessionID]*sessionState
+	sessions       map[SessionID]*sessionState
 	tunnelSessions map[TunnelID]map[SessionID]struct{}
 
-	defaultIdleTimeout    time.Duration
+	defaultIdleTimeout     time.Duration
 	defaultAbsoluteTimeout time.Duration
 
 	onSessionCreated func(SessionID)
@@ -59,17 +59,17 @@ type SessionManager struct {
 
 // sessionState tracks internal session metadata.
 type sessionState struct {
-	id          SessionID
-	tunnelID    TunnelID
-	state       SessionState
-	createdAt   time.Time
-	lastActive  time.Time
-	expiresAt   time.Time
+	id           SessionID
+	tunnelID     TunnelID
+	state        SessionState
+	createdAt    time.Time
+	lastActive   time.Time
+	expiresAt    time.Time
 	channelCount int
-	bytesIn     uint64
-	bytesOut    uint64
-	remotePeer  string
-	stopCh      chan struct{}
+	bytesIn      uint64
+	bytesOut     uint64
+	remotePeer   string
+	stopCh       chan struct{}
 }
 
 // SessionManagerOption configures the session manager.
@@ -88,9 +88,9 @@ func WithAbsoluteTimeout(d time.Duration) SessionManagerOption {
 // NewSessionManager creates a new session manager.
 func NewSessionManager(opts ...SessionManagerOption) *SessionManager {
 	sm := &SessionManager{
-		sessions:              make(map[SessionID]*sessionState),
-		tunnelSessions:        make(map[TunnelID]map[SessionID]struct{}),
-		defaultIdleTimeout:    300 * time.Second,
+		sessions:               make(map[SessionID]*sessionState),
+		tunnelSessions:         make(map[TunnelID]map[SessionID]struct{}),
+		defaultIdleTimeout:     300 * time.Second,
 		defaultAbsoluteTimeout: 24 * time.Hour,
 	}
 	for _, o := range opts {
@@ -119,15 +119,15 @@ func (sm *SessionManager) CreateSession(tunnelID TunnelID, remotePeer string) (S
 
 	now := time.Now()
 	state := &sessionState{
-		id:          id,
-		tunnelID:    tunnelID,
-		state:       SessionStateCreated,
-		createdAt:   now,
-		lastActive:  now,
-		expiresAt:   now.Add(sm.defaultAbsoluteTimeout),
+		id:           id,
+		tunnelID:     tunnelID,
+		state:        SessionStateCreated,
+		createdAt:    now,
+		lastActive:   now,
+		expiresAt:    now.Add(sm.defaultAbsoluteTimeout),
 		channelCount: 0,
-		remotePeer:  remotePeer,
-		stopCh:      make(chan struct{}),
+		remotePeer:   remotePeer,
+		stopCh:       make(chan struct{}),
 	}
 
 	sm.sessions[id] = state
@@ -312,7 +312,7 @@ type Authenticator interface {
 // PSKAuthenticator implements PSK-based authentication.
 // Both sides must share the same secret key.
 type PSKAuthenticator struct {
-	secret    string
+	secret     string
 	knownPeers map[string]string // peerID -> secret
 }
 

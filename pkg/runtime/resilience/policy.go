@@ -18,9 +18,9 @@ import (
 type PolicyAdapterOption int32
 
 const (
-	PolicyAdapterCheckBeforeAction PolicyAdapterOption = iota // query policy before high-risk actions
-	PolicyAdapterRecordResults                                 // feed recovery results into experience DB
-	PolicyAdapterValidateEscalations                           // validate escalation decisions
+	PolicyAdapterCheckBeforeAction   PolicyAdapterOption = iota // query policy before high-risk actions
+	PolicyAdapterRecordResults                                  // feed recovery results into experience DB
+	PolicyAdapterValidateEscalations                            // validate escalation decisions
 )
 
 // ResiliencePolicyAdapter bridges between SHFRE and the KPDE KnowledgeEngine.
@@ -47,8 +47,8 @@ func NewResiliencePolicyAdapter(
 		decisionEng:  decisionEng,
 		experienceDB: experienceDB,
 		options: map[PolicyAdapterOption]bool{
-			PolicyAdapterCheckBeforeAction: true,
-			PolicyAdapterRecordResults:     true,
+			PolicyAdapterCheckBeforeAction:   true,
+			PolicyAdapterRecordResults:       true,
 			PolicyAdapterValidateEscalations: true,
 		},
 		actionLimiter: newRecoveryRateLimiter(10, 1*time.Minute),
@@ -206,25 +206,25 @@ func (a *ResiliencePolicyAdapter) generateRecommendations(report *FailureReport,
 
 	if result.Status == RecoverySucceeded {
 		recommendations = append(recommendations, knowledge.SuggestedAction{
-			Description:     fmt.Sprintf("recovery %s succeeded for %s, consider proactive measures", plan.ID, report.Component),
-			Confidence:      0.7,
-			ExpectedImpact:  "preventive maintenance",
+			Description:    fmt.Sprintf("recovery %s succeeded for %s, consider proactive measures", plan.ID, report.Component),
+			Confidence:     0.7,
+			ExpectedImpact: "preventive maintenance",
 		})
 	}
 
 	if result.Status == RecoveryFailed {
 		recommendations = append(recommendations, knowledge.SuggestedAction{
-			Description:     fmt.Sprintf("recovery %s failed for %s, manual intervention required", plan.ID, report.Component),
-			Confidence:      0.9,
-			ExpectedImpact:  "manual repair needed",
+			Description:    fmt.Sprintf("recovery %s failed for %s, manual intervention required", plan.ID, report.Component),
+			Confidence:     0.9,
+			ExpectedImpact: "manual repair needed",
 		})
 	}
 
 	if report.RepeatCount > 3 {
 		recommendations = append(recommendations, knowledge.SuggestedAction{
-			Description:     fmt.Sprintf("component %s has repeated failures (%d times), consider permanent fix", report.Component, report.RepeatCount),
-			Confidence:      0.85,
-			ExpectedImpact:  "reduces future failures",
+			Description:    fmt.Sprintf("component %s has repeated failures (%d times), consider permanent fix", report.Component, report.RepeatCount),
+			Confidence:     0.85,
+			ExpectedImpact: "reduces future failures",
 		})
 	}
 
@@ -238,10 +238,10 @@ func (a *ResiliencePolicyAdapter) generateRecommendations(report *FailureReport,
 // recoveryRateLimiter limits the number of recovery actions per component
 // within a sliding time window. This prevents recovery storms.
 type recoveryRateLimiter struct {
-	mu       sync.Mutex
-	limits   map[string]*rateLimitState
-	max      int
-	window   time.Duration
+	mu     sync.Mutex
+	limits map[string]*rateLimitState
+	max    int
+	window time.Duration
 }
 
 type rateLimitState struct {
@@ -355,8 +355,8 @@ func (p *MaxRecoveryRatePolicy) Evaluate(ctx *knowledge.PolicyContext) *knowledg
 
 // AllowedActionsPolicy restricts which recovery actions are permitted.
 type AllowedActionsPolicy struct {
-	name         string
-	allowed      map[RecoveryAction]bool
+	name    string
+	allowed map[RecoveryAction]bool
 }
 
 // NewAllowedActionsPolicy creates an allowed actions policy.
@@ -424,10 +424,10 @@ func split2(s, sep string) [2]string {
 
 // IsolationPolicy defines conditions that trigger automatic isolation.
 type IsolationPolicy struct {
-	name          string
-	autoIsolate   bool
+	name           string
+	autoIsolate    bool
 	isolationLevel IsolationLevel
-	thresholds    struct {
+	thresholds     struct {
 		minSeverity FailureSeverity
 		maxRepeats  int
 	}
@@ -436,8 +436,8 @@ type IsolationPolicy struct {
 // NewIsolationPolicy creates an isolation policy.
 func NewIsolationPolicy(name string, autoIsolate bool, level IsolationLevel, minSeverity FailureSeverity, maxRepeats int) *IsolationPolicy {
 	return &IsolationPolicy{
-		name:          name,
-		autoIsolate:   autoIsolate,
+		name:           name,
+		autoIsolate:    autoIsolate,
 		isolationLevel: level,
 		thresholds: struct {
 			minSeverity FailureSeverity

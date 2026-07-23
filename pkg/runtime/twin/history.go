@@ -2,7 +2,6 @@ package twin
 
 import (
 	"math"
-	"sort"
 	"sync"
 	"time"
 )
@@ -13,8 +12,8 @@ import (
 
 // HistoryPoint represents a single measurement at a point in time.
 type HistoryPoint struct {
-	Timestamp time.Time              `json:"timestamp"`
-	Values    map[string]float64    `json:"values"`
+	Timestamp time.Time          `json:"timestamp"`
+	Values    map[string]float64 `json:"values"`
 }
 
 // ──────────────────────────────────────────────
@@ -23,16 +22,16 @@ type HistoryPoint struct {
 
 // Trend represents the computed direction and magnitude of change.
 type Trend struct {
-	Metric       string  `json:"metric"`
-	Slope        float64 `json:"slope"`         // change per second (positive = increasing)
-	Direction    string  `json:"direction"`     // "increasing", "decreasing", "stable"
-	MovingAvg    float64 `json:"moving_avg"`    // simple moving average
-	Variance     float64 `json:"variance"`      // statistical variance
-	StdDev       float64 `json:"std_dev"`       // standard deviation
-	Min          float64 `json:"min"`
-	Max          float64 `json:"max"`
-	Confidence   float64 `json:"confidence"`    // 0.0-1.0 based on sample count
-	Samples      int     `json:"samples"`
+	Metric     string  `json:"metric"`
+	Slope      float64 `json:"slope"`      // change per second (positive = increasing)
+	Direction  string  `json:"direction"`  // "increasing", "decreasing", "stable"
+	MovingAvg  float64 `json:"moving_avg"` // simple moving average
+	Variance   float64 `json:"variance"`   // statistical variance
+	StdDev     float64 `json:"std_dev"`    // standard deviation
+	Min        float64 `json:"min"`
+	Max        float64 `json:"max"`
+	Confidence float64 `json:"confidence"` // 0.0-1.0 based on sample count
+	Samples    int     `json:"samples"`
 }
 
 // ──────────────────────────────────────────────
@@ -49,8 +48,8 @@ type HistoryStore struct {
 	data map[string][]HistoryPoint
 
 	// Configuration
-	ttl      time.Duration // maximum age of data points
-	maxPoints int          // maximum points per entity
+	ttl       time.Duration // maximum age of data points
+	maxPoints int           // maximum points per entity
 }
 
 // NewHistoryStore creates a new HistoryStore.
@@ -278,5 +277,3 @@ func (hs *HistoryStore) Clear() {
 }
 
 // Ensure sort and math are used.
-var _ = sort.Strings
-var _ = math.Pi

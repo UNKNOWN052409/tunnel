@@ -6,7 +6,6 @@ import (
 	"errors"
 	"fmt"
 	"io"
-	"math"
 	"net"
 	"sync"
 	"sync/atomic"
@@ -14,12 +13,12 @@ import (
 )
 
 const (
-	frameHeaderSize     = 6
-	controlChannelID    ChannelID = 0
-	minDataChannelID    ChannelID = 1
-	maxFramePayloadSize = 16 * 1024 * 1024
-	defaultReceiveWindow = 256 * 1024
-	defaultSendWindow    = 64 * 1024
+	frameHeaderSize                = 6
+	controlChannelID     ChannelID = 0
+	minDataChannelID     ChannelID = 1
+	maxFramePayloadSize            = 16 * 1024 * 1024
+	defaultReceiveWindow           = 256 * 1024
+	defaultSendWindow              = 64 * 1024
 	// defaultChannelBufferMax is the maximum bytes buffered per channel.
 	// When exceeded, backpressure withholds send credits from the peer.
 	// This prevents unbounded per-channel memory growth (FCTR-019).
@@ -36,13 +35,13 @@ const (
 )
 
 const (
-	ctrlPing               byte = 0x01
-	ctrlPong               byte = 0x02
-	ctrlCreditUpdate       byte = 0x03
+	ctrlPing                  byte = 0x01
+	ctrlPong                  byte = 0x02
+	ctrlCreditUpdate          byte = 0x03
 	ctrlCapabilityNegotiation byte = 0x04
-	ctrlSessionCreate      byte = 0x05
-	ctrlSessionClose       byte = 0x06
-	ctrlError              byte = 0x07
+	ctrlSessionCreate         byte = 0x05
+	ctrlSessionClose          byte = 0x06
+	ctrlError                 byte = 0x07
 )
 
 // Conn is a subset of transport.Conn used internally by the multiplexer.
@@ -58,29 +57,29 @@ type Conn interface {
 }
 
 type channel struct {
-	mu        sync.Mutex
-	id        ChannelID
-	state     ChannelState
-	mux       *multiplexer
-	readBuf   *bytesBuffer
-	readMu    sync.Mutex
-	readDeadline time.Time
-	readWaiting chan struct{}
+	mu            sync.Mutex
+	id            ChannelID
+	state         ChannelState
+	mux           *multiplexer
+	readBuf       *bytesBuffer
+	readMu        sync.Mutex
+	readDeadline  time.Time
+	readWaiting   chan struct{}
 	writeMu       sync.Mutex
 	writeDeadline time.Time
 	sendWindow    int32
 	recvWindow    int32
-	closeOnce   sync.Once
-	closeCh     chan struct{}
-	remoteClose int32
+	closeOnce     sync.Once
+	closeCh       chan struct{}
+	remoteClose   int32
 }
 
 type bytesBuffer struct {
-	mu     sync.Mutex
-	cond   *sync.Cond
-	buf    []byte
-	closed bool
-	maxSize int    // 0 = unlimited
+	mu        sync.Mutex
+	cond      *sync.Cond
+	buf       []byte
+	closed    bool
+	maxSize   int // 0 = unlimited
 	highWater int // above this, backpressure activates
 }
 
@@ -170,18 +169,18 @@ type frame struct {
 }
 
 type multiplexer struct {
-	conn     Conn
-	closeCh  chan struct{}
-	closed   int32
-	mu        sync.RWMutex
-	channels  map[ChannelID]*channel
-	nextID    uint8
-	acceptChan chan *channel
+	conn              Conn
+	closeCh           chan struct{}
+	closed            int32
+	mu                sync.RWMutex
+	channels          map[ChannelID]*channel
+	nextID            uint8
+	acceptChan        chan *channel
 	defaultSendWindow int32
 	defaultRecvWindow int32
-	writeCh   chan frame
-	readDone  chan struct{}
-	writeDone chan struct{}
+	writeCh           chan frame
+	readDone          chan struct{}
+	writeDone         chan struct{}
 }
 
 func newMultiplexer(conn Conn, opts ...MultiplexerOption) *multiplexer {
@@ -527,7 +526,7 @@ func (ch *channel) Close() error {
 	return nil
 }
 
-func (ch *channel) Flush() error { return nil }
+func (ch *channel) Flush() error         { return nil }
 func (ch *channel) LocalAddr() net.Addr  { return ch.mux.conn.LocalAddr() }
 func (ch *channel) RemoteAddr() net.Addr { return ch.mux.conn.RemoteAddr() }
 
@@ -553,4 +552,3 @@ func min(a, b int) int {
 }
 
 var _ Channel = (*channel)(nil)
-var _ = math.MaxUint32

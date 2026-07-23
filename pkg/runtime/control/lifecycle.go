@@ -3,7 +3,6 @@ package control
 import (
 	"context"
 	"fmt"
-	"sort"
 	"time"
 
 	"github.com/fabric/fabric-runtime/pkg/runtime/security"
@@ -16,8 +15,8 @@ import (
 // LifecycleManager provides lifecycle operations for runtime components.
 // All operations are dependency-aware and audited.
 type LifecycleManager struct {
-	cp        *ControlPlane
-	audit     *security.AuditLog
+	cp    *ControlPlane
+	audit *security.AuditLog
 }
 
 // NewLifecycleManager creates a lifecycle manager.
@@ -213,17 +212,17 @@ func TopologicalSort(names []string, dependencies map[string][]string) ([]string
 func SortSubsystems(names []string) ([]string, error) {
 	// Built-in dependency graph
 	deps := map[string][]string{
-		"config":      {},
-		"event-loop":  {"config"},
-		"plugins":     {"config", "event-loop"},
-		"scheduler":   {"config", "plugins"},
-		"router":      {"config"},
-		"optimizer":   {"config"},
-		"knowledge":   {"config"},
-		"resilience":  {"config", "scheduler"},
+		"config":        {},
+		"event-loop":    {"config"},
+		"plugins":       {"config", "event-loop"},
+		"scheduler":     {"config", "plugins"},
+		"router":        {"config"},
+		"optimizer":     {"config"},
+		"knowledge":     {"config"},
+		"resilience":    {"config", "scheduler"},
 		"orchestration": {"config", "scheduler"},
-		"federation":  {"config"},
-		"health":      {"config", "scheduler"},
+		"federation":    {"config"},
+		"health":        {"config", "scheduler"},
 	}
 	return TopologicalSort(names, deps)
 }
@@ -233,12 +232,11 @@ func SortSubsystems(names []string) ([]string, error) {
 // ──────────────────────────────────────────────
 
 const (
-	DefaultShutdownTimeout = 30 * time.Second
+	DefaultShutdownTimeout   = 30 * time.Second
 	EmergencyShutdownTimeout = 5 * time.Second
-	DrainTimeout           = 10 * time.Second
-	PluginStopTimeout      = 5 * time.Second
-	EventLoopStopTimeout   = 5 * time.Second
+	DrainTimeout             = 10 * time.Second
+	PluginStopTimeout        = 5 * time.Second
+	EventLoopStopTimeout     = 5 * time.Second
 )
 
 // Ensure sort import is used
-var _ = sort.Strings

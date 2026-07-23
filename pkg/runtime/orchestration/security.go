@@ -13,7 +13,7 @@ import (
 
 // SecurityConfig configures EOE security mitigations.
 type SecurityConfig struct {
-	Enabled            bool
+	Enabled                 bool
 	MaxRollbacksPerWorkflow int           // max rollback operations per workflow lifetime
 	MaxRollbacksPerCaller   int           // max rollback operations per caller lifetime
 	RollbackRateWindow      time.Duration // window for rollback rate limiting
@@ -59,8 +59,8 @@ type ExecutionGuard struct {
 }
 
 type callerTracker struct {
-	count    int
-	resetAt  time.Time
+	count   int
+	resetAt time.Time
 }
 
 type workflowRollbackTracker struct {
@@ -318,7 +318,7 @@ type atomicCounter struct {
 	val atomic.Int64
 }
 
-func (ac *atomicCounter) Inc() int64    { return ac.val.Add(1) }
-func (ac *atomicCounter) Dec() int64    { return ac.val.Add(-1) }
-func (ac *atomicCounter) Load() int64   { return ac.val.Load() }
-func (ac *atomicCounter) Reset()         { ac.val.Store(0) }
+func (ac *atomicCounter) Inc() int64  { return ac.val.Add(1) }
+func (ac *atomicCounter) Dec() int64  { return ac.val.Add(-1) }
+func (ac *atomicCounter) Load() int64 { return ac.val.Load() }
+func (ac *atomicCounter) Reset()      { ac.val.Store(0) }

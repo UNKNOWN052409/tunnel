@@ -666,4 +666,3 @@ func (ce *ComparisonEngine) countTies(dims []ComparisonDimension) int {
 }
 
 // Ensure imports used
-var _ = math.Max

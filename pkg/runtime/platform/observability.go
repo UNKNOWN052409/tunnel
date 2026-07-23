@@ -73,7 +73,7 @@ func (a *AccelerationHealthChecker) Check(ctx context.Context) core.HealthStatus
 // ──────────────────────────────────────────────
 
 const (
-	EventPlatformDetected      observability.EventType = 1000 + iota
+	EventPlatformDetected observability.EventType = 1000 + iota
 	EventHardwareProfileUpdated
 	EventAcceleratorRegistered
 	EventFallbackActivated
@@ -108,17 +108,17 @@ func RegisterPhase16Events(reg *observability.EventRegistry) error {
 
 // PlatformMetrics provides a snapshot of platform/hardware/acceleration state.
 type PlatformMetrics struct {
-	OS               string `json:"os"`
-	Arch             string `json:"arch"`
-	Kernel           string `json:"kernel,omitempty"`
-	LibC             string `json:"libc,omitempty"`
-	NumCPU           int    `json:"num_cpu"`
-	MemoryMB         int64  `json:"memory_mb,omitempty"`
-	AcceleratorsAvail int   `json:"accelerators_available"`
-	FallbacksTotal   int64  `json:"fallbacks_total"`
-	PortabilityScore int    `json:"portability_score,omitempty"`
-	IsContainer      bool   `json:"is_container"`
-	IsLimited        bool   `json:"is_limited"`
+	OS                string `json:"os"`
+	Arch              string `json:"arch"`
+	Kernel            string `json:"kernel,omitempty"`
+	LibC              string `json:"libc,omitempty"`
+	NumCPU            int    `json:"num_cpu"`
+	MemoryMB          int64  `json:"memory_mb,omitempty"`
+	AcceleratorsAvail int    `json:"accelerators_available"`
+	FallbacksTotal    int64  `json:"fallbacks_total"`
+	PortabilityScore  int    `json:"portability_score,omitempty"`
+	IsContainer       bool   `json:"is_container"`
+	IsLimited         bool   `json:"is_limited"`
 }
 
 // CollectPlatformMetrics assembles a metrics snapshot from platform state.
@@ -147,4 +147,3 @@ func CollectPlatformMetrics() *PlatformMetrics {
 }
 
 // Ensure imports are used
-var _ = core.HealthOK

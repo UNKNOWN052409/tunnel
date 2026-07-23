@@ -4,8 +4,6 @@ import (
 	"sync"
 	"sync/atomic"
 	"time"
-
-	"github.com/fabric/fabric-runtime/pkg/runtime/optimize"
 )
 
 // ──────────────────────────────────────────────
@@ -14,27 +12,27 @@ import (
 
 // OptimizationProposal is an optimization suggested by a subsystem.
 type OptimizationProposal struct {
-	ID          CognitiveID            `json:"id"`
-	Name        string                 `json:"name"`
-	Source      SubsystemID            `json:"source"`
-	Action      string                 `json:"action"`
-	Key         string                 `json:"key"`
-	CurrentValue string                `json:"current_value"`
-	ProposedValue string               `json:"proposed_value"`
-	Reason      string                 `json:"reason"`
-	MetricName  string                 `json:"metric_name"`
-	PredictedImpact float64            `json:"predicted_impact"`
+	ID              CognitiveID `json:"id"`
+	Name            string      `json:"name"`
+	Source          SubsystemID `json:"source"`
+	Action          string      `json:"action"`
+	Key             string      `json:"key"`
+	CurrentValue    string      `json:"current_value"`
+	ProposedValue   string      `json:"proposed_value"`
+	Reason          string      `json:"reason"`
+	MetricName      string      `json:"metric_name"`
+	PredictedImpact float64     `json:"predicted_impact"`
 }
 
 // OptimizationResult captures the outcome of an optimization.
 type OptimizationResult struct {
-	ProposalID   CognitiveID     `json:"proposal_id"`
-	Applied     bool            `json:"applied"`
-	Guard       *OptimizationGuard `json:"guard"`
-	ActualImpact float64         `json:"actual_impact"`
-	Meta        *DecisionMeta   `json:"meta,omitempty"`
-	StartedAt   time.Time       `json:"started_at"`
-	CompletedAt time.Time       `json:"completed_at"`
+	ProposalID   CognitiveID        `json:"proposal_id"`
+	Applied      bool               `json:"applied"`
+	Guard        *OptimizationGuard `json:"guard"`
+	ActualImpact float64            `json:"actual_impact"`
+	Meta         *DecisionMeta      `json:"meta,omitempty"`
+	StartedAt    time.Time          `json:"started_at"`
+	CompletedAt  time.Time          `json:"completed_at"`
 }
 
 // OptimizationBus wraps the PROE engine with safety guards.
@@ -210,21 +208,21 @@ func uint64ToString(n uint64) string {
 
 // TelemetryPoint is a single telemetry data point.
 type TelemetryPoint struct {
-	Name       string            `json:"name"`
-	Value      float64           `json:"value"`
-	Labels     map[string]string `json:"labels,omitempty"`
-	Source     SubsystemID       `json:"source"`
-	Timestamp  time.Time         `json:"timestamp"`
+	Name      string            `json:"name"`
+	Value     float64           `json:"value"`
+	Labels    map[string]string `json:"labels,omitempty"`
+	Source    SubsystemID       `json:"source"`
+	Timestamp time.Time         `json:"timestamp"`
 }
 
 // TelemetryBus unifies metrics, tracing, health, and diagnostics into one feed.
 type TelemetryBus struct {
-	name       string
-	mu         sync.RWMutex
-	buffer     []*TelemetryPoint
-	capacity   int
-	collected  atomic.Int64
-	logger     func(string, ...interface{})
+	name      string
+	mu        sync.RWMutex
+	buffer    []*TelemetryPoint
+	capacity  int
+	collected atomic.Int64
+	logger    func(string, ...interface{})
 }
 
 // NewTelemetryBus creates a telemetry bus.
@@ -398,36 +396,36 @@ var ErrIntentNotFound = &CognitiveError{Code: "INTENT_NOT_FOUND", Message: "inte
 
 // CoordinationRequest is a cross-subsystem coordination message.
 type CoordinationRequest struct {
-	ID          CognitiveID      `json:"id"`
-	Type        string           `json:"type"` // sync, barrier, query, action, escalate
-	Source      SubsystemID      `json:"source"`
-	Target      SubsystemID      `json:"target"`
-	Payload     interface{}      `json:"payload,omitempty"`
-	Timeout     time.Duration    `json:"timeout"`
+	ID          CognitiveID       `json:"id"`
+	Type        string            `json:"type"` // sync, barrier, query, action, escalate
+	Source      SubsystemID       `json:"source"`
+	Target      SubsystemID       `json:"target"`
+	Payload     interface{}       `json:"payload,omitempty"`
+	Timeout     time.Duration     `json:"timeout"`
 	Priority    CognitivePriority `json:"priority"`
-	Meta        *DecisionMeta    `json:"meta,omitempty"`
-	RequiresAck bool             `json:"requires_ack"`
+	Meta        *DecisionMeta     `json:"meta,omitempty"`
+	RequiresAck bool              `json:"requires_ack"`
 }
 
 // CoordinationResponse is the response to a coordination request.
 type CoordinationResponse struct {
-	RequestID CognitiveID   `json:"request_id"`
-	Success   bool          `json:"success"`
-	Error     string        `json:"error,omitempty"`
-	Payload   interface{}   `json:"payload,omitempty"`
+	RequestID CognitiveID `json:"request_id"`
+	Success   bool        `json:"success"`
+	Error     string      `json:"error,omitempty"`
+	Payload   interface{} `json:"payload,omitempty"`
 }
 
 // CoordinationBus handles cross-subsystem coordination (not distributed consensus).
 type CoordinationBus struct {
-	name       string
-	requests   []*CoordinationRequest
-	responses  []*CoordinationResponse
-	capacity   int
-	nextID     uint64
+	name        string
+	requests    []*CoordinationRequest
+	responses   []*CoordinationResponse
+	capacity    int
+	nextID      uint64
 	coordinated atomic.Int64
-	errCount   atomic.Int64
-	mu         sync.RWMutex
-	logger     func(string, ...interface{})
+	errCount    atomic.Int64
+	mu          sync.RWMutex
+	logger      func(string, ...interface{})
 }
 
 // NewCoordinationBus creates a coordination bus.
@@ -460,7 +458,7 @@ func (cb *CoordinationBus) IsRunning() bool { return true }
 func (cb *CoordinationBus) Stats() BusStats {
 	return BusStats{
 		MessagesProcessed: cb.coordinated.Load(),
-		Errors:           cb.errCount.Load(),
+		Errors:            cb.errCount.Load(),
 	}
 }
 
@@ -498,18 +496,18 @@ func (cb *CoordinationBus) genID() string {
 
 // PredictionRequest is submitted for a prediction.
 type PredictionRequest struct {
-	Type      string                 `json:"type"` // time_series, anomaly, online
-	Metrics   []string               `json:"metrics"`
-	Horizon   time.Duration          `json:"horizon"`
-	Context   map[string]interface{} `json:"context,omitempty"`
+	Type    string                 `json:"type"` // time_series, anomaly, online
+	Metrics []string               `json:"metrics"`
+	Horizon time.Duration          `json:"horizon"`
+	Context map[string]interface{} `json:"context,omitempty"`
 }
 
 // PredictionResponse is the result of a prediction.
 type PredictionResponse struct {
-	Type          string            `json:"type"`
-	Predictions   map[string]float64 `json:"predictions"`
-	Confidence    float64           `json:"confidence"`
-	PredictionID  string            `json:"prediction_id"`
+	Type         string             `json:"type"`
+	Predictions  map[string]float64 `json:"predictions"`
+	Confidence   float64            `json:"confidence"`
+	PredictionID string             `json:"prediction_id"`
 }
 
 // Predictor is the interface for prediction implementations.
@@ -521,10 +519,10 @@ type Predictor interface {
 // PredictionBus provides foundation interfaces for future prediction.
 // No implementation in this phase — only integration contracts.
 type PredictionBus struct {
-	name       string
-	predictors []Predictor
+	name        string
+	predictors  []Predictor
 	predictions atomic.Int64
-	logger     func(string, ...interface{})
+	logger      func(string, ...interface{})
 }
 
 // NewPredictionBus creates a prediction bus (interface only).
@@ -574,4 +572,3 @@ func (pb *PredictionBus) Predict(req *PredictionRequest) ([]*PredictionResponse,
 }
 
 // Ensure used imports compile.
-var _ = optimize.ErrOptimizerNotFound

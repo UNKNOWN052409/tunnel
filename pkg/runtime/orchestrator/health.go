@@ -14,10 +14,10 @@ import (
 type SystemMode int32
 
 const (
-	ModeNormal   SystemMode = 0
-	ModeDegraded SystemMode = 1
-	ModeRecovery SystemMode = 2
-	ModeSafe     SystemMode = 3
+	ModeNormal    SystemMode = 0
+	ModeDegraded  SystemMode = 1
+	ModeRecovery  SystemMode = 2
+	ModeSafe      SystemMode = 3
 	ModeEmergency SystemMode = 4
 )
 
@@ -60,14 +60,14 @@ func DefaultHealthConfig() HealthConfig {
 
 // HealthSupervisor monitors registered component health and triggers events.
 type HealthSupervisor struct {
-	registry     *Registry
-	eventBus     *EventBus
-	cfg          HealthConfig
-	mode         atomic.Int32
-	mu           sync.Mutex
-	stopCh       chan struct{}
-	done         chan struct{}
-	started      atomic.Bool
+	registry *Registry
+	eventBus *EventBus
+	cfg      HealthConfig
+	mode     atomic.Int32
+	mu       sync.Mutex
+	stopCh   chan struct{}
+	done     chan struct{}
+	started  atomic.Bool
 }
 
 // NewHealthSupervisor creates a health supervisor.

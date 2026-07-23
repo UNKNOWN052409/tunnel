@@ -171,10 +171,10 @@ func GenomeAdapter(g *genome.Engine, deps ...ComponentID) Component {
 
 // NoopComponent is a Component that does nothing.
 type NoopComponent struct {
-	id    ComponentID
-	deps  []ComponentID
-	caps  []string
-	prio  int
+	id   ComponentID
+	deps []ComponentID
+	caps []string
+	prio int
 }
 
 // NewNoopComponent creates a component that registers but does nothing.
@@ -182,14 +182,14 @@ func NewNoopComponent(id ComponentID, caps []string, deps ...ComponentID) *NoopC
 	return &NoopComponent{id: id, deps: deps, caps: caps, prio: 200}
 }
 
-func (n *NoopComponent) ID() ComponentID            { return n.id }
-func (n *NoopComponent) Version() string             { return "0.1.0" }
-func (n *NoopComponent) Capabilities() []string      { return n.caps }
-func (n *NoopComponent) Dependencies() []ComponentID { return append([]ComponentID(nil), n.deps...) }
-func (n *NoopComponent) Priority() int               { return n.prio }
-func (n *NoopComponent) Init(ctx context.Context) error      { return nil }
-func (n *NoopComponent) Start(ctx context.Context) error     { return nil }
-func (n *NoopComponent) Stop(ctx context.Context) error      { return nil }
-func (n *NoopComponent) Health(ctx context.Context) core.HealthStatus { return core.HealthOK }
-func (n *NoopComponent) Metrics(ctx context.Context) map[string]float64 { return nil }
+func (n *NoopComponent) ID() ComponentID                                            { return n.id }
+func (n *NoopComponent) Version() string                                            { return "0.1.0" }
+func (n *NoopComponent) Capabilities() []string                                     { return n.caps }
+func (n *NoopComponent) Dependencies() []ComponentID                                { return append([]ComponentID(nil), n.deps...) }
+func (n *NoopComponent) Priority() int                                              { return n.prio }
+func (n *NoopComponent) Init(ctx context.Context) error                             { return nil }
+func (n *NoopComponent) Start(ctx context.Context) error                            { return nil }
+func (n *NoopComponent) Stop(ctx context.Context) error                             { return nil }
+func (n *NoopComponent) Health(ctx context.Context) core.HealthStatus               { return core.HealthOK }
+func (n *NoopComponent) Metrics(ctx context.Context) map[string]float64             { return nil }
 func (n *NoopComponent) Configure(ctx context.Context, cfg map[string]string) error { return nil }

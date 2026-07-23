@@ -14,38 +14,38 @@ import (
 
 // PerformanceSnapshot captures runtime performance at a point in time.
 type PerformanceSnapshot struct {
-	Time             time.Time     `json:"time"`
-	CPU              float64       `json:"cpu_fraction"`     // estimated CPU usage (0.0-1.0)
-	AllocBytes       uint64        `json:"alloc_bytes"`
-	TotalAllocBytes  uint64        `json:"total_alloc_bytes"`
-	SysBytes         uint64        `json:"sys_bytes"`
-	HeapObjects      uint64        `json:"heap_objects"`
-	Goroutines       int           `json:"goroutines"`
-	NumGC            uint32        `json:"num_gc"`
-	PauseTotalNs     uint64        `json:"pause_total_ns"`
-	LastPauseNs      uint64        `json:"last_pause_ns"`
-	Throughput       float64       `json:"throughput"`       // events/second since last sample
-	LatencyP50       float64       `json:"latency_p50_ms"`
-	LatencyP90       float64       `json:"latency_p90_ms"`
-	LatencyP99       float64       `json:"latency_p99_ms"`
-	AllocCount       int64         `json:"alloc_count"`
-	AllocSize        int64         `json:"alloc_size_bytes"`
-	ContextSwitches  int64         `json:"context_switches,omitempty"`
-	QueueLength      int64         `json:"queue_length,omitempty"`
+	Time            time.Time `json:"time"`
+	CPU             float64   `json:"cpu_fraction"` // estimated CPU usage (0.0-1.0)
+	AllocBytes      uint64    `json:"alloc_bytes"`
+	TotalAllocBytes uint64    `json:"total_alloc_bytes"`
+	SysBytes        uint64    `json:"sys_bytes"`
+	HeapObjects     uint64    `json:"heap_objects"`
+	Goroutines      int       `json:"goroutines"`
+	NumGC           uint32    `json:"num_gc"`
+	PauseTotalNs    uint64    `json:"pause_total_ns"`
+	LastPauseNs     uint64    `json:"last_pause_ns"`
+	Throughput      float64   `json:"throughput"` // events/second since last sample
+	LatencyP50      float64   `json:"latency_p50_ms"`
+	LatencyP90      float64   `json:"latency_p90_ms"`
+	LatencyP99      float64   `json:"latency_p99_ms"`
+	AllocCount      int64     `json:"alloc_count"`
+	AllocSize       int64     `json:"alloc_size_bytes"`
+	ContextSwitches int64     `json:"context_switches,omitempty"`
+	QueueLength     int64     `json:"queue_length,omitempty"`
 }
 
 // PerformanceSample is a single measurement point for the recorder.
 type PerformanceSample struct {
-	Timestamp   time.Time     `json:"timestamp"`
-	AllocBytes  uint64        `json:"alloc_bytes"`
-	TotalAlloc  uint64        `json:"total_alloc"`
-	SysBytes    uint64        `json:"sys_bytes"`
-	NumGoroutine int          `json:"num_goroutine"`
-	NumGC       uint32        `json:"num_gc"`
-	PauseNs     uint64        `json:"pause_ns"`
-	AllocOps    int64         `json:"alloc_ops"`
-	FreeOps     int64         `json:"free_ops"`
-	MetricValue float64       `json:"metric_value,omitempty"` // generic metric
+	Timestamp    time.Time `json:"timestamp"`
+	AllocBytes   uint64    `json:"alloc_bytes"`
+	TotalAlloc   uint64    `json:"total_alloc"`
+	SysBytes     uint64    `json:"sys_bytes"`
+	NumGoroutine int       `json:"num_goroutine"`
+	NumGC        uint32    `json:"num_gc"`
+	PauseNs      uint64    `json:"pause_ns"`
+	AllocOps     int64     `json:"alloc_ops"`
+	FreeOps      int64     `json:"free_ops"`
+	MetricValue  float64   `json:"metric_value,omitempty"` // generic metric
 }
 
 // ──────────────────────────────────────────────
@@ -55,12 +55,12 @@ type PerformanceSample struct {
 // RollingWindow maintains a ring buffer of performance samples with
 // configurable duration and granularity.
 type RollingWindow struct {
-	mu          sync.RWMutex
-	samples     []PerformanceSample
-	maxSamples  int
-	windowSize  time.Duration
-	nextIdx     int
-	count       int
+	mu         sync.RWMutex
+	samples    []PerformanceSample
+	maxSamples int
+	windowSize time.Duration
+	nextIdx    int
+	count      int
 }
 
 // NewRollingWindow creates a rolling performance window.
@@ -190,16 +190,16 @@ type PerformanceRecorder struct {
 	stopCh   chan struct{}
 
 	// Atomic accumulators for hot-path counters
-	totalAlloc    atomic.Uint64
-	lastAlloc     uint64
-	allocOps      atomic.Int64
-	freeOps       atomic.Int64
-	sampleCount   atomic.Int64
+	totalAlloc      atomic.Uint64
+	lastAlloc       uint64
+	allocOps        atomic.Int64
+	freeOps         atomic.Int64
+	sampleCount     atomic.Int64
 	throughputCount atomic.Int64
 
 	// Latency tracking (simple histogram via mutex)
-	mu            sync.Mutex
-	latencyValues []float64 // in milliseconds
+	mu                sync.Mutex
+	latencyValues     []float64 // in milliseconds
 	maxLatencySamples int
 }
 
@@ -215,9 +215,9 @@ func NewPerformanceRecorder(interval time.Duration, windowSize time.Duration, ma
 		windowSize = 5 * time.Minute
 	}
 	return &PerformanceRecorder{
-		window:    NewRollingWindow(maxSamples, windowSize),
-		interval:  interval,
-		stopCh:    make(chan struct{}),
+		window:            NewRollingWindow(maxSamples, windowSize),
+		interval:          interval,
+		stopCh:            make(chan struct{}),
 		maxLatencySamples: 10000,
 	}
 }
@@ -362,11 +362,11 @@ func (pr *PerformanceRecorder) SampleCount() int64 {
 // ──────────────────────────────────────────────
 
 type memSnapshot struct {
-	Alloc         uint64
-	TotalAlloc    uint64
-	Sys           uint64
-	NumGC         uint32
-	PauseTotalNs  uint64
+	Alloc        uint64
+	TotalAlloc   uint64
+	Sys          uint64
+	NumGC        uint32
+	PauseTotalNs uint64
 }
 
 func collectMemStats() memSnapshot {
@@ -412,4 +412,3 @@ func init() {
 }
 
 // Ensure runtime import is used.
-var _ = runtime.Version

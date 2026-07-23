@@ -4,7 +4,6 @@ package eventloop
 
 import (
 	"syscall"
-	"unsafe"
 )
 
 // epollDriver implements EventDriver using Linux epoll (syscall).
@@ -121,7 +120,6 @@ func fromEpollEvents(ev uint32) EventType {
 }
 
 // Prevent unused import on non-Linux platforms.
-var _ = unsafe.Sizeof(0)
 
 // init registers the epoll driver constructor.
 func init() {

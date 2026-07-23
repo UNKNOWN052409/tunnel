@@ -11,11 +11,11 @@ import (
 
 // BandwidthEstimator probes current throughput and maintains a moving average.
 type BandwidthEstimator struct {
-	mu             sync.RWMutex
-	samples        []float64 // Mbps
-	maxSamples     int
+	mu              sync.RWMutex
+	samples         []float64 // Mbps
+	maxSamples      int
 	currentEstimate float64 // Mbps
-	lastProbedAt   time.Time
+	lastProbedAt    time.Time
 }
 
 // NewBandwidthEstimator creates a bandwidth estimator.
@@ -99,10 +99,10 @@ type BandwidthProbe interface {
 type ThermalLevel int8
 
 const (
-	ThermalNormal  ThermalLevel = iota
-	ThermalWarning              // Elevated temperature
-	ThermalCritical             // Overheating — must reduce activity
-	ThermalEmergency            // Immediate shutdown needed
+	ThermalNormal    ThermalLevel = iota
+	ThermalWarning                // Elevated temperature
+	ThermalCritical               // Overheating — must reduce activity
+	ThermalEmergency              // Immediate shutdown needed
 )
 
 func (tl ThermalLevel) String() string {
@@ -122,9 +122,9 @@ func (tl ThermalLevel) String() string {
 
 // ThermalState carries thermal information.
 type ThermalState struct {
-	Level      ThermalLevel `json:"level"`
-	TempCelsius float64     `json:"temp_celsius"`
-	Throttled  bool         `json:"throttled"`
+	Level       ThermalLevel `json:"level"`
+	TempCelsius float64      `json:"temp_celsius"`
+	Throttled   bool         `json:"throttled"`
 }
 
 // ThermalProbe is an interface for reading thermal state.
@@ -170,7 +170,7 @@ func (p *SoftwareThermalProbe) Name() string { return "software-thermal" }
 type PowerSource int8
 
 const (
-	PowerAC      PowerSource = iota
+	PowerAC PowerSource = iota
 	PowerBattery
 	PowerUSB
 	PowerUnknown
@@ -191,9 +191,9 @@ func (ps PowerSource) String() string {
 
 // PowerState carries power information.
 type PowerState struct {
-	Source       PowerSource `json:"source"`
-	BatteryLevel float64     `json:"battery_level"` // 0.0-100.0
-	Charging     bool        `json:"charging"`
+	Source        PowerSource   `json:"source"`
+	BatteryLevel  float64       `json:"battery_level"` // 0.0-100.0
+	Charging      bool          `json:"charging"`
 	TimeRemaining time.Duration `json:"time_remaining,omitempty"`
 }
 

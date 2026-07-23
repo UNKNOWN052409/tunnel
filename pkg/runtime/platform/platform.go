@@ -300,17 +300,17 @@ func (EnvironmentProvider) Lookup(key string) (string, bool) { return os.LookupE
 
 // PlatformInfo contains general platform metadata.
 type PlatformInfo struct {
-	OSName       string `json:"os_name"`
-	OSVersion    string `json:"os_version,omitempty"`
-	KernelName   string `json:"kernel_name,omitempty"`
+	OSName        string `json:"os_name"`
+	OSVersion     string `json:"os_version,omitempty"`
+	KernelName    string `json:"kernel_name,omitempty"`
 	KernelVersion string `json:"kernel_version,omitempty"`
-	LibC         string `json:"libc,omitempty"` // e.g., "glibc 2.35", "musl 1.2", "mingw-w64", ""
-	Shell        string `json:"shell,omitempty"`
-	TempDir      string `json:"temp_dir"`
-	UserHome     string `json:"user_home,omitempty"`
-	HasColorTerm bool   `json:"has_color_term"`
-	IsContainer  bool   `json:"is_container"`
-	IsVM         bool   `json:"is_vm"`
+	LibC          string `json:"libc,omitempty"` // e.g., "glibc 2.35", "musl 1.2", "mingw-w64", ""
+	Shell         string `json:"shell,omitempty"`
+	TempDir       string `json:"temp_dir"`
+	UserHome      string `json:"user_home,omitempty"`
+	HasColorTerm  bool   `json:"has_color_term"`
+	IsContainer   bool   `json:"is_container"`
+	IsVM          bool   `json:"is_vm"`
 }
 
 // PlatformProbe detects general platform characteristics without deep
@@ -521,8 +521,6 @@ func (pi *PlatformInfo) String() string {
 	return b.String()
 }
 
-
-
 // ──────────────────────────────────────────────
 // Platform Abstraction Initialization
 // ──────────────────────────────────────────────
@@ -537,18 +535,18 @@ func ListInterfaces() []net.Interface {
 }
 
 var (
-	globalFS             = FileSystem{}
-	globalProc           = ProcessManager{}
-	globalTimer          *TimerManager
-	globalSignal         *SignalHandler
-	globalMM             = MemoryMapper{}
-	globalSched          = Scheduler{}
-	globalPerm           = PermissionManager{}
-	globalEnv            = EnvironmentProvider{}
-	globalPlatformInfo   *PlatformInfo
-	platformInfoOnce     sync.Once
-	timerManagerOnce     sync.Once
-	signalHandlerOnce    sync.Once
+	globalFS           = FileSystem{}
+	globalProc         = ProcessManager{}
+	globalTimer        *TimerManager
+	globalSignal       *SignalHandler
+	globalMM           = MemoryMapper{}
+	globalSched        = Scheduler{}
+	globalPerm         = PermissionManager{}
+	globalEnv          = EnvironmentProvider{}
+	globalPlatformInfo *PlatformInfo
+	platformInfoOnce   sync.Once
+	timerManagerOnce   sync.Once
+	signalHandlerOnce  sync.Once
 )
 
 // FS returns the global FileSystem abstraction.

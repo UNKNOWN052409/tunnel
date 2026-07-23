@@ -39,7 +39,7 @@ type LogEntry struct {
 
 // StreamSink writes log entries to an io.Writer in JSON format.
 type StreamSink struct {
-	w io.Writer
+	w  io.Writer
 	mu sync.Mutex
 }
 

@@ -20,15 +20,15 @@ type ResourceAdaptiveConfig struct {
 	mu sync.RWMutex
 
 	// CPU
-	GOMAXPROCS      int `json:"gomaxprocs"`
-	WorkerPoolSize  int `json:"worker_pool_size"`
-	BatchSize       int `json:"batch_size"`
-	Concurrency     int `json:"concurrency"`
+	GOMAXPROCS     int `json:"gomaxprocs"`
+	WorkerPoolSize int `json:"worker_pool_size"`
+	BatchSize      int `json:"batch_size"`
+	Concurrency    int `json:"concurrency"`
 
 	// Memory
-	BufferPoolSize    int   `json:"buffer_pool_size"`    // per-worker buffer pool in KB
-	CacheTTLSec       int   `json:"cache_ttl_sec"`       // cache TTL in seconds
-	KnowledgeStoreMB  int64 `json:"knowledge_store_mb"`  // knowledge store limit in MB
+	BufferPoolSize   int   `json:"buffer_pool_size"`   // per-worker buffer pool in KB
+	CacheTTLSec      int   `json:"cache_ttl_sec"`      // cache TTL in seconds
+	KnowledgeStoreMB int64 `json:"knowledge_store_mb"` // knowledge store limit in MB
 
 	// Network
 	MaxConnections     int `json:"max_connections"`
@@ -37,15 +37,15 @@ type ResourceAdaptiveConfig struct {
 	FlowControlWindow  int `json:"flow_control_window"` // in packets
 
 	// Storage
-	IOConcurrency int `json:"io_concurrency"`
+	IOConcurrency  int `json:"io_concurrency"`
 	WriteBufSizeKB int `json:"write_buf_size_kb"`
 	SyncIntervalMs int `json:"sync_interval_ms"`
 
 	// Power & Environment
-	PollingIntervalMs int  `json:"polling_interval_ms"`
-	CoalesceTimers   bool `json:"coalesce_timers"`
-	BatchRPCs        bool `json:"batch_rpcs"`
-	ProfilingEnabled bool `json:"profiling_enabled"`
+	PollingIntervalMs   int     `json:"polling_interval_ms"`
+	CoalesceTimers      bool    `json:"coalesce_timers"`
+	BatchRPCs           bool    `json:"batch_rpcs"`
+	ProfilingEnabled    bool    `json:"profiling_enabled"`
 	ProfilingSampleRate float64 `json:"profiling_sample_rate"`
 
 	// Edge/Limited
@@ -248,5 +248,3 @@ func probeOnBattery() bool {
 	}
 	return strings.TrimSpace(string(data)) == "0"
 }
-
-

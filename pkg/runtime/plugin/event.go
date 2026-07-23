@@ -39,7 +39,7 @@ const (
 type PluginEvent struct {
 	ID            uint64          `json:"id"`
 	Type          PluginEventType `json:"type"`
-	Source        string          `json:"source"` // plugin name or "runtime"
+	Source        string          `json:"source"`           // plugin name or "runtime"
 	Target        string          `json:"target,omitempty"` // specific plugin or ""
 	Data          interface{}     `json:"data,omitempty"`
 	Timestamp     time.Time       `json:"timestamp"`
@@ -56,10 +56,10 @@ type PluginEventBus struct {
 }
 
 type subscription struct {
-	id       uint64
-	source   string // "" means all sources
-	types    map[PluginEventType]bool // nil means all types
-	ch       chan PluginEvent
+	id     uint64
+	source string                   // "" means all sources
+	types  map[PluginEventType]bool // nil means all types
+	ch     chan PluginEvent
 }
 
 // NewPluginEventBus creates a plugin event bus.
@@ -196,7 +196,7 @@ type RPCHandler func(ctx RPCInvocation) (interface{}, error)
 
 // RPCRegistry manages plugin-to-plugin RPC handlers.
 type RPCRegistry struct {
-	mu      sync.RWMutex
+	mu       sync.RWMutex
 	handlers map[string]RPCHandler // method name -> handler
 }
 

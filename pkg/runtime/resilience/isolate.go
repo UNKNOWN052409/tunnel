@@ -88,8 +88,8 @@ type ErrorRateRule struct {
 }
 
 type errorRateStats struct {
-	total   int64
-	failures int64
+	total       int64
+	failures    int64
 	windowStart time.Time
 }
 

@@ -26,7 +26,7 @@ type slabClass struct {
 type slabPage struct {
 	data  []byte
 	base  unsafe.Pointer // pointer to data[0] for page-lookup in Free()
-	arena []byte        // mmap'd backing (simulated with Go slice for portability)
+	arena []byte         // mmap'd backing (simulated with Go slice for portability)
 }
 
 // SlabAllocator provides lock-free-ish fixed-size allocation.

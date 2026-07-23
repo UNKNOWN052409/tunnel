@@ -15,26 +15,26 @@ import (
 
 // Common transport errors.
 var (
-	ErrTimeout              = errors.New("transport: operation timed out")
-	ErrConnectionRefused    = errors.New("transport: connection refused")
-	ErrHandshakeFailed      = errors.New("transport: handshake failed")
-	ErrProtocolError        = errors.New("transport: protocol error")
-	ErrTLSFailure           = errors.New("transport: TLS failure")
+	ErrTimeout               = errors.New("transport: operation timed out")
+	ErrConnectionRefused     = errors.New("transport: connection refused")
+	ErrHandshakeFailed       = errors.New("transport: handshake failed")
+	ErrProtocolError         = errors.New("transport: protocol error")
+	ErrTLSFailure            = errors.New("transport: TLS failure")
 	ErrUnsupportedCapability = errors.New("transport: unsupported capability")
-	ErrNetworkFailure       = errors.New("transport: network failure")
-	ErrTemporaryFailure     = errors.New("transport: temporary failure")
-	ErrPermanentFailure     = errors.New("transport: permanent failure")
-	ErrNoSuitableTransport  = errors.New("transport: no suitable transport available")
-	ErrTransportClosed      = errors.New("transport: transport is closed")
+	ErrNetworkFailure        = errors.New("transport: network failure")
+	ErrTemporaryFailure      = errors.New("transport: temporary failure")
+	ErrPermanentFailure      = errors.New("transport: permanent failure")
+	ErrNoSuitableTransport   = errors.New("transport: no suitable transport available")
+	ErrTransportClosed       = errors.New("transport: transport is closed")
 )
 
 // SecurityLevel classifies the encryption guarantees of a transport.
 type SecurityLevel int8
 
 const (
-	SecurityNone    SecurityLevel = 0
-	SecurityStream  SecurityLevel = 1 // payload encryption (TLS)
-	SecurityMutual  SecurityLevel = 2 // mutual TLS authentication
+	SecurityNone   SecurityLevel = 0
+	SecurityStream SecurityLevel = 1 // payload encryption (TLS)
+	SecurityMutual SecurityLevel = 2 // mutual TLS authentication
 )
 
 func (s SecurityLevel) String() string {
@@ -155,17 +155,17 @@ type Registry interface {
 // ConnWrapper wraps a net.Conn to implement transport.Conn.
 // Most transport implementations use this to avoid boilerplate.
 type ConnWrapper struct {
-	Conn   net.Conn
+	Conn    net.Conn
 	FlushFn func() error
 }
 
 func (w *ConnWrapper) Read(p []byte) (int, error)         { return w.Conn.Read(p) }
 func (w *ConnWrapper) Write(p []byte) (int, error)        { return w.Conn.Write(p) }
-func (w *ConnWrapper) Close() error                        { return w.Conn.Close() }
-func (w *ConnWrapper) LocalAddr() net.Addr                 { return w.Conn.LocalAddr() }
-func (w *ConnWrapper) RemoteAddr() net.Addr                { return w.Conn.RemoteAddr() }
-func (w *ConnWrapper) SetReadDeadline(t time.Time) error   { return w.Conn.SetReadDeadline(t) }
-func (w *ConnWrapper) SetWriteDeadline(t time.Time) error  { return w.Conn.SetWriteDeadline(t) }
+func (w *ConnWrapper) Close() error                       { return w.Conn.Close() }
+func (w *ConnWrapper) LocalAddr() net.Addr                { return w.Conn.LocalAddr() }
+func (w *ConnWrapper) RemoteAddr() net.Addr               { return w.Conn.RemoteAddr() }
+func (w *ConnWrapper) SetReadDeadline(t time.Time) error  { return w.Conn.SetReadDeadline(t) }
+func (w *ConnWrapper) SetWriteDeadline(t time.Time) error { return w.Conn.SetWriteDeadline(t) }
 func (w *ConnWrapper) Flush() error {
 	if w.FlushFn != nil {
 		return w.FlushFn()

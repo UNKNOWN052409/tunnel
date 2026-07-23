@@ -22,15 +22,15 @@ import (
 
 // AutomationEngine manages automated tasks and workflows.
 type AutomationEngine struct {
-	mu       sync.Mutex
-	tasks    map[string]*AutomationTask
-	taskID   atomic.Uint64
+	mu        sync.Mutex
+	tasks     map[string]*AutomationTask
+	taskID    atomic.Uint64
 	workflows map[string]*AutomationWorkflow
-	sched    *CronScheduler
-	logger   func(string, ...interface{})
-	running  bool
-	started  bool
-	done     chan struct{}
+	sched     *CronScheduler
+	logger    func(string, ...interface{})
+	running   bool
+	started   bool
+	done      chan struct{}
 }
 
 // NewAutomationEngine creates a new automation engine.
@@ -312,10 +312,10 @@ type WorkflowStep struct {
 
 // CronScheduler schedules periodic tasks. Supports @every, @daily, @hourly patterns.
 type CronScheduler struct {
-	mu       sync.Mutex
-	entries  map[string]*cronEntry
-	started  bool
-	done     chan struct{}
+	mu      sync.Mutex
+	entries map[string]*cronEntry
+	started bool
+	done    chan struct{}
 }
 
 type cronEntry struct {
@@ -492,4 +492,3 @@ func (p ConfirmationPolicy) RequiresConfirmation(op string) bool {
 }
 
 // Ensure time import is used
-var _ = time.Second

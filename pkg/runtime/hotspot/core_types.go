@@ -17,14 +17,14 @@ type OverlayID string
 type OverlayState int8
 
 const (
-	OverlayNew        OverlayState = 0
+	OverlayNew          OverlayState = 0
 	OverlayInitializing OverlayState = 1
-	OverlayActive     OverlayState = 2
-	OverlayMigrating  OverlayState = 3
-	OverlayRecovering OverlayState = 4
-	OverlayDegraded   OverlayState = 5
-	OverlayClosing    OverlayState = 6
-	OverlayClosed     OverlayState = 7
+	OverlayActive       OverlayState = 2
+	OverlayMigrating    OverlayState = 3
+	OverlayRecovering   OverlayState = 4
+	OverlayDegraded     OverlayState = 5
+	OverlayClosing      OverlayState = 6
+	OverlayClosed       OverlayState = 7
 )
 
 func (s OverlayState) String() string {
@@ -54,7 +54,7 @@ func (s OverlayState) String() string {
 type InterfaceType int8
 
 const (
-	InterfaceWiFi   InterfaceType = iota
+	InterfaceWiFi InterfaceType = iota
 	InterfaceEthernet
 	InterfaceMobileHotspot
 	InterfaceUSBTethering
@@ -88,25 +88,25 @@ type InterfaceInfo struct {
 	Type      InterfaceType `json:"type"`
 	Name      string        `json:"name"`
 	Available bool          `json:"available"`
-	Priority  int           `json:"priority"` // lower = preferred
-	Cost      float64       `json:"cost"`     // 0.0 (free) to 1.0 (expensive)
+	Priority  int           `json:"priority"`   // lower = preferred
+	Cost      float64       `json:"cost"`       // 0.0 (free) to 1.0 (expensive)
 	PowerCost float64       `json:"power_cost"` // 0.0 (low) to 1.0 (high drain)
 	AddedAt   time.Time     `json:"added_at"`
 }
 
 // InterfaceHealth describes current interface conditions.
 type InterfaceHealth struct {
-	InterfaceID InterfaceID `json:"interface_id"`
+	InterfaceID InterfaceID   `json:"interface_id"`
 	Latency     time.Duration `json:"latency"`
-	PacketLoss  float64     `json:"packet_loss"`  // 0.0-1.0
+	PacketLoss  float64       `json:"packet_loss"` // 0.0-1.0
 	Jitter      time.Duration `json:"jitter"`
-	Bandwidth   float64     `json:"bandwidth"`    // Mbps
-	Stability   float64     `json:"stability"`    // 0.0-1.0 (link up time ratio)
-	LinkHealth  float64     `json:"link_health"`  // 0.0-1.0 composite
-	Congestion  float64     `json:"congestion"`   // 0.0-1.0
-	CheckedAt   time.Time   `json:"checked_at"`
-	Alive       bool        `json:"alive"`
-	Error       string      `json:"error,omitempty"`
+	Bandwidth   float64       `json:"bandwidth"`   // Mbps
+	Stability   float64       `json:"stability"`   // 0.0-1.0 (link up time ratio)
+	LinkHealth  float64       `json:"link_health"` // 0.0-1.0 composite
+	Congestion  float64       `json:"congestion"`  // 0.0-1.0
+	CheckedAt   time.Time     `json:"checked_at"`
+	Alive       bool          `json:"alive"`
+	Error       string        `json:"error,omitempty"`
 }
 
 // QoSClass categorizes overlay session quality requirements.
@@ -139,14 +139,14 @@ func (c QoSClass) String() string {
 
 // ConnectivityPolicy defines criteria for interface selection.
 type ConnectivityPolicy struct {
-	PreferPerformance   bool    `json:"prefer_performance"`
-	PreferReliability   bool    `json:"prefer_reliability"`
-	PreferLowPower      bool    `json:"prefer_low_power"`
-	PreferLowCost       bool    `json:"prefer_low_cost"`
-	MinLatency          time.Duration `json:"min_latency"`
-	MaxLatency          time.Duration `json:"max_latency"`
-	MaxPacketLoss       float64       `json:"max_packet_loss"`
-	MinBandwidth        float64       `json:"min_bandwidth"` // Mbps
+	PreferPerformance   bool            `json:"prefer_performance"`
+	PreferReliability   bool            `json:"prefer_reliability"`
+	PreferLowPower      bool            `json:"prefer_low_power"`
+	PreferLowCost       bool            `json:"prefer_low_cost"`
+	MinLatency          time.Duration   `json:"min_latency"`
+	MaxLatency          time.Duration   `json:"max_latency"`
+	MaxPacketLoss       float64         `json:"max_packet_loss"`
+	MinBandwidth        float64         `json:"min_bandwidth"` // Mbps
 	PreferredInterfaces []InterfaceType `json:"preferred_interfaces,omitempty"`
 	BlockedInterfaces   []InterfaceType `json:"blocked_interfaces,omitempty"`
 }
@@ -171,16 +171,16 @@ func DefaultConnectivityPolicy() ConnectivityPolicy {
 type OverlaySession struct {
 	mu sync.RWMutex
 
-	ID             OverlayID     `json:"id"`
-	State          OverlayState  `json:"state"`
-	QoSClass       QoSClass      `json:"qos_class"`
-	ActiveOn       InterfaceID   `json:"active_on"`
-	CreatedAt      time.Time     `json:"created_at"`
-	LastActive     time.Time     `json:"last_active"`
+	ID         OverlayID    `json:"id"`
+	State      OverlayState `json:"state"`
+	QoSClass   QoSClass     `json:"qos_class"`
+	ActiveOn   InterfaceID  `json:"active_on"`
+	CreatedAt  time.Time    `json:"created_at"`
+	LastActive time.Time    `json:"last_active"`
 
 	// Session metadata for continuity
-	RemotePeer     string            `json:"remote_peer,omitempty"`
-	Labels         map[string]string `json:"labels,omitempty"`
+	RemotePeer string            `json:"remote_peer,omitempty"`
+	Labels     map[string]string `json:"labels,omitempty"`
 
 	// Internal tracking
 	migrationCount int
@@ -237,17 +237,17 @@ func copyMap(m map[string]string) map[string]string {
 
 // OverlayHealth describes the operational status of an overlay session.
 type OverlayHealth struct {
-	ID           OverlayID        `json:"id"`
-	State        OverlayState     `json:"state"`
-	ActiveOn     InterfaceID      `json:"active_on"`
-	CurrentScore float64          `json:"current_score"` // 0.0-1.0
-	Latency      time.Duration    `json:"latency"`
-	PacketLoss   float64          `json:"packet_loss"`
-	Bandwidth    float64          `json:"bandwidth"`
-	Uptime       time.Duration    `json:"uptime"`
-	Migrations   int              `json:"migrations"`
-	Error        string           `json:"error,omitempty"`
-	CheckedAt    time.Time        `json:"checked_at"`
+	ID           OverlayID     `json:"id"`
+	State        OverlayState  `json:"state"`
+	ActiveOn     InterfaceID   `json:"active_on"`
+	CurrentScore float64       `json:"current_score"` // 0.0-1.0
+	Latency      time.Duration `json:"latency"`
+	PacketLoss   float64       `json:"packet_loss"`
+	Bandwidth    float64       `json:"bandwidth"`
+	Uptime       time.Duration `json:"uptime"`
+	Migrations   int           `json:"migrations"`
+	Error        string        `json:"error,omitempty"`
+	CheckedAt    time.Time     `json:"checked_at"`
 }
 
 // ──────────────────────────────────────────────
@@ -256,18 +256,18 @@ type OverlayHealth struct {
 
 // OverlayEvent describes an event in the overlay layer.
 type OverlayEvent struct {
-	Type        string         `json:"type"`
-	OverlayID   OverlayID      `json:"overlay_id"`
-	From        InterfaceID    `json:"from_interface,omitempty"`
-	To          InterfaceID    `json:"to_interface,omitempty"`
-	Reason      string         `json:"reason"`
-	Timestamp   time.Time      `json:"timestamp"`
-	Details     map[string]string `json:"details,omitempty"`
+	Type      string            `json:"type"`
+	OverlayID OverlayID         `json:"overlay_id"`
+	From      InterfaceID       `json:"from_interface,omitempty"`
+	To        InterfaceID       `json:"to_interface,omitempty"`
+	Reason    string            `json:"reason"`
+	Timestamp time.Time         `json:"timestamp"`
+	Details   map[string]string `json:"details,omitempty"`
 }
 
 // OverlayEvent types
 const (
-	EventInterfaceAdded    = "interface.added"
+	EventInterfaceAdded   = "interface.added"
 	EventInterfaceRemoved = "interface.removed"
 	EventInterfaceLost    = "interface.lost"
 	EventOverlayCreated   = "overlay.created"
@@ -289,15 +289,15 @@ const (
 // InterfaceScore is the scored evaluation of a single interface for a session.
 type InterfaceScore struct {
 	InterfaceID InterfaceID `json:"interface_id"`
-	Total       float64     `json:"total"`     // composite score 0.0-1.0
-	Latency     float64     `json:"latency"`   // 0.0-1.0 sub-score
+	Total       float64     `json:"total"`   // composite score 0.0-1.0
+	Latency     float64     `json:"latency"` // 0.0-1.0 sub-score
 	PacketLoss  float64     `json:"packet_loss"`
 	Jitter      float64     `json:"jitter"`
 	Bandwidth   float64     `json:"bandwidth"`
 	Stability   float64     `json:"stability"`
 	LinkHealth  float64     `json:"link_health"`
-	Cost        float64     `json:"cost"`      // inverted: 1.0 = cheap
-	Power       float64     `json:"power"`     // inverted: 1.0 = low power
+	Cost        float64     `json:"cost"`  // inverted: 1.0 = cheap
+	Power       float64     `json:"power"` // inverted: 1.0 = low power
 	PolicyFit   float64     `json:"policy_fit"`
 	Reasons     []string    `json:"reasons,omitempty"`
 }
@@ -307,15 +307,15 @@ type InterfaceScore struct {
 // ──────────────────────────────────────────────
 
 var (
-	ErrOverlayClosed          = fmt.Errorf("hotspot: overlay session is closed")
-	ErrOverlayInMigration     = fmt.Errorf("hotspot: overlay session is migrating")
-	ErrNoSuitableInterface    = fmt.Errorf("hotspot: no suitable interface available")
-	ErrInterfaceNotAvailable  = fmt.Errorf("hotspot: interface is not available")
-	ErrOverlayExists          = fmt.Errorf("hotspot: overlay session already exists")
-	ErrOverlayNotFound        = fmt.Errorf("hotspot: overlay session not found")
-	ErrInterfaceExists        = fmt.Errorf("hotspot: interface already registered")
-	ErrInterfaceNotFound      = fmt.Errorf("hotspot: interface not found")
-	ErrPolicyRejected         = fmt.Errorf("hotspot: connectivity policy rejected")
-	ErrBandwidthInsufficient  = fmt.Errorf("hotspot: insufficient bandwidth")
-	ErrLatencyExceeded        = fmt.Errorf("hotspot: latency exceeds policy maximum")
+	ErrOverlayClosed         = fmt.Errorf("hotspot: overlay session is closed")
+	ErrOverlayInMigration    = fmt.Errorf("hotspot: overlay session is migrating")
+	ErrNoSuitableInterface   = fmt.Errorf("hotspot: no suitable interface available")
+	ErrInterfaceNotAvailable = fmt.Errorf("hotspot: interface is not available")
+	ErrOverlayExists         = fmt.Errorf("hotspot: overlay session already exists")
+	ErrOverlayNotFound       = fmt.Errorf("hotspot: overlay session not found")
+	ErrInterfaceExists       = fmt.Errorf("hotspot: interface already registered")
+	ErrInterfaceNotFound     = fmt.Errorf("hotspot: interface not found")
+	ErrPolicyRejected        = fmt.Errorf("hotspot: connectivity policy rejected")
+	ErrBandwidthInsufficient = fmt.Errorf("hotspot: insufficient bandwidth")
+	ErrLatencyExceeded       = fmt.Errorf("hotspot: latency exceeds policy maximum")
 )

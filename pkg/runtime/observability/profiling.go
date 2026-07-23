@@ -4,10 +4,8 @@ import (
 	"bytes"
 	"fmt"
 	"runtime"
-	"runtime/pprof"
 	"runtime/metrics"
-	"sort"
-	"strings"
+	"runtime/pprof"
 	"sync"
 	"sync/atomic"
 	"time"
@@ -21,13 +19,13 @@ import (
 type ProfileKind int8
 
 const (
-	ProfileCPU         ProfileKind = iota // CPU profile (pprof)
-	ProfileMemory                         // Heap memory profile
-	ProfileAllocation                     // Allocation profile (pprof allocs)
-	ProfileBlock                          // Blocking profile
-	ProfileMutex                          // Mutex contention profile
-	ProfileGoroutine                      // Goroutine profile
-	ProfileThread                         // Thread creation profile
+	ProfileCPU        ProfileKind = iota // CPU profile (pprof)
+	ProfileMemory                        // Heap memory profile
+	ProfileAllocation                    // Allocation profile (pprof allocs)
+	ProfileBlock                         // Blocking profile
+	ProfileMutex                         // Mutex contention profile
+	ProfileGoroutine                     // Goroutine profile
+	ProfileThread                        // Thread creation profile
 )
 
 func (k ProfileKind) String() string {
@@ -53,11 +51,11 @@ func (k ProfileKind) String() string {
 
 // ProfileMetadata describes a captured profile.
 type ProfileMetadata struct {
-	Kind      ProfileKind `json:"kind"`
-	StartTime time.Time   `json:"start_time"`
+	Kind      ProfileKind   `json:"kind"`
+	StartTime time.Time     `json:"start_time"`
 	Duration  time.Duration `json:"duration"`
-	Size      int         `json:"size_bytes"`
-	Label     string      `json:"label,omitempty"`
+	Size      int           `json:"size_bytes"`
+	Label     string        `json:"label,omitempty"`
 }
 
 // ProfileData holds a captured profile with metadata.
@@ -143,10 +141,10 @@ func (ps *ProfileStore) Stats() (stored, emitted, dropped int64) {
 
 // CPUProfiler captures CPU profiles on demand.
 type CPUProfiler struct {
-	store     *ProfileStore
-	running   atomic.Bool
-	stop      chan struct{}
-	mu        sync.Mutex
+	store   *ProfileStore
+	running atomic.Bool
+	stop    chan struct{}
+	mu      sync.Mutex
 }
 
 // NewCPUProfiler creates a CPU profiler backed by the given store.
@@ -293,9 +291,9 @@ func (mp *MemoryProfiler) CaptureAndStore() error {
 
 // ContentionProfiler manages block and mutex profiling rates.
 type ContentionProfiler struct {
-	store      *ProfileStore
-	blockRate  int
-	mutexRate  int
+	store     *ProfileStore
+	blockRate int
+	mutexRate int
 }
 
 // NewContentionProfiler creates a contention profiler.
@@ -512,24 +510,24 @@ func (p *Profiler) CaptureAll() error {
 
 // RuntimeMetricsSnapshot captures current runtime metrics using runtime/metrics.
 type RuntimeMetricsSnapshot struct {
-	Goroutines   uint64  `json:"num_goroutine"`
-	CPUs         int     `json:"num_cpu"`
-	AllocBytes   uint64  `json:"alloc_bytes"`
-	TotalAlloc   uint64  `json:"total_alloc_bytes"`
-	SysBytes     uint64  `json:"sys_bytes"`
-	Lookups      uint64  `json:"lookups"`
-	Mallocs      uint64  `json:"mallocs"`
-	Frees        uint64  `json:"frees"`
-	HeapAlloc    uint64  `json:"heap_alloc_bytes"`
-	HeapSys      uint64  `json:"heap_sys_bytes"`
-	HeapIdle     uint64  `json:"heap_idle_bytes"`
-	HeapInuse    uint64  `json:"heap_inuse_bytes"`
-	HeapReleased uint64  `json:"heap_released_bytes"`
-	HeapObjects  uint64  `json:"heap_objects"`
+	Goroutines    uint64  `json:"num_goroutine"`
+	CPUs          int     `json:"num_cpu"`
+	AllocBytes    uint64  `json:"alloc_bytes"`
+	TotalAlloc    uint64  `json:"total_alloc_bytes"`
+	SysBytes      uint64  `json:"sys_bytes"`
+	Lookups       uint64  `json:"lookups"`
+	Mallocs       uint64  `json:"mallocs"`
+	Frees         uint64  `json:"frees"`
+	HeapAlloc     uint64  `json:"heap_alloc_bytes"`
+	HeapSys       uint64  `json:"heap_sys_bytes"`
+	HeapIdle      uint64  `json:"heap_idle_bytes"`
+	HeapInuse     uint64  `json:"heap_inuse_bytes"`
+	HeapReleased  uint64  `json:"heap_released_bytes"`
+	HeapObjects   uint64  `json:"heap_objects"`
 	GCCPUFraction float64 `json:"gc_cpu_fraction"`
-	NumGC        uint32  `json:"num_gc"`
-	PauseTotalNs uint64  `json:"gc_pause_total_ns"`
-	LastGC       string  `json:"last_gc,omitempty"`
+	NumGC         uint32  `json:"num_gc"`
+	PauseTotalNs  uint64  `json:"gc_pause_total_ns"`
+	LastGC        string  `json:"last_gc,omitempty"`
 }
 
 // CollectRuntimeMetrics returns a snapshot of runtime metrics.
@@ -654,5 +652,3 @@ func (pt *ProfileTrigger) capture(kind ProfileKind) {
 }
 
 // Ensure all imports used across files.
-var _ = sort.Strings
-var _ = strings.Builder{}

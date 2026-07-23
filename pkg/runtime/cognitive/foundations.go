@@ -13,12 +13,12 @@ type HotspotID string
 type HotspotType int32
 
 const (
-	HotspotLatency      HotspotType = iota // High-latency region
-	HotspotCongestion                      // Network congestion area
-	HotspotResource                        // Resource contention zone
-	HotspotSecurity                        // Security threat region
-	HotspotFailure                         // Failure-prone area
-	HotspotThermal                         // Thermal/power hotspot
+	HotspotLatency    HotspotType = iota // High-latency region
+	HotspotCongestion                    // Network congestion area
+	HotspotResource                      // Resource contention zone
+	HotspotSecurity                      // Security threat region
+	HotspotFailure                       // Failure-prone area
+	HotspotThermal                       // Thermal/power hotspot
 )
 
 func (ht HotspotType) String() string {
@@ -42,13 +42,13 @@ func (ht HotspotType) String() string {
 
 // HotspotReport describes an observed hotspot region.
 type HotspotReport struct {
-	ID          HotspotID     `json:"id"`
-	Type        HotspotType   `json:"type"`
-	Region      string        `json:"region"`
-	Severity    float64       `json:"severity"` // 0.0-1.0
-	Duration    int64         `json:"duration"` // milliseconds observed
-	Affected    []SubsystemID `json:"affected"`
-	Meta        *DecisionMeta `json:"meta,omitempty"`
+	ID       HotspotID     `json:"id"`
+	Type     HotspotType   `json:"type"`
+	Region   string        `json:"region"`
+	Severity float64       `json:"severity"` // 0.0-1.0
+	Duration int64         `json:"duration"` // milliseconds observed
+	Affected []SubsystemID `json:"affected"`
+	Meta     *DecisionMeta `json:"meta,omitempty"`
 }
 
 // HotspotDetector is the interface for hotspot detection.
@@ -71,11 +71,11 @@ type TwinID string
 
 // TwinState represents the current state of a digital twin.
 type TwinState struct {
-	ID          TwinID                `json:"id"`
-	Entity      string                `json:"entity"`
-	State       map[string]float64    `json:"state"`
-	LastUpdated int64                 `json:"last_updated"` // UnixNano
-	Confidence  float64               `json:"confidence"`
+	ID          TwinID             `json:"id"`
+	Entity      string             `json:"entity"`
+	State       map[string]float64 `json:"state"`
+	LastUpdated int64              `json:"last_updated"` // UnixNano
+	Confidence  float64            `json:"confidence"`
 }
 
 // DigitalTwin is the interface for digital twin models.

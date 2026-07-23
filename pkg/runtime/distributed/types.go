@@ -34,7 +34,7 @@ func GenerateNodeID(name string) NodeID {
 type NodeState int32
 
 const (
-	NodeUnknown  NodeState = iota
+	NodeUnknown NodeState = iota
 	NodeJoining
 	NodeActive
 	NodeLeaving
@@ -260,22 +260,22 @@ func (nm *NodeMetadata) Merge(other NodeMetadata) {
 
 // NodeInfo holds the full state for a cluster node.
 type NodeInfo struct {
-	ID            NodeID              `json:"id"`
-	Name          string              `json:"name"`
-	Addr          string              `json:"addr"`
-	State         NodeState           `json:"state"`
-	Role          ClusterRole         `json:"role"`
-	Capabilities  *CapabilitySet      `json:"-"`
-	Metadata      NodeMetadata        `json:"metadata"`
-	Version       string              `json:"version"`  // runtime version
-	ProtocolVer   string              `json:"protocol"` // protocol version
-	HeartbeatSeq  uint64              `json:"heartbeat_seq"`
-	LastHeartbeat time.Time           `json:"last_heartbeat"`
-	LastSeen      time.Time           `json:"last_seen"`
-	JoinedAt      time.Time           `json:"joined_at"`
-	Epoch         uint64              `json:"epoch"`
-	HealthScore   float64             `json:"health_score"`
-	StatusMsg     string              `json:"status_msg"`
+	ID            NodeID         `json:"id"`
+	Name          string         `json:"name"`
+	Addr          string         `json:"addr"`
+	State         NodeState      `json:"state"`
+	Role          ClusterRole    `json:"role"`
+	Capabilities  *CapabilitySet `json:"-"`
+	Metadata      NodeMetadata   `json:"metadata"`
+	Version       string         `json:"version"`  // runtime version
+	ProtocolVer   string         `json:"protocol"` // protocol version
+	HeartbeatSeq  uint64         `json:"heartbeat_seq"`
+	LastHeartbeat time.Time      `json:"last_heartbeat"`
+	LastSeen      time.Time      `json:"last_seen"`
+	JoinedAt      time.Time      `json:"joined_at"`
+	Epoch         uint64         `json:"epoch"`
+	HealthScore   float64        `json:"health_score"`
+	StatusMsg     string         `json:"status_msg"`
 	mu            sync.RWMutex
 }
 
@@ -283,19 +283,19 @@ type NodeInfo struct {
 func NewNodeInfo(id NodeID, name, addr string, caps *CapabilitySet, metadata NodeMetadata) *NodeInfo {
 	now := time.Now()
 	return &NodeInfo{
-		ID:           id,
-		Name:         name,
-		Addr:         addr,
-		State:        NodeJoining,
-		Role:         RolePeer,
-		Capabilities: caps,
-		Metadata:     metadata,
-		HeartbeatSeq: 0,
+		ID:            id,
+		Name:          name,
+		Addr:          addr,
+		State:         NodeJoining,
+		Role:          RolePeer,
+		Capabilities:  caps,
+		Metadata:      metadata,
+		HeartbeatSeq:  0,
 		LastHeartbeat: now,
-		LastSeen:     now,
-		JoinedAt:     now,
-		Epoch:        1,
-		HealthScore:  1.0,
+		LastSeen:      now,
+		JoinedAt:      now,
+		Epoch:         1,
+		HealthScore:   1.0,
 	}
 }
 
@@ -368,7 +368,7 @@ func (r ClusterRole) String() string {
 type PrivilegeLevel int32
 
 const (
-	PrivilegeNone       PrivilegeLevel = iota
+	PrivilegeNone PrivilegeLevel = iota
 	PrivilegeUntrusted
 	PrivilegeLow
 	PrivilegeStandard
@@ -403,7 +403,7 @@ func (p PrivilegeLevel) String() string {
 type FederationState int32
 
 const (
-	FedIdle       FederationState = iota
+	FedIdle FederationState = iota
 	FedConnecting
 	FedActive
 	FedSyncing
@@ -438,7 +438,7 @@ func (f FederationState) String() string {
 type TrustLevel int32
 
 const (
-	TrustNone       TrustLevel = iota
+	TrustNone TrustLevel = iota
 	TrustUntrusted
 	TrustLow
 	TrustMedium
@@ -473,9 +473,9 @@ func (t TrustLevel) String() string {
 type SyncScope int32
 
 const (
-	SyncKnowledge   SyncScope = 1 << 0
-	SyncPolicies    SyncScope = 1 << 1
-	SyncConfig      SyncScope = 1 << 2
+	SyncKnowledge    SyncScope = 1 << 0
+	SyncPolicies     SyncScope = 1 << 1
+	SyncConfig       SyncScope = 1 << 2
 	SyncCapabilities SyncScope = 1 << 3
 	SyncNodeMetadata SyncScope = 1 << 4
 	SyncClusterState SyncScope = 1 << 5
@@ -618,7 +618,7 @@ func (vv *VersionVector) Snapshot() map[NodeID]uint64 {
 type HealthStatus int32
 
 const (
-	HealthOK       HealthStatus = iota
+	HealthOK HealthStatus = iota
 	HealthDegraded
 	HealthCritical
 	HealthUnknown
@@ -647,25 +647,25 @@ func (h HealthStatus) String() string {
 type ErrorCode int32
 
 const (
-	ErrInvalidConfig       ErrorCode = 9001
-	ErrNodeNotFound        ErrorCode = 9002
-	ErrNodeAlreadyExists   ErrorCode = 9003
-	ErrNodeNotActive       ErrorCode = 9004
-	ErrNodeNotRegistered   ErrorCode = 9005
-	ErrInvalidState        ErrorCode = 9006
-	ErrFederationExists    ErrorCode = 9007
-	ErrFederationNotFound  ErrorCode = 9008
-	ErrFederationRejected   ErrorCode = 9009
-	ErrSyncInProgress      ErrorCode = 9010
-	ErrSyncFailed          ErrorCode = 9011
-	ErrUnauthenticated     ErrorCode = 9012
-	ErrUnauthorized        ErrorCode = 9013
+	ErrInvalidConfig          ErrorCode = 9001
+	ErrNodeNotFound           ErrorCode = 9002
+	ErrNodeAlreadyExists      ErrorCode = 9003
+	ErrNodeNotActive          ErrorCode = 9004
+	ErrNodeNotRegistered      ErrorCode = 9005
+	ErrInvalidState           ErrorCode = 9006
+	ErrFederationExists       ErrorCode = 9007
+	ErrFederationNotFound     ErrorCode = 9008
+	ErrFederationRejected     ErrorCode = 9009
+	ErrSyncInProgress         ErrorCode = 9010
+	ErrSyncFailed             ErrorCode = 9011
+	ErrUnauthenticated        ErrorCode = 9012
+	ErrUnauthorized           ErrorCode = 9013
 	ErrTrustLevelInsufficient ErrorCode = 9014
-	ErrClusterFull         ErrorCode = 9015
-	ErrMaxFederations      ErrorCode = 9016
-	ErrSplitBrain          ErrorCode = 9017
-	ErrRejoinFailed        ErrorCode = 9018
-	ErrVersionIncompatible ErrorCode = 9019
+	ErrClusterFull            ErrorCode = 9015
+	ErrMaxFederations         ErrorCode = 9016
+	ErrSplitBrain             ErrorCode = 9017
+	ErrRejoinFailed           ErrorCode = 9018
+	ErrVersionIncompatible    ErrorCode = 9019
 
 	// DCFE-specific sentinel errors
 	ErrDCFENotInitialized ErrorCode = 9020
@@ -702,12 +702,12 @@ type SyncEntry struct {
 
 // SyncBatch is a batch of sync entries.
 type SyncBatch struct {
-	Entries   []SyncEntry `json:"entries"`
-	Scope     SyncScope   `json:"scope"`
-	BatchID   string      `json:"batch_id"`
-	NodeID    NodeID      `json:"node_id"`
-	Epoch     uint64      `json:"epoch"`
-	Complete  bool        `json:"complete"`
+	Entries  []SyncEntry `json:"entries"`
+	Scope    SyncScope   `json:"scope"`
+	BatchID  string      `json:"batch_id"`
+	NodeID   NodeID      `json:"node_id"`
+	Epoch    uint64      `json:"epoch"`
+	Complete bool        `json:"complete"`
 }
 
 // ──────────────────────────────────────────────
@@ -718,7 +718,7 @@ type SyncBatch struct {
 type NodeEventType int32
 
 const (
-	NodeJoined     NodeEventType = iota
+	NodeJoined NodeEventType = iota
 	NodeLeft
 	NodeFailed_
 	NodeRecovered
@@ -747,12 +747,12 @@ func (n NodeEventType) String() string {
 
 // NodeEvent represents a node lifecycle event.
 type NodeEvent struct {
-	Type    NodeEventType `json:"type"`
-	NodeID  NodeID        `json:"node_id"`
-	State   NodeState     `json:"state"`
-	OldState NodeState    `json:"old_state"`
-	Time    time.Time     `json:"time"`
-	Message string        `json:"message"`
+	Type     NodeEventType `json:"type"`
+	NodeID   NodeID        `json:"node_id"`
+	State    NodeState     `json:"state"`
+	OldState NodeState     `json:"old_state"`
+	Time     time.Time     `json:"time"`
+	Message  string        `json:"message"`
 }
 
 // ──────────────────────────────────────────────
@@ -829,4 +829,3 @@ func CompareSemver(a, b string) int {
 }
 
 // ensure no unused imports
-var _ = &sync.Mutex{}

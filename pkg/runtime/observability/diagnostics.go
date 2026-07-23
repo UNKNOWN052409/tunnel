@@ -3,7 +3,6 @@ package observability
 import (
 	"context"
 	"fmt"
-	"os"
 	"runtime"
 	"runtime/debug"
 	"strings"
@@ -42,16 +41,16 @@ type DiagnosticHealth struct {
 
 // RuntimeSnapshot is a complete snapshot of the runtime state.
 type RuntimeSnapshot struct {
-	Time       time.Time                    `json:"time"`
-	Runtime    string                       `json:"runtime"`
-	Phase      string                       `json:"phase"`
-	Uptime     time.Duration                `json:"uptime_ns"`
-	GoVersion  string                       `json:"go_version"`
-	NumCPU     int                          `json:"num_cpu"`
-	NumGoroutine int                        `json:"num_goroutine"`
-	Memory     RuntimeMetricsSnapshot        `json:"memory"`
-	Subsystems map[string]interface{}       `json:"subsystems,omitempty"`
-	Errors     []string                     `json:"errors,omitempty"`
+	Time         time.Time              `json:"time"`
+	Runtime      string                 `json:"runtime"`
+	Phase        string                 `json:"phase"`
+	Uptime       time.Duration          `json:"uptime_ns"`
+	GoVersion    string                 `json:"go_version"`
+	NumCPU       int                    `json:"num_cpu"`
+	NumGoroutine int                    `json:"num_goroutine"`
+	Memory       RuntimeMetricsSnapshot `json:"memory"`
+	Subsystems   map[string]interface{} `json:"subsystems,omitempty"`
+	Errors       []string               `json:"errors,omitempty"`
 }
 
 // StateDump is a serialized representation of runtime state.
@@ -72,28 +71,28 @@ type StateDump struct {
 type CrashClassification string
 
 const (
-	CrashPanic        CrashClassification = "PANIC"
-	CrashOOM          CrashClassification = "OUT_OF_MEMORY"
-	CrashDeadlock     CrashClassification = "DEADLOCK"
-	CrashNilPointer   CrashClassification = "NIL_POINTER"
-	CrashSignal       CrashClassification = "OS_SIGNAL"
-	CrashFatalError   CrashClassification = "FATAL_ERROR"
-	CrashUnknown      CrashClassification = "UNKNOWN"
+	CrashPanic      CrashClassification = "PANIC"
+	CrashOOM        CrashClassification = "OUT_OF_MEMORY"
+	CrashDeadlock   CrashClassification = "DEADLOCK"
+	CrashNilPointer CrashClassification = "NIL_POINTER"
+	CrashSignal     CrashClassification = "OS_SIGNAL"
+	CrashFatalError CrashClassification = "FATAL_ERROR"
+	CrashUnknown    CrashClassification = "UNKNOWN"
 )
 
 // CrashReport captures information about a runtime crash.
 type CrashReport struct {
-	Time           time.Time            `json:"time"`
-	Classification CrashClassification  `json:"classification"`
-	Message        string               `json:"message,omitempty"`
-	StackTrace     string               `json:"stack_trace,omitempty"`
-	GoVersion      string               `json:"go_version"`
-	NumGoroutine   int                  `json:"num_goroutine"`
+	Time           time.Time              `json:"time"`
+	Classification CrashClassification    `json:"classification"`
+	Message        string                 `json:"message,omitempty"`
+	StackTrace     string                 `json:"stack_trace,omitempty"`
+	GoVersion      string                 `json:"go_version"`
+	NumGoroutine   int                    `json:"num_goroutine"`
 	Memory         RuntimeMetricsSnapshot `json:"memory,omitempty"`
-	SubsystemState map[string]string    `json:"subsystem_state,omitempty"`
-	RecentLogs     []LogEntry           `json:"recent_logs,omitempty"`
-	BuildInfo      string               `json:"build_info,omitempty"`
-	PanicValue     interface{}          `json:"panic_value,omitempty"`
+	SubsystemState map[string]string      `json:"subsystem_state,omitempty"`
+	RecentLogs     []LogEntry             `json:"recent_logs,omitempty"`
+	BuildInfo      string                 `json:"build_info,omitempty"`
+	PanicValue     interface{}            `json:"panic_value,omitempty"`
 }
 
 // classifyCrash attempts to classify a crash from its panic value and message.
@@ -128,12 +127,12 @@ func classifyCrash(panicValue interface{}, message string) CrashClassification {
 // registrations of Diagnosable subsystems, produces snapshots, state dumps,
 // health reports, and crash reports.
 type DiagnosticsEngine struct {
-	mu          sync.RWMutex
-	subsystems  map[string]Diagnosable
-	snapshots   []RuntimeSnapshot
+	mu           sync.RWMutex
+	subsystems   map[string]Diagnosable
+	snapshots    []RuntimeSnapshot
 	maxSnapshots int
-	startTime   time.Time
-	crashStore  *CrashStore
+	startTime    time.Time
+	crashStore   *CrashStore
 }
 
 // NewDiagnosticsEngine creates a diagnostics engine.
@@ -435,4 +434,3 @@ func sortedKeys(m map[string]Diagnosable) []string {
 }
 
 // Ensure os import is used.
-var _ = os.Args

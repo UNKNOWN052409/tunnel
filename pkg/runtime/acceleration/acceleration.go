@@ -52,10 +52,10 @@ type baseAccelerator struct {
 	fallback    Accelerator
 }
 
-func (b *baseAccelerator) Name() string               { return b.name }
-func (b *baseAccelerator) Description() string         { return b.description }
-func (b *baseAccelerator) Available() bool             { return b.available }
-func (b *baseAccelerator) Fallback() Accelerator       { return b.fallback }
+func (b *baseAccelerator) Name() string          { return b.name }
+func (b *baseAccelerator) Description() string   { return b.description }
+func (b *baseAccelerator) Available() bool       { return b.available }
+func (b *baseAccelerator) Fallback() Accelerator { return b.fallback }
 
 // ──────────────────────────────────────────────
 // SIMD Vector Accelerator
@@ -168,9 +168,9 @@ type softwareVectorAccelerator struct {
 	baseAccelerator
 }
 
-func (s *softwareVectorAccelerator) Name() string { return "simd_vector_fallback" }
-func (s *softwareVectorAccelerator) Description() string { return "Pure Go vector fallback (no SIMD)" }
-func (s *softwareVectorAccelerator) Available() bool { return true }
+func (s *softwareVectorAccelerator) Name() string          { return "simd_vector_fallback" }
+func (s *softwareVectorAccelerator) Description() string   { return "Pure Go vector fallback (no SIMD)" }
+func (s *softwareVectorAccelerator) Available() bool       { return true }
 func (s *softwareVectorAccelerator) Fallback() Accelerator { return nil }
 
 func (s *softwareVectorAccelerator) Execute(input []byte, opts map[string]interface{}) ([]byte, error) {
@@ -185,9 +185,9 @@ func (s *softwareVectorAccelerator) Execute(input []byte, opts map[string]interf
 // (XDP, AF_XDP, DPDK). Falls back to standard socket operations.
 type KernelBypassAccelerator struct {
 	baseAccelerator
-	hasXDP  bool // eXpress Data Path (generic / native / offloaded)
+	hasXDP   bool // eXpress Data Path (generic / native / offloaded)
 	hasAFXDP bool // AF_XDP socket family
-	hasDPDK bool // Data Plane Development Kit
+	hasDPDK  bool // Data Plane Development Kit
 }
 
 // DetectKernelBypass creates a KernelBypassAccelerator.
@@ -277,9 +277,9 @@ type softwareSocketAccelerator struct {
 	baseAccelerator
 }
 
-func (s *softwareSocketAccelerator) Name() string { return "kernel_bypass_fallback" }
-func (s *softwareSocketAccelerator) Description() string { return "Standard socket I/O fallback" }
-func (s *softwareSocketAccelerator) Available() bool { return true }
+func (s *softwareSocketAccelerator) Name() string          { return "kernel_bypass_fallback" }
+func (s *softwareSocketAccelerator) Description() string   { return "Standard socket I/O fallback" }
+func (s *softwareSocketAccelerator) Available() bool       { return true }
 func (s *softwareSocketAccelerator) Fallback() Accelerator { return nil }
 
 func (s *softwareSocketAccelerator) Execute(input []byte, opts map[string]interface{}) ([]byte, error) {
@@ -294,9 +294,9 @@ func (s *softwareSocketAccelerator) Execute(input []byte, opts map[string]interf
 // splice, or copy_file_range on Linux. Falls back to io.Copy.
 type ZeroCopyAccelerator struct {
 	baseAccelerator
-	hasSendfile       bool
-	hasSplice         bool
-	hasCopyFileRange  bool
+	hasSendfile      bool
+	hasSplice        bool
+	hasCopyFileRange bool
 }
 
 // DetectZeroCopy creates a ZeroCopyAccelerator.
@@ -341,8 +341,10 @@ func (a *ZeroCopyAccelerator) Execute(input []byte, opts map[string]interface{})
 type softwareCopyAccelerator struct{ baseAccelerator }
 
 func (s *softwareCopyAccelerator) Name() string { return "zero_copy_fallback" }
-func (s *softwareCopyAccelerator) Description() string { return "Standard io.Copy-based transfer fallback" }
-func (s *softwareCopyAccelerator) Available() bool { return true }
+func (s *softwareCopyAccelerator) Description() string {
+	return "Standard io.Copy-based transfer fallback"
+}
+func (s *softwareCopyAccelerator) Available() bool       { return true }
 func (s *softwareCopyAccelerator) Fallback() Accelerator { return nil }
 
 func (s *softwareCopyAccelerator) Execute(input []byte, opts map[string]interface{}) ([]byte, error) {
@@ -406,8 +408,10 @@ func (a *NICOffloadAccelerator) Execute(input []byte, opts map[string]interface{
 type softwareOffloadAccelerator struct{ baseAccelerator }
 
 func (s *softwareOffloadAccelerator) Name() string { return "nic_offload_fallback" }
-func (s *softwareOffloadAccelerator) Description() string { return "Software checksum/segmentation fallback" }
-func (s *softwareOffloadAccelerator) Available() bool { return true }
+func (s *softwareOffloadAccelerator) Description() string {
+	return "Software checksum/segmentation fallback"
+}
+func (s *softwareOffloadAccelerator) Available() bool       { return true }
 func (s *softwareOffloadAccelerator) Fallback() Accelerator { return nil }
 
 func (s *softwareOffloadAccelerator) Execute(input []byte, opts map[string]interface{}) ([]byte, error) {
@@ -472,8 +476,10 @@ func (a *AsyncIOAccelerator) Execute(input []byte, opts map[string]interface{}) 
 type goroutineAsyncIOAccelerator struct{ baseAccelerator }
 
 func (g *goroutineAsyncIOAccelerator) Name() string { return "async_io_fallback" }
-func (g *goroutineAsyncIOAccelerator) Description() string { return "Goroutine-based async I/O fallback" }
-func (g *goroutineAsyncIOAccelerator) Available() bool { return true }
+func (g *goroutineAsyncIOAccelerator) Description() string {
+	return "Goroutine-based async I/O fallback"
+}
+func (g *goroutineAsyncIOAccelerator) Available() bool       { return true }
 func (g *goroutineAsyncIOAccelerator) Fallback() Accelerator { return nil }
 
 func (g *goroutineAsyncIOAccelerator) Execute(input []byte, opts map[string]interface{}) ([]byte, error) {
@@ -500,12 +506,12 @@ func (g *goroutineAsyncIOAccelerator) Execute(input []byte, opts map[string]inte
 
 // AccelerationManager coordinates all accelerators.
 type AccelerationManager struct {
-	mu               sync.RWMutex
-	accelerators     map[string]Accelerator
-	fallbackCount    map[string]*int64 // name → fallback counter
-	enabled          map[string]bool
-	totalExecutions  int64
-	totalFallbacks   int64
+	mu              sync.RWMutex
+	accelerators    map[string]Accelerator
+	fallbackCount   map[string]*int64 // name → fallback counter
+	enabled         map[string]bool
+	totalExecutions int64
+	totalFallbacks  int64
 }
 
 // NewAccelerationManager creates an AccelerationManager and
@@ -672,8 +678,8 @@ func (am *AccelerationManager) IsEnabled(name string) bool {
 // ──────────────────────────────────────────────
 
 var (
-	globalAccelMgr    *AccelerationManager
-	globalAccelOnce   sync.Once
+	globalAccelMgr  *AccelerationManager
+	globalAccelOnce sync.Once
 )
 
 // GetAccelerationManager returns the global singleton AccelerationManager.

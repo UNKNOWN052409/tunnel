@@ -17,7 +17,7 @@ type Registry interface {
 
 // TunnelRegistry is the default Registry implementation.
 type TunnelRegistry struct {
-	mu   sync.RWMutex
+	mu      sync.RWMutex
 	tunnels map[string]Tunnel
 	infos   map[string]TunnelInfo
 }
@@ -129,8 +129,8 @@ func capabilitiesMatch(have, need TunnelCapabilities) bool {
 type Manager struct {
 	registry *TunnelRegistry
 
-	mu       sync.Mutex
-	started  bool
+	mu         sync.Mutex
+	started    bool
 	onShutdown []func()
 }
 

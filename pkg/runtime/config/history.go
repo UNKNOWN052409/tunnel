@@ -14,9 +14,9 @@ import (
 // ConfigVersion represents a single version in config history.
 type ConfigVersion struct {
 	Snapshot  *ConfigSnapshot `json:"snapshot"`
-	Timestamp time.Time      `json:"timestamp"`
-	Version   uint64         `json:"version"`
-	Reason    string         `json:"reason,omitempty"`
+	Timestamp time.Time       `json:"timestamp"`
+	Version   uint64          `json:"version"`
+	Reason    string          `json:"reason,omitempty"`
 }
 
 // ConfigHistory tracks configuration versions for rollback support.
@@ -122,9 +122,9 @@ type ConfigDiff struct {
 type DiffType int8
 
 const (
-	DiffAdded    DiffType = iota // Field added (not in old)
-	DiffRemoved                  // Field removed (not in new)
-	DiffChanged                  // Field value changed
+	DiffAdded   DiffType = iota // Field added (not in old)
+	DiffRemoved                 // Field removed (not in new)
+	DiffChanged                 // Field value changed
 )
 
 func (d DiffType) String() string {

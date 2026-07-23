@@ -119,11 +119,11 @@ func (fm *FederationManager) Accept(peerID NodeID, peerName string, peerAddr str
 
 	fm.federations[fedID] = fed
 	fm.emit(FederationEvent{
-		Type:     FedEventEstablished,
-		FedID:    fedID,
-		PeerID:   peerID,
-		Time:     time.Now(),
-		Message:  "federation accepted",
+		Type:    FedEventEstablished,
+		FedID:   fedID,
+		PeerID:  peerID,
+		Time:    time.Now(),
+		Message: "federation accepted",
 	})
 
 	return fedID, nil
@@ -141,11 +141,11 @@ func (fm *FederationManager) Terminate(fedID string) error {
 
 	fed.State = FedIdle
 	fm.emit(FederationEvent{
-		Type:     FedEventTerminated,
-		FedID:    fedID,
-		PeerID:   fed.PeerID,
-		Time:     time.Now(),
-		Message:  "federation terminated",
+		Type:    FedEventTerminated,
+		FedID:   fedID,
+		PeerID:  fed.PeerID,
+		Time:    time.Now(),
+		Message: "federation terminated",
 	})
 
 	delete(fm.federations, fedID)
@@ -170,11 +170,11 @@ func (fm *FederationManager) Recover(fedID string, token string) error {
 	fed.State = FedConnecting
 	fed.Epoch++
 	fm.emit(FederationEvent{
-		Type:     FedEventRecovered,
-		FedID:    fedID,
-		PeerID:   fed.PeerID,
-		Time:     time.Now(),
-		Message:  "federation recovery initiated",
+		Type:    FedEventRecovered,
+		FedID:   fedID,
+		PeerID:  fed.PeerID,
+		Time:    time.Now(),
+		Message: "federation recovery initiated",
 	})
 
 	go fm.connectFederation(fedID, token)
@@ -322,7 +322,7 @@ func generateFedID() string {
 type FederationEventType int32
 
 const (
-	FedEventRequested    FederationEventType = iota
+	FedEventRequested FederationEventType = iota
 	FedEventEstablished
 	FedEventTerminated
 	FedEventFailed

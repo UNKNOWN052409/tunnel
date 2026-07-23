@@ -88,10 +88,10 @@ type KnowledgeEntry struct {
 
 // Evidence is a single piece of supporting evidence for a knowledge entry.
 type Evidence struct {
-	Type      string           `json:"type"`
-	Value     json.RawMessage  `json:"value"`
-	Source    string           `json:"source"`
-	Timestamp time.Time        `json:"timestamp"`
+	Type      string          `json:"type"`
+	Value     json.RawMessage `json:"value"`
+	Source    string          `json:"source"`
+	Timestamp time.Time       `json:"timestamp"`
 }
 
 // Error sentinels for the knowledge package.
@@ -191,13 +191,13 @@ type DecisionEngine interface {
 
 // PolicyContext carries runtime state for policy evaluation.
 type PolicyContext struct {
-	RuntimePhase    core.RuntimePhase
-	Capabilities    map[string]bool
-	ConfigSnapshot  interface{}
-	KnowledgeStore  KnowledgeStore
-	Source          string
-	Destination     string
-	Action          string
+	RuntimePhase   core.RuntimePhase
+	Capabilities   map[string]bool
+	ConfigSnapshot interface{}
+	KnowledgeStore KnowledgeStore
+	Source         string
+	Destination    string
+	Action         string
 }
 
 // PolicyResult is the result of a single policy evaluation.
@@ -222,7 +222,7 @@ type Rule struct {
 type RuleState int32
 
 const (
-	RuleDraft     RuleState = iota
+	RuleDraft RuleState = iota
 	RuleActive
 	RuleDeprecated
 	RuleArchived
@@ -247,7 +247,7 @@ func (rs RuleState) String() string {
 type RuleAction int32
 
 const (
-	RuleActionAllow    RuleAction = iota
+	RuleActionAllow RuleAction = iota
 	RuleActionDeny
 	RuleActionEscalate
 	RuleActionLog
@@ -273,12 +273,12 @@ func (ra RuleAction) String() string {
 
 // RuleContext carries runtime state for rule evaluation.
 type RuleContext struct {
-	Phase          core.RuntimePhase
-	Capabilities   map[string]bool
+	Phase           core.RuntimePhase
+	Capabilities    map[string]bool
 	MetricsSnapshot map[string]float64
-	Source         string
-	Destination    string
-	Action         string
+	Source          string
+	Destination     string
+	Action          string
 }
 
 // RuleMatch records a matched rule during evaluation.
@@ -292,26 +292,26 @@ type RuleMatch struct {
 
 // DecisionContext carries runtime state for decision pipeline evaluation.
 type DecisionContext struct {
-	Trigger        string
-	Phase          core.RuntimePhase
-	Capabilities   map[string]bool
+	Trigger         string
+	Phase           core.RuntimePhase
+	Capabilities    map[string]bool
 	MetricsSnapshot map[string]float64
-	Source         string
-	Destination    string
-	Action         string
+	Source          string
+	Destination     string
+	Action          string
 }
 
 // Decision is the output of the decision pipeline.
 type Decision struct {
-	ID              KnowledgeID
-	Timestamp       time.Time
-	Trigger         string
-	ContextSnapshot map[string]float64
+	ID                KnowledgeID
+	Timestamp         time.Time
+	Trigger           string
+	ContextSnapshot   map[string]float64
 	PoliciesEvaluated []PolicyResult
 	RulesMatched      []RuleMatch
-	FinalVerdict    DecisionVerdict
-	Reason          string
-	Confidence      float64
+	FinalVerdict      DecisionVerdict
+	Reason            string
+	Confidence        float64
 }
 
 // DecisionRegistry is a ring buffer of recent decisions.
@@ -389,14 +389,14 @@ type ExperienceDB interface {
 
 // ExperienceRecord stores a complete experience observation.
 type ExperienceRecord struct {
-	ProblemObserved   ProblemObservation   `json:"problem_observed"`
-	SolutionApplied   SolutionApplication  `json:"solution_applied"`
-	ResultObserved    ResultObservation    `json:"result_observed"`
-	Confidence        int                  `json:"confidence"` // 0-1000 integer scale
-	Cost              ExperienceCost       `json:"cost"`
-	SideEffects       []string             `json:"side_effects"`
-	Repeatability     int                  `json:"repeatability"`
-	FutureRecommendations []SuggestedAction `json:"future_recommendations"`
+	ProblemObserved       ProblemObservation  `json:"problem_observed"`
+	SolutionApplied       SolutionApplication `json:"solution_applied"`
+	ResultObserved        ResultObservation   `json:"result_observed"`
+	Confidence            int                 `json:"confidence"` // 0-1000 integer scale
+	Cost                  ExperienceCost      `json:"cost"`
+	SideEffects           []string            `json:"side_effects"`
+	Repeatability         int                 `json:"repeatability"`
+	FutureRecommendations []SuggestedAction   `json:"future_recommendations"`
 }
 
 // ProblemObservation captures the observed problem context.
@@ -408,9 +408,9 @@ type ProblemObservation struct {
 
 // SolutionApplication captures what was done to address the problem.
 type SolutionApplication struct {
-	Action    string      `json:"action"`
-	PolicyRef string      `json:"policy_ref"`
-	RuleRef   string      `json:"rule_ref"`
+	Action    string `json:"action"`
+	PolicyRef string `json:"policy_ref"`
+	RuleRef   string `json:"rule_ref"`
 }
 
 // ResultObservation captures the outcome of the solution.
@@ -427,9 +427,9 @@ type ExperienceCost struct {
 
 // SuggestedAction is a recommendation for future similar situations.
 type SuggestedAction struct {
-	Description     string  `json:"description"`
-	Confidence      float64 `json:"confidence"`
-	ExpectedImpact  string  `json:"expected_impact"`
+	Description    string  `json:"description"`
+	Confidence     float64 `json:"confidence"`
+	ExpectedImpact string  `json:"expected_impact"`
 }
 
 // ExperienceQuery filters experience records.
@@ -454,7 +454,7 @@ type ConflictResolver interface {
 type ConflictType int32
 
 const (
-	ConflictPolicy        ConflictType = iota
+	ConflictPolicy ConflictType = iota
 	ConflictRule
 	ConflictPriority
 	ConflictCapability
@@ -501,7 +501,7 @@ type Resolution struct {
 
 // ConflictQuery filters conflict records.
 type ConflictQuery struct {
-	Types      []ConflictType
+	Types         []ConflictType
 	TimeRangeFrom time.Time
 	TimeRangeTo   time.Time
 }
@@ -517,9 +517,9 @@ type KnowledgeEngine struct {
 	Experience ExperienceDB
 	Conflicts  ConflictResolver
 
-	metrics  *observability.MetricsRegistry
-	logger   *observability.Logger
-	cfg      Config
+	metrics *observability.MetricsRegistry
+	logger  *observability.Logger
+	cfg     Config
 
 	stopCh chan struct{}
 }
@@ -614,4 +614,3 @@ func (ke *KnowledgeEngine) Config() Config { return ke.cfg }
 func (ke *KnowledgeEngine) Metrics() *observability.MetricsRegistry { return ke.metrics }
 
 // Ensure unused import silencer.
-var _ = core.PhaseRunning

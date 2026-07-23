@@ -18,7 +18,7 @@ import (
 type ValueType int8
 
 const (
-	ValueTypeString  ValueType = iota
+	ValueTypeString ValueType = iota
 	ValueTypeInt
 	ValueTypeFloat
 	ValueTypeBool
@@ -47,9 +47,9 @@ type ConfigProfile struct {
 type SecretSource int8
 
 const (
-	SecretEnvVar  SecretSource = iota // From environment variable
-	SecretFile                        // From a file on disk
-	SecretPrompt                      // User-provided at runtime
+	SecretEnvVar SecretSource = iota // From environment variable
+	SecretFile                       // From a file on disk
+	SecretPrompt                     // User-provided at runtime
 )
 
 func (s SecretSource) String() string {
@@ -100,21 +100,21 @@ func (sr *SecretReference) Resolve() (string, error) {
 
 // FieldSchema describes a single configuration field.
 type FieldSchema struct {
-	Type        ValueType              `json:"type"`
-	Required    bool                   `json:"required"`
-	Default     interface{}            `json:"default,omitempty"`
-	Description string                 `json:"description,omitempty"`
-	Validation  func(interface{}) error `json:"-"` // Custom validation function
-	Secret      bool                   `json:"secret,omitempty"` // Whether this is a secret reference
-	Min         float64                `json:"min,omitempty"`
-	Max         float64                `json:"max,omitempty"`
+	Type        ValueType               `json:"type"`
+	Required    bool                    `json:"required"`
+	Default     interface{}             `json:"default,omitempty"`
+	Description string                  `json:"description,omitempty"`
+	Validation  func(interface{}) error `json:"-"`                // Custom validation function
+	Secret      bool                    `json:"secret,omitempty"` // Whether this is a secret reference
+	Min         float64                 `json:"min,omitempty"`
+	Max         float64                 `json:"max,omitempty"`
 }
 
 // ComponentSchema describes the configuration schema for a single subsystem.
 type ComponentSchema struct {
-	Name        string                 `json:"name"`
-	Description string                 `json:"description,omitempty"`
-	Fields      map[string]FieldSchema `json:"fields"`
+	Name        string                             `json:"name"`
+	Description string                             `json:"description,omitempty"`
+	Fields      map[string]FieldSchema             `json:"fields"`
 	Validator   func(*config.ConfigSnapshot) error `json:"-"` // Cross-field validation
 }
 
@@ -127,14 +127,14 @@ type ComponentSchema struct {
 // Overrides are maintained in memory and merged with the base config snapshot
 // on query, since config.Manager is a read-only snapshot manager (no Set method).
 type ConfigurationManager struct {
-	mu              sync.RWMutex
-	base            *config.Manager
-	profiles        map[string]*ConfigProfile
-	schemas         map[string]*ComponentSchema
-	activeProfile   string
-	envPrefix       string
-	overrides       map[string]interface{} // Local overrides (env, profile, secret)
-	secretCache     map[string]string
+	mu            sync.RWMutex
+	base          *config.Manager
+	profiles      map[string]*ConfigProfile
+	schemas       map[string]*ComponentSchema
+	activeProfile string
+	envPrefix     string
+	overrides     map[string]interface{} // Local overrides (env, profile, secret)
+	secretCache   map[string]string
 }
 
 // NewConfigurationManager creates a deploy-level configuration manager.
@@ -490,8 +490,8 @@ func DefaultProfiles() []*ConfigProfile {
 			Name:        "development",
 			Description: "Development profile with verbose logging and debug defaults",
 			Overrides: map[string]interface{}{
-				"runtime.debug":           true,
-				"runtime.log.level":       "debug",
+				"runtime.debug":             true,
+				"runtime.log.level":         "debug",
 				"runtime.scheduler.workers": 1,
 			},
 		},
@@ -499,8 +499,8 @@ func DefaultProfiles() []*ConfigProfile {
 			Name:        "staging",
 			Description: "Staging profile matching production settings with relaxed security",
 			Overrides: map[string]interface{}{
-				"runtime.debug":           false,
-				"runtime.log.level":       "info",
+				"runtime.debug":             false,
+				"runtime.log.level":         "info",
 				"runtime.scheduler.workers": 2,
 			},
 		},
@@ -508,8 +508,8 @@ func DefaultProfiles() []*ConfigProfile {
 			Name:        "production",
 			Description: "Production profile with optimized defaults and strict security",
 			Overrides: map[string]interface{}{
-				"runtime.debug":           false,
-				"runtime.log.level":       "warn",
+				"runtime.debug":             false,
+				"runtime.log.level":         "warn",
 				"runtime.scheduler.workers": 4,
 			},
 		},

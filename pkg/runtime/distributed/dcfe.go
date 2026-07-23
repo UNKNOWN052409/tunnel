@@ -12,7 +12,7 @@ import (
 type DCFEState int32
 
 const (
-	DCFECreated     DCFEState = iota
+	DCFECreated DCFEState = iota
 	DCFEInitializing
 	DCFERunning
 	DCFEDraining
@@ -43,22 +43,22 @@ func (s DCFEState) String() string {
 // It integrates all subsystems: node registry, membership, capabilities,
 // metadata, federation, synchronization, security, leader election, and health.
 type DCFE struct {
-	cfg    Config
-	state  atomic.Int32
+	cfg   Config
+	state atomic.Int32
 
 	// Core components
-	registry    *NodeRegistry
-	lifecycle   *NodeLifecycle
-	membership  *MembershipManager
-	caps        *CapabilityDiscovery
-	metadata    *MetadataStore
-	cluster     *ClusterState
-	trust       *TrustStore
-	federation  *FederationManager
-	sync        *SyncEngine
-	security    *NodeAuthenticator
-	fedGuard    *FederationGuard
-	health      *DistributedHealth
+	registry      *NodeRegistry
+	lifecycle     *NodeLifecycle
+	membership    *MembershipManager
+	caps          *CapabilityDiscovery
+	metadata      *MetadataStore
+	cluster       *ClusterState
+	trust         *TrustStore
+	federation    *FederationManager
+	sync          *SyncEngine
+	security      *NodeAuthenticator
+	fedGuard      *FederationGuard
+	health        *DistributedHealth
 	observability *DCFEObservability
 	leader        *LeaderElection
 	sessions      *SessionManager

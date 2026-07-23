@@ -14,9 +14,9 @@ import (
 // confidence, evidence, alternatives, benefit, risk, and rollback info.
 // The engine recommends — it does not execute.
 type RecommendationEngine struct {
-	mu               sync.RWMutex
-	defaultThresh    float64
-	minPriority      int
+	mu            sync.RWMutex
+	defaultThresh float64
+	minPriority   int
 }
 
 // NewRecommendationEngine creates a RecommendationEngine.

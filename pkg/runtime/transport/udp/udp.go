@@ -152,7 +152,7 @@ func (l *listener) Accept(ctx context.Context) (transport.Conn, error) {
 	return dc, nil
 }
 
-func (l *listener) Close() error { return l.conn.Close() }
+func (l *listener) Close() error   { return l.conn.Close() }
 func (l *listener) Addr() net.Addr { return l.conn.LocalAddr() }
 
 // acceptedConn reads/writes through a shared listener UDP connection,

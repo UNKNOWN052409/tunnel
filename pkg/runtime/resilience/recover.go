@@ -17,8 +17,8 @@ import (
 
 // recoveryPlannerEngine creates recovery plans based on failure classification.
 type recoveryPlannerEngine struct {
-	mu       sync.RWMutex
-	custom   map[FailureCategory][]RecoveryStep // override default plans
+	mu     sync.RWMutex
+	custom map[FailureCategory][]RecoveryStep // override default plans
 
 	// Injected dependencies
 	knowledge *knowledge.KnowledgeEngine
@@ -271,17 +271,17 @@ func (e *recoveryExecutorEngine) SetActionInjector(inj *RecoveryActionInjector) 
 		return
 	}
 	e.hooks = RecoveryActionHooks{
-		ReplaceRelay:       inj.ReplaceRelay,
-		ReplaceTransport:   inj.ReplaceTransport,
-		Fallback:           inj.Fallback,
-		Isolate:            inj.Isolate,
-		GracefulShutdown:   inj.GracefulShutdown,
-		SafeTermination:    inj.SafeTermination,
-		Restart:            e.hooks.Restart,
-		ReloadPlugin:       e.hooks.ReloadPlugin,
-		ReloadConfig:       e.hooks.ReloadConfig,
-		ReplaceRoute:       e.hooks.ReplaceRoute,
-		Reconnect:          e.hooks.Reconnect,
+		ReplaceRelay:     inj.ReplaceRelay,
+		ReplaceTransport: inj.ReplaceTransport,
+		Fallback:         inj.Fallback,
+		Isolate:          inj.Isolate,
+		GracefulShutdown: inj.GracefulShutdown,
+		SafeTermination:  inj.SafeTermination,
+		Restart:          e.hooks.Restart,
+		ReloadPlugin:     e.hooks.ReloadPlugin,
+		ReloadConfig:     e.hooks.ReloadConfig,
+		ReplaceRoute:     e.hooks.ReplaceRoute,
+		Reconnect:        e.hooks.Reconnect,
 	}
 }
 
@@ -342,7 +342,7 @@ func (e *recoveryExecutorEngine) executeRetry(ctx context.Context, step Recovery
 			return StepResult{
 				Action: step.Action, Target: step.Target,
 				Success: false,
-				Error: fmt.Sprintf("retry timeout after %d attempts", attempt),
+				Error:   fmt.Sprintf("retry timeout after %d attempts", attempt),
 			}
 		}
 
@@ -589,30 +589,30 @@ func (v *recoveryValidator) SetEscalationHandler(fn func(report *FailureReport))
 
 // recoveryManager implements ResilienceManager — the top-level SHFRE facade.
 type recoveryManager struct {
-	cfg             Config
-	detector        *MultiDetector
-	classify        *classificationEngine
-	circuits        *CircuitBreakerRegistry
-	isolation       *isolateManager
-	history         *historyStore
-	health          *healthMonitor
-	planner         *recoveryPlannerEngine
-	executor        *recoveryExecutorEngine
-	validator       *recoveryValidator
-	modeManager     *ModeManager
-	quarantine      *QuarantineManager
-	policyAdapter   *ResiliencePolicyAdapter
-	security        *SecurityManager
-	safeModeCheck   *SafeModeHealthCheck
-	emergencyCheck  *EmergencyModeHealthCheck
+	cfg            Config
+	detector       *MultiDetector
+	classify       *classificationEngine
+	circuits       *CircuitBreakerRegistry
+	isolation      *isolateManager
+	history        *historyStore
+	health         *healthMonitor
+	planner        *recoveryPlannerEngine
+	executor       *recoveryExecutorEngine
+	validator      *recoveryValidator
+	modeManager    *ModeManager
+	quarantine     *QuarantineManager
+	policyAdapter  *ResiliencePolicyAdapter
+	security       *SecurityManager
+	safeModeCheck  *SafeModeHealthCheck
+	emergencyCheck *EmergencyModeHealthCheck
 
 	// Injected dependencies (nil until wired via Set*)
 	knowledge *knowledge.KnowledgeEngine
 
-	mu       sync.RWMutex
-	started  atomic.Bool
-	cancel   context.CancelFunc
-	done     chan struct{}
+	mu      sync.RWMutex
+	started atomic.Bool
+	cancel  context.CancelFunc
+	done    chan struct{}
 }
 
 // NewResilienceManager creates a fully wired resilience manager.
@@ -643,10 +643,10 @@ func NewResilienceManager(cfg Config) *recoveryManager {
 	}
 
 	rm := &recoveryManager{
-		cfg:       cfg,
-		detector:  NewMultiDetector(cfg),
-		classify:  NewFailureClassifier(cfg.ClassifyMaxRepeats),
-		circuits:  NewCircuitBreakerRegistry(CircuitConfig{
+		cfg:      cfg,
+		detector: NewMultiDetector(cfg),
+		classify: NewFailureClassifier(cfg.ClassifyMaxRepeats),
+		circuits: NewCircuitBreakerRegistry(CircuitConfig{
 			FailureThreshold: cfg.CircuitThreshold,
 			SuccessThreshold: 2,
 			Timeout:          cfg.CircuitTimeout,
@@ -851,15 +851,15 @@ func (rm *recoveryManager) onFailureDetected(report *FailureReport) {
 	}
 
 	rm.history.RecordRecovery(&RecoveryRecord{
-		ID:        generateHistoryID(),
-		FailureID: report.ID,
-		PlanID:    plan.ID,
-		Actions:   actions,
-		Status:    result.Status,
-		StartedAt: result.StartedAt,
+		ID:          generateHistoryID(),
+		FailureID:   report.ID,
+		PlanID:      plan.ID,
+		Actions:     actions,
+		Status:      result.Status,
+		StartedAt:   result.StartedAt,
 		CompletedAt: result.CompletedAt,
-		Duration:  result.Duration,
-		Error:     result.Error,
+		Duration:    result.Duration,
+		Error:       result.Error,
 	})
 
 	_ = confidence

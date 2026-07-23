@@ -3,7 +3,6 @@ package twin
 import (
 	"fmt"
 	"sort"
-	"strings"
 	"sync"
 	"sync/atomic"
 	"time"
@@ -108,10 +107,10 @@ const (
 
 // Confidence represents the reliability of a model value or prediction.
 type Confidence struct {
-	Score      float64 `json:"score"`      // 0.0 (guessing) to 1.0 (certain)
-	Samples    int     `json:"samples"`    // number of observations supporting this
-	Variance   float64 `json:"variance"`   // statistical variance among samples
-	Age        int64   `json:"age"`        // UnixNano of last update
+	Score       float64 `json:"score"`       // 0.0 (guessing) to 1.0 (certain)
+	Samples     int     `json:"samples"`     // number of observations supporting this
+	Variance    float64 `json:"variance"`    // statistical variance among samples
+	Age         int64   `json:"age"`         // UnixNano of last update
 	Degradation float64 `json:"degradation"` // rate of confidence decay (0.0=none, 1.0=rapid)
 }
 
@@ -156,13 +155,13 @@ func (c *Confidence) Decay() {
 
 // ModelSnapshot captures the full state of a model at a point in time.
 type ModelSnapshot struct {
-	EntityID     NodeID               `json:"entity_id"`
-	EntityType   EntityType           `json:"entity_type"`
-	Kind         ModelKind            `json:"kind"`
-	State        map[string]float64   `json:"state"`
-	Labels       map[string]string    `json:"labels,omitempty"`
-	Confidence   Confidence           `json:"confidence"`
-	Timestamp    int64                `json:"timestamp"` // UnixNano
+	EntityID   NodeID             `json:"entity_id"`
+	EntityType EntityType         `json:"entity_type"`
+	Kind       ModelKind          `json:"kind"`
+	State      map[string]float64 `json:"state"`
+	Labels     map[string]string  `json:"labels,omitempty"`
+	Confidence Confidence         `json:"confidence"`
+	Timestamp  int64              `json:"timestamp"` // UnixNano
 }
 
 // ──────────────────────────────────────────────
@@ -171,12 +170,12 @@ type ModelSnapshot struct {
 
 // ModelState wraps the current, historical, and predicted state for an entity.
 type ModelState struct {
-	EntityID    NodeID          `json:"entity_id"`
-	EntityType  EntityType      `json:"entity_type"`
-	Kind        ModelKind       `json:"kind"`
+	EntityID    NodeID             `json:"entity_id"`
+	EntityType  EntityType         `json:"entity_type"`
+	Kind        ModelKind          `json:"kind"`
 	Current     map[string]float64 `json:"current"`
-	Confidence  Confidence      `json:"confidence"`
-	LastUpdated int64           `json:"last_updated"`
+	Confidence  Confidence         `json:"confidence"`
+	LastUpdated int64              `json:"last_updated"`
 }
 
 // ──────────────────────────────────────────────
@@ -286,17 +285,17 @@ type DigitalTwinEngine struct {
 
 // Phase constants for twin lifecycle.
 const (
-	TwinPhaseCreated    int32 = 0
-	TwinPhaseInit       int32 = 1
-	TwinPhaseRunning    int32 = 2
-	TwinPhaseStopping   int32 = 3
-	TwinPhaseStopped    int32 = 4
+	TwinPhaseCreated  int32 = 0
+	TwinPhaseInit     int32 = 1
+	TwinPhaseRunning  int32 = 2
+	TwinPhaseStopping int32 = 3
+	TwinPhaseStopped  int32 = 4
 )
 
 // DigitalTwinConfig configures the DigitalTwinEngine.
 type DigitalTwinConfig struct {
-	ID             TwinID
-	ObserveInterval time.Duration // interval between observation collection cycles
+	ID               TwinID
+	ObserveInterval  time.Duration // interval between observation collection cycles
 	HistoryRetention time.Duration // how long to retain historical data
 	MaxHistoryPoints int           // max data points per entity
 	EnablePrediction bool
@@ -395,11 +394,11 @@ func (dte *DigitalTwinEngine) RegisterModel(entityID NodeID, entityType EntityTy
 	key := string(entityID)
 	if _, exists := dte.states[key]; !exists {
 		dte.states[key] = &ModelState{
-			EntityID:    entityID,
-			EntityType:  entityType,
-			Kind:        kind,
-			Current:     make(map[string]float64),
-			Confidence:  NewConfidence(1.0, 1),
+			EntityID:   entityID,
+			EntityType: entityType,
+			Kind:       kind,
+			Current:    make(map[string]float64),
+			Confidence: NewConfidence(1.0, 1),
 		}
 	}
 
@@ -411,9 +410,9 @@ func (dte *DigitalTwinEngine) RegisterModel(entityID NodeID, entityType EntityTy
 	state.LastUpdated = time.Now().UnixNano()
 
 	dte.fireEvent(Event{
-		Type:     EventEntityAdded,
-		EntityID: entityID,
-		Kind:     kind,
+		Type:      EventEntityAdded,
+		EntityID:  entityID,
+		Kind:      kind,
 		Timestamp: time.Now().UnixNano(),
 	})
 }
@@ -709,5 +708,3 @@ type cognitiveTwinState struct {
 }
 
 // Ensure imports are used.
-var _ = fmt.Sprintf
-var _ = strings.TrimSpace

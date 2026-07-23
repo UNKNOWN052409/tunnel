@@ -17,17 +17,34 @@ type Runtime struct {
 	phase atomic.Int32
 
 	// Subsystems (set during Init, accessed via methods)
-	cfg     interface{ Init(context.Context) error }
-	sched   interface{ Start(context.Context) error; Stop(context.Context) error; Health(context.Context) HealthStatus }
-	evLoop  interface{ Init(context.Context) error; Shutdown() }
-	plugins interface{ InitAll(context.Context) error; StartAll(context.Context) error; StopAll(context.Context) error; Health(context.Context) HealthStatus }
-	logger  interface {
+	cfg   interface{ Init(context.Context) error }
+	sched interface {
+		Start(context.Context) error
+		Stop(context.Context) error
+		Health(context.Context) HealthStatus
+	}
+	evLoop interface {
+		Init(context.Context) error
+		Shutdown()
+	}
+	plugins interface {
+		InitAll(context.Context) error
+		StartAll(context.Context) error
+		StopAll(context.Context) error
+		Health(context.Context) HealthStatus
+	}
+	logger interface {
 		Info(msg string, kv ...any)
 		Error(msg string, err error, kv ...any)
 		Fatal(msg string, err error, kv ...any)
 		SetDebug(bool)
 	}
-	health  interface{ Start(); Stop(); Status() HealthStatus; StatusDetails() map[string]HealthStatus }
+	health interface {
+		Start()
+		Stop()
+		Status() HealthStatus
+		StatusDetails() map[string]HealthStatus
+	}
 
 	mu       sync.Mutex
 	shutdown chan struct{}

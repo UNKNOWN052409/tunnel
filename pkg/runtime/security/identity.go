@@ -18,16 +18,16 @@ import (
 type IdentityType int8
 
 const (
-	IdentityRuntime     IdentityType = iota // The runtime itself
-	IdentityNode                            // A cluster node
-	IdentityCluster                         // A cluster
-	IdentityPlugin                          // A loaded plugin
-	IdentityTransport                       // A transport protocol instance
-	IdentityTunnel                          // A tunnel endpoint
-	IdentitySession                         // A session
-	IdentityConnection                      // A single connection
-	IdentityAPIClient                       // An external API consumer
-	IdentityAdministrator                   // A human administrator
+	IdentityRuntime       IdentityType = iota // The runtime itself
+	IdentityNode                              // A cluster node
+	IdentityCluster                           // A cluster
+	IdentityPlugin                            // A loaded plugin
+	IdentityTransport                         // A transport protocol instance
+	IdentityTunnel                            // A tunnel endpoint
+	IdentitySession                           // A session
+	IdentityConnection                        // A single connection
+	IdentityAPIClient                         // An external API consumer
+	IdentityAdministrator                     // A human administrator
 )
 
 func (t IdentityType) String() string {
@@ -65,10 +65,10 @@ func (t IdentityType) String() string {
 type IdentityStatus int8
 
 const (
-	IdentityActive   IdentityStatus = iota // Active and usable
-	IdentityRevoked                        // Permanently revoked
-	IdentityExpired                        // Past expiration
-	IdentitySuspended                      // Temporarily suspended
+	IdentityActive    IdentityStatus = iota // Active and usable
+	IdentityRevoked                         // Permanently revoked
+	IdentityExpired                         // Past expiration
+	IdentitySuspended                       // Temporarily suspended
 )
 
 func (s IdentityStatus) String() string {
@@ -103,19 +103,19 @@ func GenerateIdentityID(typ IdentityType, name string) IdentityID {
 // Identity represents a verified identity in the system.
 // It supports versioning, rotation, revocation, and verification.
 type Identity struct {
-	ID         IdentityID     `json:"id"`
-	Type       IdentityType   `json:"type"`
-	Name       string         `json:"name"`
-	Version    int            `json:"version"`     // Incremented on each rotation
-	Status     IdentityStatus `json:"status"`
-	PublicKey  []byte         `json:"public_key"`  // DER-encoded public key
-	IssuerID   IdentityID     `json:"issuer_id"`   // Who issued this identity
-	Created    time.Time      `json:"created"`
-	Rotated    time.Time      `json:"rotated"`     // Last rotation
-	Expires    time.Time      `json:"expires"`
-	Revoked    time.Time      `json:"revoked"`
-	Fingerprint string        `json:"fingerprint"` // SHA-256 of public key
-	Tags       map[string]string `json:"tags"`
+	ID          IdentityID        `json:"id"`
+	Type        IdentityType      `json:"type"`
+	Name        string            `json:"name"`
+	Version     int               `json:"version"` // Incremented on each rotation
+	Status      IdentityStatus    `json:"status"`
+	PublicKey   []byte            `json:"public_key"` // DER-encoded public key
+	IssuerID    IdentityID        `json:"issuer_id"`  // Who issued this identity
+	Created     time.Time         `json:"created"`
+	Rotated     time.Time         `json:"rotated"` // Last rotation
+	Expires     time.Time         `json:"expires"`
+	Revoked     time.Time         `json:"revoked"`
+	Fingerprint string            `json:"fingerprint"` // SHA-256 of public key
+	Tags        map[string]string `json:"tags"`
 }
 
 // Clone returns a deep copy of the identity.

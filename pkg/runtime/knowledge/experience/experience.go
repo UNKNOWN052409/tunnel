@@ -3,7 +3,6 @@ package experience
 
 import (
 	"fmt"
-	"math"
 	"sort"
 	"strings"
 	"sync"
@@ -14,8 +13,8 @@ import (
 
 // DB implements the experience database.
 type DB struct {
-	mu       sync.RWMutex
-	records  map[knowledge.KnowledgeID]*knowledge.ExperienceRecord
+	mu      sync.RWMutex
+	records map[knowledge.KnowledgeID]*knowledge.ExperienceRecord
 }
 
 // NewDB creates a new experience database.
@@ -191,4 +190,3 @@ func FormatConfidenceExplanation(record *knowledge.ExperienceRecord) string {
 }
 
 // Ensure math import is used.
-var _ = math.MaxFloat64

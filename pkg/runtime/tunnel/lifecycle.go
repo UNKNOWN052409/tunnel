@@ -14,7 +14,7 @@ import (
 type Lifecycle struct {
 	mu sync.RWMutex
 
-	state    TunnelState
+	state        TunnelState
 	stateEntered time.Time
 
 	// State-specific timeouts

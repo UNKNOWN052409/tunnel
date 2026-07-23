@@ -56,8 +56,8 @@ type ModeManager struct {
 	// Anti-oscillation: minimum time in a mode before switching
 	minDwell time.Duration
 	// Maximum rate of mode transitions (per hour)
-	maxTransitions int
-	transitionCount int
+	maxTransitions   int
+	transitionCount  int
 	transitionWindow []time.Time
 }
 
@@ -203,23 +203,23 @@ func (m *ModeManager) isValidTransition(from, to SystemMode) bool {
 type OperationalLevel int32
 
 const (
-	OpLevelAll         OperationalLevel = iota // All operations
-	OpLevelEssentialOnly                        // Only essential/critical operations
-	OpLevelReadOnly                             // Only read operations
-	OpLevelNone                                 // No operations
+	OpLevelAll           OperationalLevel = iota // All operations
+	OpLevelEssentialOnly                         // Only essential/critical operations
+	OpLevelReadOnly                              // Only read operations
+	OpLevelNone                                  // No operations
 )
 
 // SafeModeHealthCheck monitors system health and recommends mode transitions.
 // It evaluates component health scores against configurable thresholds
 // and determines the appropriate operational mode.
 type SafeModeHealthCheck struct {
-	mu              sync.RWMutex
-	modeManager     *ModeManager
-	healthScoresFn  func() map[string]HealthScore
-	degradedThreshold float64 // score below this triggers Safe mode
-	criticalThreshold float64 // score below this triggers Emergency mode
-	consecutive     map[string]int // consecutive bad health readings
-	consecThreshold int            // how many consecutive readings before mode change
+	mu                sync.RWMutex
+	modeManager       *ModeManager
+	healthScoresFn    func() map[string]HealthScore
+	degradedThreshold float64        // score below this triggers Safe mode
+	criticalThreshold float64        // score below this triggers Emergency mode
+	consecutive       map[string]int // consecutive bad health readings
+	consecThreshold   int            // how many consecutive readings before mode change
 }
 
 // NewSafeModeHealthCheck creates a safe mode health check.
@@ -326,11 +326,11 @@ func (h *SafeModeHealthCheck) ResetCounters() {
 // EmergencyModeHealthCheck enforces emergency restrictions and monitors
 // for conditions that allow exiting emergency mode.
 type EmergencyModeHealthCheck struct {
-	mu               sync.RWMutex
-	modeManager      *ModeManager
-	healthScoresFn   func() map[string]HealthScore
-	minRecoveryTime  time.Duration // minimum time in emergency before attempting exit
-	recoveryScore    float64       // minimum health score to exit emergency
+	mu              sync.RWMutex
+	modeManager     *ModeManager
+	healthScoresFn  func() map[string]HealthScore
+	minRecoveryTime time.Duration // minimum time in emergency before attempting exit
+	recoveryScore   float64       // minimum health score to exit emergency
 }
 
 // NewEmergencyModeHealthCheck creates an emergency mode health check.
@@ -413,14 +413,14 @@ type QuarantineState struct {
 
 // QuarantineManager manages component quarantine with automatic release.
 type QuarantineManager struct {
-	mu           sync.RWMutex
-	quarantined  map[string]*QuarantineState
-	defaultDur   time.Duration
+	mu            sync.RWMutex
+	quarantined   map[string]*QuarantineState
+	defaultDur    time.Duration
 	checkInterval time.Duration
-	ticker       *time.Ticker
-	done         chan struct{}
-	cancel       context.CancelFunc
-	onRelease    func(target string)
+	ticker        *time.Ticker
+	done          chan struct{}
+	cancel        context.CancelFunc
+	onRelease     func(target string)
 }
 
 // NewQuarantineManager creates a quarantine manager.
@@ -554,10 +554,10 @@ func (m *QuarantineManager) checkExpiry() {
 // ModeAwareHealthMonitor wraps a healthMonitor with mode awareness.
 // It adjusts probe intervals and thresholds based on the current system mode.
 type ModeAwareHealthMonitor struct {
-	monitor      *healthMonitor
-	modeManager  *ModeManager
-	safeInterval time.Duration
-	emergInterval time.Duration
+	monitor        *healthMonitor
+	modeManager    *ModeManager
+	safeInterval   time.Duration
+	emergInterval  time.Duration
 	normalInterval time.Duration
 }
 
@@ -604,5 +604,3 @@ func (m *ModeAwareHealthMonitor) UpdateInterval() {
 		m.monitor.mu.Unlock()
 	}
 }
-
-

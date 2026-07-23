@@ -7,8 +7,8 @@ import (
 
 // PathManagerConfig configures path lifecycle behavior.
 type PathManagerConfig struct {
-	IdleTimeout  time.Duration
-	MaxLifetime  time.Duration
+	IdleTimeout     time.Duration
+	MaxLifetime     time.Duration
 	CleanupInterval time.Duration
 }
 

@@ -2,7 +2,6 @@ package plugin
 
 import (
 	"fmt"
-	"sort"
 	"sync"
 
 	"github.com/fabric/fabric-runtime/pkg/runtime/errors"
@@ -27,10 +26,10 @@ const (
 type CompatibilityResult int8
 
 const (
-	CompatCompatible    CompatibilityResult = iota // Versions are fully compatible
-	CompatIncompatible                             // Versions cannot work together
-	CompatRequiresUpgrade                          // The plugin needs a newer runtime version
-	CompatRequiresDowngrade                        // The runtime needs an older plugin version
+	CompatCompatible        CompatibilityResult = iota // Versions are fully compatible
+	CompatIncompatible                                 // Versions cannot work together
+	CompatRequiresUpgrade                              // The plugin needs a newer runtime version
+	CompatRequiresDowngrade                            // The runtime needs an older plugin version
 )
 
 // CompatibilityMatrix maps (runtime API version) x (plugin version) -> result.
@@ -89,10 +88,10 @@ func ValidateCompatibility(pluginAPIVersion uint64) error {
 
 // DependencySpec extends the basic Dependency with type and capability fields.
 type DependencySpec struct {
-	Name       string             `json:"name"`
-	Version    VersionConstraint  `json:"version"`
-	Type       DependencyKind     `json:"type"`
-	Capability CapabilityID       `json:"capability,omitempty"`
+	Name       string            `json:"name"`
+	Version    VersionConstraint `json:"version"`
+	Type       DependencyKind    `json:"type"`
+	Capability CapabilityID      `json:"capability,omitempty"`
 }
 
 // DependencyKind classifies the strength of a dependency.
@@ -287,4 +286,3 @@ func formatConstraint(vc VersionConstraint) string {
 }
 
 // Ensure sort is used.
-var _ = sort.Strings

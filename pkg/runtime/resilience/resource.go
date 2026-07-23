@@ -35,30 +35,30 @@ func DefaultResourceThresholds() ResourceThresholds {
 
 // resourceSnapshot captures runtime resource metrics at a point in time.
 type resourceSnapshot struct {
-	timestamp          time.Time
-	heapInuse          uint64
-	heapAlloc          uint64
-	totalAlloc         uint64
-	goroutines         int
-	numCPU             int
-	lastGC             time.Time
-	pauseTotalNs       uint64
-	mallocs            uint64
-	frees              uint64
+	timestamp    time.Time
+	heapInuse    uint64
+	heapAlloc    uint64
+	totalAlloc   uint64
+	goroutines   int
+	numCPU       int
+	lastGC       time.Time
+	pauseTotalNs uint64
+	mallocs      uint64
+	frees        uint64
 }
 
 // ResourceExhaustionDetector monitors system resources and reports failures
 // when memory, CPU, goroutine, or file descriptor pressure exceeds thresholds.
 type ResourceExhaustionDetector struct {
-	mu        sync.RWMutex
+	mu         sync.RWMutex
 	thresholds ResourceThresholds
-	prev      runtime.MemStats // for delta computation
-	prevTime  time.Time
-	ticker    *time.Ticker
-	done      chan struct{}
-	onFailure func(*FailureReport)
-	history   []resourceSnapshot // ring buffer, last N snapshots
-	maxSnap   int
+	prev       runtime.MemStats // for delta computation
+	prevTime   time.Time
+	ticker     *time.Ticker
+	done       chan struct{}
+	onFailure  func(*FailureReport)
+	history    []resourceSnapshot // ring buffer, last N snapshots
+	maxSnap    int
 }
 
 // NewResourceExhaustionDetector creates a resource exhaustion detector.
@@ -234,8 +234,8 @@ func (d *ResourceExhaustionDetector) check() {
 // by monitoring lock hold times and cycle detection.
 type LockTracker struct {
 	mu        sync.Mutex
-	holdTimes map[string]time.Time   // lock_id → when acquired
-	timeout   time.Duration          // max hold time before warning
+	holdTimes map[string]time.Time // lock_id → when acquired
+	timeout   time.Duration        // max hold time before warning
 	onTimeout func(string, time.Duration)
 }
 
@@ -289,10 +289,10 @@ func (t *LockTracker) Held() int {
 // DeadlockDetector monitors for potential deadlocks using lock tracking
 // and periodic checking.
 type DeadlockDetector struct {
-	tracker      *LockTracker
-	ticker       *time.Ticker
-	done         chan struct{}
-	onDeadlock   func(*FailureReport)
+	tracker       *LockTracker
+	ticker        *time.Ticker
+	done          chan struct{}
+	onDeadlock    func(*FailureReport)
 	checkInterval time.Duration
 }
 
@@ -332,7 +332,7 @@ func (d *DeadlockDetector) Start() {
 				Symptoms:  []string{"potential_deadlock", fmt.Sprintf("lock_held=%s", held.Round(time.Millisecond))},
 				RootCause: fmt.Sprintf("lock %s held for %v exceeds timeout", lockID, held),
 				ContextSnapshot: map[string]string{
-					"lock_id":      lockID,
+					"lock_id":       lockID,
 					"hold_duration": held.Round(time.Millisecond).String(),
 					"timeout":       d.tracker.timeout.String(),
 				},
@@ -365,25 +365,25 @@ func (d *DeadlockDetector) Stop() {
 
 // TaskSchedulingInfo provides hooks for the scheduler to report task state.
 type TaskSchedulingInfo struct {
-	TaskID        string
-	Component     string
-	SubmittedAt   time.Time
-	StartedAt     time.Time // zero if not yet started
-	CompletedAt   time.Time // zero if not yet completed
-	Priority      int
+	TaskID      string
+	Component   string
+	SubmittedAt time.Time
+	StartedAt   time.Time // zero if not yet started
+	CompletedAt time.Time // zero if not yet completed
+	Priority    int
 }
 
 // StarvationDetector monitors task scheduling and execution times
 // to detect starvation conditions.
 type StarvationDetector struct {
-	mu             sync.RWMutex
-	pending        map[string]*TaskSchedulingInfo // taskID → info
-	maxWaitTime    time.Duration                  // max time before scheduling starts
-	maxExecTime    time.Duration                  // max execution time before considered stuck
-	ticker         *time.Ticker
-	done           chan struct{}
-	onStarvation   func(*FailureReport)
-	checkInterval  time.Duration
+	mu            sync.RWMutex
+	pending       map[string]*TaskSchedulingInfo // taskID → info
+	maxWaitTime   time.Duration                  // max time before scheduling starts
+	maxExecTime   time.Duration                  // max execution time before considered stuck
+	ticker        *time.Ticker
+	done          chan struct{}
+	onStarvation  func(*FailureReport)
+	checkInterval time.Duration
 }
 
 // NewStarvationDetector creates a starvation detector.
@@ -480,10 +480,10 @@ func (d *StarvationDetector) check() {
 					Symptoms:  []string{"scheduling_starvation", fmt.Sprintf("wait_time=%v", waitTime.Round(time.Millisecond))},
 					RootCause: fmt.Sprintf("task %s waiting %v for scheduling (max %v)", info.TaskID, waitTime, d.maxWaitTime),
 					ContextSnapshot: map[string]string{
-						"task_id":    info.TaskID,
-						"component":  info.Component,
-						"wait_time":  waitTime.Round(time.Millisecond).String(),
-						"priority":   fmt.Sprintf("%d", info.Priority),
+						"task_id":   info.TaskID,
+						"component": info.Component,
+						"wait_time": waitTime.Round(time.Millisecond).String(),
+						"priority":  fmt.Sprintf("%d", info.Priority),
 					},
 				})
 			}
@@ -501,9 +501,9 @@ func (d *StarvationDetector) check() {
 					Symptoms:  []string{"execution_starvation", fmt.Sprintf("exec_time=%v", execTime.Round(time.Millisecond))},
 					RootCause: fmt.Sprintf("task %s running for %v (max %v)", info.TaskID, execTime, d.maxExecTime),
 					ContextSnapshot: map[string]string{
-						"task_id":    info.TaskID,
-						"component":  info.Component,
-						"exec_time":  execTime.Round(time.Millisecond).String(),
+						"task_id":   info.TaskID,
+						"component": info.Component,
+						"exec_time": execTime.Round(time.Millisecond).String(),
 					},
 				})
 			}
@@ -524,24 +524,24 @@ func (d *StarvationDetector) PendingCount() int {
 
 // latencyBucket holds latency observations for a time window.
 type latencyBucket struct {
-	values  []time.Duration
-	count   int
-	sum     time.Duration
-	max     time.Duration
+	values []time.Duration
+	count  int
+	sum    time.Duration
+	max    time.Duration
 }
 
 // SlowResponseDetector monitors operation latency per component and
 // detects when p99 latency exceeds configurable thresholds.
 type SlowResponseDetector struct {
-	mu        sync.RWMutex
-	buckets   map[string]*latencyBucket // component → bucket
-	threshold time.Duration             // p99 latency threshold
-	window    time.Duration             // sliding window
-	maxSamples int                      // max samples per bucket before trim
-	ticker    *time.Ticker
-	done      chan struct{}
-	onSlow    func(*FailureReport)
-	interval  time.Duration
+	mu         sync.RWMutex
+	buckets    map[string]*latencyBucket // component → bucket
+	threshold  time.Duration             // p99 latency threshold
+	window     time.Duration             // sliding window
+	maxSamples int                       // max samples per bucket before trim
+	ticker     *time.Ticker
+	done       chan struct{}
+	onSlow     func(*FailureReport)
+	interval   time.Duration
 }
 
 // NewSlowResponseDetector creates a slow response detector.
@@ -707,14 +707,23 @@ func (d *SlowResponseDetector) Stats(component string) (count int, avg, max time
 }
 
 // AllStats returns latency stats for all registered components.
-func (d *SlowResponseDetector) AllStats() map[string]struct{ Count int; Avg, Max time.Duration } {
+func (d *SlowResponseDetector) AllStats() map[string]struct {
+	Count    int
+	Avg, Max time.Duration
+} {
 	d.mu.RLock()
 	defer d.mu.RUnlock()
 
-	result := make(map[string]struct{ Count int; Avg, Max time.Duration })
+	result := make(map[string]struct {
+		Count    int
+		Avg, Max time.Duration
+	})
 	for comp, bucket := range d.buckets {
 		if bucket.count > 0 {
-			result[comp] = struct{ Count int; Avg, Max time.Duration }{
+			result[comp] = struct {
+				Count    int
+				Avg, Max time.Duration
+			}{
 				Count: bucket.count,
 				Avg:   time.Duration(int64(bucket.sum) / int64(bucket.count)),
 				Max:   bucket.max,
@@ -725,5 +734,3 @@ func (d *SlowResponseDetector) AllStats() map[string]struct{ Count int; Avg, Max
 }
 
 // Ensure imports used.
-var _ = runtime.ReadMemStats
-var _ = sort.Slice

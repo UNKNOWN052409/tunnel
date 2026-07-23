@@ -24,19 +24,19 @@ type HotspotManager struct {
 	stopCh    chan struct{}
 
 	// Component registries
-	interfaces   map[InterfaceID]*InterfaceInfo
-	overlays     map[OverlayID]*OverlaySession
-	ifaceHealth  map[InterfaceID]*InterfaceHealth
-	ifaceScores  map[InterfaceID]float64 // cached recent scores
+	interfaces  map[InterfaceID]*InterfaceInfo
+	overlays    map[OverlayID]*OverlaySession
+	ifaceHealth map[InterfaceID]*InterfaceHealth
+	ifaceScores map[InterfaceID]float64 // cached recent scores
 
 	// Components (created by New)
 	interfaceMgr *InterfaceManager
 	continuity   *SessionContinuity
 
 	// Configuration
-	cfg      HotspotConfig
-	policy   ConnectivityPolicy
-	logger   LoggerFn
+	cfg    HotspotConfig
+	policy ConnectivityPolicy
+	logger LoggerFn
 
 	// Event callback for observability
 	onEvent func(OverlayEvent)
@@ -78,7 +78,7 @@ func DefaultHotspotConfig() HotspotConfig {
 type ManagerPhase int8
 
 const (
-	PhaseNew      ManagerPhase = iota
+	PhaseNew ManagerPhase = iota
 	PhaseStarting
 	PhaseRunning
 	PhaseStopping

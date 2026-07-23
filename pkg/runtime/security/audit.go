@@ -3,7 +3,6 @@ package security
 import (
 	"crypto/sha256"
 	"encoding/hex"
-	"encoding/json"
 	"fmt"
 	"sort"
 	"sync"
@@ -18,9 +17,9 @@ import (
 type AuditEventType int8
 
 const (
-	AuditAuthentication     AuditEventType = iota // Authentication attempt
+	AuditAuthentication      AuditEventType = iota // Authentication attempt
 	AuditAuthorization                             // Authorization check
-	AuditConfigurationChange                      // Configuration modification
+	AuditConfigurationChange                       // Configuration modification
 	AuditPluginLoad                                // Plugin loaded/unloaded
 	AuditPermissionChange                          // Permission or role change
 	AuditKeyRotation                               // Key or certificate rotation
@@ -66,13 +65,13 @@ type AuditEvent struct {
 	Identity  IdentityID     `json:"identity,omitempty"`
 	Action    string         `json:"action,omitempty"`
 	Resource  string         `json:"resource,omitempty"`
-	Result    string         `json:"result"`          // "allow", "deny", "success", "failure"
+	Result    string         `json:"result"` // "allow", "deny", "success", "failure"
 	Detail    string         `json:"detail,omitempty"`
-	Source    string         `json:"source,omitempty"`  // subsystem: "ztengine", "identity", "keymanager", etc.
+	Source    string         `json:"source,omitempty"` // subsystem: "ztengine", "identity", "keymanager", etc.
 
 	// Tamper-evident chain
-	PrevHash  string `json:"prev_hash"`  // SHA-256 of previous event
-	Hash      string `json:"hash"`       // SHA-256 of this event
+	PrevHash  string `json:"prev_hash"`           // SHA-256 of previous event
+	Hash      string `json:"hash"`                // SHA-256 of this event
 	Signature string `json:"signature,omitempty"` // Optional HMAC signature
 }
 
@@ -91,12 +90,12 @@ func (e *AuditEvent) computeHash() string {
 
 // AuditLog manages tamper-evident audit records.
 type AuditLog struct {
-	mu       sync.RWMutex
-	events   []*AuditEvent
-	byType   map[AuditEventType][]*AuditEvent
+	mu         sync.RWMutex
+	events     []*AuditEvent
+	byType     map[AuditEventType][]*AuditEvent
 	byIdentity map[IdentityID][]*AuditEvent
-	maxSize  int
-	lastHash string // hash of the last event (for chaining)
+	maxSize    int
+	lastHash   string // hash of the last event (for chaining)
 }
 
 // NewAuditLog creates an audit log with a maximum in-memory ring size.
@@ -301,4 +300,3 @@ type AuditFilter struct {
 }
 
 // Ensure json import is used
-var _ = json.Marshal

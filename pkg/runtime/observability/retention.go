@@ -59,12 +59,12 @@ func (d DataType) String() string {
 
 // RetentionPolicy defines how long and how much of a data type to keep.
 type RetentionPolicy struct {
-	DataType        DataType      `json:"data_type"`
-	MaxAge          time.Duration `json:"max_age"`          // entries older than this are purged
-	MaxCount        int           `json:"max_count"`         // max entries to retain (0 = unlimited)
-	CompressAfter   time.Duration `json:"compress_after"`    // compress entries older than this
-	Compression     bool          `json:"compression"`       // enable gzip compression for archived data
-	ArchiveOnPurge  bool          `json:"archive_on_purge"`  // compress before purging (lossless)
+	DataType       DataType      `json:"data_type"`
+	MaxAge         time.Duration `json:"max_age"`          // entries older than this are purged
+	MaxCount       int           `json:"max_count"`        // max entries to retain (0 = unlimited)
+	CompressAfter  time.Duration `json:"compress_after"`   // compress entries older than this
+	Compression    bool          `json:"compression"`      // enable gzip compression for archived data
+	ArchiveOnPurge bool          `json:"archive_on_purge"` // compress before purging (lossless)
 }
 
 // DefaultRetentionPolicies returns sensible default retention policies.
@@ -125,12 +125,12 @@ func (c *Compressor) Decompress(data []byte) ([]byte, error) {
 
 // ArchivedData holds compressed observability data with metadata.
 type ArchivedData struct {
-	DataType   DataType      `json:"data_type"`
-	ArchivedAt time.Time     `json:"archived_at"`
-	OriginalSize int         `json:"original_size"`
+	DataType       DataType  `json:"data_type"`
+	ArchivedAt     time.Time `json:"archived_at"`
+	OriginalSize   int       `json:"original_size"`
 	CompressedSize int       `json:"compressed_size"`
-	Data        []byte       `json:"data,omitempty"`
-	Compressed  bool         `json:"compressed"`
+	Data           []byte    `json:"data,omitempty"`
+	Compressed     bool      `json:"compressed"`
 }
 
 // ──────────────────────────────────────────────
@@ -165,13 +165,13 @@ func NewRetentionManager(cleanupInterval time.Duration, maxArchives int) *Retent
 		maxArchives = 100
 	}
 	rm := &RetentionManager{
-		policies:    make(map[DataType]RetentionPolicy),
-		archives:    make([]ArchivedData, 0, maxArchives),
-		maxArchives: maxArchives,
-		compressor:  NewCompressor(),
+		policies:     make(map[DataType]RetentionPolicy),
+		archives:     make([]ArchivedData, 0, maxArchives),
+		maxArchives:  maxArchives,
+		compressor:   NewCompressor(),
 		cleanupHooks: make(map[DataType][]func(RetentionPolicy) int),
-		stopCh:      make(chan struct{}),
-		interval:    cleanupInterval,
+		stopCh:       make(chan struct{}),
+		interval:     cleanupInterval,
 	}
 
 	// Apply defaults
@@ -306,12 +306,12 @@ func (rm *RetentionManager) Archive(dataType DataType, data []byte) error {
 	}
 
 	entry := ArchivedData{
-		DataType:      dataType,
-		ArchivedAt:    time.Now(),
-		OriginalSize:  originalSize,
+		DataType:       dataType,
+		ArchivedAt:     time.Now(),
+		OriginalSize:   originalSize,
 		CompressedSize: len(archived),
-		Data:          archived,
-		Compressed:    compressed,
+		Data:           archived,
+		Compressed:     compressed,
 	}
 
 	rm.mu.Lock()
@@ -335,11 +335,11 @@ func (rm *RetentionManager) ListArchives(dataType DataType) []ArchivedData {
 		if dataType < 0 || a.DataType == dataType {
 			// Return copy without data for listing
 			result = append(result, ArchivedData{
-				DataType:      a.DataType,
-				ArchivedAt:    a.ArchivedAt,
-				OriginalSize:  a.OriginalSize,
+				DataType:       a.DataType,
+				ArchivedAt:     a.ArchivedAt,
+				OriginalSize:   a.OriginalSize,
 				CompressedSize: a.CompressedSize,
-				Compressed:    a.Compressed,
+				Compressed:     a.Compressed,
 			})
 		}
 	}
@@ -377,4 +377,3 @@ func (rm *RetentionManager) Stats() (purged int64, archivedBytes int64, archiveC
 }
 
 // Ensure no unused imports.
-var _ = fmt.Sprintf

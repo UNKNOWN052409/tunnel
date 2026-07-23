@@ -77,17 +77,17 @@ func GetSDKInfo() SDKInfo {
 // Host extends plugin.Host with richer runtime interaction APIs.
 // Plugin developers receive this as their plugin.Host in Init().
 type Host struct {
-	pluginName   string
-	logFn        func() plugin.Logger
-	configFn     func(key string) (string, error)
-	metricsFn    func() MetricsProvider
-	healthFn     func(name string, checkFn func(ctx context.Context) core.HealthStatus)
-	permFn       func(action, resource string) error
-	capFn        func(name string) bool
-	eventFn      func(eventType string, data interface{})
-	resourceFn   func(rtype core.ResourceType) int
+	pluginName    string
+	logFn         func() plugin.Logger
+	configFn      func(key string) (string, error)
+	metricsFn     func() MetricsProvider
+	healthFn      func(name string, checkFn func(ctx context.Context) core.HealthStatus)
+	permFn        func(action, resource string) error
+	capFn         func(name string) bool
+	eventFn       func(eventType string, data interface{})
+	resourceFn    func(rtype core.ResourceType) int
 	registerCapFn func(cap plugin.Capability)
-	rpcFn        func() RPCHelper
+	rpcFn         func() RPCHelper
 }
 
 // HostOption configures the SDK host.
@@ -182,7 +182,7 @@ func WithRPCHelper(fn func() RPCHelper) HostOption {
 // plugin.Host implementation
 // ──────────────────────────────────────────────
 
-func (h *Host) Logger() plugin.Logger         { return h.logFn() }
+func (h *Host) Logger() plugin.Logger { return h.logFn() }
 func (h *Host) GetConfig(key string) interface{} {
 	v, err := h.configFn(key)
 	if err != nil {
@@ -190,7 +190,7 @@ func (h *Host) GetConfig(key string) interface{} {
 	}
 	return v
 }
-func (h *Host) RegisterCapability(cap plugin.Capability) { h.registerCapFn(cap) }
+func (h *Host) RegisterCapability(cap plugin.Capability)  { h.registerCapFn(cap) }
 func (h *Host) ResourceLimit(rtype core.ResourceType) int { return h.resourceFn(rtype) }
 
 // ──────────────────────────────────────────────
@@ -249,15 +249,15 @@ type RPCHelper interface {
 
 type noopLogger struct{}
 
-func (n *noopLogger) Debug(msg string, kv ...any) {}
-func (n *noopLogger) Info(msg string, kv ...any)  {}
-func (n *noopLogger) Warn(msg string, err error, kv ...any) {}
+func (n *noopLogger) Debug(msg string, kv ...any)            {}
+func (n *noopLogger) Info(msg string, kv ...any)             {}
+func (n *noopLogger) Warn(msg string, err error, kv ...any)  {}
 func (n *noopLogger) Error(msg string, err error, kv ...any) {}
 
 type noopMetrics struct{}
 
-func (n *noopMetrics) Counter(name string, delta int64, labels ...string)      {}
-func (n *noopMetrics) Gauge(name string, value float64, labels ...string)       {}
+func (n *noopMetrics) Counter(name string, delta int64, labels ...string)           {}
+func (n *noopMetrics) Gauge(name string, value float64, labels ...string)           {}
 func (n *noopMetrics) Histogram(name string, value time.Duration, labels ...string) {}
 
 type noopRPCHelper struct{}

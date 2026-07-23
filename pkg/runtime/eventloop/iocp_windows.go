@@ -4,7 +4,6 @@ package eventloop
 
 import (
 	"syscall"
-	"unsafe"
 )
 
 // iocpDriver implements EventDriver on Windows using I/O Completion Ports.
@@ -17,7 +16,7 @@ import (
 // IOCP uses overlapped I/O: each monitored handle must be opened with
 // FILE_FLAG_OVERLAPPED. The completion key carries the handle and event mask.
 type iocpDriver struct {
-	iocp   syscall.Handle  // completion port handle
+	iocp syscall.Handle // completion port handle
 }
 
 type completionKey struct {
@@ -110,7 +109,6 @@ func (d *iocpDriver) Close() error {
 }
 
 // Prevent unused import on non-Windows platforms.
-var _ = unsafe.Sizeof(0)
 
 // init registers the IOCP driver constructor.
 func init() {

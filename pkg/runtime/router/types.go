@@ -16,7 +16,7 @@ var (
 	ErrRouteExpired        = errors.New("router: route has expired")
 	ErrPolicyRejected      = errors.New("router: route rejected by policy")
 	ErrRelayNotFound       = errors.New("router: relay not found")
-	ErrCapabilityMismatch   = errors.New("router: required capabilities not available")
+	ErrCapabilityMismatch  = errors.New("router: required capabilities not available")
 	ErrMaxRelays           = errors.New("router: maximum relay count exceeded")
 	ErrPathNotFound        = errors.New("router: path not found")
 	ErrPathClosed          = errors.New("router: path is closed")
@@ -61,12 +61,12 @@ func (s RouteState) String() string {
 type SecurityLevel int8
 
 const (
-	SecurityNone        SecurityLevel = 0
-	SecurityBasic       SecurityLevel = 1
+	SecurityNone          SecurityLevel = 0
+	SecurityBasic         SecurityLevel = 1
 	SecurityAuthenticated SecurityLevel = 2
-	SecurityEncrypted   SecurityLevel = 3
-	SecurityMutualTLS   SecurityLevel = 4
-	SecurityHardware    SecurityLevel = 5
+	SecurityEncrypted     SecurityLevel = 3
+	SecurityMutualTLS     SecurityLevel = 4
+	SecurityHardware      SecurityLevel = 5
 )
 
 func (s SecurityLevel) String() string {
@@ -106,10 +106,10 @@ type Route struct {
 	Score         float64
 
 	// Internal bookkeeping
-	createdAt   time.Time
-	updatedAt   time.Time
-	errorCount  int
-	lastError   string
+	createdAt  time.Time
+	updatedAt  time.Time
+	errorCount int
+	lastError  string
 }
 
 // RouteHealth describes the operational status of a route.
@@ -263,11 +263,11 @@ func (d PolicyDecision) String() string {
 
 // PolicyContext provides context for policy evaluation.
 type PolicyContext struct {
-	SourceRole         string
-	Destination        string
-	OperationType      string
+	SourceRole          string
+	Destination         string
+	OperationType       string
 	AuthenticationLevel SecurityLevel
-	TenantID           string
+	TenantID            string
 }
 
 // PathID identifies an active path instance.
@@ -308,12 +308,12 @@ type Path struct {
 	SessionID string
 	State     PathState
 
-	CreatedAt   time.Time
-	LastUsedAt  time.Time
-	BytesSent   uint64
-	BytesRecv   uint64
-	ErrorCount  int
-	LastError   string
+	CreatedAt  time.Time
+	LastUsedAt time.Time
+	BytesSent  uint64
+	BytesRecv  uint64
+	ErrorCount int
+	LastError  string
 
 	Owner       string // component that created this path
 	Preemptible bool   // can be preempted by higher-priority routes
@@ -321,18 +321,18 @@ type Path struct {
 
 // TraceEvent describes an observable event in the routing layer.
 type TraceEvent struct {
-	Type       string // "route_selected", "route_failover", "policy_decision", "route_health_change", "relay_selected", "path_created", "path_drained"
-	RouteID    string
-	PathID     string
-	RelayID    string
-	Score      float64
-	Decision   string
-	Reason     string
-	OldState   string
-	NewState   string
-	Latency    time.Duration
-	Timestamp  time.Time
-	Details    map[string]string
+	Type      string // "route_selected", "route_failover", "policy_decision", "route_health_change", "relay_selected", "path_created", "path_drained"
+	RouteID   string
+	PathID    string
+	RelayID   string
+	Score     float64
+	Decision  string
+	Reason    string
+	OldState  string
+	NewState  string
+	Latency   time.Duration
+	Timestamp time.Time
+	Details   map[string]string
 }
 
 // TraceCallback is called when a routing trace event occurs.

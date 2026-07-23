@@ -7,7 +7,6 @@ package plugin
 import (
 	"context"
 	"fmt"
-	"sort"
 	"sync"
 
 	"github.com/fabric/fabric-runtime/pkg/runtime/core"
@@ -57,8 +56,8 @@ func (v Version) String() string {
 
 // VersionConstraint defines acceptable version ranges.
 type VersionConstraint struct {
-	Min      Version
-	Max      Version
+	Min          Version
+	Max          Version
 	InclusiveMin bool
 	InclusiveMax bool
 }
@@ -116,7 +115,7 @@ type Logger interface {
 type Status int8
 
 const (
-	StatusLoaded   Status = iota
+	StatusLoaded Status = iota
 	StatusInited
 	StatusRunning
 	StatusStopped
@@ -125,9 +124,9 @@ const (
 
 // Registry manages plugin discovery, dependency resolution, and lifecycle.
 type Registry struct {
-	mu        sync.RWMutex
-	plugins   map[string]pluginEntry
-	order     []string // topological load order
+	mu      sync.RWMutex
+	plugins map[string]pluginEntry
+	order   []string // topological load order
 }
 
 type pluginEntry struct {
@@ -398,10 +397,9 @@ func (h *pluginHost) ResourceLimit(rtype core.ResourceType) int {
 
 type noopLogger struct{}
 
-func (n *noopLogger) Debug(msg string, kv ...any) {}
-func (n *noopLogger) Info(msg string, kv ...any)  {}
+func (n *noopLogger) Debug(msg string, kv ...any)            {}
+func (n *noopLogger) Info(msg string, kv ...any)             {}
 func (n *noopLogger) Warn(msg string, err error, kv ...any)  {}
 func (n *noopLogger) Error(msg string, err error, kv ...any) {}
 
 // Ensure Registry implements needed interfaces.
-var _ = sort.Strings

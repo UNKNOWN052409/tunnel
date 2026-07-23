@@ -7,20 +7,20 @@ import (
 	"time"
 
 	"github.com/fabric/fabric-runtime/pkg/runtime/router"
+	"github.com/fabric/fabric-runtime/pkg/runtime/scheduler"
 	"github.com/fabric/fabric-runtime/pkg/runtime/transport"
 	"github.com/fabric/fabric-runtime/pkg/runtime/tunnel"
-	"github.com/fabric/fabric-runtime/pkg/runtime/scheduler"
 )
 
 // RecoveryActionInjector holds references to runtime components needed for
 // real recovery action execution. Create one via NewRecoveryActionInjector
 // and pass to RecoveryExecutor via SetActionInjector.
 type RecoveryActionInjector struct {
-	mu      sync.RWMutex
-	router  *router.RoutingEngine
-	tm      *transport.Manager
-	tunnel  *tunnel.Manager
-	sched   *scheduler.Scheduler
+	mu     sync.RWMutex
+	router *router.RoutingEngine
+	tm     *transport.Manager
+	tunnel *tunnel.Manager
+	sched  *scheduler.Scheduler
 }
 
 // NewRecoveryActionInjector creates an injector with the given component refs.

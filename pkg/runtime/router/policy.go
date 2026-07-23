@@ -142,9 +142,9 @@ func (pe *PolicyEngine) traceEvent(evt TraceEvent) {
 
 // StaticPolicy allows or denies specific routes by ID.
 type StaticPolicy struct {
-	name       string
-	allowList  map[RouteID]bool
-	denyList   map[RouteID]bool
+	name        string
+	allowList   map[RouteID]bool
+	denyList    map[RouteID]bool
 	defaultDeny bool
 }
 
@@ -188,8 +188,8 @@ func (p *StaticPolicy) Evaluate(_ context.Context, route Route, _ PolicyContext)
 
 // PriorityPolicy enforces a minimum priority floor.
 type PriorityPolicy struct {
-	name         string
-	minPriority  int
+	name        string
+	minPriority int
 }
 
 // NewPriorityPolicy creates a priority policy with a minimum priority floor.
@@ -247,8 +247,8 @@ func (p *CapabilityPolicy) Evaluate(_ context.Context, route Route, _ PolicyCont
 
 // SecurityPolicy enforces a minimum security level.
 type SecurityPolicy struct {
-	name          string
-	minLevel      SecurityLevel
+	name     string
+	minLevel SecurityLevel
 }
 
 // NewSecurityPolicy creates a security policy.

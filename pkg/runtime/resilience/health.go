@@ -14,9 +14,9 @@ import (
 
 // probeFunc is a function-based probe.
 type probeFunc struct {
-	name     string
+	name      string
 	probeType ProbeType
-	fn       func(ctx context.Context) *HealthProbeResult
+	fn        func(ctx context.Context) *HealthProbeResult
 }
 
 func (p *probeFunc) Name() string { return p.name }
@@ -131,17 +131,17 @@ func (d *DependencyHealthCheck) Check(ctx context.Context) core.HealthStatus {
 
 // CapabilityHealthCheck verifies that expected capabilities are present.
 type CapabilityHealthCheck struct {
-	name            string
-	expectedCaps    map[string]bool
-	capabilityFn    func(name string) bool
+	name         string
+	expectedCaps map[string]bool
+	capabilityFn func(name string) bool
 }
 
 // NewCapabilityHealthCheck creates a capability health check.
 func NewCapabilityHealthCheck(name string, expectedCaps map[string]bool, capabilityFn func(name string) bool) *CapabilityHealthCheck {
 	return &CapabilityHealthCheck{
-		name:            name,
-		expectedCaps:    expectedCaps,
-		capabilityFn:    capabilityFn,
+		name:         name,
+		expectedCaps: expectedCaps,
+		capabilityFn: capabilityFn,
 	}
 }
 
@@ -353,4 +353,3 @@ func (w *HealthCheckWrapper) Check(ctx context.Context) core.HealthStatus {
 }
 
 // Ensure core import is used.
-var _ = core.HealthOK

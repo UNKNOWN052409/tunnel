@@ -12,10 +12,10 @@ import (
 
 // CapabilityDiscovery manages advertised and discovered capabilities.
 type CapabilityDiscovery struct {
-	local   *CapabilitySet
-	peers   map[NodeID]*CapabilitySet
-	reg     *NodeRegistry
-	mu      sync.RWMutex
+	local *CapabilitySet
+	peers map[NodeID]*CapabilitySet
+	reg   *NodeRegistry
+	mu    sync.RWMutex
 }
 
 // NewCapabilityDiscovery creates a new capability discovery manager.
@@ -141,22 +141,22 @@ func (cd *CapabilityDiscovery) LocalCapabilities() *CapabilitySet {
 
 // Standard capability name constants.
 const (
-	CapTransportTCP     = "transport.tcp"
-	CapTransportUDP     = "transport.udp"
-	CapTransportTLS     = "transport.tls"
-	CapTransportUDS     = "transport.uds"
-	CapTransportHTTP11  = "transport.http11"
-	CapTunnelDirect     = "tunnel.direct"
-	CapTunnelRelay      = "tunnel.relay"
-	CapTunnelNAT        = "tunnel.nat"
-	CapRoutingBasic     = "routing.basic"
-	CapRoutingAdvanced  = "routing.advanced"
-	CapRoutingQoS       = "routing.qos"
-	CapPluginGo         = "plugin.go"
-	CapPluginWASM       = "plugin.wasm"
-	CapFeatureEncryption = "feature.encryption"
-	CapFeatureCompression = "feature.compression"
-	CapFeatureFederation = "feature.federation"
+	CapTransportTCP         = "transport.tcp"
+	CapTransportUDP         = "transport.udp"
+	CapTransportTLS         = "transport.tls"
+	CapTransportUDS         = "transport.uds"
+	CapTransportHTTP11      = "transport.http11"
+	CapTunnelDirect         = "tunnel.direct"
+	CapTunnelRelay          = "tunnel.relay"
+	CapTunnelNAT            = "tunnel.nat"
+	CapRoutingBasic         = "routing.basic"
+	CapRoutingAdvanced      = "routing.advanced"
+	CapRoutingQoS           = "routing.qos"
+	CapPluginGo             = "plugin.go"
+	CapPluginWASM           = "plugin.wasm"
+	CapFeatureEncryption    = "feature.encryption"
+	CapFeatureCompression   = "feature.compression"
+	CapFeatureFederation    = "feature.federation"
 	CapFeatureObservability = "feature.observability"
 )
 
@@ -302,23 +302,23 @@ func (ms *MetadataStore) Clear() {
 
 // ClusterState holds aggregated cluster-wide state.
 type ClusterState struct {
-	mu             sync.RWMutex
-	Name           string                 `json:"name"`
-	Epoch          uint64                 `json:"epoch"`
-	NodeCount      int                    `json:"node_count"`
-	ActiveCount    int                    `json:"active_count"`
-	FailedCount    int                    `json:"failed_count"`
-	StateCounts    map[NodeState]int      `json:"state_counts"`
-	CapDistribution map[string]int        `json:"capability_distribution"`
-	HealthSummary  HealthStatus           `json:"health_summary"`
-	UpdatedAt      time.Time              `json:"updated_at"`
+	mu              sync.RWMutex
+	Name            string            `json:"name"`
+	Epoch           uint64            `json:"epoch"`
+	NodeCount       int               `json:"node_count"`
+	ActiveCount     int               `json:"active_count"`
+	FailedCount     int               `json:"failed_count"`
+	StateCounts     map[NodeState]int `json:"state_counts"`
+	CapDistribution map[string]int    `json:"capability_distribution"`
+	HealthSummary   HealthStatus      `json:"health_summary"`
+	UpdatedAt       time.Time         `json:"updated_at"`
 }
 
 // NewClusterState creates a new cluster state tracker.
 func NewClusterState(name string) *ClusterState {
 	return &ClusterState{
-		Name:           name,
-		StateCounts:    make(map[NodeState]int),
+		Name:            name,
+		StateCounts:     make(map[NodeState]int),
 		CapDistribution: make(map[string]int),
 	}
 }
@@ -385,14 +385,14 @@ func (cs *ClusterState) Snapshot() ClusterState {
 	}
 
 	return ClusterState{
-		Name:           cs.Name,
-		Epoch:          cs.Epoch,
-		NodeCount:      cs.NodeCount,
-		ActiveCount:    cs.ActiveCount,
-		FailedCount:    cs.FailedCount,
-		StateCounts:    stateCounts,
+		Name:            cs.Name,
+		Epoch:           cs.Epoch,
+		NodeCount:       cs.NodeCount,
+		ActiveCount:     cs.ActiveCount,
+		FailedCount:     cs.FailedCount,
+		StateCounts:     stateCounts,
 		CapDistribution: capDist,
-		HealthSummary:  cs.HealthSummary,
-		UpdatedAt:      cs.UpdatedAt,
+		HealthSummary:   cs.HealthSummary,
+		UpdatedAt:       cs.UpdatedAt,
 	}
 }

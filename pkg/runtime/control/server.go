@@ -6,7 +6,6 @@ import (
 	"encoding/hex"
 	"encoding/json"
 	"fmt"
-	"io"
 	"log"
 	"net"
 	"net/http"
@@ -24,14 +23,14 @@ import (
 
 // APIServer serves the REST API for the Control Plane.
 type APIServer struct {
-	cp       *ControlPlane
-	cfg      Config
-	server   *http.Server
-	mux      *http.ServeMux
-	zt       *security.ZTEngine
-	audit    *security.AuditLog
-	started  bool
-	mu       sync.Mutex
+	cp      *ControlPlane
+	cfg     Config
+	server  *http.Server
+	mux     *http.ServeMux
+	zt      *security.ZTEngine
+	audit   *security.AuditLog
+	started bool
+	mu      sync.Mutex
 }
 
 // NewAPIServer creates an HTTP REST API server for the Control Plane.
@@ -616,4 +615,3 @@ func generateRequestID() string {
 }
 
 // Ensure io import is used
-var _ = io.Discard

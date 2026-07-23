@@ -17,11 +17,11 @@ type SubsystemConnector struct {
 
 // SubsystemWiring defines the bus connections for a single subsystem.
 type SubsystemWiring struct {
-	SubsystemID   SubsystemID `json:"subsystem_id"`
-	Subscribes    []string    `json:"subscribes"`     // bus names this subsystem subscribes to
-	Publishes     []string    `json:"publishes"`      // bus names this subsystem publishes to
-	Coordination  []string    `json:"coordination"`   // coordination channels
-	Enabled       bool        `json:"enabled"`
+	SubsystemID  SubsystemID `json:"subsystem_id"`
+	Subscribes   []string    `json:"subscribes"`   // bus names this subsystem subscribes to
+	Publishes    []string    `json:"publishes"`    // bus names this subsystem publishes to
+	Coordination []string    `json:"coordination"` // coordination channels
+	Enabled      bool        `json:"enabled"`
 }
 
 // NewSubsystemConnector creates an empty subsystem connector.

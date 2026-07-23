@@ -42,15 +42,15 @@ const (
 	ErrInvalidState       ErrorCode = 1003
 
 	// Runtime lifecycle errors
-	ErrRuntimeInitFailed    ErrorCode = 2000
-	ErrRuntimeShutdown      ErrorCode = 2001
+	ErrRuntimeInitFailed     ErrorCode = 2000
+	ErrRuntimeShutdown       ErrorCode = 2001
 	ErrRuntimeAlreadyStopped ErrorCode = 2002
 
 	// Configuration errors
-	ErrConfigValidation  ErrorCode = 3000
-	ErrConfigNotFound    ErrorCode = 3001
-	ErrConfigParse       ErrorCode = 3002
-	ErrConfigReload      ErrorCode = 3003
+	ErrConfigValidation ErrorCode = 3000
+	ErrConfigNotFound   ErrorCode = 3001
+	ErrConfigParse      ErrorCode = 3002
+	ErrConfigReload     ErrorCode = 3003
 
 	// Scheduler / task errors
 	ErrTaskSubmission     ErrorCode = 4000
@@ -60,17 +60,17 @@ const (
 	ErrMaxInflightReached ErrorCode = 4004
 
 	// Memory errors
-	ErrMemoryExhaustion  ErrorCode = 5000
-	ErrBufferTooLarge    ErrorCode = 5001
+	ErrMemoryExhaustion    ErrorCode = 5000
+	ErrBufferTooLarge      ErrorCode = 5001
 	ErrBufferPoolExhausted ErrorCode = 5002
 
 	// Plugin errors
-	ErrPluginNotFound      ErrorCode = 6000
-	ErrPluginLoadFailed    ErrorCode = 6001
-	ErrPluginInitFailed    ErrorCode = 6002
+	ErrPluginNotFound         ErrorCode = 6000
+	ErrPluginLoadFailed       ErrorCode = 6001
+	ErrPluginInitFailed       ErrorCode = 6002
 	ErrPluginDependencyFailed ErrorCode = 6003
 	ErrPluginVersionMismatch  ErrorCode = 6004
-	ErrPluginPanic         ErrorCode = 6005
+	ErrPluginPanic            ErrorCode = 6005
 	ErrPluginCapabilityDenied ErrorCode = 6006
 
 	// Resource errors
@@ -78,8 +78,8 @@ const (
 	ErrResourceLeak      ErrorCode = 7001
 
 	// Event loop errors
-	ErrEventLoopFailed  ErrorCode = 8000
-	ErrFdRegistration   ErrorCode = 8001
+	ErrEventLoopFailed ErrorCode = 8000
+	ErrFdRegistration  ErrorCode = 8001
 )
 
 func (c ErrorCode) String() string {

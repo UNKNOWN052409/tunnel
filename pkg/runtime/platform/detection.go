@@ -63,38 +63,38 @@ func (s SecurityState) String() string {
 
 // CgroupInfo describes the detected cgroup configuration.
 type CgroupInfo struct {
-	Version   int    `json:"version"`    // 1 or 2
-	Unified   bool   `json:"unified"`    // true if cgroup v2 unified hierarchy
-	Namespace string `json:"namespace"`  // cgroup namespace identifier (if available)
+	Version   int    `json:"version"`   // 1 or 2
+	Unified   bool   `json:"unified"`   // true if cgroup v2 unified hierarchy
+	Namespace string `json:"namespace"` // cgroup namespace identifier (if available)
 }
 
 // DeepPlatformInfo extends PlatformInfo with deep detection results.
 type DeepPlatformInfo struct {
-	Platform   *PlatformInfo    `json:"platform"`
-	Kernel     *KernelInfo      `json:"kernel"`
+	Platform   *PlatformInfo     `json:"platform"`
+	Kernel     *KernelInfo       `json:"kernel"`
 	Security   *SecurityFeatures `json:"security"`
-	Cgroup     *CgroupInfo      `json:"cgroup,omitempty"`
-	CPUDetails *CPUDetails      `json:"cpu_details,omitempty"`
+	Cgroup     *CgroupInfo       `json:"cgroup,omitempty"`
+	CPUDetails *CPUDetails       `json:"cpu_details,omitempty"`
 }
 
 // CPUDetails provides comprehensive CPU feature enumeration.
 type CPUDetails struct {
 	VendorID  string   `json:"vendor_id,omitempty"`  // "GenuineIntel", "AuthenticAMD", etc.
-	ModelName string   `json:"model_name,omitempty"`  // "Intel(R) Core(TM) i7-10750H"
-	Flags     []string `json:"flags,omitempty"`       // All detected CPU flags
+	ModelName string   `json:"model_name,omitempty"` // "Intel(R) Core(TM) i7-10750H"
+	Flags     []string `json:"flags,omitempty"`      // All detected CPU flags
 	CacheSize int      `json:"cache_size_kb,omitempty"`
-	CPUs      int      `json:"cpus"`                  // Number of logical cores
-	Sockets   int      `json:"sockets,omitempty"`     // Physical sockets (Linux only)
+	CPUs      int      `json:"cpus"`              // Number of logical cores
+	Sockets   int      `json:"sockets,omitempty"` // Physical sockets (Linux only)
 }
 
 // ProbeDeep performs deep platform detection on the current system.
 // Returns a DeepPlatformInfo with best-effort values for all fields.
 func ProbeDeep() *DeepPlatformInfo {
 	dpi := &DeepPlatformInfo{
-		Platform: GetPlatformInfo(),
-		Kernel:   probeKernel(),
-		Security: probeSecurity(),
-		Cgroup:   probeCgroup(),
+		Platform:   GetPlatformInfo(),
+		Kernel:     probeKernel(),
+		Security:   probeSecurity(),
+		Cgroup:     probeCgroup(),
 		CPUDetails: probeCPUDetails(),
 	}
 	return dpi
@@ -333,12 +333,12 @@ type PortabilityWarning struct {
 
 // PortabilityReport aggregates compatibility validation results.
 type PortabilityReport struct {
-	TargetOS       string              `json:"target_os"`
-	TargetArch     string              `json:"target_arch"`
-	Score          int                 `json:"score"`           // 0-10
-	Warnings       []PortabilityWarning `json:"warnings"`
-	Unsupported    []string            `json:"unsupported"`     // Feature names not supported
-	Supported      []string            `json:"supported"`       // Feature names supported
+	TargetOS    string               `json:"target_os"`
+	TargetArch  string               `json:"target_arch"`
+	Score       int                  `json:"score"` // 0-10
+	Warnings    []PortabilityWarning `json:"warnings"`
+	Unsupported []string             `json:"unsupported"` // Feature names not supported
+	Supported   []string             `json:"supported"`   // Feature names supported
 }
 
 // ValidatePlatform checks the compatibility of the current runtime build
@@ -346,10 +346,10 @@ type PortabilityReport struct {
 // report with a score (0-10) and detailed warnings.
 func ValidatePlatform(targetOS, targetArch string) *PortabilityReport {
 	report := &PortabilityReport{
-		TargetOS:   targetOS,
-		TargetArch: targetArch,
-		Score:      10,
-		Warnings:   make([]PortabilityWarning, 0),
+		TargetOS:    targetOS,
+		TargetArch:  targetArch,
+		Score:       10,
+		Warnings:    make([]PortabilityWarning, 0),
 		Unsupported: make([]string, 0),
 		Supported:   make([]string, 0),
 	}
@@ -470,8 +470,8 @@ func (r *PortabilityReport) checkSubsystemCompat(targetOS string) {
 // ──────────────────────────────────────────────
 
 var (
-	deepPlatformInfo      *DeepPlatformInfo
-	deepPlatformInfoOnce  sync.Once
+	deepPlatformInfo     *DeepPlatformInfo
+	deepPlatformInfoOnce sync.Once
 )
 
 // GetDeepPlatformInfo returns the cached deep platform profile.

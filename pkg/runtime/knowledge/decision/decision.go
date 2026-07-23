@@ -111,15 +111,15 @@ func (p *Pipeline) Evaluate(ctx *knowledge.DecisionContext) (*knowledge.Decision
 	// Stage 7: UpdateKnowledge — create knowledge entry
 	if p.knowledge != nil {
 		entry := &knowledge.KnowledgeEntry{
-			ID:        id,
-			Category:  knowledge.CategoryPerformance,
-			Context:   ctx.Trigger,
-			Decision:  finalVerdict.String(),
-			Outcome:   reason,
+			ID:         id,
+			Category:   knowledge.CategoryPerformance,
+			Context:    ctx.Trigger,
+			Decision:   finalVerdict.String(),
+			Outcome:    reason,
 			Confidence: confidence,
-			Timestamp: time.Now(),
-			Version:   1,
-			Source:    "decision_pipeline",
+			Timestamp:  time.Now(),
+			Version:    1,
+			Source:     "decision_pipeline",
 		}
 		_ = p.knowledge.Set(entry) // non-blocking; ignore errors
 	}

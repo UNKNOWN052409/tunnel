@@ -22,13 +22,13 @@ import (
 // including issuance, renewal, validation, expiration, revocation,
 // and trust anchors.
 type CertificateManager struct {
-	mu       sync.RWMutex
-	ca       *x509.Certificate
-	caKey    crypto.Signer
-	certs    map[string]*x509.Certificate
-	revoked  map[string]time.Time // serial number -> revocation time
-	anchors  *x509.CertPool
-	serial   *big.Int
+	mu      sync.RWMutex
+	ca      *x509.Certificate
+	caKey   crypto.Signer
+	certs   map[string]*x509.Certificate
+	revoked map[string]time.Time // serial number -> revocation time
+	anchors *x509.CertPool
+	serial  *big.Int
 }
 
 // NewCertificateManager creates a certificate manager.

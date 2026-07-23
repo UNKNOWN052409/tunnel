@@ -4,7 +4,6 @@ package eventloop
 
 import (
 	"syscall"
-	"unsafe"
 )
 
 // kqueueDriver implements EventDriver using macOS kqueue (syscall).
@@ -129,7 +128,6 @@ func fromKqueueEvents(filter int16, flags uint16) EventType {
 }
 
 // Prevent unused import on non-Darwin platforms.
-var _ = unsafe.Sizeof(0)
 
 // init registers the kqueue driver constructor.
 func init() {

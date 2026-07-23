@@ -61,9 +61,9 @@ type ConnPool struct {
 	closer    ConnCloser
 	validator ConnValidator
 
-	mu       sync.Mutex
-	idle     map[string]*list.List // endpoint → list of *connEntry
-	active   map[interface{}]*connEntry
+	mu        sync.Mutex
+	idle      map[string]*list.List // endpoint → list of *connEntry
+	active    map[interface{}]*connEntry
 	openCount int32
 
 	hits   atomic.Int64
@@ -227,18 +227,18 @@ func (e *PoolError) Error() string { return e.Message }
 
 // IdleManager manages keepalive and preemptive cleanup of idle connections.
 type IdleManager struct {
-	mu        sync.Mutex
-	interval  time.Duration
+	mu            sync.Mutex
+	interval      time.Duration
 	baseKeepalive time.Duration
-	counts    map[string]*endpointState
+	counts        map[string]*endpointState
 }
 
 type endpointState struct {
-	endpoint       string
-	keepalive      time.Duration
-	failures       int
-	lastSuccess    time.Time
-	totalFailures  int
+	endpoint      string
+	keepalive     time.Duration
+	failures      int
+	lastSuccess   time.Time
+	totalFailures int
 }
 
 // NewIdleManager creates a new idle manager.
@@ -297,10 +297,10 @@ func (im *IdleManager) GetKeepalive(endpoint string) time.Duration {
 
 // HandshakeCache caches authentication results and TLS session tickets.
 type HandshakeCache struct {
-	mu    sync.Mutex
+	mu      sync.Mutex
 	entries map[string]*cacheEntry
 	maxSize int
-	ttl    time.Duration
+	ttl     time.Duration
 }
 
 type cacheEntry struct {
@@ -385,9 +385,9 @@ func CacheKey(peerID, credential string) string {
 
 // Optimizer is the Connection & IO optimizer implementing optimize.Optimizer.
 type Optimizer struct {
-	pool        *ConnPool
-	idleMgr     *IdleManager
-	handshake   *HandshakeCache
+	pool      *ConnPool
+	idleMgr   *IdleManager
+	handshake *HandshakeCache
 }
 
 // NewOptimizer creates a new connection optimizer.

@@ -24,7 +24,6 @@ import (
 	"sort"
 	"strings"
 	"text/tabwriter"
-	"time"
 )
 
 // ──────────────────────────────────────────────
@@ -99,7 +98,7 @@ func (c *CLI) Run(args []string) error {
 			goto parseCommand
 		}
 	}
-	parseCommand:
+parseCommand:
 
 	cmdName := remaining[0]
 	cmdArgs := remaining[1:]
@@ -680,4 +679,3 @@ func min3(a, b, c int) int {
 }
 
 // Ensure time import is used
-var _ = time.Second

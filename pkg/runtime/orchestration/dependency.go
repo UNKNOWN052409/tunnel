@@ -106,10 +106,10 @@ func (r VersionRange) Contains(v Version) bool {
 
 // DependencyRegistry manages dependencies for graph nodes.
 type DependencyRegistry struct {
-	mu        sync.RWMutex
-	specs     map[NodeID][]DependencySpec  // node -> its dependencies
-	capabilities map[string]bool           // registered capabilities
-	versions  map[string]Version            // component -> version
+	mu           sync.RWMutex
+	specs        map[NodeID][]DependencySpec // node -> its dependencies
+	capabilities map[string]bool             // registered capabilities
+	versions     map[string]Version          // component -> version
 }
 
 // NewDependencyRegistry creates an empty dependency registry.
@@ -190,16 +190,16 @@ func (r *DependencyRegistry) GetComponentVersion(component string) (Version, boo
 
 // DepResult captures the result of resolving a single dependency.
 type DepResult struct {
-	Spec     DependencySpec `json:"spec"`
-	Satisfied bool          `json:"satisfied"`
-	Reason   string         `json:"reason,omitempty"`
+	Spec      DependencySpec `json:"spec"`
+	Satisfied bool           `json:"satisfied"`
+	Reason    string         `json:"reason,omitempty"`
 }
 
 // ResolveResult captures the outcome of resolving all dependencies for a node.
 type ResolveResult struct {
-	NodeID     NodeID     `json:"node_id"`
-	AllSatisfied bool     `json:"all_satisfied"`
-	Results    []DepResult `json:"results"`
+	NodeID       NodeID      `json:"node_id"`
+	AllSatisfied bool        `json:"all_satisfied"`
+	Results      []DepResult `json:"results"`
 }
 
 // ResolveDeps resolves all dependency specs for a given node against the registry.

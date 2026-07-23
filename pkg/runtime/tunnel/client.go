@@ -24,15 +24,15 @@ type ClientTunnel struct {
 	reliable  *ReliableConn
 	mux       *multiplexer
 
-	lifecycle    *Lifecycle
-	sessionMgr   *SessionManager
+	lifecycle  *Lifecycle
+	sessionMgr *SessionManager
 
 	reconnectCfg ReconnectPolicy
 	target       TunnelEndpoint
 
-	mu       sync.Mutex
-	closed   int32
-	closeCh  chan struct{}
+	mu      sync.Mutex
+	closed  int32
+	closeCh chan struct{}
 
 	// Accept queue for sessions
 	sessionAccept chan *session
@@ -247,7 +247,7 @@ func (ct *ClientTunnel) performNegotiation(ctx context.Context, conn io.ReadWrit
 	_ = peerVersion
 
 	peerCaps := &TunnelCapabilities{
-		Multiplex:  peerFlags&(1<<0) != 0,
+		Multiplex:   peerFlags&(1<<0) != 0,
 		FlowControl: peerFlags&(1<<1) != 0,
 		Keepalive:   peerFlags&(1<<2) != 0,
 	}
@@ -394,23 +394,23 @@ func (ct *ClientTunnel) reconnect() {
 
 // ServerTunnel implements the Tunnel interface as an inbound tunnel acceptor.
 type ServerTunnel struct {
-	info        TunnelInfo
-	caps        TunnelCapabilities
-	identity    TunnelIdentity
+	info     TunnelInfo
+	caps     TunnelCapabilities
+	identity TunnelIdentity
 
-	listener    transport.Listener
-	transport   transport.Transport
+	listener  transport.Listener
+	transport transport.Transport
 
-	sessionMgr  *SessionManager
-	lifecycle   *Lifecycle
+	sessionMgr *SessionManager
+	lifecycle  *Lifecycle
 
-	auth        Authenticator
-	nonce       *NonceTracker
+	auth  Authenticator
+	nonce *NonceTracker
 
-	acceptCh    chan Session
-	closeCh     chan struct{}
-	closed      int32
-	mu          sync.Mutex
+	acceptCh chan Session
+	closeCh  chan struct{}
+	closed   int32
+	mu       sync.Mutex
 }
 
 // NewServerTunnel creates a new server tunnel.
@@ -729,8 +729,8 @@ type session struct {
 	closed    int32
 }
 
-func (s *session) ID() SessionID            { return s.id }
-func (s *session) TunnelID() TunnelID       { return s.tunnelID }
+func (s *session) ID() SessionID      { return s.id }
+func (s *session) TunnelID() TunnelID { return s.tunnelID }
 
 func (s *session) OpenChannel(ctx context.Context, opts ...ChannelOption) (Channel, error) {
 	return s.mux.OpenChannel(ctx)

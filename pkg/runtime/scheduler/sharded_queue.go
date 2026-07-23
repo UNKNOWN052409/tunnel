@@ -22,9 +22,9 @@ type shard struct {
 // high-priority tasks never wait behind bulk work.
 type ShardedQueue struct {
 	shards    []*shard
-	hpShard   *shard    // dedicated shard for high-priority tasks
-	mask      uint32    // shardCount-1 (must be power of 2)
-	shardBits uint32    // number of bits for shard index
+	hpShard   *shard // dedicated shard for high-priority tasks
+	mask      uint32 // shardCount-1 (must be power of 2)
+	shardBits uint32 // number of bits for shard index
 }
 
 // NewShardedQueue creates a sharded queue with the given shard count.

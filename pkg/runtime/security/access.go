@@ -14,11 +14,11 @@ import (
 type Action string
 
 const (
-	ActionCreate    Action = "create"
-	ActionRead     Action = "read"
-	ActionUpdate   Action = "update"
-	ActionDelete   Action = "delete"
-	ActionExecute  Action = "execute"
+	ActionCreate     Action = "create"
+	ActionRead       Action = "read"
+	ActionUpdate     Action = "update"
+	ActionDelete     Action = "delete"
+	ActionExecute    Action = "execute"
 	ActionAdminister Action = "administer"
 )
 
@@ -27,9 +27,9 @@ type Resource string
 
 // Permission binds an action to a resource, optionally with conditions.
 type Permission struct {
-	Action     Action       `json:"action"`
-	Resource   Resource     `json:"resource"`
-	Conditions []Condition  `json:"conditions,omitempty"`
+	Action     Action      `json:"action"`
+	Resource   Resource    `json:"resource"`
+	Conditions []Condition `json:"conditions,omitempty"`
 }
 
 // Condition is an attribute-based check on a permission.
@@ -137,8 +137,8 @@ var (
 
 // RBACEngine implements Role-Based Access Control.
 type RBACEngine struct {
-	mu         sync.RWMutex
-	roles      map[RoleID]*Role
+	mu          sync.RWMutex
+	roles       map[RoleID]*Role
 	assignments map[IdentityID][]RoleID // identity -> assigned roles
 }
 
@@ -285,10 +285,10 @@ func (e *RBACEngine) ListRoles() []*Role {
 
 // ABACContext provides attribute context for ABAC evaluation.
 type ABACContext struct {
-	Subject  IdentityID          `json:"subject"`
-	Resource Resource            `json:"resource"`
-	Action   Action              `json:"action"`
-	Attrs    map[string]string   `json:"attrs"` // dynamic attributes
+	Subject  IdentityID        `json:"subject"`
+	Resource Resource          `json:"resource"`
+	Action   Action            `json:"action"`
+	Attrs    map[string]string `json:"attrs"` // dynamic attributes
 }
 
 // ABACEngine evaluates attribute-based conditions.
