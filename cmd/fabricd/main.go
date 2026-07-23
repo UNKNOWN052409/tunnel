@@ -1,6 +1,6 @@
 // fabricd is the Fabric Cognitive Transport Runtime daemon.
-// It initializes the runtime, starts the event loop and scheduler,
-// loads plugins, and handles graceful shutdown.
+// It initializes the runtime, starts subsystems, loads plugins,
+// and handles graceful shutdown.
 package main
 
 import (
@@ -23,6 +23,10 @@ func main() {
 	debug := false
 	optimizeEnabled := false
 	apiEnabled := false
+	routerEnabled := false
+	resilienceEnabled := false
+	transportEnabled := false
+	tunnelEnabled := false
 
 	for i := 1; i < len(os.Args); i++ {
 		switch os.Args[i] {
@@ -37,6 +41,14 @@ func main() {
 			optimizeEnabled = true
 		case "-a", "--api":
 			apiEnabled = true
+		case "-r", "--router":
+			routerEnabled = true
+		case "-s", "--resilience":
+			resilienceEnabled = true
+		case "-t", "--transport":
+			transportEnabled = true
+		case "-u", "--tunnel":
+			tunnelEnabled = true
 		case "-h", "--help":
 			fmt.Println("Usage: fabricd [options]")
 			fmt.Println("Options:")
@@ -44,6 +56,10 @@ func main() {
 			fmt.Println("  -d, --debug           Enable debug logging")
 			fmt.Println("  -o, --optimize        Enable performance optimization engine")
 			fmt.Println("  -a, --api             Enable REST API server")
+			fmt.Println("  -r, --router          Enable routing engine")
+			fmt.Println("  -s, --resilience      Enable resilience engine")
+			fmt.Println("  -t, --transport       Enable transport layer")
+			fmt.Println("  -u, --tunnel          Enable tunnel manager (requires -t)")
 			fmt.Println("  -h, --help            Show this help")
 			os.Exit(0)
 		}
@@ -56,6 +72,18 @@ func main() {
 
 	if optimizeEnabled {
 		builder = builder.WithOptimizer(optimize.DefaultConfig())
+	}
+	if routerEnabled {
+		builder = builder.WithRouter(true)
+	}
+	if resilienceEnabled {
+		builder = builder.WithResilience(true)
+	}
+	if transportEnabled {
+		builder = builder.WithTransport(true)
+	}
+	if tunnelEnabled {
+		builder = builder.WithTunnel(true)
 	}
 
 	runtime, err := builder.Build()

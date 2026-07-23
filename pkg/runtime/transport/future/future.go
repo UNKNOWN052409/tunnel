@@ -1,7 +1,13 @@
-// Package future defines interfaces for transports that require external
-// dependencies or are deferred to future phases. These interfaces allow
-// higher layers to code against stable abstractions even before the
-// underlying transport implementations exist.
+// Package future defines interface abstractions for transport protocols that
+// require external dependencies or are deferred to future implementation phases.
+//
+// Current status: STUB INTERFACES ONLY — no real implementation is provided.
+// Protocols covered: QUIC (quic-go), HTTP/3, WebSocket, HTTP/2.
+//
+// These interfaces allow higher layers to code against stable abstractions before
+// the underlying transport implementations exist. Real implementations will require
+// external dependencies (e.g., quic-go, nhooyr.io/websocket) and are planned for
+// future phases.
 //
 // These interfaces intentionally do NOT embed transport.Transport because
 // their Dial/Listen methods have different signatures (returning QUICConn
