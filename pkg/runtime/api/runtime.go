@@ -36,6 +36,7 @@ import (
 	"github.com/fabric/fabric-runtime/pkg/runtime/scheduler"
 	"github.com/fabric/fabric-runtime/pkg/runtime/transport"
 	"github.com/fabric/fabric-runtime/pkg/runtime/tunnel"
+	"github.com/fabric/fabric-runtime/pkg/runtime/orchestrator"
 ) 
 
 // RuntimeBuilder constructs a Runtime with the desired configuration.
@@ -64,6 +65,7 @@ type RuntimeBuilder struct {
 	withHardwareAccel bool
 	withTransport bool
 	withTunnel    bool
+	withRuntimeOrch bool
 }
 
 // NewRuntimeBuilder creates a new builder with defaults.
@@ -233,6 +235,14 @@ func (b *RuntimeBuilder) WithTunnel(enabled bool) *RuntimeBuilder {
 	return b
 }
 
+// WithRuntimeOrchestrator enables the Phase 18.7.1 Runtime Orchestrator — the
+// central lifecycle coordinator that manages component registration, dependency
+// resolution, startup/shutdown sequencing, health supervision, and recovery.
+func (b *RuntimeBuilder) WithRuntimeOrchestrator(enabled bool) *RuntimeBuilder {
+	b.withRuntimeOrch = enabled
+	return b
+}
+
 // Build creates the runtime with all subsystems wired together.
 func (b *RuntimeBuilder) Build() (*FabricRuntime, error) {
 	// Create core services: config, logger, metrics, health, scheduler
@@ -255,6 +265,11 @@ func (b *RuntimeBuilder) Build() (*FabricRuntime, error) {
 	// Build Phase 18 engines: NDT, AHOE, ICEE, FGTGE
 	if err := b.buildPhase18Engines(fr); err != nil {
 		return nil, err
+	}
+
+	// Build Phase 18.7.1 Runtime Orchestrator
+	if b.withRuntimeOrch {
+		fr.runtimeOrch = b.buildRuntimeOrchestrator(fr)
 	}
 
 	// Wire cross-subsystem data flows (nil-safe for disabled subsystems)
@@ -458,6 +473,73 @@ func (b *RuntimeBuilder) buildPlatformAndHardware(fr *FabricRuntime) {
 			fr.platformInfo.OSName, fr.platformInfo.OSVersion,
 			fr.platformInfo.KernelName, fr.platformInfo.LibC))
 	}
+}
+
+// buildRuntimeOrchestrator creates the Phase 18.7.1 Runtime Orchestrator
+// and registers all active subsystems as components. The orchestrator
+// serves as the coordinated lifecycle manager but does not replace the
+// existing hardcoded Init/Shutdown sequence in this phase — it runs
+// alongside until fully adopted.
+func (b *RuntimeBuilder) buildRuntimeOrchestrator(fr *FabricRuntime) *orchestrator.Orchestrator {
+	logFn := func(format string, args ...interface{}) {
+		fr.logger.Info(fmt.Sprintf("[orchestrator] "+format, args...))
+	}
+	cfg := orchestrator.DefaultConfig()
+	cfg.LogFn = logFn
+	o := orchestrator.New(cfg)
+
+	// Register active subsystems as components.
+	o.Register(orchestrator.SchedulerAdapter(fr.sched))
+
+	if fr.optimizer != nil {
+		o.Register(orchestrator.OptimizerAdapter(fr.optimizer,
+			orchestrator.ComponentID("scheduler"),
+		))
+	}
+	if fr.knowledge != nil {
+		o.Register(orchestrator.KnowledgeAdapter(fr.knowledge,
+			orchestrator.ComponentID("optimizer"),
+		))
+	}
+	if fr.resilience != nil {
+		o.Register(orchestrator.ResilienceAdapter(fr.resilience,
+			orchestrator.ComponentID("knowledge"),
+		))
+	}
+	if fr.hotspot != nil {
+		o.Register(orchestrator.HotspotAdapter(fr.hotspot,
+			orchestrator.ComponentID("resilience"),
+		))
+	}
+	if fr.twinEngine != nil {
+		o.Register(orchestrator.TwinAdapter(fr.twinEngine,
+			orchestrator.ComponentID("resilience"),
+		))
+	}
+	if fr.iceeEngine != nil {
+		o.Register(orchestrator.ICEEAdapter(fr.iceeEngine,
+			orchestrator.ComponentID("twin"),
+		))
+	}
+	if fr.genomeEngine != nil {
+		o.Register(orchestrator.GenomeAdapter(fr.genomeEngine,
+			orchestrator.ComponentID("icee"),
+		))
+	}
+	if fr.transport != nil {
+		o.Register(orchestrator.TransportManagerAdapter(fr.transport))
+	}
+	if fr.tunnelMgr != nil {
+		o.Register(orchestrator.TunnelManagerAdapter(fr.tunnelMgr,
+			orchestrator.ComponentID("transport_manager"),
+		))
+	}
+	if fr.router != nil {
+		o.Register(orchestrator.RouterAdapter(fr.router))
+	}
+
+	fr.logger.Info("runtime orchestrator (Phase 18.7.1) initialized")
+	return o
 }
 
 // buildPhase18Engines creates Phase 18 engines: NDT digital twin, AHOE hotspot
@@ -707,6 +789,9 @@ type FabricRuntime struct {
 	eventBus   *observability.EventBus
 	metricsCol *observability.MetricsCollector
 	recoveryInj *resilience.RecoveryActionInjector
+
+	// Phase 18.7.1 — Runtime Orchestrator
+	runtimeOrch *orchestrator.Orchestrator
 
 	// Phase 14 — Observability extensions
 	diagnostics     *observability.DiagnosticsEngine
@@ -1120,6 +1205,15 @@ func (fr *FabricRuntime) CapabilityDetector() *capabilities.Detector { return fr
 
 // FeatureNegotiator returns the feature level negotiator, or nil if not enabled.
 func (fr *FabricRuntime) FeatureNegotiator() *capabilities.FeatureNegotiator { return fr.capNegotiator }
+
+// RuntimeOrchestrator returns the Phase 18.7.1 Runtime Orchestrator, the central
+// lifecycle coordinator, or nil if not configured.
+func (fr *FabricRuntime) RuntimeOrchestrator() *orchestrator.Orchestrator {
+	if fr.runtimeOrch == nil {
+		return nil
+	}
+	return fr.runtimeOrch
+}
 
 // startSchedMetricsPoller spawns a background goroutine that reads scheduler
 // metrics every 5 seconds and pushes them into the MetricsCollector.
