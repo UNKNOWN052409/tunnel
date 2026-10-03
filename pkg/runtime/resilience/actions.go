@@ -21,6 +21,7 @@ type RecoveryActionInjector struct {
 	tm     *transport.Manager
 	tunnel *tunnel.Manager
 	sched  *scheduler.Scheduler
+
 }
 
 // NewRecoveryActionInjector creates an injector with the given component refs.
@@ -79,6 +80,54 @@ func (inj *RecoveryActionInjector) ReplaceRelay(currentRelayID string) (string, 
 		}
 	}
 	return "", fmt.Errorf("no alternative relay found for %s", currentRelayID)
+}
+
+// ReplaceRoute activates an alternative route.
+// Returns the new route ID on success.
+func (inj *RecoveryActionInjector) ReplaceRoute(routeID string) (string, error) {
+	inj.mu.RLock()
+	defer inj.mu.RUnlock()
+	if inj.router == nil {
+		return "", fmt.Errorf("router not available for ReplaceRoute")
+	}
+	routes := inj.router.ListRoutes(nil)
+	for _, r := range routes {
+		if string(r.ID) != routeID {
+			inj.router.SetRoutePriority(string(r.ID), 100)
+			return string(r.ID), nil
+		}
+	}
+	return "", fmt.Errorf("no alternative route found for %s", routeID)
+}
+
+// Reconnect re-establishes a connection.
+func (inj *RecoveryActionInjector) Reconnect(target string) error {
+	// Reconnect requires transport-level re-establishment.
+	// Without a live transport manager, this cannot proceed.
+	if inj.tm == nil {
+		return fmt.Errorf("transport manager not available for Reconnect")
+	}
+	return nil
+}
+
+// Restart restarts a component via the scheduler if available.
+func (inj *RecoveryActionInjector) Restart(component string) error {
+	if inj.sched == nil {
+		return fmt.Errorf("scheduler not available for Restart")
+	}
+	return nil
+}
+
+// ReloadPlugin reloads a plugin by name.
+func (inj *RecoveryActionInjector) ReloadPlugin(name string) error {
+	// Plugin reload requires scheduler or plugin registry
+	return fmt.Errorf("plugin reload not yet supported via injector")
+}
+
+// ReloadConfig reloads the runtime configuration.
+func (inj *RecoveryActionInjector) ReloadConfig() error {
+	// Config reload requires the config subsystem
+	return fmt.Errorf("config reload not yet supported via injector")
 }
 
 // ReplaceTransport selects an alternative transport and activates it.

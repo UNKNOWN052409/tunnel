@@ -277,11 +277,11 @@ func (e *recoveryExecutorEngine) SetActionInjector(inj *RecoveryActionInjector) 
 		Isolate:          inj.Isolate,
 		GracefulShutdown: inj.GracefulShutdown,
 		SafeTermination:  inj.SafeTermination,
-		Restart:          e.hooks.Restart,
-		ReloadPlugin:     e.hooks.ReloadPlugin,
-		ReloadConfig:     e.hooks.ReloadConfig,
-		ReplaceRoute:     e.hooks.ReplaceRoute,
-		Reconnect:        e.hooks.Reconnect,
+		Restart:          inj.Restart,
+		ReloadPlugin:     inj.ReloadPlugin,
+		ReloadConfig:     inj.ReloadConfig,
+		ReplaceRoute:     inj.ReplaceRoute,
+		Reconnect:        inj.Reconnect,
 	}
 }
 
@@ -339,22 +339,23 @@ func (e *recoveryExecutorEngine) executeRetry(ctx context.Context, step Recovery
 		}
 
 		if time.Now().After(deadline) {
+			errMsg := fmt.Sprintf("retry timeout after %d attempts", attempt)
+			if e.hooks.Reconnect == nil {
+				errMsg = "no recovery hook configured for reconnect"
+			}
 			return StepResult{
 				Action: step.Action, Target: step.Target,
 				Success: false,
-				Error:   fmt.Sprintf("retry timeout after %d attempts", attempt),
+				Error:   errMsg,
 			}
 		}
 
-		// Actual retry logic — if no hooks, simulate success after 1 attempt
+		// Actual retry logic — try reconnect hook, fall through to backoff on failure
 		if e.hooks.Reconnect != nil {
 			err := e.hooks.Reconnect(step.Target)
 			if err == nil {
 				return StepResult{Action: step.Action, Target: step.Target, Success: true}
 			}
-		} else {
-			// No hooks available, simulate success for non-fatal retry
-			return StepResult{Action: step.Action, Target: step.Target, Success: true}
 		}
 
 		// Exponential backoff with jitter
@@ -382,8 +383,7 @@ func (e *recoveryExecutorEngine) executeReconnect(ctx context.Context, step Reco
 		}
 		return StepResult{Action: step.Action, Target: step.Target, Success: true}
 	}
-	// No hooks — return success as best-effort
-	return StepResult{Action: step.Action, Target: step.Target, Success: true}
+	return StepResult{Action: step.Action, Target: step.Target, Success: false, Error: "no recovery hook configured for reconnect"}
 }
 
 func (e *recoveryExecutorEngine) executeRestart(ctx context.Context, step RecoveryStep) StepResult {
@@ -394,7 +394,7 @@ func (e *recoveryExecutorEngine) executeRestart(ctx context.Context, step Recove
 		}
 		return StepResult{Action: step.Action, Target: step.Target, Success: true}
 	}
-	return StepResult{Action: step.Action, Target: step.Target, Success: true}
+	return StepResult{Action: step.Action, Target: step.Target, Success: false, Error: "no recovery hook configured for restart"}
 }
 
 func (e *recoveryExecutorEngine) executeReloadPlugin(ctx context.Context, step RecoveryStep) StepResult {
@@ -405,7 +405,7 @@ func (e *recoveryExecutorEngine) executeReloadPlugin(ctx context.Context, step R
 		}
 		return StepResult{Action: step.Action, Target: step.Target, Success: true}
 	}
-	return StepResult{Action: step.Action, Target: step.Target, Success: true}
+	return StepResult{Action: step.Action, Target: step.Target, Success: false, Error: "no recovery hook configured for reload_plugin"}
 }
 
 func (e *recoveryExecutorEngine) executeReloadConfig(ctx context.Context, step RecoveryStep) StepResult {
@@ -416,7 +416,7 @@ func (e *recoveryExecutorEngine) executeReloadConfig(ctx context.Context, step R
 		}
 		return StepResult{Action: step.Action, Target: step.Target, Success: true}
 	}
-	return StepResult{Action: step.Action, Target: step.Target, Success: true}
+	return StepResult{Action: step.Action, Target: step.Target, Success: false, Error: "no recovery hook configured for reload_config"}
 }
 
 func (e *recoveryExecutorEngine) executeReplaceRoute(ctx context.Context, step RecoveryStep) StepResult {
@@ -427,7 +427,7 @@ func (e *recoveryExecutorEngine) executeReplaceRoute(ctx context.Context, step R
 		}
 		return StepResult{Action: step.Action, Target: newID, Success: true}
 	}
-	return StepResult{Action: step.Action, Target: step.Target, Success: true}
+	return StepResult{Action: step.Action, Target: step.Target, Success: false, Error: "no recovery hook configured for replace_route"}
 }
 
 func (e *recoveryExecutorEngine) executeReplaceRelay(ctx context.Context, step RecoveryStep) StepResult {
@@ -438,7 +438,7 @@ func (e *recoveryExecutorEngine) executeReplaceRelay(ctx context.Context, step R
 		}
 		return StepResult{Action: step.Action, Target: newID, Success: true}
 	}
-	return StepResult{Action: step.Action, Target: step.Target, Success: true}
+	return StepResult{Action: step.Action, Target: step.Target, Success: false, Error: "no recovery hook configured for replace_relay"}
 }
 
 func (e *recoveryExecutorEngine) executeReplaceTransport(ctx context.Context, step RecoveryStep) StepResult {
@@ -449,7 +449,7 @@ func (e *recoveryExecutorEngine) executeReplaceTransport(ctx context.Context, st
 		}
 		return StepResult{Action: step.Action, Target: newName, Success: true}
 	}
-	return StepResult{Action: step.Action, Target: step.Target, Success: true}
+	return StepResult{Action: step.Action, Target: step.Target, Success: false, Error: "no recovery hook configured for replace_transport"}
 }
 
 func (e *recoveryExecutorEngine) executeFallback(ctx context.Context, step RecoveryStep) StepResult {
@@ -460,7 +460,7 @@ func (e *recoveryExecutorEngine) executeFallback(ctx context.Context, step Recov
 		}
 		return StepResult{Action: step.Action, Target: fallbackID, Success: true}
 	}
-	return StepResult{Action: step.Action, Target: step.Target, Success: true}
+	return StepResult{Action: step.Action, Target: step.Target, Success: false, Error: "no recovery hook configured for fallback"}
 }
 
 func (e *recoveryExecutorEngine) executeIsolate(ctx context.Context, step RecoveryStep) StepResult {
@@ -471,7 +471,7 @@ func (e *recoveryExecutorEngine) executeIsolate(ctx context.Context, step Recove
 		}
 		return StepResult{Action: step.Action, Target: step.Target, Success: true}
 	}
-	return StepResult{Action: step.Action, Target: step.Target, Success: true}
+	return StepResult{Action: step.Action, Target: step.Target, Success: false, Error: "no recovery hook configured for isolate"}
 }
 
 func (e *recoveryExecutorEngine) executeGracefulShutdown(ctx context.Context, step RecoveryStep) StepResult {
@@ -482,7 +482,7 @@ func (e *recoveryExecutorEngine) executeGracefulShutdown(ctx context.Context, st
 		}
 		return StepResult{Action: step.Action, Target: step.Target, Success: true}
 	}
-	return StepResult{Action: step.Action, Target: step.Target, Success: true}
+	return StepResult{Action: step.Action, Target: step.Target, Success: false, Error: "no recovery hook configured for graceful_shutdown"}
 }
 
 func (e *recoveryExecutorEngine) executeSafeTermination(ctx context.Context, step RecoveryStep) StepResult {
@@ -493,7 +493,7 @@ func (e *recoveryExecutorEngine) executeSafeTermination(ctx context.Context, ste
 		}
 		return StepResult{Action: step.Action, Target: step.Target, Success: true}
 	}
-	return StepResult{Action: step.Action, Target: step.Target, Success: true}
+	return StepResult{Action: step.Action, Target: step.Target, Success: false, Error: "no recovery hook configured for safe_termination"}
 }
 
 func (e *recoveryExecutorEngine) executeEscalate(ctx context.Context, step RecoveryStep) StepResult {
@@ -673,38 +673,37 @@ func NewResilienceManager(cfg Config) *recoveryManager {
 
 	rm.executor.hooks = RecoveryActionHooks{
 		ReplaceRelay: func(currentRelayID string) (string, error) {
-			// Default: no-op, returns success. Overridden by external wiring.
-			return "", nil
+			return "", fmt.Errorf("no recovery hook configured: ReplaceRelay not wired")
 		},
 		ReplaceTransport: func(currentTransport string) (string, error) {
-			return "", nil
+			return "", fmt.Errorf("no recovery hook configured: ReplaceTransport not wired")
 		},
 		Fallback: func(component string) (string, error) {
-			return "", nil
+			return "", fmt.Errorf("no recovery hook configured: Fallback not wired")
 		},
 		Isolate: func(target string, level IsolationLevel, reason string) error {
 			return rm.isolation.Isolate(target, level, reason)
 		},
 		GracefulShutdown: func(component string, timeout time.Duration) error {
-			return nil
+			return fmt.Errorf("no recovery hook configured: GracefulShutdown not wired")
 		},
 		SafeTermination: func(component string, timeout time.Duration) error {
-			return nil
+			return fmt.Errorf("no recovery hook configured: SafeTermination not wired")
 		},
 		Restart: func(component string) error {
-			return nil
+			return fmt.Errorf("no recovery hook configured: Restart not wired")
 		},
 		ReloadPlugin: func(pluginName string) error {
-			return nil
+			return fmt.Errorf("no recovery hook configured: ReloadPlugin not wired")
 		},
 		ReloadConfig: func() error {
-			return nil
+			return fmt.Errorf("no recovery hook configured: ReloadConfig not wired")
 		},
 		ReplaceRoute: func(routeID string) (string, error) {
-			return "", nil
+			return "", fmt.Errorf("no recovery hook configured: ReplaceRoute not wired")
 		},
 		Reconnect: func(target string) error {
-			return nil
+			return fmt.Errorf("no recovery hook configured: Reconnect not wired")
 		},
 	}
 

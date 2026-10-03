@@ -242,9 +242,10 @@ func (cm *ContextManager) Count() int {
 // Context-scoped utilities
 // ──────────────────────────────────────────────
 
-// ContextWithDeadline returns a context.Context with the execution's deadline.
-func ContextWithDeadline(ctx ExecutionContext) (context.Context, context.CancelFunc) {
-	return context.WithDeadline(context.Background(), ctx.Deadline)
+// ContextWithDeadline returns a context.Context derived from parent with the
+// execution's deadline. Parent cancellation propagates to the returned context.
+func ContextWithDeadline(parent context.Context, execCtx ExecutionContext) (context.Context, context.CancelFunc) {
+	return context.WithDeadline(parent, execCtx.Deadline)
 }
 
 // SetMetadata sets a key-value pair on the execution context.

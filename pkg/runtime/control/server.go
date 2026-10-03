@@ -610,7 +610,10 @@ func (s *APIServer) handleAPIObservabilityLogs(w http.ResponseWriter, r *http.Re
 
 func generateRequestID() string {
 	b := make([]byte, 16)
-	_, _ = rand.Read(b)
+	if _, err := rand.Read(b); err != nil {
+		// Degrade gracefully: use timestamp-based ID if CSPRNG fails.
+		return fmt.Sprintf("req-%d", time.Now().UnixNano())
+	}
 	return hex.EncodeToString(b)
 }
 

@@ -84,7 +84,10 @@ func (b *Buffer) Ref() int32 {
 func (b *Buffer) Unref() int32 {
 	refs := atomic.AddInt32(&b.refs, -1)
 	if refs < 0 {
-		panic("buffer: negative reference count")
+		// Double-unref detected. Clamp to zero instead of panicking to avoid
+		// crashing the daemon on a recoverable logic bug.
+		atomic.StoreInt32(&b.refs, 0)
+		return 0
 	}
 	if refs == 0 && b.pool != nil {
 		b.Reset()

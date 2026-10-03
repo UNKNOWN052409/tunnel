@@ -208,7 +208,10 @@ func TestTrustStoreSetAndVerify(t *testing.T) {
 func TestTrustStoreTokens(t *testing.T) {
 	ts := NewTrustStore()
 
-	token := ts.IssueToken(time.Minute)
+	token, err := ts.IssueToken(time.Minute)
+	if err != nil {
+		t.Fatalf("IssueToken failed: %v", err)
+	}
 	if !ts.VerifyToken(token) {
 		t.Fatal("expected token to be valid")
 	}
@@ -218,7 +221,10 @@ func TestTrustStoreTokens(t *testing.T) {
 	}
 
 	// Revoke
-	token2 := ts.IssueToken(time.Minute)
+	token2, err := ts.IssueToken(time.Minute)
+	if err != nil {
+		t.Fatalf("IssueToken failed: %v", err)
+	}
 	ts.RevokeToken(token2)
 	if ts.VerifyToken(token2) {
 		t.Fatal("expected token to be revoked")

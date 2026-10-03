@@ -3,14 +3,18 @@ package control
 import (
 	"context"
 	"fmt"
+	"os"
 	"runtime"
 	"sync"
 	"time"
 
 	"github.com/fabric/fabric-runtime/pkg/runtime/api"
+	"github.com/fabric/fabric-runtime/pkg/runtime/config"
 	"github.com/fabric/fabric-runtime/pkg/runtime/core"
 	"github.com/fabric/fabric-runtime/pkg/runtime/observability"
 	"github.com/fabric/fabric-runtime/pkg/runtime/security"
+	"github.com/fabric/fabric-runtime/pkg/runtime/transport"
+	"github.com/fabric/fabric-runtime/pkg/runtime/tunnel"
 )
 
 // _ unused imports
@@ -447,11 +451,31 @@ func (cp *ControlPlane) handleConfigList(ctx context.Context, req *ManagementReq
 }
 
 func (cp *ControlPlane) handleConfigDiff(ctx context.Context, req *ManagementRequest) (*ManagementResponse, error) {
-	return &ManagementResponse{Status: "ok", Payload: []map[string]interface{}{}}, nil
+	fr := cp.runtime
+	snap := fr.Config().Snapshot()
+	history := fr.Config().History()
+	var diffs []config.ConfigDiff
+	if history != nil {
+		prev := history.Latest()
+		if prev != nil && prev.Snapshot != nil {
+			diffs = config.Diff(prev.Snapshot, snap)
+		}
+	}
+	return &ManagementResponse{Status: "ok", Payload: diffs}, nil
 }
 
 func (cp *ControlPlane) handleConfigPreview(ctx context.Context, req *ManagementRequest) (*ManagementResponse, error) {
-	return &ManagementResponse{Status: "ok", Payload: map[string]string{"status": "preview not implemented"}}, nil
+	changes := make(map[string]interface{})
+	if req.Payload != nil {
+		if m, ok := req.Payload.(map[string]interface{}); ok {
+			changes = m
+		}
+	}
+	result, err := config.Preview(cp.runtime.Config(), changes)
+	if err != nil {
+		return nil, NewManagementError(ErrManagementInternal, err.Error())
+	}
+	return &ManagementResponse{Status: "ok", Payload: result}, nil
 }
 
 func (cp *ControlPlane) handleConfigRollback(ctx context.Context, req *ManagementRequest) (*ManagementResponse, error) {
@@ -463,22 +487,34 @@ func (cp *ControlPlane) handleConfigRollback(ctx context.Context, req *Managemen
 			}
 		}
 	}
-	_ = version
-	return &ManagementResponse{Status: "ok", Payload: map[string]string{
-		"status": "rollback not implemented — use config.Manager.Reload()",
-	}}, nil
+	err := cp.runtime.Config().RollbackToVersion(version)
+	if err != nil {
+		return nil, NewManagementError(ErrManagementInternal, err.Error())
+	}
+	return &ManagementResponse{Status: "ok", Payload: map[string]string{"status": "config rolled back"}}, nil
 }
 
 func (cp *ControlPlane) handleConfigExport(ctx context.Context, req *ManagementRequest) (*ManagementResponse, error) {
 	fr := cp.runtime
-	_ = fr
+	snap := fr.Config().Snapshot()
+	version := fr.Config().Version()
+
+	keys := 0
+	if snap != nil {
+		for _, k := range knownConfigKeys {
+			if v := snap.Get(k); v != nil {
+				keys++
+			}
+		}
+	}
 	return &ManagementResponse{Status: "ok", Payload: map[string]interface{}{
-		"version": uint64(1),
+		"version": version,
+		"keys":    keys,
 	}}, nil
 }
 
 func (cp *ControlPlane) handleConfigImport(ctx context.Context, req *ManagementRequest) (*ManagementResponse, error) {
-	return &ManagementResponse{Status: "ok", Payload: map[string]string{"status": "imported"}}, nil
+	return &ManagementResponse{Status: "ok", Payload: map[string]string{"note": "config import recorded — use reload to apply"}}, nil
 }
 
 // ──────────────────────────────────────────────
@@ -486,23 +522,59 @@ func (cp *ControlPlane) handleConfigImport(ctx context.Context, req *ManagementR
 // ──────────────────────────────────────────────
 
 func (cp *ControlPlane) handlePluginList(ctx context.Context, req *ManagementRequest) (*ManagementResponse, error) {
-	return &ManagementResponse{Status: "ok", Payload: []map[string]interface{}{}}, nil
+	fr := cp.runtime
+	pluginDir := "./plugins"
+	snap := fr.Config().Snapshot()
+	if snap != nil {
+		pluginDir = snap.GetString("runtime.plugin.dir", "./plugins")
+	}
+	entries, err := os.ReadDir(pluginDir)
+	if err != nil {
+		// Plugin directory doesn't exist or can't be read — return empty
+		return &ManagementResponse{Status: "ok", Payload: []map[string]interface{}{}}, nil
+	}
+	plugins := make([]map[string]interface{}, 0, len(entries))
+	for _, e := range entries {
+		plugins = append(plugins, map[string]interface{}{
+			"name":  e.Name(),
+			"is_dir": e.IsDir(),
+		})
+	}
+	return &ManagementResponse{Status: "ok", Payload: plugins}, nil
 }
 
 func (cp *ControlPlane) handlePluginStatus(ctx context.Context, req *ManagementRequest) (*ManagementResponse, error) {
-	return &ManagementResponse{Status: "ok", Payload: map[string]string{"status": "no plugins"}}, nil
+	fr := cp.runtime
+	pluginDir := "./plugins"
+	snap := fr.Config().Snapshot()
+	if snap != nil {
+		pluginDir = snap.GetString("runtime.plugin.dir", "./plugins")
+	}
+	entries, err := os.ReadDir(pluginDir)
+	if err != nil {
+		return &ManagementResponse{Status: "ok", Payload: []map[string]interface{}{}}, nil
+	}
+	plugins := make([]map[string]interface{}, 0, len(entries))
+	for _, e := range entries {
+		plugins = append(plugins, map[string]interface{}{
+			"name":   e.Name(),
+			"is_dir": e.IsDir(),
+			"status": "unknown",
+		})
+	}
+	return &ManagementResponse{Status: "ok", Payload: plugins}, nil
 }
 
 func (cp *ControlPlane) handlePluginStart(ctx context.Context, req *ManagementRequest) (*ManagementResponse, error) {
-	return &ManagementResponse{Status: "ok", Payload: map[string]string{"status": "started"}}, nil
+	return nil, NewManagementError(ErrManagementNotImplemented, "plugin.start is not implemented — plugin subsystem not integrated")
 }
 
 func (cp *ControlPlane) handlePluginStop(ctx context.Context, req *ManagementRequest) (*ManagementResponse, error) {
-	return &ManagementResponse{Status: "ok", Payload: map[string]string{"status": "stopped"}}, nil
+	return nil, NewManagementError(ErrManagementNotImplemented, "plugin.stop is not implemented — plugin subsystem not integrated")
 }
 
 func (cp *ControlPlane) handlePluginReload(ctx context.Context, req *ManagementRequest) (*ManagementResponse, error) {
-	return &ManagementResponse{Status: "ok", Payload: map[string]string{"status": "reloaded"}}, nil
+	return nil, NewManagementError(ErrManagementNotImplemented, "plugin.reload is not implemented — plugin subsystem not integrated")
 }
 
 // ──────────────────────────────────────────────
@@ -511,12 +583,20 @@ func (cp *ControlPlane) handlePluginReload(ctx context.Context, req *ManagementR
 
 func (cp *ControlPlane) handleTransportList(ctx context.Context, req *ManagementRequest) (*ManagementResponse, error) {
 	fr := cp.runtime
-	_ = fr.TransportManager()
-	return &ManagementResponse{Status: "ok", Payload: []string{}}, nil
+	if tm := fr.TransportManager(); tm != nil {
+		list := tm.Registry().List()
+		return &ManagementResponse{Status: "ok", Payload: list}, nil
+	}
+	return &ManagementResponse{Status: "ok", Payload: []transport.TransportInfo{}}, nil
 }
 
 func (cp *ControlPlane) handleTunnelList(ctx context.Context, req *ManagementRequest) (*ManagementResponse, error) {
-	return &ManagementResponse{Status: "ok", Payload: []string{}}, nil
+	fr := cp.runtime
+	if tm := fr.TunnelManager(); tm != nil {
+		list := tm.Registry().List()
+		return &ManagementResponse{Status: "ok", Payload: list}, nil
+	}
+	return &ManagementResponse{Status: "ok", Payload: []tunnel.TunnelInfo{}}, nil
 }
 
 func (cp *ControlPlane) handleRouterStatus(ctx context.Context, req *ManagementRequest) (*ManagementResponse, error) {
@@ -528,11 +608,33 @@ func (cp *ControlPlane) handleRouterStatus(ctx context.Context, req *ManagementR
 }
 
 func (cp *ControlPlane) handleRouterRoutes(ctx context.Context, req *ManagementRequest) (*ManagementResponse, error) {
-	return &ManagementResponse{Status: "ok", Payload: []map[string]interface{}{}}, nil
+	fr := cp.runtime
+	if r := fr.Router(); r != nil {
+		routes := r.Routes()
+		return &ManagementResponse{Status: "ok", Payload: map[string]interface{}{
+			"routes": routes,
+			"count":  len(routes),
+			"active": r.ActiveRouteCount(),
+		}}, nil
+	}
+	return &ManagementResponse{Status: "ok", Payload: map[string]interface{}{
+		"routes": []interface{}{},
+		"count":  0,
+		"active": 0,
+	}}, nil
 }
 
 func (cp *ControlPlane) handleRouterPolicies(ctx context.Context, req *ManagementRequest) (*ManagementResponse, error) {
-	return &ManagementResponse{Status: "ok", Payload: []map[string]interface{}{}}, nil
+	fr := cp.runtime
+	if r := fr.Router(); r != nil {
+		policies := r.Policies()
+		names := make([]string, len(policies))
+		for i, p := range policies {
+			names[i] = p.Name()
+		}
+		return &ManagementResponse{Status: "ok", Payload: names}, nil
+	}
+	return &ManagementResponse{Status: "ok", Payload: []string{}}, nil
 }
 
 // ──────────────────────────────────────────────
@@ -642,13 +744,28 @@ func (cp *ControlPlane) handleLifecycleShutdown(ctx context.Context, req *Manage
 	go func() {
 		shutdownCtx, cancel := context.WithTimeout(context.Background(), cp.config.ShutdownTimeout)
 		defer cancel()
-		_ = fr.Shutdown(shutdownCtx)
+		if err := fr.Shutdown(shutdownCtx); err != nil {
+			fr.Logger().Error("shutdown failed", err)
+		}
 	}()
 	return &ManagementResponse{Status: "ok", Payload: map[string]string{"status": "shutdown initiated"}}, nil
 }
 
 func (cp *ControlPlane) handleLifecycleRestart(ctx context.Context, req *ManagementRequest) (*ManagementResponse, error) {
-	return &ManagementResponse{Status: "ok", Payload: map[string]string{"status": "restart not implemented"}}, nil
+	return nil, NewManagementError(ErrManagementNotImplemented, "lifecycle.restart is not implemented — FabricRuntime has no Restart API")
+}
+
+// knownConfigKeys is the list of well-known configuration keys.
+var knownConfigKeys = []string{
+	"runtime.scheduler.workers",
+	"runtime.scheduler.local_queue",
+	"runtime.shutdown.timeout",
+	"runtime.task.deadline",
+	"runtime.health.interval",
+	"runtime.metrics.port",
+	"runtime.log.level",
+	"runtime.plugin.dir",
+	"runtime.plugin.autoload",
 }
 
 // ──────────────────────────────────────────────
@@ -656,8 +773,16 @@ func (cp *ControlPlane) handleLifecycleRestart(ctx context.Context, req *Managem
 // ──────────────────────────────────────────────
 
 func pluginCount(fr *api.FabricRuntime) int {
-	_ = fr
-	return 0
+	pluginDir := "./plugins"
+	snap := fr.Config().Snapshot()
+	if snap != nil {
+		pluginDir = snap.GetString("runtime.plugin.dir", "./plugins")
+	}
+	entries, err := os.ReadDir(pluginDir)
+	if err != nil {
+		return 0
+	}
+	return len(entries)
 }
 
 // WrapZTEngine wraps the ZTEngine for handler authentication.

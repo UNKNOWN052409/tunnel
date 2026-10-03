@@ -18,6 +18,9 @@ type NodeLifecycle struct {
 	joinCount int
 	stopCh    chan struct{}
 	stopped   atomic.Bool
+
+	// Transport for real network communication; nil = operations fail
+	transport SyncTransport
 }
 
 // NewNodeLifecycle creates a new node lifecycle manager.
@@ -29,6 +32,14 @@ func NewNodeLifecycle(registry *NodeRegistry, cfg Config, selfID NodeID) *NodeLi
 		state:    NodeUnknown,
 		stopCh:   make(chan struct{}),
 	}
+}
+
+// SetTransport sets the SyncTransport for real network join announcements.
+// When nil, join operations will fail with an error.
+func (nl *NodeLifecycle) SetTransport(t SyncTransport) {
+	nl.mu.Lock()
+	defer nl.mu.Unlock()
+	nl.transport = t
 }
 
 // Join initiates the join process. Returns an error if the cluster is full
@@ -57,18 +68,57 @@ func (nl *NodeLifecycle) Join() error {
 	nl.state = NodeJoining
 	nl.joinCount++
 
-	// Simulate join delay and transition to active
+	// Announce join via transport (real) or simulate (test)
 	go func() {
-		select {
-		case <-time.After(100 * time.Millisecond):
-			nl.mu.Lock()
-			defer nl.mu.Unlock()
-			if nl.state == NodeJoining {
-				_ = nl.registry.UpdateState(nl.selfID, NodeActive, "join complete")
-				nl.state = NodeActive
-				nl.joinCount = 0
+		nl.mu.Lock()
+		transport := nl.transport
+		nl.mu.Unlock()
+
+		if transport != nil {
+			// Send join announcement via transport to all known active peers
+			nodes := nl.registry.GetActiveNodes()
+			announced := false
+			for _, n := range nodes {
+				if n.ID == nl.selfID {
+					continue
+				}
+				batch := &SyncBatch{
+					Scope:   SyncCapabilities,
+					BatchID: fmt.Sprintf("join-%s", nl.selfID),
+					NodeID:  nl.selfID,
+				}
+				if err := transport.SendSyncBatch(n.ID, batch); err == nil {
+					announced = true
+				}
 			}
-		case <-nl.stopCh:
+
+			if announced || len(nodes) <= 1 {
+				// Successfully announced or no peers — mark active
+				nl.mu.Lock()
+				defer nl.mu.Unlock()
+				if nl.state == NodeJoining {
+					_ = nl.registry.UpdateState(nl.selfID, NodeActive, "join complete (transport)")
+					nl.state = NodeActive
+					nl.joinCount = 0
+				}
+			} else {
+				// No peers acknowledged join announcement — cannot join cluster
+				nl.mu.Lock()
+				if nl.state == NodeJoining {
+					_ = nl.registry.UpdateState(nl.selfID, NodeFailed, "join failed: no peers acknowledged")
+					nl.state = NodeFailed
+				}
+				nl.mu.Unlock()
+				return
+			}
+		} else {
+			// No transport configured — cannot join cluster
+			nl.mu.Lock()
+			if nl.state == NodeJoining {
+				_ = nl.registry.UpdateState(nl.selfID, NodeFailed, "join failed: no transport configured")
+				nl.state = NodeFailed
+			}
+			nl.mu.Unlock()
 		}
 	}()
 

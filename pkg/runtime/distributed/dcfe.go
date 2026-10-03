@@ -121,6 +121,15 @@ func NewDCFE(cfg Config, transport SyncTransport) (*DCFE, error) {
 		transport = NewInProcessSyncTransport()
 	}
 
+	// Determine effective transport (optionally wrapped with session auth)
+	effectiveTransport := transport
+	if transport != nil && sessions != nil {
+		effectiveTransport = NewAuthenticatedTransport(transport, sessions, selfID)
+	}
+
+	// Wire transport into federation manager, leader election, and lifecycle
+	federation.SetTransport(effectiveTransport)
+
 	// Create sync engine
 	syncEngine := NewSyncEngine(registry, metadata, cluster, transport, cfg)
 
@@ -131,12 +140,10 @@ func NewDCFE(cfg Config, transport SyncTransport) (*DCFE, error) {
 
 	// Create leader election
 	leader := NewLeaderElection(selfID, registry, membership, syncEngine, 0)
+	leader.SetTransport(effectiveTransport)
 
-	// Wrap transport with session authentication if available
-	if transport != nil && sessions != nil {
-		authTransport := NewAuthenticatedTransport(transport, sessions, selfID)
-		_ = authTransport // transport is wrapped; original transport used directly
-	}
+	// Wire transport into lifecycle
+	lifecycle.SetTransport(effectiveTransport)
 
 	// Create health
 	distHealth := NewDistributedHealth(registry, cluster)

@@ -155,14 +155,17 @@ func (ts *TrustStore) VerifyRootKey(keyID string, key []byte) bool {
 }
 
 // IssueToken creates a temporary trust token for federation establishment.
-func (ts *TrustStore) IssueToken(ttl time.Duration) string {
+// Returns an error if the CSPRNG fails to avoid generating predictable tokens.
+func (ts *TrustStore) IssueToken(ttl time.Duration) (string, error) {
 	b := make([]byte, 16)
-	_, _ = rand.Read(b)
+	if _, err := rand.Read(b); err != nil {
+		return "", fmt.Errorf("trust: CSPRNG failure: %w", err)
+	}
 	token := hex.EncodeToString(b)
 	ts.mu.Lock()
 	ts.tokens[token] = time.Now().Add(ttl)
 	ts.mu.Unlock()
-	return token
+	return token, nil
 }
 
 // VerifyToken checks if a token is valid.

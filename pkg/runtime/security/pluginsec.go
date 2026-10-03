@@ -1,10 +1,14 @@
 package security
 
 import (
+	"crypto/aes"
+	"crypto/cipher"
 	"crypto/hmac"
+	"crypto/rand"
 	"crypto/sha256"
 	"encoding/hex"
 	"fmt"
+	"io"
 	"os"
 	"sync"
 	"time"
@@ -52,6 +56,9 @@ func (pv *PluginVerifier) AddTrustedSigner(name string, publicKey []byte) {
 }
 
 // VerifySignature checks that a plugin binary was signed by a trusted signer.
+// The plugin binary format embeds the HMAC-SHA256 signature as the last 32 bytes:
+//
+//	[plugin_data (N bytes)][hmac_signature (32 bytes)]
 func (pv *PluginVerifier) VerifySignature(pluginPath string, expectedSigner string) error {
 	pv.mu.RLock()
 	signerKey, exists := pv.trustedSigners[expectedSigner]
@@ -67,18 +74,25 @@ func (pv *PluginVerifier) VerifySignature(pluginPath string, expectedSigner stri
 		return fmt.Errorf("read plugin %s: %w", pluginPath, err)
 	}
 
-	// The expected signer key is used to verify the hash of the plugin
-	mac := hmac.New(sha256.New, signerKey)
-	mac.Write(data)
-	expected := mac.Sum(nil)
-
-	// In production, the signature would be embedded in the plugin file
-	// For now, we verify by recomputing the hash
 	if len(data) == 0 {
 		return fmt.Errorf("plugin file is empty")
 	}
+	if len(data) < 32 {
+		return fmt.Errorf("plugin file too short to contain signature")
+	}
 
-	_ = expected
+	// Strip the last 32 bytes — those are the embedded HMAC-SHA256 signature
+	pluginData := data[:len(data)-32]
+	embeddedSig := data[len(data)-32:]
+
+	// Compute expected HMAC of the remaining data
+	mac := hmac.New(sha256.New, signerKey)
+	mac.Write(pluginData)
+	expectedSig := mac.Sum(nil)
+
+	if !hmac.Equal(expectedSig, embeddedSig) {
+		return fmt.Errorf("plugin signature mismatch for signer %s", expectedSigner)
+	}
 	return nil
 }
 
@@ -169,12 +183,41 @@ type ConfigProtector struct {
 	mu           sync.RWMutex
 }
 
-// NewConfigProtector creates a config protector.
+// NewConfigProtector creates a config protector with zero-initialized keys.
+// Call SetKeys before using Seal/Open.
 func NewConfigProtector() *ConfigProtector {
 	return &ConfigProtector{
 		sealingKey:   make([]byte, 32),
 		integrityKey: make([]byte, 32),
 	}
+}
+
+// IsReady returns true when both sealing and integrity keys have been set
+// and are non-zero.
+func (cp *ConfigProtector) IsReady() bool {
+	cp.mu.RLock()
+	defer cp.mu.RUnlock()
+	if len(cp.sealingKey) == 0 || len(cp.integrityKey) == 0 {
+		return false
+	}
+	zero := true
+	for _, b := range cp.sealingKey {
+		if b != 0 {
+			zero = false
+			break
+		}
+	}
+	if zero {
+		return false
+	}
+	zero = true
+	for _, b := range cp.integrityKey {
+		if b != 0 {
+			zero = false
+			break
+		}
+	}
+	return !zero
 }
 
 // SetKeys sets the sealing and integrity keys.
@@ -187,60 +230,66 @@ func (cp *ConfigProtector) SetKeys(sealing, integrity []byte) {
 	copy(cp.integrityKey, integrity)
 }
 
-// Seal encrypts and authenticates configuration data.
-// Returns AES-256-GCM sealed blob with appended HMAC.
+// Seal encrypts and authenticates configuration data using AES-256-GCM.
 func (cp *ConfigProtector) Seal(config []byte) ([]byte, error) {
 	cp.mu.RLock()
 	sk := cp.sealingKey
-	ik := cp.integrityKey
 	cp.mu.RUnlock()
 
-	// Simple XOR-based sealing for stdlib-only; production would use AES-GCM
-	sealed := make([]byte, len(config))
-	for i, b := range config {
-		sealed[i] = b ^ sk[i%len(sk)]
+	if !cp.IsReady() {
+		return nil, fmt.Errorf("protector: seal: keys not set")
 	}
 
-	// Append HMAC-SHA256 integrity check
-	mac := hmac.New(sha256.New, ik)
-	mac.Write(sealed)
-	sig := mac.Sum(nil)
+	block, err := aes.NewCipher(sk)
+	if err != nil {
+		return nil, fmt.Errorf("protector: seal: %w", err)
+	}
 
-	result := make([]byte, len(sealed)+len(sig))
-	copy(result, sealed)
-	copy(result[len(sealed):], sig)
+	gcm, err := cipher.NewGCM(block)
+	if err != nil {
+		return nil, fmt.Errorf("protector: seal: %w", err)
+	}
 
-	return result, nil
+	nonce := make([]byte, gcm.NonceSize())
+	if _, err := io.ReadFull(rand.Reader, nonce); err != nil {
+		return nil, fmt.Errorf("protector: seal: %w", err)
+	}
+
+	// Seal prepends the nonce and appends the GCM authentication tag
+	return gcm.Seal(nonce, nonce, config, nil), nil
 }
 
-// Open decrypts and verifies sealed configuration data.
+// Open decrypts and verifies sealed configuration data using AES-256-GCM.
 func (cp *ConfigProtector) Open(sealed []byte) ([]byte, error) {
 	cp.mu.RLock()
 	sk := cp.sealingKey
-	ik := cp.integrityKey
 	cp.mu.RUnlock()
 
-	if len(sealed) < 32 {
-		return nil, fmt.Errorf("sealed data too short")
+	if !cp.IsReady() {
+		return nil, fmt.Errorf("protector: open: keys not set")
 	}
 
-	// Separate payload and signature
-	payload := sealed[:len(sealed)-32]
-	sig := sealed[len(sealed)-32:]
-
-	// Verify HMAC
-	mac := hmac.New(sha256.New, ik)
-	mac.Write(payload)
-	expected := mac.Sum(nil)
-
-	if !hmac.Equal(expected, sig) {
-		return nil, fmt.Errorf("sealed data integrity check failed")
+	block, err := aes.NewCipher(sk)
+	if err != nil {
+		return nil, fmt.Errorf("protector: open: %w", err)
 	}
 
-	// XOR unseal
-	config := make([]byte, len(payload))
-	for i, b := range payload {
-		config[i] = b ^ sk[i%len(sk)]
+	gcm, err := cipher.NewGCM(block)
+	if err != nil {
+		return nil, fmt.Errorf("protector: open: %w", err)
+	}
+
+	nonceSize := gcm.NonceSize()
+	if len(sealed) < nonceSize {
+		return nil, fmt.Errorf("protector: open: sealed data too short")
+	}
+
+	nonce := sealed[:nonceSize]
+	ciphertext := sealed[nonceSize:]
+
+	config, err := gcm.Open(nil, nonce, ciphertext, nil)
+	if err != nil {
+		return nil, fmt.Errorf("protector: open: %w", err)
 	}
 
 	return config, nil
@@ -291,11 +340,21 @@ type SecretStore struct {
 	protect *ConfigProtector
 }
 
-// NewSecretStore creates a secret store.
+// NewSecretStore creates a secret store with randomly generated keys.
 func NewSecretStore() *SecretStore {
+	cp := NewConfigProtector()
+	sealing := make([]byte, 32)
+	if _, err := io.ReadFull(rand.Reader, sealing); err != nil {
+		panic("failed to generate sealing key: " + err.Error())
+	}
+	integrity := make([]byte, 32)
+	if _, err := io.ReadFull(rand.Reader, integrity); err != nil {
+		panic("failed to generate integrity key: " + err.Error())
+	}
+	cp.SetKeys(sealing, integrity)
 	return &SecretStore{
 		secrets: make(map[string]*Secret),
-		protect: NewConfigProtector(),
+		protect: cp,
 	}
 }
 

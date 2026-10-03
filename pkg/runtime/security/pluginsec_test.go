@@ -68,6 +68,10 @@ func TestPluginSandboxRevoke(t *testing.T) {
 
 func TestConfigProtectorSealOpen(t *testing.T) {
 	cp := NewConfigProtector()
+	cp.SetKeys(
+		[]byte("01234567890123456789012345678901"), // 32-byte sealing key
+		[]byte("abcdefghijklmnopqrstuvwxyz123456"), // 32-byte integrity key
+	)
 	original := []byte(`{"key": "secret-value"}`)
 
 	sealed, err := cp.Seal(original)
@@ -75,7 +79,7 @@ func TestConfigProtectorSealOpen(t *testing.T) {
 		t.Fatalf("Seal: %v", err)
 	}
 	if len(sealed) <= len(original) {
-		t.Error("expected sealed to include HMAC")
+		t.Error("expected sealed to include nonce and tag")
 	}
 
 	opened, err := cp.Open(sealed)
@@ -89,12 +93,16 @@ func TestConfigProtectorSealOpen(t *testing.T) {
 
 func TestConfigProtectorTampered(t *testing.T) {
 	cp := NewConfigProtector()
+	cp.SetKeys(
+		[]byte("01234567890123456789012345678901"),
+		[]byte("abcdefghijklmnopqrstuvwxyz123456"),
+	)
 	original := []byte("config-data")
 
 	sealed, _ := cp.Seal(original)
 
 	// Tamper with the sealed data
-	sealed[0] ^= 0xFF
+	sealed[len(sealed)-1] ^= 0xFF
 
 	_, err := cp.Open(sealed)
 	if err == nil {

@@ -1,6 +1,7 @@
 package distributed
 
 import (
+	"context"
 	"crypto/rand"
 	"fmt"
 	"sort"
@@ -41,6 +42,9 @@ type FederationManager struct {
 	selfName    string
 	events      []chan FederationEvent
 	stopCh      chan struct{}
+
+	// Transport for real network communication; nil = simulate mode for tests
+	transport SyncTransport
 }
 
 // NewFederationManager creates a new federation manager.
@@ -54,6 +58,14 @@ func NewFederationManager(registry *NodeRegistry, trust *TrustStore, cfg Config)
 		events:      make([]chan FederationEvent, 0),
 		stopCh:      make(chan struct{}),
 	}
+}
+
+// SetTransport sets the SyncTransport for real network communication.
+// When nil, federation connections will fail with an error.
+func (fm *FederationManager) SetTransport(t SyncTransport) {
+	fm.mu.Lock()
+	defer fm.mu.Unlock()
+	fm.transport = t
 }
 
 // Initiate attempts to establish a federation with a remote peer.
@@ -73,7 +85,10 @@ func (fm *FederationManager) Initiate(peerID NodeID, peerAddr string, token stri
 	}
 
 	// Create federation entry
-	fedID := generateFedID()
+	fedID, err := generateFedID()
+	if err != nil {
+		return err
+	}
 	fed := &FederationInfo{
 		ID:          fedID,
 		PeerID:      peerID,
@@ -105,7 +120,10 @@ func (fm *FederationManager) Accept(peerID NodeID, peerName string, peerAddr str
 		return "", NewError(ErrUnauthenticated, "invalid federation trust token")
 	}
 
-	fedID := generateFedID()
+	fedID, err := generateFedID()
+	if err != nil {
+		return "", err
+	}
 	fed := &FederationInfo{
 		ID:          fedID,
 		PeerID:      peerID,
@@ -255,22 +273,111 @@ func (fm *FederationManager) Stop() {
 	close(fm.stopCh)
 }
 
-// connectFederation simulates establishing a federation connection.
+// connectFederation establishes a federation connection.
+// Uses the real transport when available; otherwise fails the connection.
 func (fm *FederationManager) connectFederation(fedID string, token string) {
-	select {
-	case <-time.After(50 * time.Millisecond):
-	case <-fm.stopCh:
+	// Read transport under lock
+	fm.mu.RLock()
+	fed, exists := fm.federations[fedID]
+	transport := fm.transport
+	peerAddr := ""
+	peerID := NodeID("")
+	if exists {
+		peerAddr = fed.PeerAddr
+		peerID = fed.PeerID
+	}
+	fm.mu.RUnlock()
+
+	if !exists {
 		return
 	}
 
-	fm.mu.Lock()
-	fed, exists := fm.federations[fedID]
-	if !exists {
+	// Real transport path: send a handshake sync batch to the peer
+	if transport != nil && peerAddr != "" {
+		ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+		defer cancel()
+
+		errCh := make(chan error, 1)
+		go func() {
+			// Build a simple handshake batch to announce the federation
+			batch := &SyncBatch{
+				Scope:   SyncCapabilities,
+				BatchID: fedID,
+				NodeID:  fm.selfID,
+				Epoch:   1,
+			}
+			errCh <- transport.SendSyncBatch(peerID, batch)
+		}()
+
+		select {
+		case err := <-errCh:
+			if err != nil {
+				// Peer not found or transport error — mark as failed unless it's a "not found"
+				fm.mu.Lock()
+				fed, exists = fm.federations[fedID]
+				if !exists {
+					fm.mu.Unlock()
+					return
+				}
+				fed.State = FedFailed
+				fed.StatusMsg = fmt.Sprintf("transport handshake failed: %v", err)
+				fm.emit(FederationEvent{
+					Type:    FedEventFailed,
+					FedID:   fedID,
+					PeerID:  fed.PeerID,
+					Time:    time.Now(),
+					Message: fed.StatusMsg,
+				})
+				fm.mu.Unlock()
+				return
+			}
+		case <-ctx.Done():
+			fm.mu.Lock()
+			fed, exists = fm.federations[fedID]
+			if !exists {
+				fm.mu.Unlock()
+				return
+			}
+			fed.State = FedFailed
+			fed.StatusMsg = "transport handshake timed out"
+			fm.emit(FederationEvent{
+				Type:    FedEventFailed,
+				FedID:   fedID,
+				PeerID:  fed.PeerID,
+				Time:    time.Now(),
+				Message: fed.StatusMsg,
+			})
+			fm.mu.Unlock()
+			return
+		}
+	} else {
+		// No transport configured — cannot establish real federation connection
+		fm.mu.Lock()
+		fed, exists = fm.federations[fedID]
+		if !exists {
+			fm.mu.Unlock()
+			return
+		}
+		fed.State = FedFailed
+		fed.StatusMsg = "federation failed: no transport configured"
+		fm.emit(FederationEvent{
+			Type:    FedEventFailed,
+			FedID:   fedID,
+			PeerID:  fed.PeerID,
+			Time:    time.Now(),
+			Message: fed.StatusMsg,
+		})
 		fm.mu.Unlock()
 		return
 	}
 
 	// Verify token if configured
+	fm.mu.Lock()
+	fed, exists = fm.federations[fedID]
+	if !exists {
+		fm.mu.Unlock()
+		return
+	}
 	if fm.cfg.TrustToken != "" && token != fm.cfg.TrustToken {
 		fed.State = FedFailed
 		fed.StatusMsg = "authentication failed: invalid token"
@@ -308,10 +415,13 @@ func (fm *FederationManager) emit(event FederationEvent) {
 }
 
 // generateFedID creates a unique federation ID.
-func generateFedID() string {
+// Returns an error if the CSPRNG fails to avoid generating predictable IDs.
+func generateFedID() (string, error) {
 	b := make([]byte, 6)
-	_, _ = rand.Read(b)
-	return fmt.Sprintf("fed-%x", b)
+	if _, err := rand.Read(b); err != nil {
+		return "", fmt.Errorf("federation: CSPRNG failure: %w", err)
+	}
+	return fmt.Sprintf("fed-%x", b), nil
 }
 
 // ──────────────────────────────────────────────

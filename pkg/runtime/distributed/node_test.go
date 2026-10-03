@@ -251,6 +251,8 @@ func TestNodeLifecycleJoin(t *testing.T) {
 	_ = reg.Register(NewNodeInfo(selfID, "self", "addr", NewCapabilitySet(), NodeMetadata{}))
 
 	lc := NewNodeLifecycle(reg, cfg, selfID)
+	transport := NewInProcessSyncTransport()
+	lc.SetTransport(transport)
 
 	if err := lc.Join(); err != nil {
 		t.Fatalf("expected no error, got %v", err)
@@ -271,6 +273,8 @@ func TestNodeLifecycleLeaveRejoin(t *testing.T) {
 	_ = reg.Register(NewNodeInfo(selfID, "self", "addr", NewCapabilitySet(), NodeMetadata{}))
 
 	lc := NewNodeLifecycle(reg, cfg, selfID)
+	transport2 := NewInProcessSyncTransport()
+	lc.SetTransport(transport2)
 	_ = lc.Join()
 	time.Sleep(200 * time.Millisecond)
 

@@ -81,7 +81,11 @@ func TestRecoveryPlannerNilReport(t *testing.T) {
 }
 
 func TestRecoveryExecutorSucceeds(t *testing.T) {
-	e := NewRecoveryExecutor(4, RecoveryActionHooks{})
+	e := NewRecoveryExecutor(4, RecoveryActionHooks{
+		Reconnect: func(target string) error {
+			return nil // success
+		},
+	})
 	plan := &RecoveryPlan{
 		ID: "plan-1",
 		Steps: []RecoveryStep{

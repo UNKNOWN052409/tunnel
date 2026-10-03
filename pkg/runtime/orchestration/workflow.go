@@ -60,6 +60,7 @@ type WorkflowEngine struct {
 
 	running atomic.Bool
 	started atomic.Bool
+	baseCtx context.Context
 	cancel  context.CancelFunc
 	done    chan struct{}
 
@@ -132,6 +133,7 @@ func (e *WorkflowEngine) Start() {
 	if !e.started.CompareAndSwap(false, true) {
 		return
 	}
+	e.baseCtx, e.cancel = context.WithCancel(context.Background())
 	e.running.Store(true)
 }
 
@@ -142,6 +144,11 @@ func (e *WorkflowEngine) Stop() {
 	}
 
 	e.running.Store(false)
+
+	// Cancel the base context to propagate shutdown to all derived contexts
+	if e.cancel != nil {
+		e.cancel()
+	}
 
 	// Cancel all active executions
 	e.activeMu.Lock()
@@ -309,7 +316,7 @@ func (e *WorkflowEngine) ExecuteWorkflow(workflowID WorkflowID, owner string, me
 	// Clone the graph to prevent mutation during execution
 	graph := def.Graph.Clone()
 
-	execCtx, cancel := context.WithDeadline(context.Background(), deadline)
+	execCtx, cancel := context.WithDeadline(e.baseCtx, deadline)
 
 	active := &activeExecution{
 		workflowID:  workflowID,

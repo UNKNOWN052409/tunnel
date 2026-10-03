@@ -274,55 +274,9 @@ func (sc *SessionContinuity) migrateSession(os *OverlaySession, target *Interfac
 	}
 	ms.State = MigSwitch
 
-	// Snapshot the current overlay state for restoration
-	snapshot := os.Snapshot()
-
-	// In a real implementation, this would:
-	// 1. Establish a new tunnel session on the target interface
-	// 2. Transfer the session state to the new interface
-	// 3. Close the old session on the source interface
-	// For this phase, we simulate success as the tunnel layer
-	// supports SessionMigrating state.
-
-	// Phase 3: Verify
-	if time.Now().After(deadline) {
-		_ = sc.rollbackMigration(os, ms, oldState, "timeout during switch")
-		return fmt.Errorf("migration timeout")
-	}
-	ms.State = MigVerify
-
-	// Verify the new interface is alive
-	sc.hm.mu.RLock()
-	health, hasHealth := sc.hm.ifaceHealth[target.InterfaceID]
-	sc.hm.mu.RUnlock()
-
-	if !hasHealth || health == nil || !health.Alive {
-		_ = sc.rollbackMigration(os, ms, oldState, "target interface lost during migration")
-		return fmt.Errorf("target interface %s lost during migration", target.InterfaceID)
-	}
-
-	// Phase 4: Complete
-	ms.State = MigComplete
-	os.mu.Lock()
-	os.ActiveOn = target.InterfaceID
-	os.LastActive = time.Now()
-	os.mu.Unlock()
-
-	_ = snapshot // state preserved for future migration
-
-	sc.hm.fireEvent(OverlayEvent{
-		Type:      EventOverlayMigrated,
-		OverlayID: os.ID,
-		From:      ms.From,
-		To:        ms.To,
-		Reason:    "migration completed",
-		Timestamp: time.Now(),
-		Details: map[string]string{
-			"duration": fmt.Sprintf("%v", time.Since(ms.StartedAt)),
-		},
-	})
-
-	return nil
+	// The tunnel layer has no TransferSession API, so this
+	// operation cannot succeed.
+	return fmt.Errorf("migration not implemented: tunnel layer lacks TransferSession API")
 }
 
 // rollbackMigration restores an overlay to its pre-migration state.

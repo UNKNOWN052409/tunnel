@@ -134,6 +134,8 @@ func NewConfidence(score float64, samples int) Confidence {
 }
 
 // Decay reduces confidence based on elapsed time since Age.
+// Score is clamped to [0, 1] to prevent negative or >1 values after long
+// periods of inactivity.
 func (c *Confidence) Decay() {
 	if c == nil {
 		return
@@ -146,6 +148,9 @@ func (c *Confidence) Decay() {
 	}
 	if c.Score < 0 {
 		c.Score = 0
+	}
+	if c.Score > 1 {
+		c.Score = 1
 	}
 }
 

@@ -1,6 +1,8 @@
 package distributed
 
 import (
+	"context"
+	"fmt"
 	"sort"
 	"sync"
 	"sync/atomic"
@@ -63,6 +65,9 @@ type LeaderElection struct {
 	registry   *NodeRegistry
 	membership *MembershipManager
 	sync       *SyncEngine
+
+	// Transport for real network communication; nil = simulate mode for tests
+	transport SyncTransport
 
 	// Configurable check interval (for testing)
 	checkLoopInterval time.Duration
@@ -132,6 +137,14 @@ func (le *LeaderElection) State() LeaderState {
 
 // Priority returns this node's election priority.
 func (le *LeaderElection) Priority() uint64 { return le.priority }
+
+// SetTransport sets the SyncTransport for real network leader announcements.
+// When nil, the election falls back to local-priority only.
+func (le *LeaderElection) SetTransport(t SyncTransport) {
+	le.mu.Lock()
+	defer le.mu.Unlock()
+	le.transport = t
+}
 
 // Epoch returns the current leader epoch.
 func (le *LeaderElection) Epoch() uint64 {
@@ -206,6 +219,7 @@ func (le *LeaderElection) campaign() {
 	le.state = LeaderCampaigning
 	le.lastCampaign = time.Now()
 	le.campaigns++
+	transport := le.transport
 	le.mu.Unlock()
 
 	// Notify subscribers
@@ -218,7 +232,7 @@ func (le *LeaderElection) campaign() {
 
 	// Bully algorithm:
 	// 1. Collect all active peers with higher priority
-	// 2. Send campaign messages to them
+	// 2. Send campaign messages to them via transport (if available)
 	// 3. If no higher-priority peer responds, we win
 	// 4. If a higher-priority peer responds, it becomes leader
 
@@ -240,11 +254,67 @@ func (le *LeaderElection) campaign() {
 		return
 	}
 
-	// In a real implementation, we'd send campaign messages to higher-priority
-	// nodes and wait for responses. For now, simulate with a brief timeout.
-	// The higher-priority nodes would also be campaigning simultaneously.
-	// We use a simple rule: the highest priority node among all active nodes wins.
+	// When transport is available, send campaign announcements to higher-priority
+	// peers and wait for responses with a timeout.
+	if transport != nil {
+		ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+		defer cancel()
 
+		responded := make(chan NodeID, len(higherPrio))
+		for _, peer := range higherPrio {
+			peer := peer
+			go func() {
+				batch := &SyncBatch{
+					Scope:   SyncCapabilities,
+					BatchID: fmt.Sprintf("leader-campaign-%s", le.selfID),
+					NodeID:  le.selfID,
+				}
+				// If send succeeds, the peer acknowledged our campaign
+				if err := transport.SendSyncBatch(peer, batch); err == nil {
+					responded <- peer
+				}
+			}()
+		}
+
+		// Wait up to 2 seconds for responses
+		var winners []NodeID
+		timeout := time.After(2 * time.Second)
+	loop:
+		for {
+			select {
+			case peer := <-responded:
+				winners = append(winners, peer)
+			case <-timeout:
+				break loop
+			case <-ctx.Done():
+				break loop
+			}
+		}
+
+		if len(winners) > 0 {
+			// Higher-priority nodes responded; they win (elect the highest among responders)
+			highestNode := winners[0]
+			highestPrio := PriorityForID(winners[0])
+			for _, w := range winners[1:] {
+				if p := PriorityForID(w); p > highestPrio {
+					highestPrio = p
+					highestNode = w
+				}
+			}
+
+			le.mu.Lock()
+			le.leaderID = highestNode
+			le.state = LeaderUnknown
+			le.mu.Unlock()
+			return
+		}
+
+		// No higher-priority peer responded — we win
+		le.declareVictory()
+		return
+	}
+
+	// Fallback: local-priority simulation for in-process tests.
 	// Find the highest priority node among all active
 	var highestNode NodeID
 	var highestPrio uint64
