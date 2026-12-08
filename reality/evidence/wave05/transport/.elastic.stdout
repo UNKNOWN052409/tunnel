@@ -1,0 +1,11 @@
+{"path": "artifacts/reality/task-transport.json", "mode": "transport", "exit_code": 0, "hostname": "studio-meowghost-web-terminal-3-281315-7743-6467cc7bb8-bfvcg", "started_at": 1796643304.0149362, "ended_at": 1796643319.0384712}
+ok  	github.com/fabric/fabric-runtime/pkg/runtime/transport	1.461s
+ok  	github.com/fabric/fabric-runtime/pkg/runtime/transport/future	1.017s
+ok  	github.com/fabric/fabric-runtime/pkg/runtime/transport/http11	2.362s
+ok  	github.com/fabric/fabric-runtime/pkg/runtime/transport/socks5	1.016s
+ok  	github.com/fabric/fabric-runtime/pkg/runtime/transport/tcp	1.039s
+ok  	github.com/fabric/fabric-runtime/pkg/runtime/transport/tls	1.592s
+ok  	github.com/fabric/fabric-runtime/pkg/runtime/transport/udp	1.504s
+ok  	github.com/fabric/fabric-runtime/pkg/runtime/transport/uds	1.021s
+ok  	github.com/fabric/fabric-runtime/pkg/runtime/tunnel	2.488s
+

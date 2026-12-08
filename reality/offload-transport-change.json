@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-07",
+  "file": "C:/Users/Unkno/.local/bin/ms-offload.ps1",
+  "before_sha256": "c3136cc8d41edc69baeca5f91c27fb7c5470dee3fc2fc7ef27c98697bde28d01",
+  "after_sha256": "20e5a84fa51a83c2d06c302971e447ee706e733149fd3f4cc69223f1d3d69a62",
+  "backup": ".audit-work/ms-offload-before-20261207.ps1",
+  "change": "Exclude local command logs, generated remote artifacts and locally archived native receipts from both full-upload paths. Retain all source, frozen input snapshots, executable inputs, preregistrations and model catalog.",
+  "measured_excluded_local_bytes": 96965004,
+  "additional_native_receipt_bytes": "not separately tallied",
+  "remote_files_deleted": 0,
+  "remote_state_policy": "tar extraction retains excluded server-side outputs; no delete option"
+}

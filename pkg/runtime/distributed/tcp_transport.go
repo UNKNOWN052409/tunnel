@@ -2,6 +2,7 @@ package distributed
 
 import (
 	"encoding/gob"
+	"errors"
 	"fmt"
 	"io"
 	"net"
@@ -11,12 +12,12 @@ import (
 )
 
 // ──────────────────────────────────────────────
-// TCP Transport — Real Network SyncTransport
+// TCP Transport — Unsupported Until Peer Authentication Exists
 // ──────────────────────────────────────────────
 
-// TCPTransport implements SyncTransport over TCP using gob encoding.
-// Each connection is short-lived with configurable timeout.
-// A connection pool keeps recently-used connections warm for reuse.
+// TCPTransport retains the legacy API, but network federation is unsupported.
+// Its plaintext protocol has no verified peer identity or entry authorization.
+// Use InProcessSyncTransport only for trusted, same-process coordination.
 type TCPTransport struct {
 	cfg       Config
 	listener  net.Listener
@@ -59,28 +60,12 @@ type tcpConn struct {
 	id   string
 }
 
-// NewTCPTransport creates a TCP transport. If listenAddr is empty, client-only mode.
+var errTCPFederationUnsupported = fmt.Errorf("distributed: authenticated TCP federation is not implemented: %w", errors.ErrUnsupported)
+
+// NewTCPTransport rejects network federation before binding or starting workers.
+// TLS configuration fields do not make the legacy plaintext protocol secure.
 func NewTCPTransport(cfg Config, listenAddr string) (*TCPTransport, error) {
-	tt := &TCPTransport{
-		cfg:      cfg,
-		handlers: make(map[NodeID]SyncEngineHandler),
-		pool:     make(map[string]*tcpConn),
-		poolTTL:  30 * time.Second,
-		stopCh:   make(chan struct{}),
-	}
-
-	if listenAddr != "" {
-		ln, err := net.Listen("tcp", listenAddr)
-		if err != nil {
-			return nil, fmt.Errorf("tcp listen %s: %w", listenAddr, err)
-		}
-		tt.listener = ln
-		tt.localAddr = ln.Addr().String()
-		tt.wg.Add(1)
-		go tt.acceptLoop()
-	}
-
-	return tt, nil
+	return nil, errTCPFederationUnsupported
 }
 
 // LocalAddr returns the listening address.
@@ -263,58 +248,7 @@ func (tt *TCPTransport) handleConn(conn net.Conn) {
 // ──────────────────────────────────────────────
 
 func (tt *TCPTransport) doRequest(peerID NodeID, reqType byte, scope SyncScope, vv *VersionVector) (*SyncBatch, error) {
-	addr, ok := tt.resolveAddr(peerID)
-	if !ok || addr == "" {
-		return nil, NewError(ErrNodeNotFound, "no address for peer "+string(peerID))
-	}
-
-	pc, err := tt.getConn(peerID, addr)
-	if err != nil {
-		return nil, err
-	}
-	defer tt.putConn(pc)
-
-	pc.conn.SetDeadline(time.Now().Add(tt.cfg.SyncTimeout))
-
-	// Build frame
-	frame := wireFrame{
-		Type:   reqType,
-		Scope:  uint64(scope),
-		NodeID: string(peerID),
-	}
-	if reqType == 2 && vv != nil {
-		var buf bytesBuffer2
-		gob.NewEncoder(&buf).Encode(vv.Snapshot())
-		frame.Payload = buf.Bytes()
-	}
-
-	if err := pc.enc.Encode(frame); err != nil {
-		tt.errCount.Add(1)
-		tt.killConn(peerID)
-		return nil, fmt.Errorf("send request: %w", err)
-	}
-
-	var resp wireFrame
-	if err := pc.dec.Decode(&resp); err != nil {
-		tt.errCount.Add(1)
-		tt.killConn(peerID)
-		return nil, fmt.Errorf("receive response: %w", err)
-	}
-
-	if resp.Type == 5 {
-		return nil, fmt.Errorf("remote error: %s", resp.Err)
-	}
-	if resp.Type != 3 || len(resp.Payload) == 0 {
-		return nil, fmt.Errorf("unexpected response type %d", resp.Type)
-	}
-
-	var batch SyncBatch
-	if err := gob.NewDecoder(&bytesBuffer2{B: resp.Payload}).Decode(&batch); err != nil {
-		return nil, fmt.Errorf("decode batch: %w", err)
-	}
-
-	tt.sends.Add(1)
-	return &batch, nil
+	return nil, errTCPFederationUnsupported
 }
 
 func (tt *TCPTransport) RequestFullSync(peerID NodeID, scope SyncScope) (*SyncBatch, error) {
@@ -326,44 +260,7 @@ func (tt *TCPTransport) RequestDeltaSync(peerID NodeID, scope SyncScope, version
 }
 
 func (tt *TCPTransport) SendSyncBatch(peerID NodeID, batch *SyncBatch) error {
-	addr, ok := tt.resolveAddr(peerID)
-	if !ok || addr == "" {
-		return NewError(ErrNodeNotFound, "no address for peer "+string(peerID))
-	}
-
-	pc, err := tt.getConn(peerID, addr)
-	if err != nil {
-		return err
-	}
-	defer tt.putConn(pc)
-
-	pc.conn.SetDeadline(time.Now().Add(tt.cfg.SyncTimeout))
-
-	var buf bytesBuffer2
-	if err := gob.NewEncoder(&buf).Encode(batch); err != nil {
-		return fmt.Errorf("encode batch: %w", err)
-	}
-
-	frame := wireFrame{Type: 3, Payload: buf.Bytes(), NodeID: string(peerID)}
-	if err := pc.enc.Encode(frame); err != nil {
-		tt.errCount.Add(1)
-		tt.killConn(peerID)
-		return fmt.Errorf("send batch: %w", err)
-	}
-
-	var resp wireFrame
-	if err := pc.dec.Decode(&resp); err != nil {
-		tt.errCount.Add(1)
-		tt.killConn(peerID)
-		return fmt.Errorf("receive ack: %w", err)
-	}
-
-	if resp.Type == 5 {
-		return fmt.Errorf("remote error: %s", resp.Err)
-	}
-
-	tt.sends.Add(1)
-	return nil
+	return errTCPFederationUnsupported
 }
 
 // ──────────────────────────────────────────────
@@ -371,71 +268,7 @@ func (tt *TCPTransport) SendSyncBatch(peerID NodeID, batch *SyncBatch) error {
 // ──────────────────────────────────────────────
 
 func (tt *TCPTransport) getConn(peerID NodeID, addr string) (*tcpConn, error) {
-	key := string(peerID) + "@" + addr
-
-	tt.poolMu.Lock()
-	if pc, ok := tt.pool[key]; ok && time.Since(pc.used) < tt.poolTTL {
-		pc.used = time.Now()
-		tt.poolMu.Unlock()
-		return pc, nil
-	}
-	tt.poolMu.Unlock()
-
-	// Create new connection
-	conn, err := net.DialTimeout("tcp", addr, 5*time.Second)
-	if err != nil {
-		tt.errCount.Add(1)
-		return nil, fmt.Errorf("dial %s: %w", addr, err)
-	}
-	tt.connects.Add(1)
-
-	pc := &tcpConn{
-		conn: conn,
-		enc:  gob.NewEncoder(conn),
-		dec:  gob.NewDecoder(conn),
-		used: time.Now(),
-		addr: addr,
-		id:   key,
-	}
-
-	tt.poolMu.Lock()
-	if old, ok := tt.pool[key]; ok {
-		old.conn.Close()
-	}
-	tt.pool[key] = pc
-	tt.poolMu.Unlock()
-
-	return pc, nil
-}
-
-func (tt *TCPTransport) putConn(pc *tcpConn) {
-	tt.poolMu.Lock()
-	if e, ok := tt.pool[pc.id]; ok && e == pc {
-		e.used = time.Now()
-	}
-	tt.poolMu.Unlock()
-}
-
-func (tt *TCPTransport) killConn(peerID NodeID) {
-	tt.poolMu.Lock()
-	for key, pc := range tt.pool {
-		if pc.id == string(peerID) || len(key) > len(peerID) && key[:len(peerID)] == string(peerID) {
-			pc.conn.Close()
-			delete(tt.pool, key)
-		}
-	}
-	tt.poolMu.Unlock()
-	tt.disconnects.Add(1)
-}
-
-func (tt *TCPTransport) resolveAddr(peerID NodeID) (string, bool) {
-	tt.resolveMu.RLock()
-	fn := tt.resolveFn
-	tt.resolveMu.RUnlock()
-	if fn != nil {
-		return fn(peerID)
-	}
-	return "", false
+	return nil, errTCPFederationUnsupported
 }
 
 // ──────────────────────────────────────────────

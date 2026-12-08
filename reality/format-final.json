@@ -1,0 +1,16 @@
+[
+  "pkg/runtime/api/runtime.go",
+  "pkg/runtime/api/telemetry_lifecycle_test.go",
+  "pkg/runtime/distributed/membership_swim.go",
+  "pkg/runtime/distributed/membership_properties_test.go",
+  "pkg/runtime/acceleration/acceleration.go",
+  "pkg/runtime/acceleration/acceleration_test.go",
+  "pkg/runtime/acceleration/acceleration_properties_test.go",
+  "pkg/runtime/observability/recorder.go",
+  "pkg/runtime/observability/recorder_properties_test.go",
+  "pkg/runtime/observability/health.go",
+  "pkg/runtime/observability/health_properties_test.go",
+  "pkg/runtime/observability/observability_test.go",
+  "pkg/runtime/resilience/actions.go",
+  "pkg/runtime/resilience/actions_properties_test.go"
+]

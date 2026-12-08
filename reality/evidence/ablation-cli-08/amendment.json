@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "status": "preregistered_offline_only_diagnostic",
+  "created_utc": "2026-12-07T18:06:59.389Z",
+  "diagnostic": "ablation-cli-08",
+  "offline_only": true,
+  "inference_authorized": false,
+  "authorized_location": "HEAD only through ms-offload prefix msc rs status >/dev/null 2>&1 &&; CLI remains in exact06 offline bwrap namespace without auth mount or external network",
+  "location_change_only": true,
+  "original_online_and_evaluation_gates_unchanged": true,
+  "production_source_frozen": true,
+  "adapter_sha256": "d32839eab0a9bd31196f4f2659ee0b52f4ff806c8f6aeaf8fa86bb31b0f68792",
+  "original07_helper_sha256": "f80cc93b5def9e6e52123f2108878add8d98baf881c7bda70de1d2f4dc1628c8",
+  "removed_outer_nonhead_check": "if socket.gethostname() == sys.argv[2]:\n    raise SystemExit(\"blocked: capture must run on a non-HEAD worker\")\n",
+  "cli_path": "/root/.codex/packages/standalone/releases/0.174.0-x86_64-unknown-linux-musl/bin/codex",
+  "cli_binary_sha256": "3ad531ae35b6619a9a6545d8d337aefb6efe9a63c7595da813a2c1e837944c1f",
+  "cli_binary_bytes": 292071096,
+  "sidecar_files": {
+    "capture_exact06.py": "72916789b10e04e08c75815dcd06978bcadb38081135c7fb0bf80de4aa65e38e",
+    "capture-plan06.json": "867ae292ac96c463f5ef9bb4c26be48786b97bef621b051047a7f4c66b6416b9",
+    "run_offline08.py": "0e7b8115a757a659f509a1811a53e54521160d34c2c303ef047361e7156b8482"
+  },
+  "preserved_receipt_files": {
+    "ablation-cli-06/amendment.json": "b8a9bf45fb82a323ad37a5028782b5513f026ea41bdf00f9c59e7cfed7655713",
+    "ablation-cli-06/payload-diagnostic.json": "efab6aae9fc0f170c59085170551b02c53b2bac3d11b800763d4ee73795ce763",
+    "ablation-cli-06/validation.json": "b643a7c4cee52922bcdf90c11e11c93c597c86dc35ec3447ffafc394904d5178",
+    "ablation-cli-07/blocker.json": "887b8927fa4bfd11babc994ee78a4c10523b21657d18fe187bdb11cd7681c1ad",
+    "ablation-cli-07/capture-plan06.json": "867ae292ac96c463f5ef9bb4c26be48786b97bef621b051047a7f4c66b6416b9",
+    "ablation-cli-07/capture_exact06.py": "f80cc93b5def9e6e52123f2108878add8d98baf881c7bda70de1d2f4dc1628c8",
+    "ablation-cli-07/preregistration.json": "181ec660c3975c6e8d622e79a07338ab1019bc0c6ada12552a140e06f275e652"
+  },
+  "scope": [
+    ".reality-input/ablation08/*",
+    "reality/evidence/ablation-cli-08/*"
+  ],
+  "bound": {
+    "offload_attempts": 1,
+    "roles": [
+      "worker",
+      "judge"
+    ],
+    "role_order": "worker then judge in unchanged helper",
+    "per_role_offline_namespace_seconds": 35,
+    "helper_seconds": 110,
+    "forwarded_requests": 0,
+    "auth_mounts": 0,
+    "model_inferences": 0
+  },
+  "capture_policy": "Keep exact06 embedded source, CLI byte/hash checks, disabled CLI config, offline namespace and original gate rejection checks. Only remove the outer non-HEAD check from the copied helper. Save HTTP body bytes only; retain no request headers. Hash exact raw item bytes and canonical item bytes with validated transport id excluded. Do not activate a sanitizer.",
+  "failure_policy": "Return concrete error and stop after the single offload attempt. No config changes, inference, retries, scores or retention claims."
+}

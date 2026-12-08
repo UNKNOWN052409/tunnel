@@ -228,7 +228,9 @@ func (km *KeyManager) Generate(alg KeyAlgorithm, purpose KeyPurpose) (*KeyEntry,
 	case KeyAlgorithmHMACSHA256:
 		// HMAC is symmetric — store raw bytes as private material
 		material := make([]byte, 32)
-		_, _ = rand.Read(material)
+		if _, err := rand.Read(material); err != nil {
+			return nil, fmt.Errorf("hmac key generation: %w", err)
+		}
 		signer = &hmacSigner{key: material}
 		pub = material
 

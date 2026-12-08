@@ -1,0 +1,1180 @@
+{
+  "schema_version": 1,
+  "report_type": "forward_measured_receipt_review",
+  "generated_at_utc": "2026-12-07T12:21:04.698Z",
+  "scope": {
+    "only_written_path": "reality/forward-measured-review.json",
+    "receipt_unchanged": true,
+    "go_source_edits": 0,
+    "other_source_edits": 0,
+    "shell_commands_executed": 0,
+    "processes_launched": 0,
+    "network_requests_performed": 0,
+    "builds_or_tests_executed": 0,
+    "method": "Local Node filesystem reads, SHA256 computation, arithmetic reconciliation, and static source trace. This review did not repeat the experiment."
+  },
+  "input": {
+    "receipt_path": "reality/evidence/forward-network-20261207T115607Z-9202568f/receipt.json",
+    "receipt_sha256": "e235c55fc5811954ab54313c46b6235c2afc2b0a730987df17d0de6b2f738d51",
+    "receipt_bytes": 367872,
+    "receipt_status": "ok",
+    "receipt_experiment": "fabric-forward-external-vps",
+    "recorded_started_at": "2026-12-07T11:56:07.812859+00:00",
+    "recorded_ended_at": "2026-12-07T11:57:54.683764+00:00",
+    "evidence_directory_contents": [
+      "receipt.json"
+    ],
+    "raw_evidence_boundary": "The directory contains receipt.json only. Parsed telemetry snapshots, echo records, and process records are embedded in it; private raw stdout/stderr, packet captures, and deleted task directories are not available for independent reinspection.",
+    "integer_handling": "payload_seed and observed_at_unix_ns integer tokens were preserved as decimal strings before JSON parsing. No large integer was used through a rounded JavaScript Number for seed equality; no receipt was rewritten."
+  },
+  "verdict": {
+    "decision": "ACCEPT_RECORDED_FUNCTIONAL_EVIDENCE_WITH_REPORTING_CORRECTION",
+    "actual_forwarding_failure_identified": false,
+    "reporting_overclaims_identified": 1,
+    "functional_scope": "One remote origin over one strict SSH data connection: 10 timed direct TCP echo streams and 10 timed mTLS FABRIC echo streams, plus warmup, controlled server restart/new-stream reconnect, and controlled client shutdown.",
+    "performance_winner_established": false,
+    "production_integration_authorized_by_this_review": false,
+    "security_certification_claimed": false,
+    "rationale": "All recorded sample integrity checks, matched origin echo records, byte-counter totals, scorecard calculations, and final lifecycle records reconcile. One interpretation boolean overstates CPU separation; it does not change the measured functional outcomes. The review relies on the receipt and supplied executable digest pins, not a fresh network run."
+  },
+  "findings": [
+    {
+      "id": "FWD-MEASURED-001",
+      "severity": "medium",
+      "category": "REPORTING_OVERCLAIM",
+      "status": "SOURCE_AND_RECEIPT_CONFIRMED",
+      "title": "Separate SSH and FABRIC CPU attribution is not available",
+      "claim_pointer": "/interpretation/ssh_and_supervisor_processes_counted_separately_from_fabric",
+      "recorded_claim": true,
+      "evidence": {
+        "receipt_pointers": [
+          "/cleanup/head/final/children_cpu_seconds",
+          "/cleanup/head/final/supervisor_cpu_seconds",
+          "/cleanup/head/final/cpu_provenance",
+          "/cleanup/head/final/epochs/0/identity/cpu_seconds",
+          "/cleanup/head/final/ssh_forward/identity/cpu_seconds",
+          "/interpretation/per_task_ssh_cpu_attribution"
+        ],
+        "source_refs": [
+          "FWD_LAUNCH",
+          "FWD_PROCESS_RECORD",
+          "FWD_CPU",
+          "FWD_INTERPRETATION",
+          "NET_PROCESS_IDENTITY"
+        ]
+      },
+      "reason": "The head watchdog reaps both the fabric client and the data SSH child, then reads one cumulative RUSAGE_CHILDREN value. Supervisor CPU is separate, but FABRIC versus SSH child CPU is not. identity.cpu_seconds was captured just after exec and is returned unchanged; it is not final per-process usage.",
+      "observed_head_combined_children_cpu_seconds": 1.518448,
+      "observed_head_supervisor_cpu_seconds": 2.414231,
+      "per_fabric_client_cpu_seconds": null,
+      "per_ssh_client_cpu_seconds": null,
+      "per_task_cpu_seconds": null,
+      "impact": "Does not invalidate transferred bytes, checksums, timings, or restart observations. Do not derive CPU efficiency or per-route CPU comparisons from this receipt.",
+      "minimal_correction_proposed": "Main should correct the derived interpretation flag to false or unknown while preserving this immutable receipt and its hash; label head child CPU as combined FABRIC+SSH lifetime CPU. If separate accounting is later needed, collect per-owned-child exit rusage and test attribution rather than subtracting launch-time identity snapshots.",
+      "future_objective_check": "Given a run owning both CLI and SSH children with only one RUSAGE_CHILDREN total, a report must not assert separate FABRIC and SSH CPU attribution. identity cpu_seconds must be labeled capture-time, not lifetime.",
+      "implemented": false,
+      "executed": false
+    }
+  ],
+  "verified_observations": [
+    {
+      "id": "FWD-OBS-001",
+      "claim": "The receipt represents an external authorized SSH path with distinct observed OS identities, while both test sockets remain loopback behind SSH.",
+      "evidence": {
+        "receipt_pointers": [
+          "/origin/probe/host_identity_sha256",
+          "/head_probe/host_identity_sha256",
+          "/origin/probe/ssh_control_peer",
+          "/ready_telemetry/client/ssh_forward/ssh_control_peer",
+          "/actual_endpoints",
+          "/registry/authorized_ssh_aliases",
+          "/network_scope"
+        ],
+        "source_refs": [
+          "FWD_ELIGIBILITY",
+          "FWD_SSH",
+          "NET_SSH_VERIFICATION"
+        ]
+      },
+      "details": {
+        "data_transport": "ssh-forward",
+        "ssh_peer": {
+          "ip": "100.121.58.7",
+          "port": 2222
+        },
+        "origin_container_tailscale_ips": [],
+        "head_host_identity_sha256": "4a30aac4ec808ea13eb6b41583ff0913d91f1ed36474c469a45f46c972126577",
+        "origin_host_identity_sha256": "d02e90305bcf43a1663787b8cc96674c109c0ccb66687264583cda7008478302",
+        "host_identity_scope": "boot_id/machine_id-derived OS identity; not proof of separate physical hardware or network paths",
+        "origins_used": 1,
+        "physical_path_independence": null
+      }
+    },
+    {
+      "id": "FWD-OBS-002",
+      "claim": "All 20 planned timed samples completed once with exact returned payload bytes, matching SHA256, client SHUT_WR, and observed EOF; all have unique origin echo matches.",
+      "evidence": {
+        "receipt_pointers": [
+          "/planned_samples",
+          "/samples",
+          "/controls/post_cancel_origin/echo/connections"
+        ],
+        "source_refs": [
+          "FWD_PLAN",
+          "FWD_EXCHANGE",
+          "FWD_ECHO",
+          "FWD_SAMPLES"
+        ]
+      },
+      "details": {
+        "timed_samples": 20,
+        "direct_samples": 10,
+        "forward_samples": 10,
+        "bytes_per_sample": [
+          1024,
+          1048576
+        ],
+        "replicates_per_route_and_size": 5,
+        "attempts_each": 1,
+        "matched_timed_plus_control_echo_records": 24,
+        "additional_zero_payload_readiness_echo_records": 1,
+        "task_order": "Payload sizes are in fixed ascending blocks; route order is randomized within each matched replicate pair. This is not a full global random permutation."
+      }
+    },
+    {
+      "id": "FWD-OBS-003",
+      "claim": "Actual application-payload write/read totals reconcile on the client, both server epochs, and the origin echo listeners.",
+      "evidence": {
+        "receipt_pointers": [
+          "/controls/byte_accounting",
+          "/controls/post_cancel_origin/echo/connections",
+          "/cleanup/head/final/epochs/0/telemetry/snapshots",
+          "/cleanup/origin/final/epochs"
+        ],
+        "source_refs": [
+          "BRIDGE_COUNTERS",
+          "FORWARD_TELEMETRY",
+          "FWD_CANCEL"
+        ]
+      },
+      "details": {
+        "direct_each_direction_bytes": 5248000,
+        "forward_timed_each_direction_bytes": 5248000,
+        "forward_including_controls_each_direction_bytes": 6305792,
+        "control_byte_breakdown": {
+          "warmup": 1024,
+          "new_stream_reconnect": 1048576,
+          "server_disconnect_prefix": 4096,
+          "client_shutdown_prefix": 4096
+        },
+        "client_streams": {
+          "accepted": 14,
+          "completed": 12,
+          "failed": 2,
+          "active_final": 0
+        },
+        "server_epoch_sums": {
+          "accepted_streams": 14,
+          "completed_streams": 12,
+          "failed_streams": 2,
+          "bytes_to_upstream": 6305792,
+          "bytes_from_upstream": 6305792
+        },
+        "expected_failed_streams": "Two intentional 4096-byte active-stream interruptions. These are controls, not failed timed samples.",
+        "wire_bytes": null,
+        "body_counter_scope": "Ordinary socket and tunnel payload bytes; excludes TLS/SSH/Tailscale framing and retransmission. Successful Write/send counts do not by themselves prove remote application consumption; this echo task also cross-checks remote hashes and bytes."
+      }
+    },
+    {
+      "id": "FWD-OBS-004",
+      "claim": "Controlled server termination ended the existing stream; a restarted server accepted a new exact 1 MiB transfer without restarting the client process.",
+      "evidence": {
+        "receipt_pointers": [
+          "/controls/server_disconnect",
+          "/controls/new_stream_reconnect",
+          "/ready_telemetry/client/epochs/0/identity",
+          "/cleanup/head/final/epochs/0/identity",
+          "/cleanup/origin/final/epochs"
+        ],
+        "source_refs": [
+          "FWD_RESTART",
+          "NET_PROCESS_IDENTITY",
+          "BRIDGE_CONTRACT"
+        ]
+      },
+      "details": {
+        "client_epochs": 1,
+        "server_epochs": 2,
+        "client_session_reconnects": 1,
+        "old_stream_on_stop": "ConnectionResetError",
+        "old_stream_after_restart": "BrokenPipeError",
+        "fresh_stream_bytes": 1048576,
+        "fresh_stream_seconds": 6.879985013,
+        "existing_stream_resumption": false,
+        "scope": "The harness requests a controlled server stop/start. This is not a packet-drop, blackhole, process SIGKILL, NAT migration, or replay-resumption experiment.",
+        "timing_limit": "old_stream.wait_seconds starts after the stop command completes; microsecond values are observation-call duration, not end-to-end failure detection or recovery latency."
+      }
+    },
+    {
+      "id": "FWD-OBS-005",
+      "claim": "Controlled head shutdown produced stopped/zero-active CLI telemetry, a reset active stream, a refused listener connection, reaped owned children, credential removal, and task-directory erasure records.",
+      "evidence": {
+        "receipt_pointers": [
+          "/controls/context_cancellation",
+          "/cleanup/head",
+          "/cleanup/origin"
+        ],
+        "source_refs": [
+          "CLI_SIGNAL_CONTEXT",
+          "FWD_CANCEL",
+          "FWD_FINAL",
+          "FWD_CPU",
+          "FWD_ERASE",
+          "NET_OWNER_FENCE",
+          "NET_PROCESS_IDENTITY"
+        ]
+      },
+      "details": {
+        "head_cli_returncode": 0,
+        "origin_cli_returncodes": [
+          0,
+          0
+        ],
+        "ssh_final_alive": false,
+        "ssh_final_returncode": 255,
+        "listener_error": "ConnectionRefusedError",
+        "echo_active_final": 0,
+        "head_erased": true,
+        "origin_erased": true,
+        "interpretation": "SSH exit 255 occurs on deliberate owned-child shutdown and is not evidence of a failed data sample. The finish operation also stops SSH, so end-to-end closure is not an isolated attribution test of Go context cancellation alone.",
+        "cleanup_limit": "The final statuses report successful fenced cleanup; this readonly review has no live cluster access or deleted task directories to re-probe. Watchdog expiry/controller-crash cleanup was not exercised by this controller_finish receipt."
+      }
+    },
+    {
+      "id": "FWD-OBS-006",
+      "claim": "The harness and pinned current source require verified CA, hostname/observed Tail-IP identity, mutual client authentication, and TLS 1.3 minimum for the FABRIC path; the recorded TLS preflight is explicitly in-memory.",
+      "evidence": {
+        "receipt_pointers": [
+          "/pki_preflight",
+          "/build_pins",
+          "/sources",
+          "/prebuilt_sha256",
+          "/origin_stage/sha256",
+          "/ready_telemetry/client/epochs"
+        ],
+        "source_refs": [
+          "FWD_CLI",
+          "FWD_PREFLIGHT",
+          "FORWARD_TLS",
+          "FWD_BUILD_PINS"
+        ]
+      },
+      "details": {
+        "preflight_verified": true,
+        "preflight_tls_version": "TLSv1.3",
+        "preflight_transport": "MemoryBIO preflight, not the external data path",
+        "server_name": "100.121.58.7",
+        "external_connection_tls_handshake_trace_available": false,
+        "security_limit": "No wrong-CA, wrong-name, invalid-client-cert, secret rejection, or packet-capture security probe is supplied by this receipt. Do not promote this functional receipt to an independent security test certificate."
+      }
+    }
+  ],
+  "recomputed_scorecard": {
+    "timing_scope": "TCP connect through full-duplex transfer, write half-close and reply EOF; includes incremental hashing; excludes payload generation and final hash comparison",
+    "method": "Nearest rank on the five observed complete samples per route and size; p95 and p99 are the observed maximum, not population tail estimates.",
+    "rows": [
+      {
+        "route": "direct",
+        "payload_bytes": 1024,
+        "n": 5,
+        "p50_seconds": 0.43006224,
+        "p95_seconds": 0.432222764,
+        "p99_seconds": 0.432222764,
+        "sent_bytes": 5120,
+        "received_bytes": 5120,
+        "matches_recorded": true,
+        "sample_seconds": [
+          0.43006224,
+          0.430319318,
+          0.427484355,
+          0.429897447,
+          0.432222764
+        ]
+      },
+      {
+        "route": "forward",
+        "payload_bytes": 1024,
+        "n": 5,
+        "p50_seconds": 0.43278068,
+        "p95_seconds": 0.435868731,
+        "p99_seconds": 0.435868731,
+        "sent_bytes": 5120,
+        "received_bytes": 5120,
+        "matches_recorded": true,
+        "sample_seconds": [
+          0.432232685,
+          0.433953734,
+          0.435868731,
+          0.430508364,
+          0.43278068
+        ]
+      },
+      {
+        "route": "direct",
+        "payload_bytes": 1048576,
+        "n": 5,
+        "p50_seconds": 2.796682113,
+        "p95_seconds": 5.37438678,
+        "p99_seconds": 5.37438678,
+        "sent_bytes": 5242880,
+        "received_bytes": 5242880,
+        "matches_recorded": true,
+        "sample_seconds": [
+          2.796682113,
+          1.079486259,
+          5.37438678,
+          2.809341505,
+          0.659828144
+        ]
+      },
+      {
+        "route": "forward",
+        "payload_bytes": 1048576,
+        "n": 5,
+        "p50_seconds": 1.504830482,
+        "p95_seconds": 17.351708574,
+        "p99_seconds": 17.351708574,
+        "sent_bytes": 5242880,
+        "received_bytes": 5242880,
+        "matches_recorded": true,
+        "sample_seconds": [
+          17.351708574,
+          1.504830482,
+          1.30989204,
+          3.667411585,
+          1.312130506
+        ]
+      }
+    ],
+    "performance_interpretation": {
+      "one_mib_direct_p50_seconds": 2.796682113,
+      "one_mib_forward_p50_seconds": 1.504830482,
+      "one_mib_direct_max_seconds": 5.37438678,
+      "one_mib_forward_max_seconds": 17.351708574,
+      "conclusion": "Forward has a lower observed median but a worse observed maximum in this cohort. The common SSH transport, nested TLS, shared bottleneck, process warmup, and variable network/host load prevent a physical-link or general latency/speedup claim.",
+      "same_host_baseline_present": false,
+      "architecture_h1_h2_h3_comparison": false,
+      "reason_not_architecture_result": "This receipt compares the production forwarding echo path to direct TCP echo inside the same SSH connection; it is not the three-hypothesis object/query experiment."
+    }
+  },
+  "limits_and_unknowns": {
+    "network_wire_bytes": null,
+    "ssh_wire_bytes": null,
+    "network_link_capacity": null,
+    "physical_path_independence": null,
+    "physical_host_independence_proven": null,
+    "per_route_cpu_seconds": null,
+    "per_task_cpu_seconds": null,
+    "ssh_server_cpu_seconds": null,
+    "peak_total_memory_bytes": null,
+    "whole_head_owned_children_cpu_seconds": 1.518448,
+    "whole_head_supervisor_cpu_seconds": 2.414231,
+    "whole_origin_owned_cli_children_cpu_seconds": 0.441502,
+    "whole_origin_supervisor_including_echo_cpu_seconds": 2.0509399999999998,
+    "cpu_scope": "Whole watchdog lifetimes, including startup and controls. The head child total combines FABRIC and SSH; origin child total combines two server epochs. Echo CPU is part of the origin Python supervisor. Per-route and per-task CPU remain unknown.",
+    "resource_scope": {
+      "authorized_aliases_in_receipt": 19,
+      "eligible_probes_recorded": 19,
+      "observed_peak_probe_rpcs": 4,
+      "observed_peak_all_rpcs": 4,
+      "actual_data_origins": 1,
+      "sequential_timed_data_streams": true,
+      "peak_origin_echo_connections_observed": 1,
+      "echo_per_connection_buffer_limit": 65536,
+      "echo_max_buffer_observed": 65536,
+      "fabric_admission_limit_per_process": 2,
+      "watchdog_maximum_seconds": 1200,
+      "limit_of_proof": "Snapshot peaks and source-enforced limits are not continuous process/RSS monitoring or a claim that 19 workers ran the transfer concurrently."
+    },
+    "tcp_semantics": "The exact echo task verifies full supplied payload transfer plus returned bytes and EOF after client half-close. It does not prove durable application commit or delivery acknowledgments for arbitrary upstream protocols. A late opposite-direction failure cannot retroactively change a TCP FIN already observed; no additional application ACK requirement is imposed."
+  },
+  "local_artifact_checks": {
+    "kind": "Static receipt/source consistency calculations, not newly executed Go/Python tests or network probes",
+    "checks": [
+      {
+        "name": "complete_unique_sample_cohort",
+        "status": "PASS",
+        "details": {
+          "planned": 20,
+          "observed": 20,
+          "unique": 20
+        }
+      },
+      {
+        "name": "planned_order_and_lossless_seed_match",
+        "status": "PASS",
+        "details": []
+      },
+      {
+        "name": "sample_bytes_hashes_half_close_eof",
+        "status": "PASS",
+        "details": {
+          "mismatch_ids": []
+        }
+      },
+      {
+        "name": "each_payload_control_has_unique_origin_echo_match",
+        "status": "PASS",
+        "details": {
+          "matched": 24,
+          "echo_records": 25,
+          "zero_payload_readiness": 1,
+          "mismatches": []
+        }
+      },
+      {
+        "name": "independent_origin_and_client_byte_totals",
+        "status": "PASS",
+        "details": {
+          "expected_direct_each_direction": 5248000,
+          "expected_forward_each_direction": 6305792,
+          "recomputed_origin": {
+            "direct": {
+              "sent_bytes": 5248000,
+              "received_bytes": 5248000
+            },
+            "upstream": {
+              "sent_bytes": 6305792,
+              "received_bytes": 6305792
+            }
+          }
+        }
+      },
+      {
+        "name": "scorecard_nearest_rank_recomputes",
+        "status": "PASS",
+        "details": [
+          {
+            "route": "direct",
+            "payload_bytes": 1024,
+            "n": 5,
+            "p50_seconds": 0.43006224,
+            "p95_seconds": 0.432222764,
+            "p99_seconds": 0.432222764,
+            "sent_bytes": 5120,
+            "received_bytes": 5120,
+            "matches_recorded": true,
+            "sample_seconds": [
+              0.43006224,
+              0.430319318,
+              0.427484355,
+              0.429897447,
+              0.432222764
+            ]
+          },
+          {
+            "route": "forward",
+            "payload_bytes": 1024,
+            "n": 5,
+            "p50_seconds": 0.43278068,
+            "p95_seconds": 0.435868731,
+            "p99_seconds": 0.435868731,
+            "sent_bytes": 5120,
+            "received_bytes": 5120,
+            "matches_recorded": true,
+            "sample_seconds": [
+              0.432232685,
+              0.433953734,
+              0.435868731,
+              0.430508364,
+              0.43278068
+            ]
+          },
+          {
+            "route": "direct",
+            "payload_bytes": 1048576,
+            "n": 5,
+            "p50_seconds": 2.796682113,
+            "p95_seconds": 5.37438678,
+            "p99_seconds": 5.37438678,
+            "sent_bytes": 5242880,
+            "received_bytes": 5242880,
+            "matches_recorded": true,
+            "sample_seconds": [
+              2.796682113,
+              1.079486259,
+              5.37438678,
+              2.809341505,
+              0.659828144
+            ]
+          },
+          {
+            "route": "forward",
+            "payload_bytes": 1048576,
+            "n": 5,
+            "p50_seconds": 1.504830482,
+            "p95_seconds": 17.351708574,
+            "p99_seconds": 17.351708574,
+            "sent_bytes": 5242880,
+            "received_bytes": 5242880,
+            "matches_recorded": true,
+            "sample_seconds": [
+              17.351708574,
+              1.504830482,
+              1.30989204,
+              3.667411585,
+              1.312130506
+            ]
+          }
+        ]
+      },
+      {
+        "name": "paired_routes_have_identical_payloads",
+        "status": "PASS",
+        "details": {
+          "pairs": 10,
+          "mismatches": []
+        }
+      },
+      {
+        "name": "receipt_source_file_digests_match_current_files",
+        "status": "PASS",
+        "details": [
+          {
+            "path": "tools/reality/forward_network.py",
+            "bytes": 76489,
+            "sha256": "2138d66e0772bc9b08351168d3b3dfbd1abdcc435695193c254021a7263a4c25",
+            "receipt_sha256": "2138d66e0772bc9b08351168d3b3dfbd1abdcc435695193c254021a7263a4c25",
+            "match": true
+          },
+          {
+            "path": "tools/reality/network.py",
+            "bytes": 140148,
+            "sha256": "db5c4014f8650bd9658d7f0e24914236466f298ff5b112e861e7c66bdb8f3bc0",
+            "receipt_sha256": "db5c4014f8650bd9658d7f0e24914236466f298ff5b112e861e7c66bdb8f3bc0",
+            "match": true
+          },
+          {
+            "path": "tools/reality/pki.go",
+            "bytes": 6280,
+            "sha256": "db9f4ee749f67449084549db013912a533cde963339832c52bc1a5e507ce6f0e",
+            "receipt_sha256": "db9f4ee749f67449084549db013912a533cde963339832c52bc1a5e507ce6f0e",
+            "match": true
+          },
+          {
+            "path": "cmd/fabric/main.go",
+            "bytes": 6562,
+            "sha256": "fe70cc263c5e6e4db52f95b34777db505ae781a421a07735457e6f117d9a2fac",
+            "receipt_sha256": "fe70cc263c5e6e4db52f95b34777db505ae781a421a07735457e6f117d9a2fac",
+            "match": true
+          },
+          {
+            "path": "pkg/runtime/tunnel/channel.go",
+            "bytes": 24328,
+            "sha256": "53d11b2a626a10640a5664c2004d2ea89c2865886fa39d313b1cb6e05cc5aa15",
+            "receipt_sha256": "53d11b2a626a10640a5664c2004d2ea89c2865886fa39d313b1cb6e05cc5aa15",
+            "match": true
+          },
+          {
+            "path": "pkg/runtime/forward/bridge.go",
+            "bytes": 3689,
+            "sha256": "d611ccee3146ffde95a8e33594b71096211d99fe08261779b30f8bd05b28bf16",
+            "receipt_sha256": "d611ccee3146ffde95a8e33594b71096211d99fe08261779b30f8bd05b28bf16",
+            "match": true
+          },
+          {
+            "path": "pkg/runtime/forward/bridge_test.go",
+            "bytes": 6485,
+            "sha256": "f021695dd41b5adccfb9992dea717d2560ee33516c9b45dbb7befd6c90289dab",
+            "receipt_sha256": "f021695dd41b5adccfb9992dea717d2560ee33516c9b45dbb7befd6c90289dab",
+            "match": true
+          },
+          {
+            "path": "pkg/runtime/forward/config.go",
+            "bytes": 8829,
+            "sha256": "fbb2b61ac9f7e68ddd5b32c811132d56e47798b054bad5c99bf0a8a761e79321",
+            "receipt_sha256": "fbb2b61ac9f7e68ddd5b32c811132d56e47798b054bad5c99bf0a8a761e79321",
+            "match": true
+          },
+          {
+            "path": "pkg/runtime/forward/forward.go",
+            "bytes": 13900,
+            "sha256": "11a193c89d127c583918cab09179f26a51ec33a7ac8ca89701f99cdf39af6467",
+            "receipt_sha256": "11a193c89d127c583918cab09179f26a51ec33a7ac8ca89701f99cdf39af6467",
+            "match": true
+          },
+          {
+            "path": "pkg/runtime/forward/forward_test.go",
+            "bytes": 24340,
+            "sha256": "cae5b4faa0f3a6e70c078c2f5239d0b9f81ba57920fb8914ad80c8c7951f28cb",
+            "receipt_sha256": "cae5b4faa0f3a6e70c078c2f5239d0b9f81ba57920fb8914ad80c8c7951f28cb",
+            "match": true
+          },
+          {
+            "path": "pkg/runtime/forward/stream.go",
+            "bytes": 4251,
+            "sha256": "05979d1defbf505598d710d456381d9b7d9a1474f16c2e5e0f39728a3aa49fca",
+            "receipt_sha256": "05979d1defbf505598d710d456381d9b7d9a1474f16c2e5e0f39728a3aa49fca",
+            "match": true
+          },
+          {
+            "path": "pkg/runtime/forward/telemetry.go",
+            "bytes": 3041,
+            "sha256": "239b51da51011a9dc4ea2c7583ccc4b8d843f8dcf60a554591787f40f989c475",
+            "receipt_sha256": "239b51da51011a9dc4ea2c7583ccc4b8d843f8dcf60a554591787f40f989c475",
+            "match": true
+          }
+        ]
+      },
+      {
+        "name": "canonical_source_manifest_digest",
+        "status": "PASS",
+        "details": {
+          "computed": "4b036bd28c94a7ce94c8130026244856705c1248c61208c9354bb920c0e01ae8",
+          "recorded": "4b036bd28c94a7ce94c8130026244856705c1248c61208c9354bb920c0e01ae8"
+        }
+      },
+      {
+        "name": "cached_executable_digests_match_receipt",
+        "status": "PASS",
+        "details": [
+          {
+            "path": ".reality-input/bin/fabric",
+            "role": "fabric",
+            "bytes": 5697801,
+            "sha256": "ce68144eaa98b53e0cc114de0b0ceff095cfb28a02c9c1940d42589e6ca24bf5",
+            "receipt_sha256": "ce68144eaa98b53e0cc114de0b0ceff095cfb28a02c9c1940d42589e6ca24bf5",
+            "matches_receipt": true
+          },
+          {
+            "path": ".reality-input/bin/fabric-pki",
+            "role": "pki",
+            "bytes": 4043017,
+            "sha256": "72ed26a7e1e145811ce4975b0c75537bfaddf0b4fe6b8389afeb87cc9e98eaaa",
+            "receipt_sha256": "72ed26a7e1e145811ce4975b0c75537bfaddf0b4fe6b8389afeb87cc9e98eaaa",
+            "matches_receipt": true
+          }
+        ]
+      },
+      {
+        "name": "final_telemetry_accounting_monotonicity_and_bounds",
+        "status": "PASS",
+        "details": [
+          {
+            "role": "head",
+            "epoch": "e001",
+            "rows": 71,
+            "issue_count": 0,
+            "truncated": false,
+            "partial_line_bytes": 0,
+            "final_event": "stopped",
+            "final_stats": {
+              "accepted_streams": 14,
+              "active_sessions": 0,
+              "active_streams": 0,
+              "authenticated_sessions": 2,
+              "bytes_from_upstream": 6305792,
+              "bytes_to_upstream": 6305792,
+              "completed_streams": 12,
+              "dial_attempts": 2,
+              "dial_failures": 0,
+              "failed_streams": 2,
+              "listen": "127.0.0.1:34273",
+              "provenance": "fabric.forward/actual-writes-and-lifecycle",
+              "rejected_sessions": 0,
+              "rejected_streams": 0,
+              "role": "client",
+              "schema_version": 1,
+              "session_reconnects": 1,
+              "started_at": "2026-12-07T11:56:31.443057364Z",
+              "target": "127.0.0.1:51957",
+              "timestamp": "2026-12-07T11:57:40.531500757Z"
+            },
+            "computed_issues": []
+          },
+          {
+            "role": "origin",
+            "epoch": "e001",
+            "rows": 57,
+            "issue_count": 0,
+            "truncated": false,
+            "partial_line_bytes": 0,
+            "final_event": "stopped",
+            "final_stats": {
+              "accepted_streams": 12,
+              "active_sessions": 0,
+              "active_streams": 0,
+              "authenticated_sessions": 1,
+              "bytes_from_upstream": 5253120,
+              "bytes_to_upstream": 5253120,
+              "completed_streams": 11,
+              "dial_attempts": 12,
+              "dial_failures": 0,
+              "failed_streams": 1,
+              "listen": "127.0.0.1:34615",
+              "provenance": "fabric.forward/actual-writes-and-lifecycle",
+              "rejected_sessions": 0,
+              "rejected_streams": 0,
+              "role": "server",
+              "schema_version": 1,
+              "session_reconnects": 0,
+              "started_at": "2026-12-07T11:56:26.490369538Z",
+              "target": "127.0.0.1:41365",
+              "timestamp": "2026-12-07T11:57:21.494570651Z"
+            },
+            "computed_issues": []
+          },
+          {
+            "role": "origin",
+            "epoch": "e002",
+            "rows": 23,
+            "issue_count": 0,
+            "truncated": false,
+            "partial_line_bytes": 0,
+            "final_event": "stopped",
+            "final_stats": {
+              "accepted_streams": 2,
+              "active_sessions": 0,
+              "active_streams": 0,
+              "authenticated_sessions": 1,
+              "bytes_from_upstream": 1052672,
+              "bytes_to_upstream": 1052672,
+              "completed_streams": 1,
+              "dial_attempts": 2,
+              "dial_failures": 0,
+              "failed_streams": 1,
+              "listen": "127.0.0.1:34615",
+              "provenance": "fabric.forward/actual-writes-and-lifecycle",
+              "rejected_sessions": 0,
+              "rejected_streams": 0,
+              "role": "server",
+              "schema_version": 1,
+              "session_reconnects": 0,
+              "started_at": "2026-12-07T11:57:27.315647586Z",
+              "target": "127.0.0.1:41365",
+              "timestamp": "2026-12-07T11:57:49.094129493Z"
+            },
+            "computed_issues": []
+          }
+        ]
+      },
+      {
+        "name": "server_restart_and_client_identity",
+        "status": "PASS",
+        "details": {
+          "client_epochs": 1,
+          "origin_epochs": 2,
+          "reconnects": 1,
+          "old_stream_observation": "ConnectionResetError",
+          "post_restart_observation": "BrokenPipeError",
+          "new_stream_bytes": 1048576
+        }
+      },
+      {
+        "name": "reported_final_cleanup_and_cancellation",
+        "status": "PASS",
+        "details": {
+          "head_erased": true,
+          "origin_erased": true,
+          "ssh_child_alive": false,
+          "ssh_exit_code": 255,
+          "listener_error": "ConnectionRefusedError",
+          "origin_active_echo": 0
+        }
+      },
+      {
+        "name": "external_authorized_ssh_topology_consistent",
+        "status": "PASS",
+        "details": {
+          "head_identity": "4a30aac4ec808ea13eb6b41583ff0913d91f1ed36474c469a45f46c972126577",
+          "origin_identity": "d02e90305bcf43a1663787b8cc96674c109c0ccb66687264583cda7008478302",
+          "origin_peer": {
+            "ip": "100.121.58.7",
+            "port": 2222
+          },
+          "data_peer": {
+            "ip": "100.121.58.7",
+            "port": 2222
+          },
+          "origin_in_roster": true,
+          "remote_has_local_tail_bind": false,
+          "eligible_discovery": 19,
+          "probed": 19,
+          "independent_physical_hosts_proved": false
+        }
+      },
+      {
+        "name": "server_epoch_totals_reconcile_with_client_and_echo",
+        "status": "PASS",
+        "details": {
+          "accepted_streams": 14,
+          "completed_streams": 12,
+          "failed_streams": 2,
+          "bytes_to_upstream": 6305792,
+          "bytes_from_upstream": 6305792
+        }
+      },
+      {
+        "name": "separate_ssh_and_fabric_cpu_claim_supported",
+        "status": "FAIL",
+        "details": {
+          "finding": "FWD-MEASURED-001",
+          "recorded": true,
+          "supported": false,
+          "supervisor_separate": true,
+          "head_cli_and_ssh_children_combined": true
+        }
+      }
+    ],
+    "pass_count": 15,
+    "fail_count": 1
+  },
+  "provenance": {
+    "source_manifest_sha256": "4b036bd28c94a7ce94c8130026244856705c1248c61208c9354bb920c0e01ae8",
+    "source_manifest_hash_recomputed": "4b036bd28c94a7ce94c8130026244856705c1248c61208c9354bb920c0e01ae8",
+    "current_source_file_hash_checks": [
+      {
+        "path": "tools/reality/forward_network.py",
+        "bytes": 76489,
+        "sha256": "2138d66e0772bc9b08351168d3b3dfbd1abdcc435695193c254021a7263a4c25",
+        "receipt_sha256": "2138d66e0772bc9b08351168d3b3dfbd1abdcc435695193c254021a7263a4c25",
+        "match": true
+      },
+      {
+        "path": "tools/reality/network.py",
+        "bytes": 140148,
+        "sha256": "db5c4014f8650bd9658d7f0e24914236466f298ff5b112e861e7c66bdb8f3bc0",
+        "receipt_sha256": "db5c4014f8650bd9658d7f0e24914236466f298ff5b112e861e7c66bdb8f3bc0",
+        "match": true
+      },
+      {
+        "path": "tools/reality/pki.go",
+        "bytes": 6280,
+        "sha256": "db9f4ee749f67449084549db013912a533cde963339832c52bc1a5e507ce6f0e",
+        "receipt_sha256": "db9f4ee749f67449084549db013912a533cde963339832c52bc1a5e507ce6f0e",
+        "match": true
+      },
+      {
+        "path": "cmd/fabric/main.go",
+        "bytes": 6562,
+        "sha256": "fe70cc263c5e6e4db52f95b34777db505ae781a421a07735457e6f117d9a2fac",
+        "receipt_sha256": "fe70cc263c5e6e4db52f95b34777db505ae781a421a07735457e6f117d9a2fac",
+        "match": true
+      },
+      {
+        "path": "pkg/runtime/tunnel/channel.go",
+        "bytes": 24328,
+        "sha256": "53d11b2a626a10640a5664c2004d2ea89c2865886fa39d313b1cb6e05cc5aa15",
+        "receipt_sha256": "53d11b2a626a10640a5664c2004d2ea89c2865886fa39d313b1cb6e05cc5aa15",
+        "match": true
+      },
+      {
+        "path": "pkg/runtime/forward/bridge.go",
+        "bytes": 3689,
+        "sha256": "d611ccee3146ffde95a8e33594b71096211d99fe08261779b30f8bd05b28bf16",
+        "receipt_sha256": "d611ccee3146ffde95a8e33594b71096211d99fe08261779b30f8bd05b28bf16",
+        "match": true
+      },
+      {
+        "path": "pkg/runtime/forward/bridge_test.go",
+        "bytes": 6485,
+        "sha256": "f021695dd41b5adccfb9992dea717d2560ee33516c9b45dbb7befd6c90289dab",
+        "receipt_sha256": "f021695dd41b5adccfb9992dea717d2560ee33516c9b45dbb7befd6c90289dab",
+        "match": true
+      },
+      {
+        "path": "pkg/runtime/forward/config.go",
+        "bytes": 8829,
+        "sha256": "fbb2b61ac9f7e68ddd5b32c811132d56e47798b054bad5c99bf0a8a761e79321",
+        "receipt_sha256": "fbb2b61ac9f7e68ddd5b32c811132d56e47798b054bad5c99bf0a8a761e79321",
+        "match": true
+      },
+      {
+        "path": "pkg/runtime/forward/forward.go",
+        "bytes": 13900,
+        "sha256": "11a193c89d127c583918cab09179f26a51ec33a7ac8ca89701f99cdf39af6467",
+        "receipt_sha256": "11a193c89d127c583918cab09179f26a51ec33a7ac8ca89701f99cdf39af6467",
+        "match": true
+      },
+      {
+        "path": "pkg/runtime/forward/forward_test.go",
+        "bytes": 24340,
+        "sha256": "cae5b4faa0f3a6e70c078c2f5239d0b9f81ba57920fb8914ad80c8c7951f28cb",
+        "receipt_sha256": "cae5b4faa0f3a6e70c078c2f5239d0b9f81ba57920fb8914ad80c8c7951f28cb",
+        "match": true
+      },
+      {
+        "path": "pkg/runtime/forward/stream.go",
+        "bytes": 4251,
+        "sha256": "05979d1defbf505598d710d456381d9b7d9a1474f16c2e5e0f39728a3aa49fca",
+        "receipt_sha256": "05979d1defbf505598d710d456381d9b7d9a1474f16c2e5e0f39728a3aa49fca",
+        "match": true
+      },
+      {
+        "path": "pkg/runtime/forward/telemetry.go",
+        "bytes": 3041,
+        "sha256": "239b51da51011a9dc4ea2c7583ccc4b8d843f8dcf60a554591787f40f989c475",
+        "receipt_sha256": "239b51da51011a9dc4ea2c7583ccc4b8d843f8dcf60a554591787f40f989c475",
+        "match": true
+      }
+    ],
+    "cached_executable_hash_checks": [
+      {
+        "path": ".reality-input/bin/fabric",
+        "role": "fabric",
+        "bytes": 5697801,
+        "sha256": "ce68144eaa98b53e0cc114de0b0ceff095cfb28a02c9c1940d42589e6ca24bf5",
+        "receipt_sha256": "ce68144eaa98b53e0cc114de0b0ceff095cfb28a02c9c1940d42589e6ca24bf5",
+        "matches_receipt": true
+      },
+      {
+        "path": ".reality-input/bin/fabric-pki",
+        "role": "pki",
+        "bytes": 4043017,
+        "sha256": "72ed26a7e1e145811ce4975b0c75537bfaddf0b4fe6b8389afeb87cc9e98eaaa",
+        "receipt_sha256": "72ed26a7e1e145811ce4975b0c75537bfaddf0b4fe6b8389afeb87cc9e98eaaa",
+        "matches_receipt": true
+      }
+    ],
+    "build_proof_boundary": "Current local executable bytes match the receipt/operator pins, and all 12 listed source files match their receipt hashes. This review did not rebuild, execute, inspect build logs, or prove the complete source-to-executable build chain. The receipt explicitly assigns build verification to main.",
+    "receipt_trust_boundary": "Evidence-backed internal consistency review of supplied records, not an independently witnessed new cluster run. JSON timestamps across hosts are not used for one-way latency or clock-synchronization claims.",
+    "final_source_recheck": {
+      "checked_at_utc": "2026-12-07T12:21:44.401Z",
+      "unchanged_files": 12,
+      "changed_files": [],
+      "scope": "Per-file snapshot; concurrent main edits outside this review are preserved."
+    }
+  },
+  "source_evidence": {
+    "FWD_PLAN": {
+      "path": "tools/reality/forward_network.py",
+      "sha256": "2138d66e0772bc9b08351168d3b3dfbd1abdcc435695193c254021a7263a4c25",
+      "line_start": 126,
+      "line_end": 158,
+      "excerpt_start": "def summary(samples):\n    values = sorted(samples)\n    if not values:",
+      "excerpt_end": "\ndef integrity(sent, received, expected, sent_sha, received_sha, expected_sha, eof):\n    return bool(eof and sent == received == expected and sent_sha == received_sha == expected_sha)"
+    },
+    "FWD_EXCHANGE": {
+      "path": "tools/reality/forward_network.py",
+      "sha256": "2138d66e0772bc9b08351168d3b3dfbd1abdcc435695193c254021a7263a4c25",
+      "line_start": 161,
+      "line_end": 224,
+      "excerpt_start": "def exchange(address, data, timeout, stop=CANCEL):\n    \"\"\"One TCP stream, no retry. Count successful send()/recv() bytes until EOF.\"\"\"\n    started_at = utc()",
+      "excerpt_end": "            \"timing_scope\": \"TCP connect through full-duplex transfer, write half-close and reply EOF; includes incremental hashing; excludes payload generation and final hash comparison\",\n            \"byte_provenance\": \"successful Python socket.send/recv return counts; application bytes, not wire bytes\",\n            \"attempts\": 1, **observed}"
+    },
+    "FWD_ECHO": {
+      "path": "tools/reality/forward_network.py",
+      "sha256": "2138d66e0772bc9b08351168d3b3dfbd1abdcc435695193c254021a7263a4c25",
+      "line_start": 458,
+      "line_end": 511,
+      "excerpt_start": "    def handle(self, label, sock, peer):\n        received = sent = peak_buffer = 0\n        rx, tx = hashlib.sha256(), hashlib.sha256()",
+      "excerpt_end": "                    \"rejected_connections\": self.rejected, \"connections\": list(self.records),\n                    \"per_connection_buffer_limit_bytes\": MAX_QUEUE,\n                    \"byte_provenance\": \"origin socket recv/send return counts; completed connections only\"}"
+    },
+    "FWD_CLI": {
+      "path": "tools/reality/forward_network.py",
+      "sha256": "2138d66e0772bc9b08351168d3b3dfbd1abdcc435695193c254021a7263a4c25",
+      "line_start": 534,
+      "line_end": 561,
+      "excerpt_start": "def cli_argv(root, spec):\n    role = spec.get(\"role\")\n    require(role in (\"server\", \"client\"), \"cli_role\")",
+      "excerpt_end": "    else:\n        argv += [\"--server\", spec[\"server\"], \"--server-name\", spec[\"server_name\"]]\n    return argv"
+    },
+    "FWD_SSH": {
+      "path": "tools/reality/forward_network.py",
+      "sha256": "2138d66e0772bc9b08351168d3b3dfbd1abdcc435695193c254021a7263a4c25",
+      "line_start": 564,
+      "line_end": 581,
+      "excerpt_start": "def ssh_argv(spec):\n    worker = spec[\"worker\"]\n    require(worker.get(\"local\") is False and worker[\"port\"] == 2222, \"ssh_worker\")",
+      "excerpt_end": "        flags += [\"-L\", \"%s:%d:%s:%d\" % (*local, *remote)]\n    require(len(spec[\"forwards\"]) == 2 and len({p[\"local\"][1] for p in spec[\"forwards\"]}) == 2, \"ssh_two_fixed_forwards\")\n    return [argv[0], \"-F\", \"/dev/null\", *argv[1:-1], *flags, argv[-1]]"
+    },
+    "FWD_LAUNCH": {
+      "path": "tools/reality/forward_network.py",
+      "sha256": "2138d66e0772bc9b08351168d3b3dfbd1abdcc435695193c254021a7263a4c25",
+      "line_start": 599,
+      "line_end": 628,
+      "excerpt_start": "def launch(root, owner, kind, name, spec=None):\n    require(re.fullmatch(r\"(?:e[0-9]{3}|ssh)\", name) is not None, \"child_name\")\n    if spec is not None:",
+      "excerpt_end": "        raise Failure(\"child_exec_identity_timeout\")\n    return {\"child\": child, \"identity\": record, \"name\": name, \"kind\": kind,\n            \"started_at\": utc(), \"returncode\": None}"
+    },
+    "FWD_PROCESS_RECORD": {
+      "path": "tools/reality/forward_network.py",
+      "sha256": "2138d66e0772bc9b08351168d3b3dfbd1abdcc435695193c254021a7263a4c25",
+      "line_start": 638,
+      "line_end": 654,
+      "excerpt_start": "def process_record(root, item, role):\n    out = {k: item[k] for k in (\"identity\", \"name\", \"kind\", \"started_at\")}\n    out.update({\"returncode\": item[\"child\"].poll(), \"alive\": item[\"child\"].poll() is None})",
+      "excerpt_end": "        match = re.search(r\"Connecting to [^\\n]*?\\[([^\\]]+)\\] port ([0-9]+)\", text)\n        out[\"ssh_control_peer\"] = {\"ip\": match[1], \"port\": int(match[2])} if match else None\n    return out"
+    },
+    "FWD_CPU": {
+      "path": "tools/reality/forward_network.py",
+      "sha256": "2138d66e0772bc9b08351168d3b3dfbd1abdcc435695193c254021a7263a4c25",
+      "line_start": 779,
+      "line_end": 810,
+      "excerpt_start": "        for item in (current, ssh):\n            try:\n                stop_process(item)",
+      "excerpt_end": "        final[\"cpu_provenance\"] = \"watchdog RUSAGE_CHILDREN; CLI and SSH launcher/child CPU only\"\n        final[\"ended_at\"] = utc()\n        hubble.atomic_json(root / \"final.json\", final)"
+    },
+    "FWD_ERASE": {
+      "path": "tools/reality/forward_network.py",
+      "sha256": "2138d66e0772bc9b08351168d3b3dfbd1abdcc435695193c254021a7263a4c25",
+      "line_start": 840,
+      "line_end": 847,
+      "excerpt_start": "    if op == \"erase\":\n        final = read_json(root / \"final.json\", 8 << 20)\n        require(final[\"children_reaped\"] and not final[\"credential_cleanup_pending\"], \"erase_before_stop\")",
+      "excerpt_end": "            return {\"erased\": False, \"watchdog_alive\": True}\n        shutil.rmtree(owned(root, owner))\n        return {\"erased\": True, \"observed_at\": utc()}"
+    },
+    "FWD_ELIGIBILITY": {
+      "path": "tools/reality/forward_network.py",
+      "sha256": "2138d66e0772bc9b08351168d3b3dfbd1abdcc435695193c254021a7263a4c25",
+      "line_start": 851,
+      "line_end": 870,
+      "excerpt_start": "def verified_host_identity(probe):\n    value = probe.get(\"host_identity_sha256\", \"\")\n    return value if isinstance(value, str) and re.fullmatch(r\"[0-9a-f]{64}\", value) and value != digest(b\"|\") else None",
+      "excerpt_end": "                identity != verified_host_identity(head_probe) and verified_host_identity(head_probe) is not None and hubble.is_tail(peer.get(\"ip\", \"\")) and\n                peer.get(\"port\") == 2222 and peer[\"ip\"] not in head_probe.get(\"tailscale_ips\", []) and\n                (transport != \"tailscale\" or peer[\"ip\"] in probe.get(\"tailscale_ips\", [])))"
+    },
+    "FWD_BUILD_PINS": {
+      "path": "tools/reality/forward_network.py",
+      "sha256": "2138d66e0772bc9b08351168d3b3dfbd1abdcc435695193c254021a7263a4c25",
+      "line_start": 873,
+      "line_end": 906,
+      "excerpt_start": "def verify_build_pins(root, fabric, pki_helper, *, fabric_sha256, pki_sha256=None, channel_sha256=None):\n    \"\"\"Match operator-supplied verified-build pins; never infer compilation provenance.\"\"\"\n    expected = {\"fabric\": fabric_sha256, \"pki\": pki_sha256, \"channel.go\": channel_sha256}",
+      "excerpt_end": "        rows.append({\"path\": str(file.relative_to(root)), \"bytes\": file.stat().st_size, \"sha256\": hubble.file_sha(file)})\n    return {\"files\": rows, \"sha256\": digest(hubble.canonical(rows)),\n            \"provenance\": \"working-tree bytes; binary/source correspondence is not inferred\"}"
+    },
+    "FWD_INTERPRETATION": {
+      "path": "tools/reality/forward_network.py",
+      "sha256": "2138d66e0772bc9b08351168d3b3dfbd1abdcc435695193c254021a7263a4c25",
+      "line_start": 1012,
+      "line_end": 1026,
+      "excerpt_start": "                       \"limits\": {\"origins\": 1, \"fabric_cli_children_simultaneous_maximum\": 2,\n                                  \"data_ssh_processes_maximum\": int(args.data_transport == \"ssh-forward\"),\n                                  \"echo_connections\": MAX_CONNECTIONS, \"echo_buffer_bytes_per_connection\": MAX_QUEUE,",
+      "excerpt_end": "                                          \"no_arbitrary_tcp_resumption_or_replay_claim\": True,\n                                          \"benchmark_session_scope\": \"one forward authentication warmup; fresh local TCP stream per timed sample; warmup reported separately\",\n                                          \"percentiles_describe_five_observed_samples_only\": True}}"
+    },
+    "FWD_SAMPLES": {
+      "path": "tools/reality/forward_network.py",
+      "sha256": "2138d66e0772bc9b08351168d3b3dfbd1abdcc435695193c254021a7263a4c25",
+      "line_start": 1172,
+      "line_end": 1186,
+      "excerpt_start": "    def transfers(self):\n        self.report[\"controls\"][\"warmup\"] = exchange(self.forward_address, payload(1024, self.args.seed ^ 71), self.args.request_timeout)\n        self.save()",
+      "excerpt_end": "        require(len(self.report[\"samples\"]) == 20 and all(s[\"status\"] == \"ok\" for s in self.report[\"samples\"]),\n                \"roundtrip_integrity_or_count_failure\")\n        self.report[\"after_benchmark_telemetry\"] = {\"server\": self.rpc(False, \"status\"), \"client\": self.rpc(True, \"status\")}"
+    },
+    "FWD_RESTART": {
+      "path": "tools/reality/forward_network.py",
+      "sha256": "2138d66e0772bc9b08351168d3b3dfbd1abdcc435695193c254021a7263a4c25",
+      "line_start": 1188,
+      "line_end": 1218,
+      "excerpt_start": "    def controls(self):\n        control = self.report[\"controls\"]\n        old, prefix = prefix_stream(self.forward_address, payload(4096, self.args.seed ^ 99), self.args.request_timeout)",
+      "excerpt_end": "            require(fresh[\"status\"] == \"ok\" and control[\"new_stream_reconnect\"][\"client_process_unchanged\"], \"new_stream_reconnect_failed\")\n        finally:\n            old.close()"
+    },
+    "FWD_CANCEL": {
+      "path": "tools/reality/forward_network.py",
+      "sha256": "2138d66e0772bc9b08351168d3b3dfbd1abdcc435695193c254021a7263a4c25",
+      "line_start": 1219,
+      "line_end": 1255,
+      "excerpt_start": "        active, prefix = prefix_stream(self.forward_address, payload(4096, self.args.seed ^ 103), self.args.request_timeout)\n        try:\n            final_client = self.command(True, \"finish\")",
+      "excerpt_end": "                                      \"excludes_tls_ssh_headers_and_readiness_zero_payload_channels\": True}\n        self.save()\n        require(verified, \"actual_byte_accounting_mismatch\")"
+    },
+    "FWD_FINAL": {
+      "path": "tools/reality/forward_network.py",
+      "sha256": "2138d66e0772bc9b08351168d3b3dfbd1abdcc435695193c254021a7263a4c25",
+      "line_start": 1257,
+      "line_end": 1265,
+      "excerpt_start": "    @staticmethod\n    def validate_final(status):\n        require(status.get(\"final\") and status.get(\"children_reaped\") and not status.get(\"credential_cleanup_pending\") and",
+      "excerpt_end": "            require(epoch[\"returncode\"] == 0 and not capture[\"issues\"] and not capture.get(\"partial_line_bytes\") and\n                    capture[\"snapshots\"] and capture[\"snapshots\"][-1][\"event\"] == \"stopped\", \"cli_final_telemetry\")\n            require(capture[\"snapshots\"][-1][\"stats\"][\"active_streams\"] == 0, \"cli_active_after_cancel\")"
+    },
+    "FWD_CLEANUP": {
+      "path": "tools/reality/forward_network.py",
+      "sha256": "2138d66e0772bc9b08351168d3b3dfbd1abdcc435695193c254021a7263a4c25",
+      "line_start": 1267,
+      "line_end": 1316,
+      "excerpt_start": "    def cleanup(self):\n        for local, label in ((True, \"head\"), (False, \"origin\")):\n            if (local and self.root is None) or (not local and self.remote_root is None):",
+      "excerpt_end": "            erase_credentials(self.root)\n            shutil.rmtree(owned(self.root, self.owner))\n            self.report[\"cleanup\"][\"head\"] = {\"erased\": True, \"before_watchdog_launch\": True, \"observed_at\": utc()}"
+    },
+    "FWD_PREFLIGHT": {
+      "path": "tools/reality/forward_network.py",
+      "sha256": "2138d66e0772bc9b08351168d3b3dfbd1abdcc435695193c254021a7263a4c25",
+      "line_start": 311,
+      "line_end": 342,
+      "excerpt_start": "def pki_preflight(root, ip):\n    \"\"\"Real in-memory TLS 1.3 handshake verifies SAN, CA and client EKU; no process.\"\"\"\n    server = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)",
+      "excerpt_end": "                    \"server_name\": ip, \"server_peer_der_sha256\": digest(cs.getpeercert(binary_form=True)),\n                    \"client_peer_der_sha256\": digest(ss.getpeercert(binary_form=True))}\n    raise Failure(\"pki_handshake_did_not_finish\")"
+    },
+    "NET_OWNER_FENCE": {
+      "path": "tools/reality/network.py",
+      "sha256": "db5c4014f8650bd9658d7f0e24914236466f298ff5b112e861e7c66bdb8f3bc0",
+      "line_start": 324,
+      "line_end": 335,
+      "excerpt_start": "def owned_root(task_dir, owner):\n    root = Path(task_dir)\n    if (not re.fullmatch(r\"[0-9a-f]{32}\", owner) or not root.is_absolute()",
+      "excerpt_end": "    if (root / \"owner\").is_symlink() or (root / \"owner\").read_text() != owner:\n        raise ValueError(\"task directory fencing token differs\")\n    return root"
+    },
+    "NET_PROCESS_IDENTITY": {
+      "path": "tools/reality/network.py",
+      "sha256": "db5c4014f8650bd9658d7f0e24914236466f298ff5b112e861e7c66bdb8f3bc0",
+      "line_start": 338,
+      "line_end": 374,
+      "excerpt_start": "def proc_identity(pid):\n    try:\n        raw = Path(\"/proc\", str(pid), \"stat\").read_text()",
+      "excerpt_end": "            return\n        except subprocess.TimeoutExpired:\n            pass"
+    },
+    "NET_SSH_VERIFICATION": {
+      "path": "tools/reality/network.py",
+      "sha256": "db5c4014f8650bd9658d7f0e24914236466f298ff5b112e861e7c66bdb8f3bc0",
+      "line_start": 663,
+      "line_end": 677,
+      "excerpt_start": "    def ssh_prefix(self, worker):\n        host, user = worker[\"host\"], worker.get(\"user\", \"\")\n        if not SAFE.fullmatch(host) or host.startswith(\"-\") or int(worker[\"port\"]) != SSH_PORT:",
+      "excerpt_end": "            command.append(\"-oUserKnownHostsFile=\" + str(self.known_hosts))\n        command.append((user + \"@\" if user else \"\") + host)\n        return command"
+    },
+    "BRIDGE_CONTRACT": {
+      "path": "pkg/runtime/forward/bridge.go",
+      "sha256": "d611ccee3146ffde95a8e33594b71096211d99fe08261779b30f8bd05b28bf16",
+      "line_start": 11,
+      "line_end": 35,
+      "excerpt_start": "// CopyStats counts payload bytes accepted by destination Write calls, excluding framing and TLS.\ntype CopyStats struct {\n\tLeftToRight uint64",
+      "excerpt_end": "// EOF half-closes the destination; failure or context cancellation closes both streams.\nfunc Bridge(ctx context.Context, left, right io.ReadWriteCloser) (CopyStats, error) {\n\treturn bridge(ctx, left, right, nil)"
+    },
+    "BRIDGE_COPY": {
+      "path": "pkg/runtime/forward/bridge.go",
+      "sha256": "d611ccee3146ffde95a8e33594b71096211d99fe08261779b30f8bd05b28bf16",
+      "line_start": 73,
+      "line_end": 123,
+      "excerpt_start": "\tresults := make(chan copyResult, 2)\n\tcopyOne := func(direction int, dst, src io.ReadWriteCloser) {\n\t\twriter := &countingWriter{dst: dst, metrics: metrics, direction: direction}",
+      "excerpt_end": "\t\treturn stats, first.err\n\t}\n\treturn stats, second.err"
+    },
+    "BRIDGE_COUNTERS": {
+      "path": "pkg/runtime/forward/bridge.go",
+      "sha256": "d611ccee3146ffde95a8e33594b71096211d99fe08261779b30f8bd05b28bf16",
+      "line_start": 126,
+      "line_end": 138,
+      "excerpt_start": "type countingWriter struct {\n\tdst       io.Writer\n\tmetrics   *counters",
+      "excerpt_end": "\t}\n\treturn n, err\n}"
+    },
+    "FORWARD_TELEMETRY": {
+      "path": "pkg/runtime/forward/telemetry.go",
+      "sha256": "239b51da51011a9dc4ea2c7583ccc4b8d843f8dcf60a554591787f40f989c475",
+      "line_start": 8,
+      "line_end": 29,
+      "excerpt_start": "// Snapshot reports application forwarding work; no link rate or latency is inferred.\ntype Snapshot struct {\n\tSchemaVersion         int       `json:\"schema_version\"`",
+      "excerpt_end": "\tSessionReconnects     uint64    `json:\"session_reconnects\"`\n\tBytesToUpstream       uint64    `json:\"bytes_to_upstream\"`\n\tBytesFromUpstream     uint64    `json:\"bytes_from_upstream\"`"
+    },
+    "FORWARD_TLS": {
+      "path": "pkg/runtime/forward/config.go",
+      "sha256": "fbb2b61ac9f7e68ddd5b32c811132d56e47798b054bad5c99bf0a8a761e79321",
+      "line_start": 199,
+      "line_end": 279,
+      "excerpt_start": "func loadTLS(files TLSFiles, server bool) (*tls.Config, error) {\n\tca, err := boundedFile(files.CA, maxConfigFileBytes)\n\tif err != nil {",
+      "excerpt_end": "\t\t}\n\t}\n\treturn cfg, nil"
+    },
+    "CLI_SIGNAL_CONTEXT": {
+      "path": "cmd/fabric/main.go",
+      "sha256": "fe70cc263c5e6e4db52f95b34777db505ae781a421a07735457e6f117d9a2fac",
+      "line_start": 17,
+      "line_end": 28,
+      "excerpt_start": "\nfunc main() {\n\tctx, cancel := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)",
+      "excerpt_end": "\tfmt.Fprintln(w, \"Usage: fabric serve [flags] | fabric forward [flags]\")\n\tfmt.Fprintln(w, \"Both modes require --ca, --cert, --key, --identity, and --secret-file.\")\n\tfmt.Fprintln(w, \"serve connects every accepted channel to its configured --upstream.\")"
+    }
+  },
+  "next_action_for_main": {
+    "required_reporting_correction": [
+      "FWD-MEASURED-001"
+    ],
+    "forward_go_repair_justified_by_this_receipt": false,
+    "production_integration": false,
+    "additional_validation": "Keep the planned architecture/security/race/build evidence separate. Preserve this functional receipt, its five-sample tail caveat, unknown wire/path metrics, and the CPU correction in the mission report. No new prose-only transport guarantees or redundant Go test are requested."
+  },
+  "artifact_validation": {
+    "receipt_pointers_resolve": true,
+    "source_evidence_refs_resolve": true,
+    "receipt_sha256_unchanged": true,
+    "network_or_go_tests_run": 0
+  }
+}

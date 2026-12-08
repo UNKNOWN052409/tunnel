@@ -1,0 +1,160 @@
+{
+  "total": 19,
+  "ok": 10,
+  "failed": 9,
+  "containers_used_native_dispatch_count": 19,
+  "results": [
+    {
+      "id": "job-000",
+      "node": "vps-head",
+      "exit": 0,
+      "attempts": 1,
+      "resumed_from_step": "0",
+      "output_sha256": "871f11e63dd72dc2d6ea9aca63ae45e14051bfb45fcfd7ef81d758c2b4c2ddef"
+    },
+    {
+      "id": "job-001",
+      "node": "node-09",
+      "exit": 0,
+      "attempts": 1,
+      "resumed_from_step": "0",
+      "output_sha256": "466ad7b7d0435275e679fbe90b5fb02a777fe4fd4d47f8566922d12f7d720dc8"
+    },
+    {
+      "id": "job-002",
+      "node": "node-17",
+      "exit": 1,
+      "attempts": 1,
+      "resumed_from_step": "0",
+      "output_sha256": "e8acf0970b2d6d68d79ce4dfef332ac09ee79ecb4a34be0a9979d225c6e08111"
+    },
+    {
+      "id": "job-003",
+      "node": "node-13",
+      "exit": 1,
+      "attempts": 1,
+      "resumed_from_step": "0",
+      "output_sha256": "e8acf0970b2d6d68d79ce4dfef332ac09ee79ecb4a34be0a9979d225c6e08111"
+    },
+    {
+      "id": "job-004",
+      "node": "node-15",
+      "exit": 1,
+      "attempts": 1,
+      "resumed_from_step": "0",
+      "output_sha256": "e8acf0970b2d6d68d79ce4dfef332ac09ee79ecb4a34be0a9979d225c6e08111"
+    },
+    {
+      "id": "job-005",
+      "node": "node-08",
+      "exit": 1,
+      "attempts": 1,
+      "resumed_from_step": "0",
+      "output_sha256": "e8acf0970b2d6d68d79ce4dfef332ac09ee79ecb4a34be0a9979d225c6e08111"
+    },
+    {
+      "id": "job-006",
+      "node": "node-16",
+      "exit": 0,
+      "attempts": 1,
+      "resumed_from_step": "0",
+      "output_sha256": "cfd3f91b6c21063de1ec66a60d4add50209ee10fa8181a8a494b6898c9be6635"
+    },
+    {
+      "id": "job-007",
+      "node": "node-05",
+      "exit": 0,
+      "attempts": 1,
+      "resumed_from_step": "0",
+      "output_sha256": "3321c6fbbda5d24cb2471f737bc73ae0e640e6c0fd8c1a5187945fe3a8f62db9"
+    },
+    {
+      "id": "job-008",
+      "node": "node-06",
+      "exit": 0,
+      "attempts": 1,
+      "resumed_from_step": "0",
+      "output_sha256": "afbfeffca4c4fc2a32a0049537306bc6b3707369498422aefdf52ac3bd297f8e"
+    },
+    {
+      "id": "job-009",
+      "node": "node-03",
+      "exit": 0,
+      "attempts": 1,
+      "resumed_from_step": "0",
+      "output_sha256": "e5aa776bd0f8e192145dc5e57460ef7a2d6a51743587a6ef4e8cb56fd81d0a8e"
+    },
+    {
+      "id": "job-010",
+      "node": "node-10",
+      "exit": 0,
+      "attempts": 1,
+      "resumed_from_step": "0",
+      "output_sha256": "1bf477f5b510f7787cbe4612fc5eb0ba8d4ebbb92d9558118865d9b3a7b27f0e"
+    },
+    {
+      "id": "job-011",
+      "node": "node-19",
+      "exit": 0,
+      "attempts": 1,
+      "resumed_from_step": "0",
+      "output_sha256": "41a04cc1719242522dd41c9d87cbb074b624c10f616bc95ab3092bbd5d9d2883"
+    },
+    {
+      "id": "job-012",
+      "node": "node-04",
+      "exit": 1,
+      "attempts": 1,
+      "resumed_from_step": "0",
+      "output_sha256": "e8acf0970b2d6d68d79ce4dfef332ac09ee79ecb4a34be0a9979d225c6e08111"
+    },
+    {
+      "id": "job-013",
+      "node": "node-11",
+      "exit": 1,
+      "attempts": 1,
+      "resumed_from_step": "0",
+      "output_sha256": "e8acf0970b2d6d68d79ce4dfef332ac09ee79ecb4a34be0a9979d225c6e08111"
+    },
+    {
+      "id": "job-014",
+      "node": "node-18",
+      "exit": 1,
+      "attempts": 1,
+      "resumed_from_step": "0",
+      "output_sha256": "e8acf0970b2d6d68d79ce4dfef332ac09ee79ecb4a34be0a9979d225c6e08111"
+    },
+    {
+      "id": "job-015",
+      "node": "node-02",
+      "exit": 0,
+      "attempts": 1,
+      "resumed_from_step": "0",
+      "output_sha256": "bfb7e5869a713dc283358c492a63272d7fce3fe37fd76821611e7c38fc20ae60"
+    },
+    {
+      "id": "job-016",
+      "node": "node-01",
+      "exit": 0,
+      "attempts": 1,
+      "resumed_from_step": "0",
+      "output_sha256": "381c2b0116d22323d413154d5470ca631ab470f3058f405047ea835bba9137d3"
+    },
+    {
+      "id": "job-017",
+      "node": "node-14",
+      "exit": 1,
+      "attempts": 1,
+      "resumed_from_step": "0",
+      "output_sha256": "2042c6e12337d0c63005850561c814c9b69ed9ef71f805bc5f0a62b9b0674c1a"
+    },
+    {
+      "id": "job-018",
+      "node": "node-07",
+      "exit": 1,
+      "attempts": 1,
+      "resumed_from_step": "0",
+      "output_sha256": "e8acf0970b2d6d68d79ce4dfef332ac09ee79ecb4a34be0a9979d225c6e08111"
+    }
+  ]
+}

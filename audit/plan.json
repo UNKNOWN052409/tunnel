@@ -1,0 +1,51 @@
+{
+  "objective": "Replace agent prose with executable safeguards and evaluate text under controlled ablation",
+  "steps": [
+    {
+      "id": "inventory",
+      "state": "lexical_inventory_complete_semantic_review_partial"
+    },
+    {
+      "id": "baseline-and-bug-history",
+      "state": "six_commits_indexed_historical_coverage_partial"
+    },
+    {
+      "id": "enforce-rules",
+      "state": "implemented_and_checked"
+    },
+    {
+      "id": "isolated-blinded-ablation",
+      "state": "blocked_missing_models_and_OS_isolation"
+    },
+    {
+      "id": "prune-and-regression-properties",
+      "state": "structural_pruning_and_targeted_properties_verified"
+    },
+    {
+      "id": "verify-and-report",
+      "state": "verified_evidence_and_report_complete_overall_audit_partial"
+    }
+  ],
+  "errors": [
+    {
+      "step": "cluster-git",
+      "error": "ms-offload excludes .git",
+      "resolution": "copy read-only Git metadata into ignored .audit-input/history"
+    },
+    {
+      "step": "cluster-batch",
+      "error": "msc not found on selected cluster node",
+      "resolution": "probe cluster tools before choosing dispatch; do not pretend parallel batch ran"
+    },
+    {
+      "step": "ablation",
+      "error": "Four AUDIT model settings and bubblewrap absent",
+      "resolution": "No scores or causal retention claims; resumable locked harness and frozen inputs retained"
+    },
+    {
+      "step": "final-review-toolchain",
+      "error": "vps-head could not download the exact Go archive (404/403 responses)",
+      "resolution": "Final review retried successfully on node-15 with the required toolchain; all-node toolchain availability remains unverified"
+    }
+  ]
+}

@@ -1,0 +1,3522 @@
+{
+  "schema_version": 1,
+  "kind": "fabric-wave09-final-local-evidence-analysis",
+  "created_at": "2026-12-07T18:25:26.202Z",
+  "scope": {
+    "repository": "D:/all project/network tunnel-latest",
+    "cohort": "artifacts/reality/architecture-wave09-20261207T172154Z-206c3494",
+    "review": "bounded local-only final artifact review",
+    "authorized_output": "reality/evidence/network-wave09-final-analysis.json",
+    "shell_commands": 0,
+    "network_probes": 0,
+    "retests": 0,
+    "source_edits": 0,
+    "old_six_analysis_immutable": true,
+    "method": "Read mirrored JSON bytes via local filesystem API. Hash and reconcile receipts, all 64 task records, report, checkpoint and plan in memory. Reuse previously read pinned-source snapshots only to interpret fields. No comparator or experiment reexecution."
+  },
+  "verdict": {
+    "attempts": 64,
+    "passed": 57,
+    "failed": 7,
+    "report_status": "incomplete",
+    "comparator_status": "blocked",
+    "selected": {
+      "full": "H1",
+      "query": "H1"
+    },
+    "preserve_H1": true,
+    "H1_verified": false,
+    "winners": [],
+    "production_integration": false,
+    "client_correct_results": 58,
+    "correct_but_failed_task_ids": [
+      "network-full-r01-H2",
+      "network-query-r01-H3"
+    ],
+    "expected_incomplete_checkpoint_pass": "recovery-checkpoint-H2",
+    "interpretation": "Finished recording all 64 attempts; not a successful complete comparison. All six natural-network cells are 4/5 valid; all six same-HEAD baseline cells are 5/5 valid. The seventh failure is the separate delayed-path H2 recovery control. Preserve H1 as the registered default without calling H1 verified or selecting any winner.",
+    "raw_refs": [
+      {
+        "source": "doc:recovery-finished.json",
+        "pointer": ""
+      },
+      {
+        "source": "doc:decision.json",
+        "pointer": ""
+      },
+      {
+        "source": "doc:report.json",
+        "pointer": "/failed_attempts"
+      },
+      {
+        "source": "doc:report.json",
+        "pointer": "/scorecard"
+      }
+    ]
+  },
+  "raw_sources": {
+    "doc:pull-receipt.json": {
+      "path": "reality/evidence/architecture-wave09-final/pull-receipt.json",
+      "bytes": 25753,
+      "sha256": "a7593691c20a8db03d82e269f7afce572fc741682ffd4915a4d8fca5e565fbb2",
+      "pull_receipt_index": null,
+      "remote_source": null
+    },
+    "doc:decision.json": {
+      "path": "reality/evidence/architecture-wave09-final/decision.json",
+      "bytes": 936,
+      "sha256": "f441315348639501b48d472df9c4e3e3b16e90aea392bdf2867e07fb1f8b6715",
+      "pull_receipt_index": 2,
+      "remote_source": "artifacts/reality/architecture-wave09-20261207T172154Z-206c3494/decision.json"
+    },
+    "doc:checkpoint.json": {
+      "path": "reality/evidence/architecture-wave09-final/checkpoint.json",
+      "bytes": 15140,
+      "sha256": "40528bf41e0ddb4559f9a5fe6b8b246faea1efcb253a2e5b54c1d165fd73d42c",
+      "pull_receipt_index": 1,
+      "remote_source": "artifacts/reality/architecture-wave09-20261207T172154Z-206c3494/checkpoint.json"
+    },
+    "doc:recovery-finished.json": {
+      "path": "reality/evidence/architecture-wave09-final/recovery-finished.json",
+      "bytes": 160,
+      "sha256": "7629178abe372f52525854375f2b1a4342fa6f8cfc53349c1ba0e6971394ef5e",
+      "pull_receipt_index": 4,
+      "remote_source": "artifacts/reality/architecture-wave09-20261207T172154Z-206c3494/recovery-finished.json"
+    },
+    "doc:recovery-registration.json": {
+      "path": "reality/evidence/architecture-wave09-final/recovery-registration.json",
+      "bytes": 1004,
+      "sha256": "f1d56ebeb844bc4a8de60ab5019d3857fa83ca45960e02f466f87081a6ab3f8b",
+      "pull_receipt_index": 6,
+      "remote_source": "artifacts/reality/architecture-wave09-20261207T172154Z-206c3494/recovery-registration.json"
+    },
+    "doc:recovery-launch.json": {
+      "path": "reality/evidence/architecture-wave09-final/recovery-launch.json",
+      "bytes": 570,
+      "sha256": "4403a01ed0e05a86c62a4eee5b50be4c4b3522347258045224faa9a37dd578ea",
+      "pull_receipt_index": 5,
+      "remote_source": "artifacts/reality/architecture-wave09-20261207T172154Z-206c3494/recovery-launch.json"
+    },
+    "doc:timing-amendment.json": {
+      "path": "reality/evidence/architecture-wave09-final/timing-amendment.json",
+      "bytes": 5257,
+      "sha256": "a926117b6bd5e4f39eb85f5c9d3b92f4b87e5300b2af08bf286e607f38b986c5",
+      "pull_receipt_index": 72,
+      "remote_source": "artifacts/reality/architecture-wave09-20261207T172154Z-206c3494/timing-amendment.json"
+    },
+    "doc:plan.json": {
+      "path": "reality/evidence/architecture-wave09-final/plan.json",
+      "bytes": 9585,
+      "sha256": "267a26b9f621a5e50e92df5ab9c168a01e8c51d5520b0bdccc0e576fdb113d16",
+      "pull_receipt_index": 3,
+      "remote_source": "artifacts/reality/architecture-wave09-20261207T172154Z-206c3494/plan.json"
+    },
+    "doc:report.json": {
+      "path": "reality/evidence/architecture-wave09-final/report.json",
+      "bytes": 1194068,
+      "sha256": "3c7711735bae4efa3a2b4b056bbf6a90c72b07a38351aeec3270bd5837c270cf",
+      "pull_receipt_index": 7,
+      "remote_source": "artifacts/reality/architecture-wave09-20261207T172154Z-206c3494/report.json"
+    },
+    "doc:checkpoint-before-recovery.json": {
+      "path": "reality/evidence/architecture-wave09-final/checkpoint-before-recovery.json",
+      "bytes": 3230,
+      "sha256": "7777a194b7b468f0315052ad4bc3fbbad42bf109978030eeda5c734c952f5839",
+      "pull_receipt_index": 0,
+      "remote_source": "artifacts/reality/architecture-wave09-20261207T172154Z-206c3494/checkpoint-before-recovery.json"
+    },
+    "task:baseline-full-r01-H1": {
+      "path": "reality/evidence/architecture-wave09-final/tasks/baseline-full-r01-H1-95ccab4bd1784e09.json",
+      "bytes": 43867,
+      "sha256": "d7f9499a9ed71c95aaae3c00cc8f6946ef1ad00419a5f51ddf67e08e89c27a97",
+      "pull_receipt_index": 8,
+      "remote_source": "artifacts/reality/architecture-wave09-20261207T172154Z-206c3494/tasks/baseline-full-r01-H1-95ccab4bd1784e09.json"
+    },
+    "task:baseline-full-r01-H2": {
+      "path": "reality/evidence/architecture-wave09-final/tasks/baseline-full-r01-H2-37b8cb6788124a2b.json",
+      "bytes": 311457,
+      "sha256": "0b56f031e5c575c268b7c7f4c1e7c8335996024b62d5619d0c0739d8c3ab9dcc",
+      "pull_receipt_index": 9,
+      "remote_source": "artifacts/reality/architecture-wave09-20261207T172154Z-206c3494/tasks/baseline-full-r01-H2-37b8cb6788124a2b.json"
+    },
+    "task:baseline-full-r01-H3": {
+      "path": "reality/evidence/architecture-wave09-final/tasks/baseline-full-r01-H3-8c2d372c465d4ef0.json",
+      "bytes": 43905,
+      "sha256": "878a2ff7dbcc75058542b292b2b572f4f064cc5d942658447fd7beccce60dbfe",
+      "pull_receipt_index": 10,
+      "remote_source": "artifacts/reality/architecture-wave09-20261207T172154Z-206c3494/tasks/baseline-full-r01-H3-8c2d372c465d4ef0.json"
+    },
+    "task:baseline-full-r02-H1": {
+      "path": "reality/evidence/architecture-wave09-final/tasks/baseline-full-r02-H1-e67fe4c8b58a46ba.json",
+      "bytes": 43908,
+      "sha256": "4d2651665723f8fcd73aef4d9321ea48b353623ae463699c68f516c34e73741c",
+      "pull_receipt_index": 11,
+      "remote_source": "artifacts/reality/architecture-wave09-20261207T172154Z-206c3494/tasks/baseline-full-r02-H1-e67fe4c8b58a46ba.json"
+    },
+    "task:baseline-full-r02-H2": {
+      "path": "reality/evidence/architecture-wave09-final/tasks/baseline-full-r02-H2-aa7e0628959b4886.json",
+      "bytes": 311503,
+      "sha256": "f614a0264461c84ffd2f8c63950fc7571c4e68b165dd4788322ebd4cc7dd8cb3",
+      "pull_receipt_index": 12,
+      "remote_source": "artifacts/reality/architecture-wave09-20261207T172154Z-206c3494/tasks/baseline-full-r02-H2-aa7e0628959b4886.json"
+    },
+    "task:baseline-full-r02-H3": {
+      "path": "reality/evidence/architecture-wave09-final/tasks/baseline-full-r02-H3-a343634f30024bfa.json",
+      "bytes": 43916,
+      "sha256": "0b650e4123a6f1e68c32c98424effccfe0db974ea0984c4e1891b9885e08df4c",
+      "pull_receipt_index": 13,
+      "remote_source": "artifacts/reality/architecture-wave09-20261207T172154Z-206c3494/tasks/baseline-full-r02-H3-a343634f30024bfa.json"
+    },
+    "task:baseline-full-r03-H1": {
+      "path": "reality/evidence/architecture-wave09-final/tasks/baseline-full-r03-H1-d84dd2dd09c14819.json",
+      "bytes": 43884,
+      "sha256": "34c953351119593450e4e11434cfd0bf20e79432a43c7eaccf078a448303f4f6",
+      "pull_receipt_index": 14,
+      "remote_source": "artifacts/reality/architecture-wave09-20261207T172154Z-206c3494/tasks/baseline-full-r03-H1-d84dd2dd09c14819.json"
+    },
+    "task:baseline-full-r03-H2": {
+      "path": "reality/evidence/architecture-wave09-final/tasks/baseline-full-r03-H2-1dc6e5842c0a4294.json",
+      "bytes": 311488,
+      "sha256": "146a325809ab6fb5afb829877be24ef31ab7f44f50899d618053c30804a1cc81",
+      "pull_receipt_index": 15,
+      "remote_source": "artifacts/reality/architecture-wave09-20261207T172154Z-206c3494/tasks/baseline-full-r03-H2-1dc6e5842c0a4294.json"
+    },
+    "task:baseline-full-r03-H3": {
+      "path": "reality/evidence/architecture-wave09-final/tasks/baseline-full-r03-H3-1e03fc6bb9cf4b6a.json",
+      "bytes": 43931,
+      "sha256": "27a443d775defd1840487620058738ff7d89071563854195e137ebea8c64c6e0",
+      "pull_receipt_index": 16,
+      "remote_source": "artifacts/reality/architecture-wave09-20261207T172154Z-206c3494/tasks/baseline-full-r03-H3-1e03fc6bb9cf4b6a.json"
+    },
+    "task:baseline-full-r04-H1": {
+      "path": "reality/evidence/architecture-wave09-final/tasks/baseline-full-r04-H1-03fa8621a68a446b.json",
+      "bytes": 43908,
+      "sha256": "5b91fe6bebfdc98ed03fab4cf5e3c9ae980cf4d1bfaada5a2fcaa0d5a345cd6f",
+      "pull_receipt_index": 17,
+      "remote_source": "artifacts/reality/architecture-wave09-20261207T172154Z-206c3494/tasks/baseline-full-r04-H1-03fa8621a68a446b.json"
+    },
+    "task:baseline-full-r04-H2": {
+      "path": "reality/evidence/architecture-wave09-final/tasks/baseline-full-r04-H2-6b922828a9c34da8.json",
+      "bytes": 311572,
+      "sha256": "2237d1e7046a47c3ef2cd0c4649f6577e20b57ea61bfd5d6fbbf1062d046e1df",
+      "pull_receipt_index": 18,
+      "remote_source": "artifacts/reality/architecture-wave09-20261207T172154Z-206c3494/tasks/baseline-full-r04-H2-6b922828a9c34da8.json"
+    },
+    "task:baseline-full-r04-H3": {
+      "path": "reality/evidence/architecture-wave09-final/tasks/baseline-full-r04-H3-5b27373128164498.json",
+      "bytes": 43935,
+      "sha256": "884d5917528b3148e6f7ea701b0d5cac86823585248eee595364531c462407bd",
+      "pull_receipt_index": 19,
+      "remote_source": "artifacts/reality/architecture-wave09-20261207T172154Z-206c3494/tasks/baseline-full-r04-H3-5b27373128164498.json"
+    },
+    "task:baseline-full-r05-H1": {
+      "path": "reality/evidence/architecture-wave09-final/tasks/baseline-full-r05-H1-dcce3ee9c9274216.json",
+      "bytes": 43919,
+      "sha256": "d6be307473fbe6d403afb6e30b2639ae838ff5bf3dda02de822a3f642bd04d70",
+      "pull_receipt_index": 20,
+      "remote_source": "artifacts/reality/architecture-wave09-20261207T172154Z-206c3494/tasks/baseline-full-r05-H1-dcce3ee9c9274216.json"
+    },
+    "task:baseline-full-r05-H2": {
+      "path": "reality/evidence/architecture-wave09-final/tasks/baseline-full-r05-H2-af0f904711b64556.json",
+      "bytes": 311466,
+      "sha256": "f460d4df16b7e97d99e45385b8bd5816d16ab00aefc53bf79a549220a98e9b54",
+      "pull_receipt_index": 21,
+      "remote_source": "artifacts/reality/architecture-wave09-20261207T172154Z-206c3494/tasks/baseline-full-r05-H2-af0f904711b64556.json"
+    },
+    "task:baseline-full-r05-H3": {
+      "path": "reality/evidence/architecture-wave09-final/tasks/baseline-full-r05-H3-a30a11b89f674777.json",
+      "bytes": 43957,
+      "sha256": "7e43f5305715a1f4c3aba201714c2d159284703cec9c8aa4a99c4e3f46f6ca02",
+      "pull_receipt_index": 22,
+      "remote_source": "artifacts/reality/architecture-wave09-20261207T172154Z-206c3494/tasks/baseline-full-r05-H3-a30a11b89f674777.json"
+    },
+    "task:baseline-query-r01-H1": {
+      "path": "reality/evidence/architecture-wave09-final/tasks/baseline-query-r01-H1-d2671d046a87456e.json",
+      "bytes": 45708,
+      "sha256": "289f106348b532b250951a2160603befd0715b0856c0347d4dab53ed8c4c3792",
+      "pull_receipt_index": 23,
+      "remote_source": "artifacts/reality/architecture-wave09-20261207T172154Z-206c3494/tasks/baseline-query-r01-H1-d2671d046a87456e.json"
+    },
+    "task:baseline-query-r01-H2": {
+      "path": "reality/evidence/architecture-wave09-final/tasks/baseline-query-r01-H2-c716cd8d47c643f2.json",
+      "bytes": 313232,
+      "sha256": "612def55bfb9230fd5f91f6749478e8c594d37cc8759d463a6343ccfbe411ae9",
+      "pull_receipt_index": 24,
+      "remote_source": "artifacts/reality/architecture-wave09-20261207T172154Z-206c3494/tasks/baseline-query-r01-H2-c716cd8d47c643f2.json"
+    },
+    "task:baseline-query-r01-H3": {
+      "path": "reality/evidence/architecture-wave09-final/tasks/baseline-query-r01-H3-2b5828d744c54329.json",
+      "bytes": 45687,
+      "sha256": "78f549081c18b2e08cf807d46dde9fa7c4a3bd473387eba1e8ea5aa80d74301a",
+      "pull_receipt_index": 25,
+      "remote_source": "artifacts/reality/architecture-wave09-20261207T172154Z-206c3494/tasks/baseline-query-r01-H3-2b5828d744c54329.json"
+    },
+    "task:baseline-query-r02-H1": {
+      "path": "reality/evidence/architecture-wave09-final/tasks/baseline-query-r02-H1-1516e0e4ddcf4890.json",
+      "bytes": 45708,
+      "sha256": "21b4baadfa3855b95d1b32877cb920bd4237ab8f04af6b49545423d4b804c286",
+      "pull_receipt_index": 26,
+      "remote_source": "artifacts/reality/architecture-wave09-20261207T172154Z-206c3494/tasks/baseline-query-r02-H1-1516e0e4ddcf4890.json"
+    },
+    "task:baseline-query-r02-H2": {
+      "path": "reality/evidence/architecture-wave09-final/tasks/baseline-query-r02-H2-6f372b07f4f24a13.json",
+      "bytes": 313263,
+      "sha256": "dabb9bd211aab4875add636bdfd2e0400e9f483b707eb6675312e8a6673d4027",
+      "pull_receipt_index": 27,
+      "remote_source": "artifacts/reality/architecture-wave09-20261207T172154Z-206c3494/tasks/baseline-query-r02-H2-6f372b07f4f24a13.json"
+    },
+    "task:baseline-query-r02-H3": {
+      "path": "reality/evidence/architecture-wave09-final/tasks/baseline-query-r02-H3-4c61a48a3c994981.json",
+      "bytes": 45684,
+      "sha256": "57ef4a3b5514077d1f55dc24cb5b8296be83bc12b42ba76ea0147ee3f2d70ce6",
+      "pull_receipt_index": 28,
+      "remote_source": "artifacts/reality/architecture-wave09-20261207T172154Z-206c3494/tasks/baseline-query-r02-H3-4c61a48a3c994981.json"
+    },
+    "task:baseline-query-r03-H1": {
+      "path": "reality/evidence/architecture-wave09-final/tasks/baseline-query-r03-H1-099a7f7ecc734d31.json",
+      "bytes": 45678,
+      "sha256": "b110fcb7bf6957c23eb842c0741d6f1c1be1c14bd058eb9ebbec266a2f7d92bc",
+      "pull_receipt_index": 29,
+      "remote_source": "artifacts/reality/architecture-wave09-20261207T172154Z-206c3494/tasks/baseline-query-r03-H1-099a7f7ecc734d31.json"
+    },
+    "task:baseline-query-r03-H2": {
+      "path": "reality/evidence/architecture-wave09-final/tasks/baseline-query-r03-H2-0ae30822bbfa4ccf.json",
+      "bytes": 313371,
+      "sha256": "e45fc7581fe8297d04230957e00b6afd447697feee0ec06895c52484a1613504",
+      "pull_receipt_index": 30,
+      "remote_source": "artifacts/reality/architecture-wave09-20261207T172154Z-206c3494/tasks/baseline-query-r03-H2-0ae30822bbfa4ccf.json"
+    },
+    "task:baseline-query-r03-H3": {
+      "path": "reality/evidence/architecture-wave09-final/tasks/baseline-query-r03-H3-02387bc32c7a4943.json",
+      "bytes": 45703,
+      "sha256": "dc07b36092d3bd4691280fa01c31bdbd8e3ce722345e3b5d180e60a1c250f019",
+      "pull_receipt_index": 31,
+      "remote_source": "artifacts/reality/architecture-wave09-20261207T172154Z-206c3494/tasks/baseline-query-r03-H3-02387bc32c7a4943.json"
+    },
+    "task:baseline-query-r04-H1": {
+      "path": "reality/evidence/architecture-wave09-final/tasks/baseline-query-r04-H1-2d826aa0fa53410a.json",
+      "bytes": 45711,
+      "sha256": "b0ceae868e3fa2ec65c38d366aa3808595c834cee5f5344688a9a2f77c187a06",
+      "pull_receipt_index": 32,
+      "remote_source": "artifacts/reality/architecture-wave09-20261207T172154Z-206c3494/tasks/baseline-query-r04-H1-2d826aa0fa53410a.json"
+    },
+    "task:baseline-query-r04-H2": {
+      "path": "reality/evidence/architecture-wave09-final/tasks/baseline-query-r04-H2-8a98485361ad4852.json",
+      "bytes": 313371,
+      "sha256": "f2e66878e216fc204cb012c345665bd0105b7410fb5cd8d104ea6e397f8568a7",
+      "pull_receipt_index": 33,
+      "remote_source": "artifacts/reality/architecture-wave09-20261207T172154Z-206c3494/tasks/baseline-query-r04-H2-8a98485361ad4852.json"
+    },
+    "task:baseline-query-r04-H3": {
+      "path": "reality/evidence/architecture-wave09-final/tasks/baseline-query-r04-H3-521fbb8e59e44067.json",
+      "bytes": 45684,
+      "sha256": "5d1ac7e206cc2238c8a2f941c36b7b7931dcb0cb54ae0ffa61a435890a1d0132",
+      "pull_receipt_index": 34,
+      "remote_source": "artifacts/reality/architecture-wave09-20261207T172154Z-206c3494/tasks/baseline-query-r04-H3-521fbb8e59e44067.json"
+    },
+    "task:baseline-query-r05-H1": {
+      "path": "reality/evidence/architecture-wave09-final/tasks/baseline-query-r05-H1-66bd79a373b241ad.json",
+      "bytes": 45674,
+      "sha256": "46bbb8576d462cce81ecf70e25aafff137c17254cdefc6aeba1d8bba9cdec383",
+      "pull_receipt_index": 35,
+      "remote_source": "artifacts/reality/architecture-wave09-20261207T172154Z-206c3494/tasks/baseline-query-r05-H1-66bd79a373b241ad.json"
+    },
+    "task:baseline-query-r05-H2": {
+      "path": "reality/evidence/architecture-wave09-final/tasks/baseline-query-r05-H2-00b4d5057b49495c.json",
+      "bytes": 313293,
+      "sha256": "b007e90c7aae4846dae52d5b97965a06eaf9c1a6ab263989bad616f4a8289025",
+      "pull_receipt_index": 36,
+      "remote_source": "artifacts/reality/architecture-wave09-20261207T172154Z-206c3494/tasks/baseline-query-r05-H2-00b4d5057b49495c.json"
+    },
+    "task:baseline-query-r05-H3": {
+      "path": "reality/evidence/architecture-wave09-final/tasks/baseline-query-r05-H3-02d2747db3724dfb.json",
+      "bytes": 45687,
+      "sha256": "9c1f9d2c46705c69754a8bccf403e3de628a43a79db100bd1c3eaa3082753db0",
+      "pull_receipt_index": 37,
+      "remote_source": "artifacts/reality/architecture-wave09-20261207T172154Z-206c3494/tasks/baseline-query-r05-H3-02d2747db3724dfb.json"
+    },
+    "task:network-full-r01-H1": {
+      "path": "reality/evidence/architecture-wave09-final/tasks/network-full-r01-H1-e64d284020a44020.json",
+      "bytes": 45271,
+      "sha256": "ddacb288f985f7e0e266b095c1754a22dfd92aa122cc23ff07396a34b81f60d7",
+      "pull_receipt_index": 38,
+      "remote_source": "artifacts/reality/architecture-wave09-20261207T172154Z-206c3494/tasks/network-full-r01-H1-e64d284020a44020.json"
+    },
+    "task:network-full-r01-H2": {
+      "path": "reality/evidence/architecture-wave09-final/tasks/network-full-r01-H2-487720a5940f47bd.json",
+      "bytes": 313632,
+      "sha256": "682c9611c28e9efe103c8fef128c1ba4e5d9aec995868fa476a9692a5f9bc421",
+      "pull_receipt_index": 39,
+      "remote_source": "artifacts/reality/architecture-wave09-20261207T172154Z-206c3494/tasks/network-full-r01-H2-487720a5940f47bd.json"
+    },
+    "task:network-full-r01-H3": {
+      "path": "reality/evidence/architecture-wave09-final/tasks/network-full-r01-H3-2312362ea33f47b3.json",
+      "bytes": 45407,
+      "sha256": "28e2df1a0272f36595af3e8195f5a61f92a46f23c29fcce1b0142bb1ad3d8694",
+      "pull_receipt_index": 40,
+      "remote_source": "artifacts/reality/architecture-wave09-20261207T172154Z-206c3494/tasks/network-full-r01-H3-2312362ea33f47b3.json"
+    },
+    "task:network-full-r02-H1": {
+      "path": "reality/evidence/architecture-wave09-final/tasks/network-full-r02-H1-576f02eb98d84351.json",
+      "bytes": 45460,
+      "sha256": "3a538a463475c5a171f8174caceb9b4eada23a9b2ba362577ffbb55251074a73",
+      "pull_receipt_index": 41,
+      "remote_source": "artifacts/reality/architecture-wave09-20261207T172154Z-206c3494/tasks/network-full-r02-H1-576f02eb98d84351.json"
+    },
+    "task:network-full-r02-H2": {
+      "path": "reality/evidence/architecture-wave09-final/tasks/network-full-r02-H2-1b01190f9db6476b.json",
+      "bytes": 313829,
+      "sha256": "d4b395103f1d07cabd71f064e7a28af10f8639b19499d8035f20ddf2844f4cda",
+      "pull_receipt_index": 42,
+      "remote_source": "artifacts/reality/architecture-wave09-20261207T172154Z-206c3494/tasks/network-full-r02-H2-1b01190f9db6476b.json"
+    },
+    "task:network-full-r02-H3": {
+      "path": "reality/evidence/architecture-wave09-final/tasks/network-full-r02-H3-64e3ee6d71814058.json",
+      "bytes": 45486,
+      "sha256": "f739ed6e479fcdf051470a439ae3a85490b0f007747ce4762fd945b3b4c5e7c8",
+      "pull_receipt_index": 43,
+      "remote_source": "artifacts/reality/architecture-wave09-20261207T172154Z-206c3494/tasks/network-full-r02-H3-64e3ee6d71814058.json"
+    },
+    "task:network-full-r03-H1": {
+      "path": "reality/evidence/architecture-wave09-final/tasks/network-full-r03-H1-129a9b698725454c.json",
+      "bytes": 45450,
+      "sha256": "70b96a2d88055975472b7ad407edcee6f37b76167a140a8d973b825e77e897a5",
+      "pull_receipt_index": 44,
+      "remote_source": "artifacts/reality/architecture-wave09-20261207T172154Z-206c3494/tasks/network-full-r03-H1-129a9b698725454c.json"
+    },
+    "task:network-full-r03-H2": {
+      "path": "reality/evidence/architecture-wave09-final/tasks/network-full-r03-H2-c12ce71633c646d0.json",
+      "bytes": 313784,
+      "sha256": "d1f7751ee1406d6ed93762cfa13d87a84c23b161530744373799c9272b6dd9ea",
+      "pull_receipt_index": 45,
+      "remote_source": "artifacts/reality/architecture-wave09-20261207T172154Z-206c3494/tasks/network-full-r03-H2-c12ce71633c646d0.json"
+    },
+    "task:network-full-r03-H3": {
+      "path": "reality/evidence/architecture-wave09-final/tasks/network-full-r03-H3-0cb536ca7541433a.json",
+      "bytes": 45517,
+      "sha256": "c7c2f716233e05fb435e341ea2acaa384696564d37425902fa038edd383cf25d",
+      "pull_receipt_index": 46,
+      "remote_source": "artifacts/reality/architecture-wave09-20261207T172154Z-206c3494/tasks/network-full-r03-H3-0cb536ca7541433a.json"
+    },
+    "task:network-full-r04-H1": {
+      "path": "reality/evidence/architecture-wave09-final/tasks/network-full-r04-H1-e619c7c99d4e46af.json",
+      "bytes": 45485,
+      "sha256": "0e3609f2e78911e5a95476c6e9171562b59b239c95990a8275360c60c97b3dc6",
+      "pull_receipt_index": 47,
+      "remote_source": "artifacts/reality/architecture-wave09-20261207T172154Z-206c3494/tasks/network-full-r04-H1-e619c7c99d4e46af.json"
+    },
+    "task:network-full-r04-H2": {
+      "path": "reality/evidence/architecture-wave09-final/tasks/network-full-r04-H2-87cd662d020c420f.json",
+      "bytes": 313805,
+      "sha256": "49734ce3f285af5818ebc781a8e1f5ba9cafa8a99f3dbebe06681eefc8d89e20",
+      "pull_receipt_index": 48,
+      "remote_source": "artifacts/reality/architecture-wave09-20261207T172154Z-206c3494/tasks/network-full-r04-H2-87cd662d020c420f.json"
+    },
+    "task:network-full-r04-H3": {
+      "path": "reality/evidence/architecture-wave09-final/tasks/network-full-r04-H3-76489671e4bb4755.json",
+      "bytes": 45475,
+      "sha256": "b0639723931a9e21c7e7d3d5193263da41cea4fd316a7d2864a1ff0c4cdd2db1",
+      "pull_receipt_index": 49,
+      "remote_source": "artifacts/reality/architecture-wave09-20261207T172154Z-206c3494/tasks/network-full-r04-H3-76489671e4bb4755.json"
+    },
+    "task:network-full-r05-H1": {
+      "path": "reality/evidence/architecture-wave09-final/tasks/network-full-r05-H1-c0de42e9fa014b5f.json",
+      "bytes": 45471,
+      "sha256": "2d4a7d613bcc5c9a04b102082adafa774bb434704caafac33403f5b187bfc74b",
+      "pull_receipt_index": 50,
+      "remote_source": "artifacts/reality/architecture-wave09-20261207T172154Z-206c3494/tasks/network-full-r05-H1-c0de42e9fa014b5f.json"
+    },
+    "task:network-full-r05-H2": {
+      "path": "reality/evidence/architecture-wave09-final/tasks/network-full-r05-H2-f9f7d22f6d57462a.json",
+      "bytes": 313767,
+      "sha256": "7e8a41104486edf35843f3f53a55a9be20aed5a690d027a37695c6fd0dde2ffe",
+      "pull_receipt_index": 51,
+      "remote_source": "artifacts/reality/architecture-wave09-20261207T172154Z-206c3494/tasks/network-full-r05-H2-f9f7d22f6d57462a.json"
+    },
+    "task:network-full-r05-H3": {
+      "path": "reality/evidence/architecture-wave09-final/tasks/network-full-r05-H3-eb800826fbf24a25.json",
+      "bytes": 45487,
+      "sha256": "f8f60891e1cfeda73812074f137800d0939521b3cbd25c5c7306dd0959323213",
+      "pull_receipt_index": 52,
+      "remote_source": "artifacts/reality/architecture-wave09-20261207T172154Z-206c3494/tasks/network-full-r05-H3-eb800826fbf24a25.json"
+    },
+    "task:network-query-r01-H1": {
+      "path": "reality/evidence/architecture-wave09-final/tasks/network-query-r01-H1-f717548cc11f4bea.json",
+      "bytes": 46171,
+      "sha256": "8f141d07f3eed6fa25c0a5c2f326b175888d4967ccbf8e8a0afb571f8207a3dd",
+      "pull_receipt_index": 53,
+      "remote_source": "artifacts/reality/architecture-wave09-20261207T172154Z-206c3494/tasks/network-query-r01-H1-f717548cc11f4bea.json"
+    },
+    "task:network-query-r01-H2": {
+      "path": "reality/evidence/architecture-wave09-final/tasks/network-query-r01-H2-ab25dbfa20b14a52.json",
+      "bytes": 63921,
+      "sha256": "9343418e2cc702cb544f7570e0b7a343f0c32813f137c0cecb0487581887e02b",
+      "pull_receipt_index": 54,
+      "remote_source": "artifacts/reality/architecture-wave09-20261207T172154Z-206c3494/tasks/network-query-r01-H2-ab25dbfa20b14a52.json"
+    },
+    "task:network-query-r01-H3": {
+      "path": "reality/evidence/architecture-wave09-final/tasks/network-query-r01-H3-aaba1e9bb6184f01.json",
+      "bytes": 47174,
+      "sha256": "ed834111750d16e57b99cf817ee5a48c9b971d0c6cc319aab2516ffe508b5ef6",
+      "pull_receipt_index": 55,
+      "remote_source": "artifacts/reality/architecture-wave09-20261207T172154Z-206c3494/tasks/network-query-r01-H3-aaba1e9bb6184f01.json"
+    },
+    "task:network-query-r02-H1": {
+      "path": "reality/evidence/architecture-wave09-final/tasks/network-query-r02-H1-e751149c214a4345.json",
+      "bytes": 47279,
+      "sha256": "6238553334dcf5bd3bcb26d232aa3671b98c4d2cbe222b8e3655881729d26374",
+      "pull_receipt_index": 56,
+      "remote_source": "artifacts/reality/architecture-wave09-20261207T172154Z-206c3494/tasks/network-query-r02-H1-e751149c214a4345.json"
+    },
+    "task:network-query-r02-H2": {
+      "path": "reality/evidence/architecture-wave09-final/tasks/network-query-r02-H2-709921caff134f7e.json",
+      "bytes": 315653,
+      "sha256": "cb77155f2896e2bc70dec861092bb1e58898ef6350e670460d7215c4cf147831",
+      "pull_receipt_index": 57,
+      "remote_source": "artifacts/reality/architecture-wave09-20261207T172154Z-206c3494/tasks/network-query-r02-H2-709921caff134f7e.json"
+    },
+    "task:network-query-r02-H3": {
+      "path": "reality/evidence/architecture-wave09-final/tasks/network-query-r02-H3-f579f8f260004f6d.json",
+      "bytes": 47272,
+      "sha256": "75abb9b7c5fd1f860386a2b40d0b774bea65de541df9c8a35b4afdca9fe6bf55",
+      "pull_receipt_index": 58,
+      "remote_source": "artifacts/reality/architecture-wave09-20261207T172154Z-206c3494/tasks/network-query-r02-H3-f579f8f260004f6d.json"
+    },
+    "task:network-query-r03-H1": {
+      "path": "reality/evidence/architecture-wave09-final/tasks/network-query-r03-H1-745381f85d684141.json",
+      "bytes": 47254,
+      "sha256": "abea1b930a918190069286d07ebe7ec8887f9deecd2aa3b9863f0df627795b78",
+      "pull_receipt_index": 59,
+      "remote_source": "artifacts/reality/architecture-wave09-20261207T172154Z-206c3494/tasks/network-query-r03-H1-745381f85d684141.json"
+    },
+    "task:network-query-r03-H2": {
+      "path": "reality/evidence/architecture-wave09-final/tasks/network-query-r03-H2-2f463231bc014f7e.json",
+      "bytes": 315747,
+      "sha256": "30f07f61fe5019535af58e7946701ca524a99b582370ca64842b0d31e73b4e45",
+      "pull_receipt_index": 60,
+      "remote_source": "artifacts/reality/architecture-wave09-20261207T172154Z-206c3494/tasks/network-query-r03-H2-2f463231bc014f7e.json"
+    },
+    "task:network-query-r03-H3": {
+      "path": "reality/evidence/architecture-wave09-final/tasks/network-query-r03-H3-1491962732dd4d25.json",
+      "bytes": 47258,
+      "sha256": "2559d8de2f76699e40631530908cf671c100a21411d05cdfcf392a9d66748e54",
+      "pull_receipt_index": 61,
+      "remote_source": "artifacts/reality/architecture-wave09-20261207T172154Z-206c3494/tasks/network-query-r03-H3-1491962732dd4d25.json"
+    },
+    "task:network-query-r04-H1": {
+      "path": "reality/evidence/architecture-wave09-final/tasks/network-query-r04-H1-7e259ab98c514850.json",
+      "bytes": 47287,
+      "sha256": "fae88bedc3c153a0118e7c5e3ffd21a1ea8549a72816e1e3e0ce485d3c1d6a5c",
+      "pull_receipt_index": 62,
+      "remote_source": "artifacts/reality/architecture-wave09-20261207T172154Z-206c3494/tasks/network-query-r04-H1-7e259ab98c514850.json"
+    },
+    "task:network-query-r04-H2": {
+      "path": "reality/evidence/architecture-wave09-final/tasks/network-query-r04-H2-fa8cb50a6b384c06.json",
+      "bytes": 315573,
+      "sha256": "50dfa0456012239db0612f3fd48f054eee6f7f8a171f5b028ffe0894f708069a",
+      "pull_receipt_index": 63,
+      "remote_source": "artifacts/reality/architecture-wave09-20261207T172154Z-206c3494/tasks/network-query-r04-H2-fa8cb50a6b384c06.json"
+    },
+    "task:network-query-r04-H3": {
+      "path": "reality/evidence/architecture-wave09-final/tasks/network-query-r04-H3-7be2680cc47b48b3.json",
+      "bytes": 47233,
+      "sha256": "b3c75aaf4b1708eb807c6467a80bf5181e3fec43c82e2fd6875c19b69c3b84a4",
+      "pull_receipt_index": 64,
+      "remote_source": "artifacts/reality/architecture-wave09-20261207T172154Z-206c3494/tasks/network-query-r04-H3-7be2680cc47b48b3.json"
+    },
+    "task:network-query-r05-H1": {
+      "path": "reality/evidence/architecture-wave09-final/tasks/network-query-r05-H1-799a016ea2264624.json",
+      "bytes": 47259,
+      "sha256": "8d75d9559b859b3f73247bac1a37dd00745412b91a71fcc543dc9bb77b9a0887",
+      "pull_receipt_index": 65,
+      "remote_source": "artifacts/reality/architecture-wave09-20261207T172154Z-206c3494/tasks/network-query-r05-H1-799a016ea2264624.json"
+    },
+    "task:network-query-r05-H2": {
+      "path": "reality/evidence/architecture-wave09-final/tasks/network-query-r05-H2-e5609a9d7d864531.json",
+      "bytes": 315602,
+      "sha256": "d439e0aae8a1b73763c0b929120d128b93a50d1471b496a60d53a447d2a174f5",
+      "pull_receipt_index": 66,
+      "remote_source": "artifacts/reality/architecture-wave09-20261207T172154Z-206c3494/tasks/network-query-r05-H2-e5609a9d7d864531.json"
+    },
+    "task:network-query-r05-H3": {
+      "path": "reality/evidence/architecture-wave09-final/tasks/network-query-r05-H3-cd36140222d949aa.json",
+      "bytes": 47272,
+      "sha256": "c198ff562010931f4006c00178cf8b0d5efd1162b4f270e19f3930d566c5296b",
+      "pull_receipt_index": 67,
+      "remote_source": "artifacts/reality/architecture-wave09-20261207T172154Z-206c3494/tasks/network-query-r05-H3-cd36140222d949aa.json"
+    },
+    "task:recovery-checkpoint-H2": {
+      "path": "reality/evidence/architecture-wave09-final/tasks/recovery-checkpoint-H2-8489c38abd9849fb.json",
+      "bytes": 60279,
+      "sha256": "b2f247c4e1fcae10e8bb5ad8fd916d2b87dced13541b3184ab6969da8becca8c",
+      "pull_receipt_index": 68,
+      "remote_source": "artifacts/reality/architecture-wave09-20261207T172154Z-206c3494/tasks/recovery-checkpoint-H2-8489c38abd9849fb.json"
+    },
+    "task:recovery-drop-H2": {
+      "path": "reality/evidence/architecture-wave09-final/tasks/recovery-drop-H2-6b3b7bab8e034997.json",
+      "bytes": 318226,
+      "sha256": "6b023dd509aa8ff7ec50ca997f89bdb14f3a6383c54c763ea33ed114f6688377",
+      "pull_receipt_index": 69,
+      "remote_source": "artifacts/reality/architecture-wave09-20261207T172154Z-206c3494/tasks/recovery-drop-H2-6b3b7bab8e034997.json"
+    },
+    "task:recovery-resume-H2": {
+      "path": "reality/evidence/architecture-wave09-final/tasks/recovery-resume-H2-9cfa596cbc31499b.json",
+      "bytes": 297360,
+      "sha256": "c858234c1328eb68229c477bfdccfd99889c3bdc6b0d6ab13d271b30880c6db7",
+      "pull_receipt_index": 70,
+      "remote_source": "artifacts/reality/architecture-wave09-20261207T172154Z-206c3494/tasks/recovery-resume-H2-9cfa596cbc31499b.json"
+    },
+    "task:recovery-timeout-H2": {
+      "path": "reality/evidence/architecture-wave09-final/tasks/recovery-timeout-H2-791d5af2320c4da1.json",
+      "bytes": 65315,
+      "sha256": "e4b79336b8869110d5396eca714323e1ddf73b34e5a76763932f6d47bed34087",
+      "pull_receipt_index": 71,
+      "remote_source": "artifacts/reality/architecture-wave09-20261207T172154Z-206c3494/tasks/recovery-timeout-H2-791d5af2320c4da1.json"
+    },
+    "previous-six-analysis": {
+      "path": "reality/evidence/network-wave09-failure-analysis.json",
+      "sha256": "441953212dcdf0d19bc95f0d789db80d16ed7fc388325767d3ae536a90755412",
+      "immutable": true
+    }
+  },
+  "integrity_and_completeness": {
+    "pull_receipt_sha256": "a7593691c20a8db03d82e269f7afce572fc741682ffd4915a4d8fca5e565fbb2",
+    "pull_receipt_entries": 73,
+    "files_present_and_hash_and_size_matched": 73,
+    "receipt_discrepancies": [],
+    "pull_receipt_self_hash_not_self_listed": true,
+    "client_files": 64,
+    "unique_task_ids": 64,
+    "unique_attempt_ids": 64,
+    "planned_natural_baseline_tasks": 60,
+    "planned_recovery_controls": 4,
+    "missing_raw_task_ids": [],
+    "duplicate_task_ids": [],
+    "unplanned_task_ids": [],
+    "report_result_count": 64,
+    "report_task_hash_or_identity_discrepancies": [],
+    "checkpoint_pass_entries": 57,
+    "checkpoint_task_discrepancies": [],
+    "passed_missing_from_checkpoint": [],
+    "report_missing_completed_task_ids": [
+      "network-full-r01-H3",
+      "network-query-r01-H1",
+      "network-query-r01-H2",
+      "network-query-r01-H3",
+      "network-full-r01-H1",
+      "network-full-r01-H2",
+      "recovery-timeout-H2"
+    ],
+    "missing_completed_means": "These seven IDs have raw attempts but no passed checkpoint entry. They are failed tasks, not missing client files or unattempted measurements.",
+    "original_six_retained_with_identical_hashes": true,
+    "original_six": [
+      {
+        "id": "network-full-r01-H1",
+        "sha256": "ddacb288f985f7e0e266b095c1754a22dfd92aa122cc23ff07396a34b81f60d7",
+        "previous_hash": "ddacb288f985f7e0e266b095c1754a22dfd92aa122cc23ff07396a34b81f60d7"
+      },
+      {
+        "id": "network-full-r01-H2",
+        "sha256": "682c9611c28e9efe103c8fef128c1ba4e5d9aec995868fa476a9692a5f9bc421",
+        "previous_hash": "682c9611c28e9efe103c8fef128c1ba4e5d9aec995868fa476a9692a5f9bc421"
+      },
+      {
+        "id": "network-full-r01-H3",
+        "sha256": "28e2df1a0272f36595af3e8195f5a61f92a46f23c29fcce1b0142bb1ad3d8694",
+        "previous_hash": "28e2df1a0272f36595af3e8195f5a61f92a46f23c29fcce1b0142bb1ad3d8694"
+      },
+      {
+        "id": "network-query-r01-H1",
+        "sha256": "8f141d07f3eed6fa25c0a5c2f326b175888d4967ccbf8e8a0afb571f8207a3dd",
+        "previous_hash": "8f141d07f3eed6fa25c0a5c2f326b175888d4967ccbf8e8a0afb571f8207a3dd"
+      },
+      {
+        "id": "network-query-r01-H2",
+        "sha256": "9343418e2cc702cb544f7570e0b7a343f0c32813f137c0cecb0487581887e02b",
+        "previous_hash": "9343418e2cc702cb544f7570e0b7a343f0c32813f137c0cecb0487581887e02b"
+      },
+      {
+        "id": "network-query-r01-H3",
+        "sha256": "ed834111750d16e57b99cf817ee5a48c9b971d0c6cc319aab2516ffe508b5ef6",
+        "previous_hash": "ed834111750d16e57b99cf817ee5a48c9b971d0c6cc319aab2516ffe508b5ef6"
+      }
+    ],
+    "client_raw_stdout_stderr_watchdog_hashes_and_lengths": "All captured stream contents match their embedded byte counts and SHA256; none truncated.",
+    "request_body_and_response_body_counter_sums": "All 64 results equal the sum of their per-request counters.",
+    "raw_stream_or_counter_problems": [],
+    "all_64_clients_observed_not_live": true,
+    "decision_report_hash_matches": true,
+    "report_plan_hash_matches": true,
+    "registration_plan_hash_matches": true,
+    "report_amendment_hash_matches": true,
+    "amendment_embedded_content_matches": true,
+    "registration_original_checkpoint_hash_matches": true,
+    "base_preregistration_receipt_available": false,
+    "base_preregistration_note": "decision.preregistration_sha256 and amendment.base_preregistration_sha256 refer to the base architecture registration; report.preregistration_sha256 refers to the generated 60-task plan. No claim that these different roles should share a hash; base document is not mirrored here.",
+    "raw_refs": [
+      {
+        "source": "doc:pull-receipt.json",
+        "pointer": "/files"
+      },
+      {
+        "source": "doc:plan.json",
+        "pointer": "/tasks"
+      },
+      {
+        "source": "doc:checkpoint.json",
+        "pointer": "/completed"
+      },
+      {
+        "source": "doc:report.json",
+        "pointer": "/results"
+      },
+      {
+        "source": "doc:report.json",
+        "pointer": "/missing_completed_task_ids"
+      },
+      {
+        "source": "doc:recovery-registration.json",
+        "pointer": ""
+      }
+    ]
+  },
+  "seventh_failure": {
+    "task_id": "recovery-timeout-H2",
+    "attempt_id": "791d5af2320c4da1",
+    "topology_id": "388140a4cdd09c9b5e07deb6",
+    "passed": false,
+    "result_correct": false,
+    "error": "chunk 1 exhausted 3 attempts: Get \"https://127.0.0.1:24058/v1/chunk?index=1\": net/http: TLS handshake timeout",
+    "validation_errors": [
+      "client exit/correctness gate failed",
+      "full-object task did not actually receive all object bytes",
+      "published full-object artifact missing or has wrong size/SHA",
+      "result object digest differs from prescribed dataset"
+    ],
+    "elapsed_ns": 4441024469,
+    "started_at": "2026-12-07T18:00:57.920834995Z",
+    "ended_at": "2026-12-07T18:01:02.361859104Z",
+    "retries": 8,
+    "data_response_body_bytes": 0,
+    "total_response_body_bytes": 8803,
+    "full_artifact": null,
+    "exit_code": 1,
+    "termination_reason": null,
+    "endpoint_checks": [
+      {
+        "eligible": true,
+        "endpoint": "https://127.0.0.1:24058",
+        "tls_server_name": "100.109.2.91"
+      },
+      {
+        "eligible": false,
+        "endpoint": "https://127.0.0.1:24054",
+        "error": "Get \"https://127.0.0.1:24054/v1/manifest\": net/http: TLS handshake timeout",
+        "tls_server_name": "100.127.54.12"
+      }
+    ],
+    "configured_setup_timeout_seconds": 1,
+    "configured_server_delay_seconds": 3,
+    "server_configuration": [
+      {
+        "index": 8,
+        "name": "server-recovery-48da153f762e44ab",
+        "faults": {
+          "delay": "3s"
+        },
+        "readiness": {
+          "certificate_der_sha256": "6cf1cf0d04eb7c53fd8e9ae21e7661500f006fc1625940aadcf79d9009d419b0",
+          "certificate_verified": true,
+          "ended_at": "2026-12-07T18:00:41.172951+00:00",
+          "endpoint": {
+            "ip": "127.0.0.1",
+            "port": 24058,
+            "server_name": "100.109.2.91"
+          },
+          "local_socket": [
+            "127.0.0.1",
+            50548
+          ],
+          "manifest_sha256": "5e05dc7fdd0135f88c87e574b2f745d27cc777b447f41889e2d13cc510274da5",
+          "peer_socket": [
+            "127.0.0.1",
+            24058
+          ],
+          "response_body_bytes": 8803,
+          "scope": "setup; excluded from timed CLI",
+          "started_at": "2026-12-07T18:00:39.900624+00:00",
+          "status": 200,
+          "tls_identity_policy": "CA and observed Tailscale IP SAN verified; socket address recorded separately",
+          "tls_server_name": "100.109.2.91",
+          "tls_version": "TLSv1.3"
+        },
+        "raw_ref": {
+          "source": "doc:report.json",
+          "pointer": "/server_instances/8"
+        }
+      },
+      {
+        "index": 9,
+        "name": "server-recovery-aa50e3b03d4340af",
+        "faults": {},
+        "readiness": {
+          "certificate_der_sha256": "27dc51145f5456f15c58387018c33c01148ad64d8a5fc29f574532116018996c",
+          "certificate_verified": true,
+          "ended_at": "2026-12-07T18:00:51.455389+00:00",
+          "endpoint": {
+            "ip": "127.0.0.1",
+            "port": 24054,
+            "server_name": "100.127.54.12"
+          },
+          "local_socket": [
+            "127.0.0.1",
+            50412
+          ],
+          "manifest_sha256": "5e05dc7fdd0135f88c87e574b2f745d27cc777b447f41889e2d13cc510274da5",
+          "peer_socket": [
+            "127.0.0.1",
+            24054
+          ],
+          "response_body_bytes": 8803,
+          "scope": "setup; excluded from timed CLI",
+          "started_at": "2026-12-07T18:00:50.466081+00:00",
+          "status": 200,
+          "tls_identity_policy": "CA and observed Tailscale IP SAN verified; socket address recorded separately",
+          "tls_server_name": "100.127.54.12",
+          "tls_version": "TLSv1.3"
+        },
+        "raw_ref": {
+          "source": "doc:report.json",
+          "pointer": "/server_instances/9"
+        }
+      }
+    ],
+    "request_timings": [
+      {
+        "index": 0,
+        "operation": "manifest",
+        "chunk": null,
+        "attempt": 1,
+        "endpoint": "https://127.0.0.1:24054",
+        "started_at": "2026-12-07T18:00:57.92102565Z",
+        "ended_at": "2026-12-07T18:00:58.923669699Z",
+        "elapsed_ns": 1002644599,
+        "status": 0,
+        "response_body_bytes_read": 0,
+        "reused_connection": false,
+        "certificate_verified": false,
+        "tls_version": 0,
+        "error": "Get \"https://127.0.0.1:24054/v1/manifest\": net/http: TLS handshake timeout",
+        "server_declared_controlled_faults": null,
+        "raw_ref": {
+          "source": "task:recovery-timeout-H2",
+          "pointer": "/result/requests/0"
+        }
+      },
+      {
+        "index": 1,
+        "operation": "manifest",
+        "chunk": null,
+        "attempt": 1,
+        "endpoint": "https://127.0.0.1:24058",
+        "started_at": "2026-12-07T18:00:57.921195715Z",
+        "ended_at": "2026-12-07T18:00:58.553487934Z",
+        "elapsed_ns": 632293089,
+        "status": 200,
+        "response_body_bytes_read": 8803,
+        "reused_connection": false,
+        "certificate_verified": true,
+        "tls_version": 772,
+        "error": null,
+        "server_declared_controlled_faults": "{\"delay_before_body_ns\":3000000000,\"delay_per_write_ns\":0,\"drop_after_bytes\":0,\"drop_first_data_requests\":0}",
+        "raw_ref": {
+          "source": "task:recovery-timeout-H2",
+          "pointer": "/result/requests/1"
+        }
+      },
+      {
+        "index": 2,
+        "operation": "chunk",
+        "chunk": 0,
+        "attempt": 1,
+        "endpoint": "https://127.0.0.1:24058",
+        "started_at": "2026-12-07T18:00:58.924399231Z",
+        "ended_at": "2026-12-07T18:00:59.925504656Z",
+        "elapsed_ns": 1001105705,
+        "status": 0,
+        "response_body_bytes_read": 0,
+        "reused_connection": true,
+        "certificate_verified": false,
+        "tls_version": 0,
+        "error": "Get \"https://127.0.0.1:24058/v1/chunk?index=0\": net/http: timeout awaiting response headers",
+        "server_declared_controlled_faults": null,
+        "raw_ref": {
+          "source": "task:recovery-timeout-H2",
+          "pointer": "/result/requests/2"
+        }
+      },
+      {
+        "index": 3,
+        "operation": "chunk",
+        "chunk": 3,
+        "attempt": 1,
+        "endpoint": "https://127.0.0.1:24058",
+        "started_at": "2026-12-07T18:00:58.924617748Z",
+        "ended_at": "2026-12-07T18:01:00.348796065Z",
+        "elapsed_ns": 1424178517,
+        "status": 0,
+        "response_body_bytes_read": 0,
+        "reused_connection": false,
+        "certificate_verified": false,
+        "tls_version": 0,
+        "error": "Get \"https://127.0.0.1:24058/v1/chunk?index=3\": net/http: timeout awaiting response headers",
+        "server_declared_controlled_faults": null,
+        "raw_ref": {
+          "source": "task:recovery-timeout-H2",
+          "pointer": "/result/requests/3"
+        }
+      },
+      {
+        "index": 4,
+        "operation": "chunk",
+        "chunk": 1,
+        "attempt": 1,
+        "endpoint": "https://127.0.0.1:24058",
+        "started_at": "2026-12-07T18:00:58.924734441Z",
+        "ended_at": "2026-12-07T18:01:00.349476354Z",
+        "elapsed_ns": 1424742103,
+        "status": 0,
+        "response_body_bytes_read": 0,
+        "reused_connection": false,
+        "certificate_verified": false,
+        "tls_version": 0,
+        "error": "Get \"https://127.0.0.1:24058/v1/chunk?index=1\": net/http: timeout awaiting response headers",
+        "server_declared_controlled_faults": null,
+        "raw_ref": {
+          "source": "task:recovery-timeout-H2",
+          "pointer": "/result/requests/4"
+        }
+      },
+      {
+        "index": 5,
+        "operation": "chunk",
+        "chunk": 2,
+        "attempt": 1,
+        "endpoint": "https://127.0.0.1:24058",
+        "started_at": "2026-12-07T18:00:58.925244876Z",
+        "ended_at": "2026-12-07T18:01:00.560953189Z",
+        "elapsed_ns": 1635708663,
+        "status": 0,
+        "response_body_bytes_read": 0,
+        "reused_connection": false,
+        "certificate_verified": false,
+        "tls_version": 0,
+        "error": "Get \"https://127.0.0.1:24058/v1/chunk?index=2\": net/http: timeout awaiting response headers",
+        "server_declared_controlled_faults": null,
+        "raw_ref": {
+          "source": "task:recovery-timeout-H2",
+          "pointer": "/result/requests/5"
+        }
+      },
+      {
+        "index": 6,
+        "operation": "chunk",
+        "chunk": 0,
+        "attempt": 2,
+        "endpoint": "https://127.0.0.1:24058",
+        "started_at": "2026-12-07T18:00:59.925520256Z",
+        "ended_at": "2026-12-07T18:01:01.766493179Z",
+        "elapsed_ns": 1840973383,
+        "status": 0,
+        "response_body_bytes_read": 0,
+        "reused_connection": false,
+        "certificate_verified": false,
+        "tls_version": 0,
+        "error": "Get \"https://127.0.0.1:24058/v1/chunk?index=0\": net/http: timeout awaiting response headers",
+        "server_declared_controlled_faults": null,
+        "raw_ref": {
+          "source": "task:recovery-timeout-H2",
+          "pointer": "/result/requests/6"
+        }
+      },
+      {
+        "index": 7,
+        "operation": "chunk",
+        "chunk": 3,
+        "attempt": 2,
+        "endpoint": "https://127.0.0.1:24058",
+        "started_at": "2026-12-07T18:01:00.348817565Z",
+        "ended_at": "2026-12-07T18:01:01.351447585Z",
+        "elapsed_ns": 1002630660,
+        "status": 0,
+        "response_body_bytes_read": 0,
+        "reused_connection": false,
+        "certificate_verified": false,
+        "tls_version": 0,
+        "error": "Get \"https://127.0.0.1:24058/v1/chunk?index=3\": net/http: TLS handshake timeout",
+        "server_declared_controlled_faults": null,
+        "raw_ref": {
+          "source": "task:recovery-timeout-H2",
+          "pointer": "/result/requests/7"
+        }
+      },
+      {
+        "index": 8,
+        "operation": "chunk",
+        "chunk": 1,
+        "attempt": 2,
+        "endpoint": "https://127.0.0.1:24058",
+        "started_at": "2026-12-07T18:01:00.349486975Z",
+        "ended_at": "2026-12-07T18:01:01.350967161Z",
+        "elapsed_ns": 1001480816,
+        "status": 0,
+        "response_body_bytes_read": 0,
+        "reused_connection": false,
+        "certificate_verified": false,
+        "tls_version": 0,
+        "error": "Get \"https://127.0.0.1:24058/v1/chunk?index=1\": net/http: TLS handshake timeout",
+        "server_declared_controlled_faults": null,
+        "raw_ref": {
+          "source": "task:recovery-timeout-H2",
+          "pointer": "/result/requests/8"
+        }
+      },
+      {
+        "index": 9,
+        "operation": "chunk",
+        "chunk": 2,
+        "attempt": 2,
+        "endpoint": "https://127.0.0.1:24058",
+        "started_at": "2026-12-07T18:01:00.560973709Z",
+        "ended_at": "2026-12-07T18:01:01.564082973Z",
+        "elapsed_ns": 1003110044,
+        "status": 0,
+        "response_body_bytes_read": 0,
+        "reused_connection": false,
+        "certificate_verified": false,
+        "tls_version": 0,
+        "error": "Get \"https://127.0.0.1:24058/v1/chunk?index=2\": net/http: TLS handshake timeout",
+        "server_declared_controlled_faults": null,
+        "raw_ref": {
+          "source": "task:recovery-timeout-H2",
+          "pointer": "/result/requests/9"
+        }
+      },
+      {
+        "index": 10,
+        "operation": "chunk",
+        "chunk": 1,
+        "attempt": 3,
+        "endpoint": "https://127.0.0.1:24058",
+        "started_at": "2026-12-07T18:01:01.350988411Z",
+        "ended_at": "2026-12-07T18:01:02.357591767Z",
+        "elapsed_ns": 1006603996,
+        "status": 0,
+        "response_body_bytes_read": 0,
+        "reused_connection": false,
+        "certificate_verified": false,
+        "tls_version": 0,
+        "error": "Get \"https://127.0.0.1:24058/v1/chunk?index=1\": net/http: TLS handshake timeout",
+        "server_declared_controlled_faults": null,
+        "raw_ref": {
+          "source": "task:recovery-timeout-H2",
+          "pointer": "/result/requests/10"
+        }
+      },
+      {
+        "index": 11,
+        "operation": "chunk",
+        "chunk": 3,
+        "attempt": 3,
+        "endpoint": "https://127.0.0.1:24058",
+        "started_at": "2026-12-07T18:01:01.351739873Z",
+        "ended_at": "2026-12-07T18:01:02.36175053Z",
+        "elapsed_ns": 1010011008,
+        "status": 0,
+        "response_body_bytes_read": 0,
+        "reused_connection": false,
+        "certificate_verified": false,
+        "tls_version": 0,
+        "error": "Get \"https://127.0.0.1:24058/v1/chunk?index=3\": context canceled",
+        "server_declared_controlled_faults": null,
+        "raw_ref": {
+          "source": "task:recovery-timeout-H2",
+          "pointer": "/result/requests/11"
+        }
+      },
+      {
+        "index": 12,
+        "operation": "chunk",
+        "chunk": 2,
+        "attempt": 3,
+        "endpoint": "https://127.0.0.1:24058",
+        "started_at": "2026-12-07T18:01:01.564154025Z",
+        "ended_at": "2026-12-07T18:01:02.359906816Z",
+        "elapsed_ns": 795753291,
+        "status": 0,
+        "response_body_bytes_read": 0,
+        "reused_connection": false,
+        "certificate_verified": false,
+        "tls_version": 0,
+        "error": "Get \"https://127.0.0.1:24058/v1/chunk?index=2\": context canceled",
+        "server_declared_controlled_faults": null,
+        "raw_ref": {
+          "source": "task:recovery-timeout-H2",
+          "pointer": "/result/requests/12"
+        }
+      },
+      {
+        "index": 13,
+        "operation": "chunk",
+        "chunk": 0,
+        "attempt": 3,
+        "endpoint": "https://127.0.0.1:24058",
+        "started_at": "2026-12-07T18:01:01.766512859Z",
+        "ended_at": "2026-12-07T18:01:02.359926336Z",
+        "elapsed_ns": 593413667,
+        "status": 0,
+        "response_body_bytes_read": 0,
+        "reused_connection": false,
+        "certificate_verified": false,
+        "tls_version": 0,
+        "error": "Get \"https://127.0.0.1:24058/v1/chunk?index=0\": context canceled",
+        "server_declared_controlled_faults": null,
+        "raw_ref": {
+          "source": "task:recovery-timeout-H2",
+          "pointer": "/result/requests/13"
+        }
+      }
+    ],
+    "causal_findings": [
+      {
+        "finding": "The unfaulted second origin failed manifest TLS discovery in about one second and was excluded. The first origin was eligible, with its manifest explicitly declaring the 3-second controlled body delay. Both had earlier verified readiness.",
+        "raw_refs": [
+          {
+            "source": "task:recovery-timeout-H2",
+            "pointer": "/result/endpoints"
+          },
+          {
+            "source": "task:recovery-timeout-H2",
+            "pointer": "/result/requests/0"
+          },
+          {
+            "source": "task:recovery-timeout-H2",
+            "pointer": "/result/requests/1"
+          },
+          {
+            "source": "doc:report.json",
+            "pointer": "/server_instances/8/readiness"
+          },
+          {
+            "source": "doc:report.json",
+            "pointer": "/server_instances/9/readiness"
+          }
+        ]
+      },
+      {
+        "finding": "All twelve chunk attempts went to the sole eligible delayed origin. First attempts for chunks 0,1,2,3 and a retry for chunk 0 timed out awaiting headers; later attempts hit TLS handshake timeouts. Chunk 1 exhausted three attempts; remaining in-flight attempts were canceled. No data body was received.",
+        "raw_refs": [
+          {
+            "source": "task:recovery-timeout-H2",
+            "pointer": "/result/requests"
+          },
+          {
+            "source": "task:recovery-timeout-H2",
+            "pointer": "/result/error"
+          },
+          {
+            "source": "task:recovery-timeout-H2",
+            "pointer": "/result/data_response_body_bytes"
+          }
+        ]
+      },
+      {
+        "finding": "This is a failed setup/header exchange and recovery completion, not evidence of a sustained data throughput limit or certificate rejection. It is not the all-origins metadata gate: that validation error is absent and the natural gate applies only to network/baseline tasks.",
+        "raw_refs": [
+          {
+            "source": "task:recovery-timeout-H2",
+            "pointer": "/validation_errors"
+          },
+          {
+            "source": "task:recovery-timeout-H2",
+            "pointer": "/result/endpoints"
+          },
+          {
+            "source": "task:recovery-timeout-H2",
+            "pointer": "/result/requests"
+          }
+        ],
+        "code_refs": [
+          {
+            "path": "tools/reality/network.py",
+            "sha256": "db5c4014f8650bd9658d7f0e24914236466f298ff5b112e861e7c66bdb8f3bc0",
+            "start_line": 1485,
+            "end_line": 1488,
+            "provenance": "Local snapshot already read for the prior six-failure task; no source file reread or edit in this review."
+          }
+        ]
+      },
+      {
+        "finding": "The one-second timeout is intentionally shared by dial, TLS handshake and response headers for this control. Because the unfaulted alternate origin never became eligible, this record cannot establish whether H2 would correctly recover with a reachable eligible alternate. The TLS timeout underlying that alternate-origin exclusion remains unlocalized.",
+        "raw_refs": [
+          {
+            "source": "doc:timing-amendment.json",
+            "pointer": "/timing"
+          },
+          {
+            "source": "task:recovery-timeout-H2",
+            "pointer": "/result/endpoints"
+          }
+        ],
+        "code_refs": [
+          {
+            "path": "tools/reality/network.py",
+            "sha256": "db5c4014f8650bd9658d7f0e24914236466f298ff5b112e861e7c66bdb8f3bc0",
+            "start_line": 1584,
+            "end_line": 1589,
+            "provenance": "Local snapshot already read for the prior six-failure task; no source file reread or edit in this review."
+          }
+        ]
+      }
+    ],
+    "raw_refs": [
+      {
+        "source": "task:recovery-timeout-H2",
+        "pointer": "/task"
+      },
+      {
+        "source": "task:recovery-timeout-H2",
+        "pointer": "/passed"
+      },
+      {
+        "source": "task:recovery-timeout-H2",
+        "pointer": "/result"
+      },
+      {
+        "source": "task:recovery-timeout-H2",
+        "pointer": "/raw/exit"
+      },
+      {
+        "source": "doc:report.json",
+        "pointer": "/topologies/4"
+      }
+    ]
+  },
+  "prior_six_failures": {
+    "immutable_previous_analysis_ref": "previous-six-analysis",
+    "reclassification": false,
+    "summary": "Five first-replicate records contain an actual failed manifest exchange and one explicit ineligible origin despite retaining both endpoint entries. H3/full retains both eligible origins but fails the 180-second body deadline. Two correct clients remain failed cohort entries. Zero original six passes.",
+    "items": [
+      {
+        "task_id": "network-full-r01-H3",
+        "passed": false,
+        "client_correct": false,
+        "error": "context deadline exceeded",
+        "elapsed_ns": 180004197046,
+        "data_response_body_bytes": 4210688,
+        "endpoint_count": 2,
+        "ineligible_endpoints": [],
+        "validation_errors": [
+          "client exit/correctness gate failed",
+          "full-object task did not actually receive all object bytes",
+          "published full-object artifact missing or has wrong size/SHA",
+          "result object digest differs from prescribed dataset"
+        ],
+        "raw_refs": [
+          {
+            "source": "task:network-full-r01-H3",
+            "pointer": "/result"
+          },
+          {
+            "source": "task:network-full-r01-H3",
+            "pointer": "/validation_errors"
+          }
+        ]
+      },
+      {
+        "task_id": "network-query-r01-H1",
+        "passed": false,
+        "client_correct": false,
+        "error": "context deadline exceeded",
+        "elapsed_ns": 180000502090,
+        "data_response_body_bytes": 9715712,
+        "endpoint_count": 2,
+        "ineligible_endpoints": [
+          {
+            "eligible": false,
+            "endpoint": "https://127.0.0.1:24037",
+            "error": "Get \"https://127.0.0.1:24037/v1/manifest\": net/http: TLS handshake timeout",
+            "tls_server_name": "100.109.2.91"
+          }
+        ],
+        "validation_errors": [
+          "H1/H2 exact query did not first transfer the verified object",
+          "client exit/correctness gate failed",
+          "natural comparison did not retain all configured eligible origins",
+          "remote/local canonical query differs from independent Python oracle",
+          "result object digest differs from prescribed dataset"
+        ],
+        "raw_refs": [
+          {
+            "source": "task:network-query-r01-H1",
+            "pointer": "/result"
+          },
+          {
+            "source": "task:network-query-r01-H1",
+            "pointer": "/validation_errors"
+          }
+        ]
+      },
+      {
+        "task_id": "network-query-r01-H2",
+        "passed": false,
+        "client_correct": false,
+        "error": "chunk 2 exhausted 3 attempts: Get \"https://127.0.0.1:24037/v1/chunk?index=2\": EOF",
+        "elapsed_ns": 50010563487,
+        "data_response_body_bytes": 786432,
+        "endpoint_count": 2,
+        "ineligible_endpoints": [
+          {
+            "eligible": false,
+            "endpoint": "https://127.0.0.1:24058",
+            "error": "Get \"https://127.0.0.1:24058/v1/manifest\": net/http: TLS handshake timeout",
+            "tls_server_name": "100.127.54.12"
+          }
+        ],
+        "validation_errors": [
+          "H1/H2 exact query did not first transfer the verified object",
+          "client exit/correctness gate failed",
+          "natural comparison did not retain all configured eligible origins",
+          "remote/local canonical query differs from independent Python oracle",
+          "result object digest differs from prescribed dataset"
+        ],
+        "raw_refs": [
+          {
+            "source": "task:network-query-r01-H2",
+            "pointer": "/result"
+          },
+          {
+            "source": "task:network-query-r01-H2",
+            "pointer": "/validation_errors"
+          }
+        ]
+      },
+      {
+        "task_id": "network-query-r01-H3",
+        "passed": false,
+        "client_correct": true,
+        "error": null,
+        "elapsed_ns": 15795968922,
+        "data_response_body_bytes": 0,
+        "endpoint_count": 2,
+        "ineligible_endpoints": [
+          {
+            "eligible": false,
+            "endpoint": "https://127.0.0.1:24058",
+            "error": "Get \"https://127.0.0.1:24058/v1/manifest\": net/http: TLS handshake timeout",
+            "tls_server_name": "100.127.54.12"
+          }
+        ],
+        "validation_errors": [
+          "natural comparison did not retain all configured eligible origins"
+        ],
+        "raw_refs": [
+          {
+            "source": "task:network-query-r01-H3",
+            "pointer": "/result"
+          },
+          {
+            "source": "task:network-query-r01-H3",
+            "pointer": "/validation_errors"
+          }
+        ]
+      },
+      {
+        "task_id": "network-full-r01-H1",
+        "passed": false,
+        "client_correct": false,
+        "error": "context deadline exceeded",
+        "elapsed_ns": 180001445067,
+        "data_response_body_bytes": 3260416,
+        "endpoint_count": 2,
+        "ineligible_endpoints": [
+          {
+            "eligible": false,
+            "endpoint": "https://127.0.0.1:24058",
+            "error": "Get \"https://127.0.0.1:24058/v1/manifest\": net/http: TLS handshake timeout",
+            "tls_server_name": "100.127.54.12"
+          }
+        ],
+        "validation_errors": [
+          "client exit/correctness gate failed",
+          "full-object task did not actually receive all object bytes",
+          "natural comparison did not retain all configured eligible origins",
+          "published full-object artifact missing or has wrong size/SHA",
+          "result object digest differs from prescribed dataset"
+        ],
+        "raw_refs": [
+          {
+            "source": "task:network-full-r01-H1",
+            "pointer": "/result"
+          },
+          {
+            "source": "task:network-full-r01-H1",
+            "pointer": "/validation_errors"
+          }
+        ]
+      },
+      {
+        "task_id": "network-full-r01-H2",
+        "passed": false,
+        "client_correct": true,
+        "error": null,
+        "elapsed_ns": 52917645178,
+        "data_response_body_bytes": 33554432,
+        "endpoint_count": 2,
+        "ineligible_endpoints": [
+          {
+            "eligible": false,
+            "endpoint": "https://127.0.0.1:24037",
+            "error": "Get \"https://127.0.0.1:24037/v1/manifest\": EOF",
+            "tls_server_name": "100.109.2.91"
+          }
+        ],
+        "validation_errors": [
+          "natural comparison did not retain all configured eligible origins"
+        ],
+        "raw_refs": [
+          {
+            "source": "task:network-full-r01-H2",
+            "pointer": "/result"
+          },
+          {
+            "source": "task:network-full-r01-H2",
+            "pointer": "/validation_errors"
+          }
+        ]
+      }
+    ],
+    "root_cause_limit": "Observed TLS handshake timeouts, manifest EOF, repeated chunk EOF and insufficient body progress are established. A specific physical bottleneck, SSH/Tailscale fault, server defect, or the suspected server write-timeout interaction is not established. Do not loosen gates or repair failed entries."
+  },
+  "descriptive_statistics": {
+    "selection": "Only passed=true, correct=true, exit=0 and empty validation_errors in network/baseline tasks. Separate recovery controls excluded. Correct clients that failed the cohort origin gate are excluded. No imputations, reruns or substitutions.",
+    "method": "Median raw integer elapsed_ns; for even n average the two central values, then divide by 1e9. Other medians use the same central-order-statistic rule. Compare report p50 within 1e-12 seconds for floating-point roundoff.",
+    "denominator": 5,
+    "meaning": "Conditional descriptions of successful samples; all six network cells lack one valid registered replicate. No hypothesis selection or threshold adjudication is made from these survivor medians.",
+    "byte_scope": "HEAD requester application response bodies include manifest metadata; request bodies separate. H3 query data_response_body_bytes=0 excludes its compact query result; total response median=18019 bytes, not zero. No HTTP headers/TLS/SSH/IP/wire or operator-last-mile inference.",
+    "cells": [
+      {
+        "phase": "network",
+        "workload": "full",
+        "hypothesis": "H1",
+        "denominator": 5,
+        "valid_n": 4,
+        "attempted_n": 5,
+        "failed_n": 1,
+        "missing_task_ids": [],
+        "failed_task_ids": [
+          "network-full-r01-H1"
+        ],
+        "topology_ids": [
+          "0db8741b6fbb0789f6a44939"
+        ],
+        "medians": {
+          "elapsed_seconds": 10.8251076655,
+          "response_body_bytes": 33572038,
+          "request_body_bytes": 0,
+          "data_response_body_bytes": 33554432,
+          "client_cpu_seconds": 0.4401975,
+          "retries": 0,
+          "elapsed_ns": 10825107665.5
+        },
+        "report_index": 0,
+        "samples": [
+          {
+            "task_id": "network-full-r02-H1",
+            "replicate": 2,
+            "elapsed_ns": 16952920066,
+            "response_body_bytes": 33572038,
+            "request_body_bytes": 0,
+            "data_response_body_bytes": 33554432,
+            "client_cpu_seconds": 0.561957,
+            "retries": 0,
+            "raw_ref": {
+              "source": "task:network-full-r02-H1",
+              "pointer": "/result"
+            }
+          },
+          {
+            "task_id": "network-full-r03-H1",
+            "replicate": 3,
+            "elapsed_ns": 16713782484,
+            "response_body_bytes": 33572038,
+            "request_body_bytes": 0,
+            "data_response_body_bytes": 33554432,
+            "client_cpu_seconds": 0.508487,
+            "retries": 0,
+            "raw_ref": {
+              "source": "task:network-full-r03-H1",
+              "pointer": "/result"
+            }
+          },
+          {
+            "task_id": "network-full-r04-H1",
+            "replicate": 4,
+            "elapsed_ns": 4449761724,
+            "response_body_bytes": 33572038,
+            "request_body_bytes": 0,
+            "data_response_body_bytes": 33554432,
+            "client_cpu_seconds": 0.37190799999999996,
+            "retries": 0,
+            "raw_ref": {
+              "source": "task:network-full-r04-H1",
+              "pointer": "/result"
+            }
+          },
+          {
+            "task_id": "network-full-r05-H1",
+            "replicate": 5,
+            "elapsed_ns": 4936432847,
+            "response_body_bytes": 33572038,
+            "request_body_bytes": 0,
+            "data_response_body_bytes": 33554432,
+            "client_cpu_seconds": 0.28294899999999995,
+            "retries": 0,
+            "raw_ref": {
+              "source": "task:network-full-r05-H1",
+              "pointer": "/result"
+            }
+          }
+        ],
+        "sample_count": "4/5",
+        "missing_n": 0,
+        "report_elapsed_difference_seconds": 0,
+        "report_consistent_with_float_roundoff": true,
+        "raw_refs": [
+          {
+            "source": "doc:report.json",
+            "pointer": "/scorecard/0"
+          }
+        ]
+      },
+      {
+        "phase": "network",
+        "workload": "full",
+        "hypothesis": "H2",
+        "denominator": 5,
+        "valid_n": 4,
+        "attempted_n": 5,
+        "failed_n": 1,
+        "missing_task_ids": [],
+        "failed_task_ids": [
+          "network-full-r01-H2"
+        ],
+        "topology_ids": [
+          "0db8741b6fbb0789f6a44939"
+        ],
+        "medians": {
+          "elapsed_seconds": 16.128532982,
+          "response_body_bytes": 33572038,
+          "request_body_bytes": 0,
+          "data_response_body_bytes": 33554432,
+          "client_cpu_seconds": 0.9846395,
+          "retries": 0,
+          "elapsed_ns": 16128532982
+        },
+        "report_index": 1,
+        "samples": [
+          {
+            "task_id": "network-full-r02-H2",
+            "replicate": 2,
+            "elapsed_ns": 15450267755,
+            "response_body_bytes": 33572038,
+            "request_body_bytes": 0,
+            "data_response_body_bytes": 33554432,
+            "client_cpu_seconds": 1.1020910000000002,
+            "retries": 0,
+            "raw_ref": {
+              "source": "task:network-full-r02-H2",
+              "pointer": "/result"
+            }
+          },
+          {
+            "task_id": "network-full-r03-H2",
+            "replicate": 3,
+            "elapsed_ns": 16806798209,
+            "response_body_bytes": 33572038,
+            "request_body_bytes": 0,
+            "data_response_body_bytes": 33554432,
+            "client_cpu_seconds": 0.880606,
+            "retries": 0,
+            "raw_ref": {
+              "source": "task:network-full-r03-H2",
+              "pointer": "/result"
+            }
+          },
+          {
+            "task_id": "network-full-r04-H2",
+            "replicate": 4,
+            "elapsed_ns": 22482105164,
+            "response_body_bytes": 33572038,
+            "request_body_bytes": 0,
+            "data_response_body_bytes": 33554432,
+            "client_cpu_seconds": 1.088673,
+            "retries": 0,
+            "raw_ref": {
+              "source": "task:network-full-r04-H2",
+              "pointer": "/result"
+            }
+          },
+          {
+            "task_id": "network-full-r05-H2",
+            "replicate": 5,
+            "elapsed_ns": 9667382366,
+            "response_body_bytes": 33572038,
+            "request_body_bytes": 0,
+            "data_response_body_bytes": 33554432,
+            "client_cpu_seconds": 0.8009950000000001,
+            "retries": 0,
+            "raw_ref": {
+              "source": "task:network-full-r05-H2",
+              "pointer": "/result"
+            }
+          }
+        ],
+        "sample_count": "4/5",
+        "missing_n": 0,
+        "report_elapsed_difference_seconds": 0,
+        "report_consistent_with_float_roundoff": true,
+        "raw_refs": [
+          {
+            "source": "doc:report.json",
+            "pointer": "/scorecard/1"
+          }
+        ]
+      },
+      {
+        "phase": "network",
+        "workload": "full",
+        "hypothesis": "H3",
+        "denominator": 5,
+        "valid_n": 4,
+        "attempted_n": 5,
+        "failed_n": 1,
+        "missing_task_ids": [],
+        "failed_task_ids": [
+          "network-full-r01-H3"
+        ],
+        "topology_ids": [
+          "0db8741b6fbb0789f6a44939"
+        ],
+        "medians": {
+          "elapsed_seconds": 6.671022751,
+          "response_body_bytes": 33572038,
+          "request_body_bytes": 144,
+          "data_response_body_bytes": 33554432,
+          "client_cpu_seconds": 0.36167900000000003,
+          "retries": 0,
+          "elapsed_ns": 6671022751
+        },
+        "report_index": 2,
+        "samples": [
+          {
+            "task_id": "network-full-r02-H3",
+            "replicate": 2,
+            "elapsed_ns": 63282442415,
+            "response_body_bytes": 33572038,
+            "request_body_bytes": 144,
+            "data_response_body_bytes": 33554432,
+            "client_cpu_seconds": 0.521619,
+            "retries": 0,
+            "raw_ref": {
+              "source": "task:network-full-r02-H3",
+              "pointer": "/result"
+            }
+          },
+          {
+            "task_id": "network-full-r03-H3",
+            "replicate": 3,
+            "elapsed_ns": 7807525349,
+            "response_body_bytes": 33572038,
+            "request_body_bytes": 144,
+            "data_response_body_bytes": 33554432,
+            "client_cpu_seconds": 0.38741000000000003,
+            "retries": 0,
+            "raw_ref": {
+              "source": "task:network-full-r03-H3",
+              "pointer": "/result"
+            }
+          },
+          {
+            "task_id": "network-full-r04-H3",
+            "replicate": 4,
+            "elapsed_ns": 5534520153,
+            "response_body_bytes": 33572038,
+            "request_body_bytes": 144,
+            "data_response_body_bytes": 33554432,
+            "client_cpu_seconds": 0.335948,
+            "retries": 0,
+            "raw_ref": {
+              "source": "task:network-full-r04-H3",
+              "pointer": "/result"
+            }
+          },
+          {
+            "task_id": "network-full-r05-H3",
+            "replicate": 5,
+            "elapsed_ns": 4743313341,
+            "response_body_bytes": 33572038,
+            "request_body_bytes": 144,
+            "data_response_body_bytes": 33554432,
+            "client_cpu_seconds": 0.290937,
+            "retries": 0,
+            "raw_ref": {
+              "source": "task:network-full-r05-H3",
+              "pointer": "/result"
+            }
+          }
+        ],
+        "sample_count": "4/5",
+        "missing_n": 0,
+        "report_elapsed_difference_seconds": 0,
+        "report_consistent_with_float_roundoff": true,
+        "raw_refs": [
+          {
+            "source": "doc:report.json",
+            "pointer": "/scorecard/2"
+          }
+        ]
+      },
+      {
+        "phase": "network",
+        "workload": "query",
+        "hypothesis": "H1",
+        "denominator": 5,
+        "valid_n": 4,
+        "attempted_n": 5,
+        "failed_n": 1,
+        "missing_task_ids": [],
+        "failed_task_ids": [
+          "network-query-r01-H1"
+        ],
+        "topology_ids": [
+          "0db8741b6fbb0789f6a44939"
+        ],
+        "medians": {
+          "elapsed_seconds": 12.2510565435,
+          "response_body_bytes": 33572038,
+          "request_body_bytes": 0,
+          "data_response_body_bytes": 33554432,
+          "client_cpu_seconds": 0.6576989999999999,
+          "retries": 0,
+          "elapsed_ns": 12251056543.5
+        },
+        "report_index": 3,
+        "samples": [
+          {
+            "task_id": "network-query-r02-H1",
+            "replicate": 2,
+            "elapsed_ns": 16887417163,
+            "response_body_bytes": 33572038,
+            "request_body_bytes": 0,
+            "data_response_body_bytes": 33554432,
+            "client_cpu_seconds": 0.7930090000000001,
+            "retries": 0,
+            "raw_ref": {
+              "source": "task:network-query-r02-H1",
+              "pointer": "/result"
+            }
+          },
+          {
+            "task_id": "network-query-r03-H1",
+            "replicate": 3,
+            "elapsed_ns": 7614695924,
+            "response_body_bytes": 33572038,
+            "request_body_bytes": 0,
+            "data_response_body_bytes": 33554432,
+            "client_cpu_seconds": 0.603967,
+            "retries": 0,
+            "raw_ref": {
+              "source": "task:network-query-r03-H1",
+              "pointer": "/result"
+            }
+          },
+          {
+            "task_id": "network-query-r04-H1",
+            "replicate": 4,
+            "elapsed_ns": 18182784048,
+            "response_body_bytes": 33572038,
+            "request_body_bytes": 0,
+            "data_response_body_bytes": 33554432,
+            "client_cpu_seconds": 0.7114309999999998,
+            "retries": 0,
+            "raw_ref": {
+              "source": "task:network-query-r04-H1",
+              "pointer": "/result"
+            }
+          },
+          {
+            "task_id": "network-query-r05-H1",
+            "replicate": 5,
+            "elapsed_ns": 4682078410,
+            "response_body_bytes": 33572038,
+            "request_body_bytes": 0,
+            "data_response_body_bytes": 33554432,
+            "client_cpu_seconds": 0.474926,
+            "retries": 0,
+            "raw_ref": {
+              "source": "task:network-query-r05-H1",
+              "pointer": "/result"
+            }
+          }
+        ],
+        "sample_count": "4/5",
+        "missing_n": 0,
+        "report_elapsed_difference_seconds": 1.7763568394002505e-15,
+        "report_consistent_with_float_roundoff": true,
+        "raw_refs": [
+          {
+            "source": "doc:report.json",
+            "pointer": "/scorecard/3"
+          }
+        ]
+      },
+      {
+        "phase": "network",
+        "workload": "query",
+        "hypothesis": "H2",
+        "denominator": 5,
+        "valid_n": 4,
+        "attempted_n": 5,
+        "failed_n": 1,
+        "missing_task_ids": [],
+        "failed_task_ids": [
+          "network-query-r01-H2"
+        ],
+        "topology_ids": [
+          "0db8741b6fbb0789f6a44939"
+        ],
+        "medians": {
+          "elapsed_seconds": 16.474013478,
+          "response_body_bytes": 33572038,
+          "request_body_bytes": 0,
+          "data_response_body_bytes": 33554432,
+          "client_cpu_seconds": 1.1132325,
+          "retries": 0,
+          "elapsed_ns": 16474013478
+        },
+        "report_index": 4,
+        "samples": [
+          {
+            "task_id": "network-query-r02-H2",
+            "replicate": 2,
+            "elapsed_ns": 17076361566,
+            "response_body_bytes": 33572038,
+            "request_body_bytes": 0,
+            "data_response_body_bytes": 33554432,
+            "client_cpu_seconds": 1.1729340000000001,
+            "retries": 0,
+            "raw_ref": {
+              "source": "task:network-query-r02-H2",
+              "pointer": "/result"
+            }
+          },
+          {
+            "task_id": "network-query-r03-H2",
+            "replicate": 3,
+            "elapsed_ns": 49972599582,
+            "response_body_bytes": 33572038,
+            "request_body_bytes": 0,
+            "data_response_body_bytes": 33554432,
+            "client_cpu_seconds": 1.337212,
+            "retries": 0,
+            "raw_ref": {
+              "source": "task:network-query-r03-H2",
+              "pointer": "/result"
+            }
+          },
+          {
+            "task_id": "network-query-r04-H2",
+            "replicate": 4,
+            "elapsed_ns": 12952330480,
+            "response_body_bytes": 33572038,
+            "request_body_bytes": 0,
+            "data_response_body_bytes": 33554432,
+            "client_cpu_seconds": 1.053531,
+            "retries": 0,
+            "raw_ref": {
+              "source": "task:network-query-r04-H2",
+              "pointer": "/result"
+            }
+          },
+          {
+            "task_id": "network-query-r05-H2",
+            "replicate": 5,
+            "elapsed_ns": 15871665390,
+            "response_body_bytes": 33572038,
+            "request_body_bytes": 0,
+            "data_response_body_bytes": 33554432,
+            "client_cpu_seconds": 0.9040850000000001,
+            "retries": 0,
+            "raw_ref": {
+              "source": "task:network-query-r05-H2",
+              "pointer": "/result"
+            }
+          }
+        ],
+        "sample_count": "4/5",
+        "missing_n": 0,
+        "report_elapsed_difference_seconds": 0,
+        "report_consistent_with_float_roundoff": true,
+        "raw_refs": [
+          {
+            "source": "doc:report.json",
+            "pointer": "/scorecard/4"
+          }
+        ]
+      },
+      {
+        "phase": "network",
+        "workload": "query",
+        "hypothesis": "H3",
+        "denominator": 5,
+        "valid_n": 4,
+        "attempted_n": 5,
+        "failed_n": 1,
+        "missing_task_ids": [],
+        "failed_task_ids": [
+          "network-query-r01-H3"
+        ],
+        "topology_ids": [
+          "0db8741b6fbb0789f6a44939"
+        ],
+        "medians": {
+          "elapsed_seconds": 1.610449853,
+          "response_body_bytes": 18019,
+          "request_body_bytes": 150,
+          "data_response_body_bytes": 0,
+          "client_cpu_seconds": 0.021067000000000002,
+          "retries": 0,
+          "elapsed_ns": 1610449853
+        },
+        "report_index": 5,
+        "samples": [
+          {
+            "task_id": "network-query-r02-H3",
+            "replicate": 2,
+            "elapsed_ns": 1597593672,
+            "response_body_bytes": 18019,
+            "request_body_bytes": 150,
+            "data_response_body_bytes": 0,
+            "client_cpu_seconds": 0.022484000000000004,
+            "retries": 0,
+            "raw_ref": {
+              "source": "task:network-query-r02-H3",
+              "pointer": "/result"
+            }
+          },
+          {
+            "task_id": "network-query-r03-H3",
+            "replicate": 3,
+            "elapsed_ns": 1623306034,
+            "response_body_bytes": 18019,
+            "request_body_bytes": 150,
+            "data_response_body_bytes": 0,
+            "client_cpu_seconds": 0.026181000000000065,
+            "retries": 0,
+            "raw_ref": {
+              "source": "task:network-query-r03-H3",
+              "pointer": "/result"
+            }
+          },
+          {
+            "task_id": "network-query-r04-H3",
+            "replicate": 4,
+            "elapsed_ns": 1376747720,
+            "response_body_bytes": 18019,
+            "request_body_bytes": 150,
+            "data_response_body_bytes": 0,
+            "client_cpu_seconds": 0.01965,
+            "retries": 0,
+            "raw_ref": {
+              "source": "task:network-query-r04-H3",
+              "pointer": "/result"
+            }
+          },
+          {
+            "task_id": "network-query-r05-H3",
+            "replicate": 5,
+            "elapsed_ns": 1724926424,
+            "response_body_bytes": 18019,
+            "request_body_bytes": 150,
+            "data_response_body_bytes": 0,
+            "client_cpu_seconds": 0.015812000000000048,
+            "retries": 0,
+            "raw_ref": {
+              "source": "task:network-query-r05-H3",
+              "pointer": "/result"
+            }
+          }
+        ],
+        "sample_count": "4/5",
+        "missing_n": 0,
+        "report_elapsed_difference_seconds": 0,
+        "report_consistent_with_float_roundoff": true,
+        "raw_refs": [
+          {
+            "source": "doc:report.json",
+            "pointer": "/scorecard/5"
+          }
+        ]
+      },
+      {
+        "phase": "baseline",
+        "workload": "full",
+        "hypothesis": "H1",
+        "denominator": 5,
+        "valid_n": 5,
+        "attempted_n": 5,
+        "failed_n": 0,
+        "missing_task_ids": [],
+        "failed_task_ids": [],
+        "topology_ids": [
+          "623657f31908210c71845375"
+        ],
+        "medians": {
+          "elapsed_seconds": 0.151882399,
+          "response_body_bytes": 33572038,
+          "request_body_bytes": 0,
+          "data_response_body_bytes": 33554432,
+          "client_cpu_seconds": 0.19497799999999998,
+          "retries": 0,
+          "elapsed_ns": 151882399
+        },
+        "report_index": 6,
+        "samples": [
+          {
+            "task_id": "baseline-full-r01-H1",
+            "replicate": 1,
+            "elapsed_ns": 140937795,
+            "response_body_bytes": 33572038,
+            "request_body_bytes": 0,
+            "data_response_body_bytes": 33554432,
+            "client_cpu_seconds": 0.16514,
+            "retries": 0,
+            "raw_ref": {
+              "source": "task:baseline-full-r01-H1",
+              "pointer": "/result"
+            }
+          },
+          {
+            "task_id": "baseline-full-r02-H1",
+            "replicate": 2,
+            "elapsed_ns": 151882399,
+            "response_body_bytes": 33572038,
+            "request_body_bytes": 0,
+            "data_response_body_bytes": 33554432,
+            "client_cpu_seconds": 0.19497799999999998,
+            "retries": 0,
+            "raw_ref": {
+              "source": "task:baseline-full-r02-H1",
+              "pointer": "/result"
+            }
+          },
+          {
+            "task_id": "baseline-full-r03-H1",
+            "replicate": 3,
+            "elapsed_ns": 168390367,
+            "response_body_bytes": 33572038,
+            "request_body_bytes": 0,
+            "data_response_body_bytes": 33554432,
+            "client_cpu_seconds": 0.208304,
+            "retries": 0,
+            "raw_ref": {
+              "source": "task:baseline-full-r03-H1",
+              "pointer": "/result"
+            }
+          },
+          {
+            "task_id": "baseline-full-r04-H1",
+            "replicate": 4,
+            "elapsed_ns": 151278991,
+            "response_body_bytes": 33572038,
+            "request_body_bytes": 0,
+            "data_response_body_bytes": 33554432,
+            "client_cpu_seconds": 0.16918999999999998,
+            "retries": 0,
+            "raw_ref": {
+              "source": "task:baseline-full-r04-H1",
+              "pointer": "/result"
+            }
+          },
+          {
+            "task_id": "baseline-full-r05-H1",
+            "replicate": 5,
+            "elapsed_ns": 241314529,
+            "response_body_bytes": 33572038,
+            "request_body_bytes": 0,
+            "data_response_body_bytes": 33554432,
+            "client_cpu_seconds": 0.26898900000000003,
+            "retries": 0,
+            "raw_ref": {
+              "source": "task:baseline-full-r05-H1",
+              "pointer": "/result"
+            }
+          }
+        ],
+        "sample_count": "5/5",
+        "missing_n": 0,
+        "report_elapsed_difference_seconds": 0,
+        "report_consistent_with_float_roundoff": true,
+        "raw_refs": [
+          {
+            "source": "doc:report.json",
+            "pointer": "/scorecard/6"
+          }
+        ]
+      },
+      {
+        "phase": "baseline",
+        "workload": "full",
+        "hypothesis": "H2",
+        "denominator": 5,
+        "valid_n": 5,
+        "attempted_n": 5,
+        "failed_n": 0,
+        "missing_task_ids": [],
+        "failed_task_ids": [],
+        "topology_ids": [
+          "623657f31908210c71845375"
+        ],
+        "medians": {
+          "elapsed_seconds": 0.341793263,
+          "response_body_bytes": 33572038,
+          "request_body_bytes": 0,
+          "data_response_body_bytes": 33554432,
+          "client_cpu_seconds": 0.471215,
+          "retries": 0,
+          "elapsed_ns": 341793263
+        },
+        "report_index": 7,
+        "samples": [
+          {
+            "task_id": "baseline-full-r01-H2",
+            "replicate": 1,
+            "elapsed_ns": 327769108,
+            "response_body_bytes": 33572038,
+            "request_body_bytes": 0,
+            "data_response_body_bytes": 33554432,
+            "client_cpu_seconds": 0.45311599999999996,
+            "retries": 0,
+            "raw_ref": {
+              "source": "task:baseline-full-r01-H2",
+              "pointer": "/result"
+            }
+          },
+          {
+            "task_id": "baseline-full-r02-H2",
+            "replicate": 2,
+            "elapsed_ns": 359355585,
+            "response_body_bytes": 33572038,
+            "request_body_bytes": 0,
+            "data_response_body_bytes": 33554432,
+            "client_cpu_seconds": 0.5580369999999999,
+            "retries": 0,
+            "raw_ref": {
+              "source": "task:baseline-full-r02-H2",
+              "pointer": "/result"
+            }
+          },
+          {
+            "task_id": "baseline-full-r03-H2",
+            "replicate": 3,
+            "elapsed_ns": 319244906,
+            "response_body_bytes": 33572038,
+            "request_body_bytes": 0,
+            "data_response_body_bytes": 33554432,
+            "client_cpu_seconds": 0.46079599999999993,
+            "retries": 0,
+            "raw_ref": {
+              "source": "task:baseline-full-r03-H2",
+              "pointer": "/result"
+            }
+          },
+          {
+            "task_id": "baseline-full-r04-H2",
+            "replicate": 4,
+            "elapsed_ns": 394368672,
+            "response_body_bytes": 33572038,
+            "request_body_bytes": 0,
+            "data_response_body_bytes": 33554432,
+            "client_cpu_seconds": 0.5418710000000001,
+            "retries": 0,
+            "raw_ref": {
+              "source": "task:baseline-full-r04-H2",
+              "pointer": "/result"
+            }
+          },
+          {
+            "task_id": "baseline-full-r05-H2",
+            "replicate": 5,
+            "elapsed_ns": 341793263,
+            "response_body_bytes": 33572038,
+            "request_body_bytes": 0,
+            "data_response_body_bytes": 33554432,
+            "client_cpu_seconds": 0.471215,
+            "retries": 0,
+            "raw_ref": {
+              "source": "task:baseline-full-r05-H2",
+              "pointer": "/result"
+            }
+          }
+        ],
+        "sample_count": "5/5",
+        "missing_n": 0,
+        "report_elapsed_difference_seconds": 0,
+        "report_consistent_with_float_roundoff": true,
+        "raw_refs": [
+          {
+            "source": "doc:report.json",
+            "pointer": "/scorecard/7"
+          }
+        ]
+      },
+      {
+        "phase": "baseline",
+        "workload": "full",
+        "hypothesis": "H3",
+        "denominator": 5,
+        "valid_n": 5,
+        "attempted_n": 5,
+        "failed_n": 0,
+        "missing_task_ids": [],
+        "failed_task_ids": [],
+        "topology_ids": [
+          "623657f31908210c71845375"
+        ],
+        "medians": {
+          "elapsed_seconds": 0.147956703,
+          "response_body_bytes": 33572038,
+          "request_body_bytes": 144,
+          "data_response_body_bytes": 33554432,
+          "client_cpu_seconds": 0.18419499999999994,
+          "retries": 0,
+          "elapsed_ns": 147956703
+        },
+        "report_index": 8,
+        "samples": [
+          {
+            "task_id": "baseline-full-r01-H3",
+            "replicate": 1,
+            "elapsed_ns": 137792811,
+            "response_body_bytes": 33572038,
+            "request_body_bytes": 144,
+            "data_response_body_bytes": 33554432,
+            "client_cpu_seconds": 0.165647,
+            "retries": 0,
+            "raw_ref": {
+              "source": "task:baseline-full-r01-H3",
+              "pointer": "/result"
+            }
+          },
+          {
+            "task_id": "baseline-full-r02-H3",
+            "replicate": 2,
+            "elapsed_ns": 170264933,
+            "response_body_bytes": 33572038,
+            "request_body_bytes": 144,
+            "data_response_body_bytes": 33554432,
+            "client_cpu_seconds": 0.203088,
+            "retries": 0,
+            "raw_ref": {
+              "source": "task:baseline-full-r02-H3",
+              "pointer": "/result"
+            }
+          },
+          {
+            "task_id": "baseline-full-r03-H3",
+            "replicate": 3,
+            "elapsed_ns": 137586905,
+            "response_body_bytes": 33572038,
+            "request_body_bytes": 144,
+            "data_response_body_bytes": 33554432,
+            "client_cpu_seconds": 0.16917500000000005,
+            "retries": 0,
+            "raw_ref": {
+              "source": "task:baseline-full-r03-H3",
+              "pointer": "/result"
+            }
+          },
+          {
+            "task_id": "baseline-full-r04-H3",
+            "replicate": 4,
+            "elapsed_ns": 147956703,
+            "response_body_bytes": 33572038,
+            "request_body_bytes": 144,
+            "data_response_body_bytes": 33554432,
+            "client_cpu_seconds": 0.18419499999999994,
+            "retries": 0,
+            "raw_ref": {
+              "source": "task:baseline-full-r04-H3",
+              "pointer": "/result"
+            }
+          },
+          {
+            "task_id": "baseline-full-r05-H3",
+            "replicate": 5,
+            "elapsed_ns": 195932244,
+            "response_body_bytes": 33572038,
+            "request_body_bytes": 144,
+            "data_response_body_bytes": 33554432,
+            "client_cpu_seconds": 0.24446700000000005,
+            "retries": 0,
+            "raw_ref": {
+              "source": "task:baseline-full-r05-H3",
+              "pointer": "/result"
+            }
+          }
+        ],
+        "sample_count": "5/5",
+        "missing_n": 0,
+        "report_elapsed_difference_seconds": 0,
+        "report_consistent_with_float_roundoff": true,
+        "raw_refs": [
+          {
+            "source": "doc:report.json",
+            "pointer": "/scorecard/8"
+          }
+        ]
+      },
+      {
+        "phase": "baseline",
+        "workload": "query",
+        "hypothesis": "H1",
+        "denominator": 5,
+        "valid_n": 5,
+        "attempted_n": 5,
+        "failed_n": 0,
+        "missing_task_ids": [],
+        "failed_task_ids": [],
+        "topology_ids": [
+          "623657f31908210c71845375"
+        ],
+        "medians": {
+          "elapsed_seconds": 0.347165804,
+          "response_body_bytes": 33572038,
+          "request_body_bytes": 0,
+          "data_response_body_bytes": 33554432,
+          "client_cpu_seconds": 0.38699700000000004,
+          "retries": 0,
+          "elapsed_ns": 347165804
+        },
+        "report_index": 9,
+        "samples": [
+          {
+            "task_id": "baseline-query-r01-H1",
+            "replicate": 1,
+            "elapsed_ns": 286330841,
+            "response_body_bytes": 33572038,
+            "request_body_bytes": 0,
+            "data_response_body_bytes": 33554432,
+            "client_cpu_seconds": 0.30514700000000006,
+            "retries": 0,
+            "raw_ref": {
+              "source": "task:baseline-query-r01-H1",
+              "pointer": "/result"
+            }
+          },
+          {
+            "task_id": "baseline-query-r02-H1",
+            "replicate": 2,
+            "elapsed_ns": 302625474,
+            "response_body_bytes": 33572038,
+            "request_body_bytes": 0,
+            "data_response_body_bytes": 33554432,
+            "client_cpu_seconds": 0.3327759999999999,
+            "retries": 0,
+            "raw_ref": {
+              "source": "task:baseline-query-r02-H1",
+              "pointer": "/result"
+            }
+          },
+          {
+            "task_id": "baseline-query-r03-H1",
+            "replicate": 3,
+            "elapsed_ns": 391424635,
+            "response_body_bytes": 33572038,
+            "request_body_bytes": 0,
+            "data_response_body_bytes": 33554432,
+            "client_cpu_seconds": 0.475043,
+            "retries": 0,
+            "raw_ref": {
+              "source": "task:baseline-query-r03-H1",
+              "pointer": "/result"
+            }
+          },
+          {
+            "task_id": "baseline-query-r04-H1",
+            "replicate": 4,
+            "elapsed_ns": 347165804,
+            "response_body_bytes": 33572038,
+            "request_body_bytes": 0,
+            "data_response_body_bytes": 33554432,
+            "client_cpu_seconds": 0.38699700000000004,
+            "retries": 0,
+            "raw_ref": {
+              "source": "task:baseline-query-r04-H1",
+              "pointer": "/result"
+            }
+          },
+          {
+            "task_id": "baseline-query-r05-H1",
+            "replicate": 5,
+            "elapsed_ns": 402772301,
+            "response_body_bytes": 33572038,
+            "request_body_bytes": 0,
+            "data_response_body_bytes": 33554432,
+            "client_cpu_seconds": 0.50011,
+            "retries": 0,
+            "raw_ref": {
+              "source": "task:baseline-query-r05-H1",
+              "pointer": "/result"
+            }
+          }
+        ],
+        "sample_count": "5/5",
+        "missing_n": 0,
+        "report_elapsed_difference_seconds": 0,
+        "report_consistent_with_float_roundoff": true,
+        "raw_refs": [
+          {
+            "source": "doc:report.json",
+            "pointer": "/scorecard/9"
+          }
+        ]
+      },
+      {
+        "phase": "baseline",
+        "workload": "query",
+        "hypothesis": "H2",
+        "denominator": 5,
+        "valid_n": 5,
+        "attempted_n": 5,
+        "failed_n": 0,
+        "missing_task_ids": [],
+        "failed_task_ids": [],
+        "topology_ids": [
+          "623657f31908210c71845375"
+        ],
+        "medians": {
+          "elapsed_seconds": 0.546820518,
+          "response_body_bytes": 33572038,
+          "request_body_bytes": 0,
+          "data_response_body_bytes": 33554432,
+          "client_cpu_seconds": 0.66761,
+          "retries": 0,
+          "elapsed_ns": 546820518
+        },
+        "report_index": 10,
+        "samples": [
+          {
+            "task_id": "baseline-query-r01-H2",
+            "replicate": 1,
+            "elapsed_ns": 518592982,
+            "response_body_bytes": 33572038,
+            "request_body_bytes": 0,
+            "data_response_body_bytes": 33554432,
+            "client_cpu_seconds": 0.66761,
+            "retries": 0,
+            "raw_ref": {
+              "source": "task:baseline-query-r01-H2",
+              "pointer": "/result"
+            }
+          },
+          {
+            "task_id": "baseline-query-r02-H2",
+            "replicate": 2,
+            "elapsed_ns": 512753718,
+            "response_body_bytes": 33572038,
+            "request_body_bytes": 0,
+            "data_response_body_bytes": 33554432,
+            "client_cpu_seconds": 0.665619,
+            "retries": 0,
+            "raw_ref": {
+              "source": "task:baseline-query-r02-H2",
+              "pointer": "/result"
+            }
+          },
+          {
+            "task_id": "baseline-query-r03-H2",
+            "replicate": 3,
+            "elapsed_ns": 585836194,
+            "response_body_bytes": 33572038,
+            "request_body_bytes": 0,
+            "data_response_body_bytes": 33554432,
+            "client_cpu_seconds": 0.7705569999999999,
+            "retries": 0,
+            "raw_ref": {
+              "source": "task:baseline-query-r03-H2",
+              "pointer": "/result"
+            }
+          },
+          {
+            "task_id": "baseline-query-r04-H2",
+            "replicate": 4,
+            "elapsed_ns": 581725842,
+            "response_body_bytes": 33572038,
+            "request_body_bytes": 0,
+            "data_response_body_bytes": 33554432,
+            "client_cpu_seconds": 0.7436069999999999,
+            "retries": 0,
+            "raw_ref": {
+              "source": "task:baseline-query-r04-H2",
+              "pointer": "/result"
+            }
+          },
+          {
+            "task_id": "baseline-query-r05-H2",
+            "replicate": 5,
+            "elapsed_ns": 546820518,
+            "response_body_bytes": 33572038,
+            "request_body_bytes": 0,
+            "data_response_body_bytes": 33554432,
+            "client_cpu_seconds": 0.665698,
+            "retries": 0,
+            "raw_ref": {
+              "source": "task:baseline-query-r05-H2",
+              "pointer": "/result"
+            }
+          }
+        ],
+        "sample_count": "5/5",
+        "missing_n": 0,
+        "report_elapsed_difference_seconds": 0,
+        "report_consistent_with_float_roundoff": true,
+        "raw_refs": [
+          {
+            "source": "doc:report.json",
+            "pointer": "/scorecard/10"
+          }
+        ]
+      },
+      {
+        "phase": "baseline",
+        "workload": "query",
+        "hypothesis": "H3",
+        "denominator": 5,
+        "valid_n": 5,
+        "attempted_n": 5,
+        "failed_n": 0,
+        "missing_task_ids": [],
+        "failed_task_ids": [],
+        "topology_ids": [
+          "623657f31908210c71845375"
+        ],
+        "medians": {
+          "elapsed_seconds": 0.28763744,
+          "response_body_bytes": 18019,
+          "request_body_bytes": 150,
+          "data_response_body_bytes": 0,
+          "client_cpu_seconds": 0.010601000000000027,
+          "retries": 0,
+          "elapsed_ns": 287637440
+        },
+        "report_index": 11,
+        "samples": [
+          {
+            "task_id": "baseline-query-r01-H3",
+            "replicate": 1,
+            "elapsed_ns": 287637440,
+            "response_body_bytes": 18019,
+            "request_body_bytes": 150,
+            "data_response_body_bytes": 0,
+            "client_cpu_seconds": 0.013021000000000005,
+            "retries": 0,
+            "raw_ref": {
+              "source": "task:baseline-query-r01-H3",
+              "pointer": "/result"
+            }
+          },
+          {
+            "task_id": "baseline-query-r02-H3",
+            "replicate": 2,
+            "elapsed_ns": 273334547,
+            "response_body_bytes": 18019,
+            "request_body_bytes": 150,
+            "data_response_body_bytes": 0,
+            "client_cpu_seconds": 0.010601000000000027,
+            "retries": 0,
+            "raw_ref": {
+              "source": "task:baseline-query-r02-H3",
+              "pointer": "/result"
+            }
+          },
+          {
+            "task_id": "baseline-query-r03-H3",
+            "replicate": 3,
+            "elapsed_ns": 282472828,
+            "response_body_bytes": 18019,
+            "request_body_bytes": 150,
+            "data_response_body_bytes": 0,
+            "client_cpu_seconds": 0.010481000000000018,
+            "retries": 0,
+            "raw_ref": {
+              "source": "task:baseline-query-r03-H3",
+              "pointer": "/result"
+            }
+          },
+          {
+            "task_id": "baseline-query-r04-H3",
+            "replicate": 4,
+            "elapsed_ns": 299019188,
+            "response_body_bytes": 18019,
+            "request_body_bytes": 150,
+            "data_response_body_bytes": 0,
+            "client_cpu_seconds": 0.010394999999999988,
+            "retries": 0,
+            "raw_ref": {
+              "source": "task:baseline-query-r04-H3",
+              "pointer": "/result"
+            }
+          },
+          {
+            "task_id": "baseline-query-r05-H3",
+            "replicate": 5,
+            "elapsed_ns": 312881877,
+            "response_body_bytes": 18019,
+            "request_body_bytes": 150,
+            "data_response_body_bytes": 0,
+            "client_cpu_seconds": 0.01177900000000004,
+            "retries": 0,
+            "raw_ref": {
+              "source": "task:baseline-query-r05-H3",
+              "pointer": "/result"
+            }
+          }
+        ],
+        "sample_count": "5/5",
+        "missing_n": 0,
+        "report_elapsed_difference_seconds": 0,
+        "report_consistent_with_float_roundoff": true,
+        "raw_refs": [
+          {
+            "source": "doc:report.json",
+            "pointer": "/scorecard/11"
+          }
+        ]
+      }
+    ]
+  },
+  "recovery_controls": {
+    "passed_controls": 3,
+    "total": 4,
+    "timeout_passed": false,
+    "items": [
+      {
+        "task_id": "recovery-checkpoint-H2",
+        "passed": true,
+        "correct": false,
+        "expected_checkpoint_exit": true,
+        "elapsed_ns": 4575256312,
+        "data_response_body_bytes": 2097152,
+        "retries": 0,
+        "resumed_chunks": 0,
+        "newly_verified_chunks": 8,
+        "exit_code": 1,
+        "writer_lock_exists": false,
+        "raw_refs": [
+          {
+            "source": "task:recovery-checkpoint-H2",
+            "pointer": "/task"
+          },
+          {
+            "source": "task:recovery-checkpoint-H2",
+            "pointer": "/passed"
+          },
+          {
+            "source": "task:recovery-checkpoint-H2",
+            "pointer": "/result"
+          },
+          {
+            "source": "task:recovery-checkpoint-H2",
+            "pointer": "/raw/exit"
+          }
+        ]
+      },
+      {
+        "task_id": "recovery-drop-H2",
+        "passed": true,
+        "correct": true,
+        "expected_checkpoint_exit": false,
+        "elapsed_ns": 51917339919,
+        "data_response_body_bytes": 33619968,
+        "retries": 2,
+        "resumed_chunks": 0,
+        "newly_verified_chunks": 128,
+        "exit_code": 0,
+        "writer_lock_exists": null,
+        "raw_refs": [
+          {
+            "source": "task:recovery-drop-H2",
+            "pointer": "/task"
+          },
+          {
+            "source": "task:recovery-drop-H2",
+            "pointer": "/passed"
+          },
+          {
+            "source": "task:recovery-drop-H2",
+            "pointer": "/result"
+          },
+          {
+            "source": "task:recovery-drop-H2",
+            "pointer": "/raw/exit"
+          }
+        ]
+      },
+      {
+        "task_id": "recovery-resume-H2",
+        "passed": true,
+        "correct": true,
+        "expected_checkpoint_exit": false,
+        "elapsed_ns": 149499906151,
+        "data_response_body_bytes": 31457280,
+        "retries": 0,
+        "resumed_chunks": 8,
+        "newly_verified_chunks": 120,
+        "exit_code": 0,
+        "writer_lock_exists": false,
+        "raw_refs": [
+          {
+            "source": "task:recovery-resume-H2",
+            "pointer": "/task"
+          },
+          {
+            "source": "task:recovery-resume-H2",
+            "pointer": "/passed"
+          },
+          {
+            "source": "task:recovery-resume-H2",
+            "pointer": "/result"
+          },
+          {
+            "source": "task:recovery-resume-H2",
+            "pointer": "/raw/exit"
+          }
+        ]
+      },
+      {
+        "task_id": "recovery-timeout-H2",
+        "passed": false,
+        "correct": false,
+        "expected_checkpoint_exit": false,
+        "elapsed_ns": 4441024469,
+        "data_response_body_bytes": 0,
+        "retries": 8,
+        "resumed_chunks": 0,
+        "newly_verified_chunks": 0,
+        "exit_code": 1,
+        "writer_lock_exists": null,
+        "raw_refs": [
+          {
+            "source": "task:recovery-timeout-H2",
+            "pointer": "/task"
+          },
+          {
+            "source": "task:recovery-timeout-H2",
+            "pointer": "/passed"
+          },
+          {
+            "source": "task:recovery-timeout-H2",
+            "pointer": "/result"
+          },
+          {
+            "source": "task:recovery-timeout-H2",
+            "pointer": "/raw/exit"
+          }
+        ]
+      }
+    ],
+    "checkpoint_resume_verified": {
+      "same_cache_name": true,
+      "same_topology": true,
+      "checkpoint_verified_chunks": 8,
+      "resumed_chunks": 8,
+      "new_resume_chunks": 120,
+      "checkpoint_body_bytes": 2097152,
+      "resume_body_bytes": 31457280,
+      "combined_body_bytes": 33554432,
+      "final_artifact": {
+        "bytes": 33554432,
+        "sha256": "860695d952ff9b0725e73714d248ef898eabadafc55325bce861d25b4cc03fb2"
+      },
+      "scope": "These successful controls do not substitute for the failed timeout recovery control.",
+      "raw_refs": [
+        {
+          "source": "doc:report.json",
+          "pointer": "/resume_evidence/0"
+        },
+        {
+          "source": "task:recovery-checkpoint-H2",
+          "pointer": "/raw/exit/cache"
+        },
+        {
+          "source": "task:recovery-resume-H2",
+          "pointer": "/raw/exit"
+        }
+      ]
+    },
+    "checkpoint_pass_semantics": "The intentional eight-chunk checkpoint is passed=true with correct=false and exit=1. Do not mechanically equate every nonzero exit to an extra failure, or claim all 57 passing tasks are complete correct objects."
+  },
+  "cleanup": {
+    "recorded_current_stages_complete": true,
+    "pending_worker_keys": [],
+    "stage_credential_receipts": [
+      {
+        "worker": "HEAD",
+        "prior_stage": true,
+        "result": {
+          "erased": true,
+          "task_dir": "/tmp/fabric-reality-c6ae94f21772-sgt0xcv5"
+        },
+        "raw_ref": {
+          "source": "doc:report.json",
+          "pointer": "/cleanup/0"
+        }
+      },
+      {
+        "worker": "ms-terminal@ms-mw-2.tail42abc9.ts.net:2222",
+        "prior_stage": true,
+        "result": {
+          "erased": true,
+          "ssh_control_peer": {
+            "ip": "100.109.2.91",
+            "port": 2222
+          },
+          "ssh_control_peer_is_tailscale": true,
+          "ssh_control_provenance": "OpenSSH -v actual TCP connection address; strict known-host verification; no ProxyJump/ProxyCommand/multiplexing",
+          "task_dir": "/tmp/fabric-reality-c6ae94f21772-7ia61jmg"
+        },
+        "raw_ref": {
+          "source": "doc:report.json",
+          "pointer": "/cleanup/1"
+        }
+      },
+      {
+        "worker": "ms-terminal@ms-mw-01.tail42abc9.ts.net:2222",
+        "prior_stage": true,
+        "result": {
+          "erased": true,
+          "ssh_control_peer": {
+            "ip": "100.127.54.12",
+            "port": 2222
+          },
+          "ssh_control_peer_is_tailscale": true,
+          "ssh_control_provenance": "OpenSSH -v actual TCP connection address; strict known-host verification; no ProxyJump/ProxyCommand/multiplexing",
+          "task_dir": "/tmp/fabric-reality-c6ae94f21772-u4wwpfo6"
+        },
+        "raw_ref": {
+          "source": "doc:report.json",
+          "pointer": "/cleanup/2"
+        }
+      },
+      {
+        "worker": "HEAD",
+        "prior_stage": false,
+        "result": {
+          "erased": true,
+          "task_dir": "/tmp/fabric-reality-c6ae94f21772-p0my1rss"
+        },
+        "raw_ref": {
+          "source": "doc:report.json",
+          "pointer": "/cleanup/3"
+        }
+      },
+      {
+        "worker": "ms-terminal@ms-mw-2.tail42abc9.ts.net:2222",
+        "prior_stage": false,
+        "result": {
+          "erased": true,
+          "ssh_control_peer": {
+            "ip": "100.109.2.91",
+            "port": 2222
+          },
+          "ssh_control_peer_is_tailscale": true,
+          "ssh_control_provenance": "OpenSSH -v actual TCP connection address; strict known-host verification; no ProxyJump/ProxyCommand/multiplexing",
+          "task_dir": "/tmp/fabric-reality-c6ae94f21772-hzfrmdyu"
+        },
+        "raw_ref": {
+          "source": "doc:report.json",
+          "pointer": "/cleanup/4"
+        }
+      },
+      {
+        "worker": "ms-terminal@ms-mw-01.tail42abc9.ts.net:2222",
+        "prior_stage": false,
+        "result": {
+          "erased": true,
+          "ssh_control_peer": {
+            "ip": "100.127.54.12",
+            "port": 2222
+          },
+          "ssh_control_peer_is_tailscale": true,
+          "ssh_control_provenance": "OpenSSH -v actual TCP connection address; strict known-host verification; no ProxyJump/ProxyCommand/multiplexing",
+          "task_dir": "/tmp/fabric-reality-c6ae94f21772-86cjpys2"
+        },
+        "raw_ref": {
+          "source": "doc:report.json",
+          "pointer": "/cleanup/5"
+        }
+      }
+    ],
+    "server_instances": 12,
+    "individual_server_terminations": 10,
+    "server_termination_receipts": [
+      {
+        "name": "server-network-d2d69652c9d946e4",
+        "worker": "ms-terminal@ms-mw-2.tail42abc9.ts.net:2222",
+        "live_process": false,
+        "pending": [],
+        "stopped": [
+          "server-network-d2d69652c9d946e4"
+        ],
+        "returncode": 0,
+        "termination_reason": "owned stop request",
+        "ended_at": "2026-12-07T17:57:21.176537+00:00",
+        "raw_ref": {
+          "source": "doc:report.json",
+          "pointer": "/server_termination/0"
+        }
+      },
+      {
+        "name": "server-network-c456e5b105a142d5",
+        "worker": "ms-terminal@ms-mw-01.tail42abc9.ts.net:2222",
+        "live_process": false,
+        "pending": [],
+        "stopped": [
+          "server-network-c456e5b105a142d5"
+        ],
+        "returncode": 0,
+        "termination_reason": "owned stop request",
+        "ended_at": "2026-12-07T17:57:27.897931+00:00",
+        "raw_ref": {
+          "source": "doc:report.json",
+          "pointer": "/server_termination/1"
+        }
+      },
+      {
+        "name": "server-baseline-3a6080cf9e5142c4",
+        "worker": "HEAD",
+        "live_process": false,
+        "pending": [],
+        "stopped": [
+          "server-baseline-3a6080cf9e5142c4"
+        ],
+        "returncode": 0,
+        "termination_reason": "owned stop request",
+        "ended_at": "2026-12-07T17:58:30.710071+00:00",
+        "raw_ref": {
+          "source": "doc:report.json",
+          "pointer": "/server_termination/2"
+        }
+      },
+      {
+        "name": "server-baseline-d16cd55886394620",
+        "worker": "HEAD",
+        "live_process": false,
+        "pending": [],
+        "stopped": [
+          "server-baseline-d16cd55886394620"
+        ],
+        "returncode": 0,
+        "termination_reason": "owned stop request",
+        "ended_at": "2026-12-07T17:58:31.501298+00:00",
+        "raw_ref": {
+          "source": "doc:report.json",
+          "pointer": "/server_termination/3"
+        }
+      },
+      {
+        "name": "server-recovery-5e138985760047d1",
+        "worker": "ms-terminal@ms-mw-2.tail42abc9.ts.net:2222",
+        "live_process": false,
+        "pending": [],
+        "stopped": [
+          "server-recovery-5e138985760047d1"
+        ],
+        "returncode": 0,
+        "termination_reason": "owned stop request",
+        "ended_at": "2026-12-07T18:00:02.450263+00:00",
+        "raw_ref": {
+          "source": "doc:report.json",
+          "pointer": "/server_termination/4"
+        }
+      },
+      {
+        "name": "server-recovery-6560323a37bb4174",
+        "worker": "ms-terminal@ms-mw-01.tail42abc9.ts.net:2222",
+        "live_process": false,
+        "pending": [],
+        "stopped": [
+          "server-recovery-6560323a37bb4174"
+        ],
+        "returncode": 0,
+        "termination_reason": "owned stop request",
+        "ended_at": "2026-12-07T18:00:11.315625+00:00",
+        "raw_ref": {
+          "source": "doc:report.json",
+          "pointer": "/server_termination/5"
+        }
+      },
+      {
+        "name": "server-recovery-48da153f762e44ab",
+        "worker": "ms-terminal@ms-mw-2.tail42abc9.ts.net:2222",
+        "live_process": false,
+        "pending": [],
+        "stopped": [
+          "server-recovery-48da153f762e44ab"
+        ],
+        "returncode": 0,
+        "termination_reason": "owned stop request",
+        "ended_at": "2026-12-07T18:01:07.333839+00:00",
+        "raw_ref": {
+          "source": "doc:report.json",
+          "pointer": "/server_termination/6"
+        }
+      },
+      {
+        "name": "server-recovery-aa50e3b03d4340af",
+        "worker": "ms-terminal@ms-mw-01.tail42abc9.ts.net:2222",
+        "live_process": false,
+        "pending": [],
+        "stopped": [
+          "server-recovery-aa50e3b03d4340af"
+        ],
+        "returncode": 0,
+        "termination_reason": "owned stop request",
+        "ended_at": "2026-12-07T18:01:14.472949+00:00",
+        "raw_ref": {
+          "source": "doc:report.json",
+          "pointer": "/server_termination/7"
+        }
+      },
+      {
+        "name": "server-recovery-7fc1709f00cf41ba",
+        "worker": "ms-terminal@ms-mw-2.tail42abc9.ts.net:2222",
+        "live_process": false,
+        "pending": [],
+        "stopped": [
+          "server-recovery-7fc1709f00cf41ba"
+        ],
+        "returncode": 0,
+        "termination_reason": "owned stop request",
+        "ended_at": "2026-12-07T18:04:35.435477+00:00",
+        "raw_ref": {
+          "source": "doc:report.json",
+          "pointer": "/server_termination/8"
+        }
+      },
+      {
+        "name": "server-recovery-6a49c67de8e64643",
+        "worker": "ms-terminal@ms-mw-01.tail42abc9.ts.net:2222",
+        "live_process": false,
+        "pending": [],
+        "stopped": [
+          "server-recovery-6a49c67de8e64643"
+        ],
+        "returncode": 0,
+        "termination_reason": "owned stop request",
+        "ended_at": "2026-12-07T18:04:44.052783+00:00",
+        "raw_ref": {
+          "source": "doc:report.json",
+          "pointer": "/server_termination/9"
+        }
+      }
+    ],
+    "ssh_forward_instances": 10,
+    "individual_forward_terminations": 8,
+    "forward_termination_receipts": [
+      {
+        "name": "forward-88cd12ffc29240ee",
+        "worker": "ms-terminal@ms-mw-2.tail42abc9.ts.net:2222",
+        "live_process": false,
+        "pending": [],
+        "stopped": [
+          "forward-88cd12ffc29240ee"
+        ],
+        "returncode": 255,
+        "termination_reason": "owned stop request",
+        "ended_at": "2026-12-07T17:57:18.205531+00:00",
+        "raw_ref": {
+          "source": "doc:report.json",
+          "pointer": "/ssh_forward_termination/0"
+        }
+      },
+      {
+        "name": "forward-7f31da8cb7c443ff",
+        "worker": "ms-terminal@ms-mw-01.tail42abc9.ts.net:2222",
+        "live_process": false,
+        "pending": [],
+        "stopped": [
+          "forward-7f31da8cb7c443ff"
+        ],
+        "returncode": 255,
+        "termination_reason": "owned stop request",
+        "ended_at": "2026-12-07T17:57:24.803440+00:00",
+        "raw_ref": {
+          "source": "doc:report.json",
+          "pointer": "/ssh_forward_termination/1"
+        }
+      },
+      {
+        "name": "forward-0bc8d32161614cca",
+        "worker": "ms-terminal@ms-mw-2.tail42abc9.ts.net:2222",
+        "live_process": false,
+        "pending": [],
+        "stopped": [
+          "forward-0bc8d32161614cca"
+        ],
+        "returncode": 255,
+        "termination_reason": "owned stop request",
+        "ended_at": "2026-12-07T17:59:58.752295+00:00",
+        "raw_ref": {
+          "source": "doc:report.json",
+          "pointer": "/ssh_forward_termination/2"
+        }
+      },
+      {
+        "name": "forward-ad2baee57937403d",
+        "worker": "ms-terminal@ms-mw-01.tail42abc9.ts.net:2222",
+        "live_process": false,
+        "pending": [],
+        "stopped": [
+          "forward-ad2baee57937403d"
+        ],
+        "returncode": 255,
+        "termination_reason": "owned stop request",
+        "ended_at": "2026-12-07T18:00:07.249250+00:00",
+        "raw_ref": {
+          "source": "doc:report.json",
+          "pointer": "/ssh_forward_termination/3"
+        }
+      },
+      {
+        "name": "forward-2e1660c63ea04a66",
+        "worker": "ms-terminal@ms-mw-2.tail42abc9.ts.net:2222",
+        "live_process": false,
+        "pending": [],
+        "stopped": [
+          "forward-2e1660c63ea04a66"
+        ],
+        "returncode": 255,
+        "termination_reason": "owned stop request",
+        "ended_at": "2026-12-07T18:01:03.535297+00:00",
+        "raw_ref": {
+          "source": "doc:report.json",
+          "pointer": "/ssh_forward_termination/4"
+        }
+      },
+      {
+        "name": "forward-a6d8deba0f1742be",
+        "worker": "ms-terminal@ms-mw-01.tail42abc9.ts.net:2222",
+        "live_process": false,
+        "pending": [],
+        "stopped": [
+          "forward-a6d8deba0f1742be"
+        ],
+        "returncode": 255,
+        "termination_reason": "owned stop request",
+        "ended_at": "2026-12-07T18:01:11.341663+00:00",
+        "raw_ref": {
+          "source": "doc:report.json",
+          "pointer": "/ssh_forward_termination/5"
+        }
+      },
+      {
+        "name": "forward-93ffd278b0da494e",
+        "worker": "ms-terminal@ms-mw-2.tail42abc9.ts.net:2222",
+        "live_process": false,
+        "pending": [],
+        "stopped": [
+          "forward-93ffd278b0da494e"
+        ],
+        "returncode": 255,
+        "termination_reason": "owned stop request",
+        "ended_at": "2026-12-07T18:04:32.355799+00:00",
+        "raw_ref": {
+          "source": "doc:report.json",
+          "pointer": "/ssh_forward_termination/6"
+        }
+      },
+      {
+        "name": "forward-4aa4251582894208",
+        "worker": "ms-terminal@ms-mw-01.tail42abc9.ts.net:2222",
+        "live_process": false,
+        "pending": [],
+        "stopped": [
+          "forward-4aa4251582894208"
+        ],
+        "returncode": 255,
+        "termination_reason": "owned stop request",
+        "ended_at": "2026-12-07T18:04:40.606180+00:00",
+        "raw_ref": {
+          "source": "doc:report.json",
+          "pointer": "/ssh_forward_termination/7"
+        }
+      }
+    ],
+    "original_instances_without_individual_termination": {
+      "servers": [
+        {
+          "name": "server-network-92b59cd90584489f",
+          "report_index": 0,
+          "termination_index": -1
+        },
+        {
+          "name": "server-network-3ce3de850fcd4e94",
+          "report_index": 1,
+          "termination_index": -1
+        }
+      ],
+      "forwards": [
+        {
+          "name": "forward-a9ea64d0bdb04675",
+          "report_index": 0,
+          "termination_index": -1
+        },
+        {
+          "name": "forward-35643a3561214d70",
+          "report_index": 1,
+          "termination_index": -1
+        }
+      ]
+    },
+    "interpretation": "All six prior/current stage receipts say erased=true. In the recorded pinned harness, erase-credentials first performs owned stop and refuses erasure if any process remains pending. Thus the three prior-stage receipts supply aggregate stop/credential-erasure evidence for original processes, although their individual exit/CPU receipts were not retained. Current ten servers/eight forwards each have live_process=false, owned-stop exit and no pending stop. SSH exit 255 is recorded for intentional owned stop, not another measured task failure.",
+    "limits": "Receipt-based historical cleanup only; no live process audit. erased=true denotes removal of secret/server.key after stop, not deletion of the whole stage directory or every non-secret artifact. Checkpoint.active_stages still lists three staging paths and should not be interpreted as proof those processes remain live.",
+    "code_refs": [
+      {
+        "path": "tools/reality/network.py",
+        "sha256": "db5c4014f8650bd9658d7f0e24914236466f298ff5b112e861e7c66bdb8f3bc0",
+        "start_line": 602,
+        "end_line": 618,
+        "provenance": "Local snapshot already read for the prior six-failure task; no source file reread or edit in this review."
+      },
+      {
+        "path": "tools/reality/network.py",
+        "sha256": "db5c4014f8650bd9658d7f0e24914236466f298ff5b112e861e7c66bdb8f3bc0",
+        "start_line": 642,
+        "end_line": 649,
+        "provenance": "Local snapshot already read for the prior six-failure task; no source file reread or edit in this review."
+      },
+      {
+        "path": "tools/reality/network.py",
+        "sha256": "db5c4014f8650bd9658d7f0e24914236466f298ff5b112e861e7c66bdb8f3bc0",
+        "start_line": 1087,
+        "end_line": 1099,
+        "provenance": "Local snapshot already read for the prior six-failure task; no source file reread or edit in this review."
+      },
+      {
+        "path": "tools/reality/network.py",
+        "sha256": "db5c4014f8650bd9658d7f0e24914236466f298ff5b112e861e7c66bdb8f3bc0",
+        "start_line": 1786,
+        "end_line": 1801,
+        "provenance": "Local snapshot already read for the prior six-failure task; no source file reread or edit in this review."
+      }
+    ],
+    "raw_refs": [
+      {
+        "source": "doc:report.json",
+        "pointer": "/cleanup"
+      },
+      {
+        "source": "doc:report.json",
+        "pointer": "/cleanup_complete_for_current_stages"
+      },
+      {
+        "source": "doc:checkpoint.json",
+        "pointer": "/active_stages"
+      }
+    ]
+  },
+  "why_H1_retained": {
+    "decision_status": "blocked",
+    "selected": {
+      "full": "H1",
+      "query": "H1"
+    },
+    "preserve_H1": true,
+    "H1_verified": false,
+    "winners": [],
+    "reported_gates": {
+      "oracle": false,
+      "plan": false,
+      "preregistration": true,
+      "provenance": false,
+      "raw_measurements": false,
+      "recovery": false,
+      "replicates": false,
+      "report": false,
+      "security": false
+    },
+    "reported_errors": [
+      {
+        "gate": "report",
+        "reason": "report incomplete/failed/cleanup pending"
+      }
+    ],
+    "explanation": "The comparator initializes H1 as default and returns immediately when report.status is incomplete or required report flags fail. Here all_preregistered_tasks_passed=false and complete_comparison_cohorts=false; cleanup_complete_for_current_stages=true. The generic report error does not mean cleanup failed. Only preregistration was marked true before short-circuit; remaining false gates were not independently evaluated, so this is not proof that security or oracle tests failed. No winners or threshold decisions were produced.",
+    "decision_rules": {
+      "H2": "Keep for full retrieval only if all correctness/security/recovery gates pass AND median elapsed <= 0.87 * H1 AND requester body bytes <= 1.10 * H1; else retain simpler H1 default",
+      "H3": "Keep for remote query only if all result equivalence/security/cancellation gates pass AND requester body bytes <= 0.10 * local-materialization baseline AND median elapsed <= local reference pipeline; full transfer cannot claim query savings",
+      "no_winner": "Keep verified H1 baseline; report rejected hypotheses rather than force integration"
+    },
+    "implication": "Retained H1 is the registered fallback. It is neither a verified winner from this cohort nor a comparative performance endorsement. Do not claim 6/6 initial passes or 64/64 cohort passes.",
+    "raw_refs": [
+      {
+        "source": "doc:decision.json",
+        "pointer": ""
+      },
+      {
+        "source": "doc:report.json",
+        "pointer": "/status"
+      },
+      {
+        "source": "doc:report.json",
+        "pointer": "/all_preregistered_tasks_passed"
+      },
+      {
+        "source": "doc:report.json",
+        "pointer": "/complete_comparison_cohorts"
+      },
+      {
+        "source": "doc:report.json",
+        "pointer": "/cleanup_complete_for_current_stages"
+      },
+      {
+        "source": "doc:timing-amendment.json",
+        "pointer": "/decision_rules"
+      }
+    ],
+    "code_refs": [
+      {
+        "path": "tools/reality/compare.py",
+        "sha256": "1cd53dfcc23269716cd2c6120c271a8aba06c4dfc156ac69c1fb4158bb14bd19",
+        "start_line": 720,
+        "end_line": 759,
+        "provenance": "Local snapshot already read for the prior six-failure task; no source file reread or edit in this review."
+      },
+      {
+        "path": "tools/reality/compare.py",
+        "sha256": "1cd53dfcc23269716cd2c6120c271a8aba06c4dfc156ac69c1fb4158bb14bd19",
+        "start_line": 913,
+        "end_line": 922,
+        "provenance": "Local snapshot already read for the prior six-failure task; no source file reread or edit in this review."
+      }
+    ]
+  },
+  "material_confounds": [
+    {
+      "issue": "Survivor selection and process restart",
+      "detail": "All six natural failures are replicate 1 before recovery; valid network distributions contain replicates 2-5 after replacement servers/forwards and PKI staging. Same logical topology and origin identities do not make the original and recovered process/time intervals interchangeable.",
+      "raw_refs": [
+        {
+          "source": "doc:recovery-registration.json",
+          "pointer": "/recorded_task_ids"
+        },
+        {
+          "source": "doc:recovery-registration.json",
+          "pointer": "/policy"
+        },
+        {
+          "source": "doc:report.json",
+          "pointer": "/topologies/0"
+        },
+        {
+          "source": "doc:report.json",
+          "pointer": "/topologies/1"
+        },
+        {
+          "source": "doc:report.json",
+          "pointer": "/pki_generations"
+        }
+      ]
+    },
+    {
+      "issue": "Data path and topology",
+      "detail": "Network traffic is verified TLS1.3 inside SSH over Tailscale. Baseline is same-HEAD loopback TLS with two server processes and no SSH data tunnel, despite the run-level data_transport label. Distinct authenticated origin hosts/SSH peers are established; disjoint physical routes are unknown. Empty container Tailscale inventory is separate from timed endpoint eligibility.",
+      "raw_refs": [
+        {
+          "source": "doc:report.json",
+          "pointer": "/network_scope"
+        },
+        {
+          "source": "doc:report.json",
+          "pointer": "/ssh_forward_confounds"
+        },
+        {
+          "source": "doc:report.json",
+          "pointer": "/physical_path_independence"
+        },
+        {
+          "source": "doc:report.json",
+          "pointer": "/topologies/2/baseline_scope"
+        },
+        {
+          "source": "doc:report.json",
+          "pointer": "/selected_remote_origin_evidence"
+        }
+      ]
+    },
+    {
+      "issue": "Byte and CPU scope",
+      "detail": "Application bodies only; SSH/TLS/IP overhead, retransmissions and operator-last-mile traffic are unmeasured. Per-task fabric-lab CPU excludes SSH processes; server and forward lifetime CPU cannot be allocated to individual hypotheses.",
+      "raw_refs": [
+        {
+          "source": "doc:report.json",
+          "pointer": "/ssh_wire_byte_provenance"
+        },
+        {
+          "source": "doc:report.json",
+          "pointer": "/wire_byte_provenance"
+        },
+        {
+          "source": "doc:report.json",
+          "pointer": "/ssh_forward_cpu_seconds_per_task"
+        },
+        {
+          "source": "doc:report.json",
+          "pointer": "/ssh_server_cpu_seconds"
+        }
+      ]
+    },
+    {
+      "issue": "Cache, timing and limits",
+      "detail": "Fresh clients/private H2 caches do not imply cold OS caches. Staging, readiness, reference preparation and SSH setup precede timing. One 32MiB synthetic dataset, GOMAXPROCS=2 and soft GOMEMLIMIT=64MiB limit generalization; n=4 or 5 does not establish tail latency.",
+      "raw_refs": [
+        {
+          "source": "doc:report.json",
+          "pointer": "/cache_state"
+        },
+        {
+          "source": "doc:plan.json",
+          "pointer": "/timing"
+        },
+        {
+          "source": "doc:report.json",
+          "pointer": "/limits"
+        },
+        {
+          "source": "doc:report.json",
+          "pointer": "/dataset"
+        }
+      ]
+    },
+    {
+      "issue": "Recovery test coupling",
+      "detail": "The controlled 3-second body delay is paired with a global one-second dial/TLS/header timeout. The unfaulted alternate failed TLS discovery and was never eligible. That confounds testing of delayed-origin fallback; zero chunk data cannot establish a throughput bottleneck.",
+      "raw_refs": [
+        {
+          "source": "task:recovery-timeout-H2",
+          "pointer": "/result/requests"
+        },
+        {
+          "source": "doc:timing-amendment.json",
+          "pointer": "/timing"
+        },
+        {
+          "source": "doc:report.json",
+          "pointer": "/server_instances/8/spec"
+        },
+        {
+          "source": "doc:report.json",
+          "pointer": "/server_instances/9/spec"
+        }
+      ]
+    },
+    {
+      "issue": "Executable provenance and unmirrored stress receipts",
+      "detail": "report.executable.source_correspondence explicitly remains unknown. The timing amendment pins build and race/security receipt hashes, but those receipt contents are not in this final mirror. This review verifies hashes available here and does not independently establish a binary/source mapping or successful stress/security execution.",
+      "raw_refs": [
+        {
+          "source": "doc:report.json",
+          "pointer": "/executable"
+        },
+        {
+          "source": "doc:timing-amendment.json",
+          "pointer": "/pins"
+        },
+        {
+          "source": "doc:timing-amendment.json",
+          "pointer": "/security"
+        },
+        {
+          "source": "doc:pull-receipt.json",
+          "pointer": "/files"
+        }
+      ]
+    },
+    {
+      "issue": "Prior analysis offload transfer interference",
+      "detail": "The installed local ms-offload.ps1 unconditionally tar-syncs its current directory before execution and provides no no-sync switch. Two invocations from the repository directory performed that automatic sync to /root/projects/network-tunnel-latest (one requested pwd, one requested artifact cat). This crossed the intended read-only remote-source boundary; it must not be represented as an untouched remote source tree. The initial pwd invocation selected node-01 (ms-mw-01.tail42abc9.ts.net) and emitted tar warnings that ./reality and ./.reality-input/cohort09 changed while being read. This copying is an operational confound for concurrent recovery; its effect was not measured. Remote descendant cleanup was not independently audited. The six analyzed failures were already recorded before this analysis began. The three inspected executable-source hashes were verified on HEAD against report pins after evidence collection. Full pinned-tree before/after integrity, extraction mtime effects, and additional transfer effects were not audited. No claim of complete pinned-tree immutability or zero concurrent-run interference is made.",
+      "scope": "Inherited limitation of concurrent recovered measurements, not new work in this local-only review. The original six failures predated those analysis commands; the effect on later attempts is unknown.",
+      "raw_refs": [
+        {
+          "source": "previous-six-analysis",
+          "pointer": "/operational_boundary_exception"
+        }
+      ]
+    }
+  ],
+  "bug_assessment": {
+    "genuine_production_or_harness_logic_bug_established": false,
+    "eligibility_metadata_gate_defect_established": false,
+    "confirmed_counterexample": null,
+    "precise_fix_target": null,
+    "precise_regression_test_target": null,
+    "reason": "The observed all-origins failures have actual manifest errors. The seventh failure lacks an eligible healthy alternate during a deliberately short setup-timeout control. These establish failed exchanges and an incomplete controlled comparison, not a production fallback/throughput defect. Prior source timeout interactions remain hypotheses. No new stress receipts were supplied beyond pinned hashes, and no fresh tests were run.",
+    "code_locations_explaining_observed_behavior": [
+      {
+        "path": "tools/reality/network.py",
+        "sha256": "db5c4014f8650bd9658d7f0e24914236466f298ff5b112e861e7c66bdb8f3bc0",
+        "start_line": 1485,
+        "end_line": 1488,
+        "provenance": "Local snapshot already read for the prior six-failure task; no source file reread or edit in this review."
+      },
+      {
+        "path": "tools/reality/network.py",
+        "sha256": "db5c4014f8650bd9658d7f0e24914236466f298ff5b112e861e7c66bdb8f3bc0",
+        "start_line": 1584,
+        "end_line": 1589,
+        "provenance": "Local snapshot already read for the prior six-failure task; no source file reread or edit in this review."
+      },
+      {
+        "path": "internal/realitylab/client.go",
+        "sha256": "dd5d3086e1dfd58201459b38a279bc79e28cf50fcde4f6f1f90bdfdd5a091c7b",
+        "start_line": 299,
+        "end_line": 340,
+        "provenance": "Local snapshot already read for the prior six-failure task; no source file reread or edit in this review."
+      }
+    ],
+    "bounded_next_step": "Keep the 64 raw attempts, seven failures, and blocked decision unchanged. Do not apply a speculative implementation fix or rerun this frozen cohort. A future separately registered recovery-control investigation would need evidence that the unfaulted alternate is eligible under its setup policy before it can isolate a chunk fallback counterexample. Source/test changes would require that actual counterexample; none are recommended as fixes by this receipt."
+  },
+  "honest_unknowns": [
+    "Physical cause of TLS handshake timeouts and EOFs, including whether origin scheduling, SSH channel behavior, Tailscale transport or another component dominated.",
+    "Cause of insufficient body progress in original deadline failures; source server/client deadline interaction is unproved and is not a throughput measurement.",
+    "Individual original server/forward exit times and lifetime CPU; aggregate stage stop/credential receipts exist but four individual termination receipts do not.",
+    "Live cleanup state now; only recorded historical receipts were inspected.",
+    "Magnitude of any concurrent recovery interference from previous offload autosync operations.",
+    "Binary/source correspondence and contents of the pinned external build/security/stress receipts not mirrored in the final bundle."
+  ],
+  "verification": {
+    "performed_locally": true,
+    "shell_or_network_used": false,
+    "all_73_receipt_entries_hash_and_size_match": true,
+    "all_64_clients_reconciled": true,
+    "all_12_cells_recomputed": true,
+    "original_six_raw_hashes_match_previous_analysis": true,
+    "old_six_analysis_sha256_before": "441953212dcdf0d19bc95f0d789db80d16ed7fc388325767d3ae536a90755412",
+    "old_six_analysis_sha256_after": "441953212dcdf0d19bc95f0d789db80d16ed7fc388325767d3ae536a90755412",
+    "output_roundtrip_validated": true,
+    "roundtrip_scope": "JSON serialization checked in memory and exact written bytes subsequently read back by this review; no experiment or source checks executed."
+  }
+}

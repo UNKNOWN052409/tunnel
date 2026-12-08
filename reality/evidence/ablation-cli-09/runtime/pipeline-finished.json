@@ -1,0 +1,11 @@
+{
+  "at": 1796669234.4716492,
+  "adapter_sha256": "a81fb8bea682908d53e2d7c99913544687751dc7fc9b95876fbcf62539005908",
+  "amendment_sha256": "1c155ebeb6d501dc7e33c68dda17ca1c4e45cea4d68023bd9ba925e2d30eb817",
+  "offline_status": {
+    "actual_model_calls": 0,
+    "receipt_sha256": "55dee03be31bd887bea616155356f5f9907ca8bb2a98d187a7ded60320a70475",
+    "status": "offline_passed_inference_unverified"
+  },
+  "model_inference_attempts": 0
+}

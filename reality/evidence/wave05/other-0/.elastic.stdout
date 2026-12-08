@@ -1,0 +1,11 @@
+{"path": "artifacts/reality/task-packages.json", "mode": "packages", "exit_code": 0, "hostname": "studio-meowghost-web-terminal-2-281308-9fb1-7659886c66-bwdgq", "started_at": 1796643304.171207, "ended_at": 1796643337.257642}
+ok  	github.com/fabric/fabric-runtime/pkg/runtime	1.259s
+ok  	github.com/fabric/fabric-runtime/pkg/runtime/core	1.021s
+ok  	github.com/fabric/fabric-runtime/pkg/runtime/genome	1.041s
+ok  	github.com/fabric/fabric-runtime/pkg/runtime/knowledge	1.017s
+ok  	github.com/fabric/fabric-runtime/pkg/runtime/knowledge/policy	1.018s
+ok  	github.com/fabric/fabric-runtime/pkg/runtime/optimize	1.017s
+ok  	github.com/fabric/fabric-runtime/pkg/runtime/optimize/memory	1.033s
+ok  	github.com/fabric/fabric-runtime/pkg/runtime/orchestrator	2.150s
+ok  	github.com/fabric/fabric-runtime/pkg/runtime/router	1.024s
+

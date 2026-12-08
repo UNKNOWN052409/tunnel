@@ -119,26 +119,6 @@ var _ Allocator = (*ArenaAllocator)(nil)
 // Ensure arena block count doesn't grow unbounded.
 const arenaMaxBlocks = 1024
 
-func (a *ArenaAllocator) allocNoGrow(n int) unsafe.Pointer {
-	if a.curBlock >= len(a.blocks) || a.curBlock >= arenaMaxBlocks {
-		return nil
-	}
-	block := a.blocks[a.curBlock]
-	if a.curOffset+n > len(block) {
-		if a.curBlock+1 >= arenaMaxBlocks {
-			return nil
-		}
-		a.blocks = append(a.blocks, make([]byte, a.blockSize))
-		a.curBlock++
-		a.curOffset = 0
-		block = a.blocks[a.curBlock]
-	}
-	ptr := unsafe.Pointer(&block[a.curOffset])
-	a.curOffset += n
-	a.curOffset = (a.curOffset + 7) & ^7
-	return ptr
-}
-
 // Allocator is the interface all memory allocators implement.
 type Allocator interface {
 	Alloc(n int) unsafe.Pointer

@@ -1,0 +1,99 @@
+{"path": "artifacts/reality/task-partition.json", "mode": "partition", "exit_code": 1, "hostname": "studio-dracmac-d-03-281387-f44e-845f9ccfdd-pc4zj", "started_at": 1796656673.7658682, "ended_at": 1796656683.841315}
+github.com/fabric/fabric-runtime/cmd/fabric
+github.com/fabric/fabric-runtime/cmd/fabric-lab
+github.com/fabric/fabric-runtime/cmd/fabricd
+github.com/fabric/fabric-runtime/internal/realitylab
+github.com/fabric/fabric-runtime/pkg/runtime
+github.com/fabric/fabric-runtime/pkg/runtime/acceleration
+github.com/fabric/fabric-runtime/pkg/runtime/api
+github.com/fabric/fabric-runtime/pkg/runtime/automation
+github.com/fabric/fabric-runtime/pkg/runtime/capabilities
+github.com/fabric/fabric-runtime/pkg/runtime/config
+github.com/fabric/fabric-runtime/pkg/runtime/control
+github.com/fabric/fabric-runtime/pkg/runtime/core
+github.com/fabric/fabric-runtime/pkg/runtime/deploy
+github.com/fabric/fabric-runtime/pkg/runtime/distributed
+github.com/fabric/fabric-runtime/pkg/runtime/errors
+github.com/fabric/fabric-runtime/pkg/runtime/forward
+github.com/fabric/fabric-runtime/pkg/runtime/genome
+github.com/fabric/fabric-runtime/pkg/runtime/hardware
+github.com/fabric/fabric-runtime/pkg/runtime/hotspot
+github.com/fabric/fabric-runtime/pkg/runtime/icee
+github.com/fabric/fabric-runtime/pkg/runtime/knowledge
+github.com/fabric/fabric-runtime/pkg/runtime/knowledge/conflict
+github.com/fabric/fabric-runtime/pkg/runtime/knowledge/decision
+github.com/fabric/fabric-runtime/pkg/runtime/knowledge/experience
+github.com/fabric/fabric-runtime/pkg/runtime/knowledge/policy
+github.com/fabric/fabric-runtime/pkg/runtime/knowledge/rule
+github.com/fabric/fabric-runtime/pkg/runtime/knowledge/store
+github.com/fabric/fabric-runtime/pkg/runtime/memory
+github.com/fabric/fabric-runtime/pkg/runtime/observability
+github.com/fabric/fabric-runtime/pkg/runtime/optimize
+github.com/fabric/fabric-runtime/pkg/runtime/optimize/adapt
+github.com/fabric/fabric-runtime/pkg/runtime/optimize/cpu
+github.com/fabric/fabric-runtime/pkg/runtime/optimize/io
+github.com/fabric/fabric-runtime/pkg/runtime/optimize/memory
+github.com/fabric/fabric-runtime/pkg/runtime/optimize/resource
+github.com/fabric/fabric-runtime/pkg/runtime/optimize/task
+github.com/fabric/fabric-runtime/pkg/runtime/orchestration
+github.com/fabric/fabric-runtime/pkg/runtime/orchestrator
+github.com/fabric/fabric-runtime/pkg/runtime/platform
+github.com/fabric/fabric-runtime/pkg/runtime/plugin
+github.com/fabric/fabric-runtime/pkg/runtime/resilience
+github.com/fabric/fabric-runtime/pkg/runtime/router
+github.com/fabric/fabric-runtime/pkg/runtime/scheduler
+github.com/fabric/fabric-runtime/pkg/runtime/security
+github.com/fabric/fabric-runtime/pkg/runtime/transport
+github.com/fabric/fabric-runtime/pkg/runtime/transport/future
+github.com/fabric/fabric-runtime/pkg/runtime/transport/http11
+github.com/fabric/fabric-runtime/pkg/runtime/transport/socks5
+github.com/fabric/fabric-runtime/pkg/runtime/transport/tcp
+github.com/fabric/fabric-runtime/pkg/runtime/transport/tls
+github.com/fabric/fabric-runtime/pkg/runtime/transport/udp
+github.com/fabric/fabric-runtime/pkg/runtime/transport/uds
+github.com/fabric/fabric-runtime/pkg/runtime/tunnel
+github.com/fabric/fabric-runtime/pkg/runtime/twin
+github.com/fabric/fabric-runtime/tools/contracts
+github.com/fabric/fabric-runtime/tools/reality
+
+ok  	github.com/fabric/fabric-runtime/pkg/runtime/capabilities	1.028s
+2026/12/07 23:17:56 [hotspot] hotspot manager initializing
+2026/12/07 23:17:56 [hotspot] hotspot manager started
+2026/12/07 23:17:56 [hotspot] hotspot manager stopped
+2026/12/07 23:17:56 [hotspot] hotspot manager initializing
+2026/12/07 23:17:56 [hotspot] hotspot manager initializing
+2026/12/07 23:17:56 [hotspot] hotspot manager initializing
+2026/12/07 23:17:56 [hotspot] hotspot manager initializing
+2026/12/07 23:17:56 [hotspot] hotspot manager initializing
+2026/12/07 23:17:56 [hotspot] hotspot manager initializing
+--- FAIL: TestQoSManagerScoreInterface (0.00s)
+    hotspot_test.go:269: expected high score for ideal conditions, got 0.000000
+--- FAIL: TestQoSManagerQoSClassScoring (0.00s)
+    hotspot_test.go:319: expected bulk score (0.000000) > realtime score (0.000000) for medium link
+2026/12/07 23:17:56 [hotspot] hotspot manager initializing
+--- FAIL: TestAdaptiveRouteSelector (0.00s)
+    hotspot_test.go:350: SelectBestInterface failed: hotspot: no suitable interface available
+2026/12/07 23:17:56 [hotspot] hotspot manager initializing
+--- FAIL: TestAdaptiveRouteSelectorPreferredInterface (0.00s)
+panic: runtime error: invalid memory address or nil pointer dereference [recovered, repanicked]
+[signal SIGSEGV: segmentation violation code=0x1 addr=0x0 pc=0x6140f7]
+
+goroutine 25 [running]:
+testing.tRunner.func1.2({0x665c00, 0x83e390})
+	/tmp/fabric-audit-tools/go/src/testing/testing.go:1974 +0x419
+testing.tRunner.func1()
+	/tmp/fabric-audit-tools/go/src/testing/testing.go:1977 +0x67f
+panic({0x665c00?, 0x83e390?})
+	/tmp/fabric-audit-tools/go/src/runtime/panic.go:860 +0x13a
+github.com/fabric/fabric-runtime/pkg/runtime/hotspot.TestAdaptiveRouteSelectorPreferredInterface(0xc0000ce6c8)
+	/tmp/fabric-elastic/0e53f6e2485c7bca0bbca062/25ffb0790eca458db533fd3e710d1a8a-tva41r54/pkg/runtime/hotspot/hotspot_test.go:389 +0x737
+testing.tRunner(0xc0000ce6c8, 0x6a8eb0)
+	/tmp/fabric-audit-tools/go/src/testing/testing.go:2036 +0x21d
+created by testing.(*T).Run in goroutine 1
+	/tmp/fabric-audit-tools/go/src/testing/testing.go:2101 +0xb13
+FAIL	github.com/fabric/fabric-runtime/pkg/runtime/hotspot	0.022s
+ok  	github.com/fabric/fabric-runtime/pkg/runtime/observability	3.349s
+ok  	github.com/fabric/fabric-runtime/pkg/runtime/platform	1.075s
+ok  	github.com/fabric/fabric-runtime/pkg/runtime/transport/tcp	1.045s
+FAIL
+

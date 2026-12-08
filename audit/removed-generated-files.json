@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "reason": "Obsolete files created during this audit, removed locally; cluster overlay mirrors must not retain them.",
+  "paths": [
+    "audit/policy.json",
+    "tools/audit/baseline.py",
+    "tools/audit/diagnose.py",
+    "tools/audit/milestone.py",
+    "tools/audit/probe.py"
+  ]
+}

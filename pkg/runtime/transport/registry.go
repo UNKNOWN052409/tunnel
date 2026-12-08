@@ -2,6 +2,7 @@ package transport
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"sort"
 	"sync"
@@ -27,6 +28,9 @@ func NewRegistry() Registry {
 }
 
 func (r *registry) Register(t Transport, priority int) error {
+	if t == nil {
+		return fmt.Errorf("transport must not be nil")
+	}
 	r.mu.Lock()
 	defer r.mu.Unlock()
 
@@ -66,8 +70,11 @@ func (r *registry) SelectByCapability(required TransportCapabilities) (Transport
 	var best ScoredTransport
 	for _, entry := range r.ents {
 		caps := entry.transport.Capabilities()
+		if !hasCapabilities(required, caps) {
+			continue
+		}
 		score := scoreCapabilityMatch(required, caps, entry.priority)
-		if score > 0 && score > best.Score {
+		if best.Transport == nil || score > best.Score || (score == best.Score && entry.transport.Info().Name < best.Transport.Info().Name) {
 			best = ScoredTransport{Transport: entry.transport, Score: score}
 		}
 	}
@@ -91,11 +98,14 @@ func (r *registry) SelectByPreference(required TransportCapabilities, order []st
 	for _, entry := range r.ents {
 		name := entry.transport.Info().Name
 		caps := entry.transport.Capabilities()
+		if !hasCapabilities(required, caps) {
+			continue
+		}
 		score := scoreCapabilityMatch(required, caps, entry.priority)
 		if prefScore, ok := pref[name]; ok {
 			score += prefScore * 5 // preference is significant
 		}
-		if score > 0 && score > best.Score {
+		if best.Transport == nil || score > best.Score || (score == best.Score && entry.transport.Info().Name < best.Transport.Info().Name) {
 			best = ScoredTransport{Transport: entry.transport, Score: score}
 		}
 	}
@@ -117,6 +127,13 @@ func (r *registry) List() []TransportInfo {
 		return infos[i].Name < infos[j].Name
 	})
 	return infos
+}
+
+func hasCapabilities(required, actual TransportCapabilities) bool {
+	return (!required.Encryption || actual.Encryption) &&
+		(!required.Reliable || actual.Reliable) && (!required.Ordered || actual.Ordered) &&
+		(!required.FlowControl || actual.FlowControl) && (!required.Multiplex || actual.Multiplex) &&
+		(!required.Datagram || actual.Datagram) && (!required.Congestion || actual.Congestion)
 }
 
 func scoreCapabilityMatch(required, actual TransportCapabilities, priority int) int {
@@ -149,6 +166,7 @@ type Manager struct {
 	mu         sync.Mutex
 	transports []Transport
 	observers  []func(string, interface{})
+	closed     bool
 }
 
 // NewManager creates a transport manager with the given registry.
@@ -163,10 +181,15 @@ func NewManager(reg Registry) *Manager {
 
 // Register adds a transport to the manager.
 func (m *Manager) Register(t Transport, priority int) error {
+	m.mu.Lock()
+	if m.closed {
+		m.mu.Unlock()
+		return ErrTransportClosed
+	}
 	if err := m.reg.Register(t, priority); err != nil {
+		m.mu.Unlock()
 		return err
 	}
-	m.mu.Lock()
 	m.transports = append(m.transports, t)
 	m.mu.Unlock()
 	m.notify("registered", t.Info().Name)
@@ -195,10 +218,18 @@ func (m *Manager) Shutdown() error {
 	m.mu.Lock()
 	ts := m.transports
 	m.transports = nil
+	m.closed = true
 	m.mu.Unlock()
 
 	var lastErr error
 	for _, t := range ts {
+		switch closer := t.(type) {
+		case interface{ Close() error }:
+			lastErr = errors.Join(lastErr, closer.Close())
+		case interface{ Close() }:
+			closer.Close()
+		}
+		lastErr = errors.Join(lastErr, m.reg.Unregister(t.Info().Name))
 		m.notify("shutdown", t.Info().Name)
 	}
 	return lastErr

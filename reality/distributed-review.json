@@ -1,0 +1,819 @@
+{
+  "schema_version": 1,
+  "report_type": "distributed_adversarial_static_review",
+  "created_at": "2026-12-07T11:22:02.484Z",
+  "workspace": "D:/all project/network tunnel-latest",
+  "status": "IMPLEMENTED_UNVERIFIED",
+  "scope": {
+    "write_allowlist": [
+      "reality/distributed-review.json"
+    ],
+    "focus": "Top three new static counterexamples in distributed coordination and route selection; distinguish optional library exposure from the active forwarding executable.",
+    "frozen_claims": "reality/claims.jsonl"
+  },
+  "execution": {
+    "method": "local_node_fs_source_and_claim_trace",
+    "shell_commands": 0,
+    "test_commands": 0,
+    "runtime_probes": 0,
+    "go_files_written": 0,
+    "cluster_tasks_launched": 0,
+    "static_source_confirmed_findings": 3,
+    "runtime_verified_findings": 0,
+    "test_proposals_implemented": 0
+  },
+  "coverage": {
+    "go_files_read": 311,
+    "go_roots": [
+      "pkg",
+      "cmd",
+      "internal"
+    ],
+    "focus_go_files_read": 58,
+    "prior_claim_records": 1095,
+    "manual_claims_cross_checked": 103,
+    "prior_forward_findings_cross_checked": 6,
+    "limitation": "Source reads and lexical call-site searches, not a compiled call graph or proof over external consumers/dependencies."
+  },
+  "prior_work": {
+    "read": [
+      "audit/REPORT.md",
+      "reality/baseline.json",
+      "reality/claims.jsonl",
+      "reality/components.json",
+      "reality/forward-adversarial-review.json"
+    ],
+    "claims_sha256": "188d3684b6911dbfcb648e92425bd0e10876cfc89c15873f6afc022333203d17",
+    "preserved": true,
+    "not_repeated": [
+      "F-S050/F-S051: builder defaults to in-process federation",
+      "F-S053: active membership is not SWIM",
+      "F-S059: route selection alone is not application forwarding",
+      "F-C015: TCP/UDP/TLS registration supersedes F-S003",
+      "Earlier forward review: heartbeat admission, receiver credit, identity binding, local plaintext legs and stream shutdown"
+    ],
+    "prior_runtime_evidence": "Preserved without rerunning or extending its scope; no prior green result is treated as verification of these new proposed probes."
+  },
+  "active_boundaries": [
+    {
+      "name": "fabricd optional coordination",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "trace": "fabricd parses router/transport/tunnel flags; no federation flag. Library WithFederation -> builder NewDCFE(cfg,nil) -> private InProcessSyncTransport -> Init/Start loops. TCP transport must be constructed and its handler registered explicitly by another library consumer.",
+      "evidence": [
+        {
+          "path": "cmd/fabricd/main.go",
+          "line_start": 21,
+          "line_end": 89,
+          "sha256": "aa65384f06586628785bb744be0c629f6a9bc4f00e627868ed1985475300654f",
+          "observation": "Flags and builder options contain no federation enablement."
+        },
+        {
+          "path": "pkg/runtime/api/runtime.go",
+          "line_start": 395,
+          "line_end": 427,
+          "sha256": "2f1224fd8d3ad5efa8e4a25c12d80d1d2ec6e8ea64b5318ae864137301e02f41",
+          "observation": "NewDCFE receives nil; TCP/UDP/TLS manager registration is separate."
+        },
+        {
+          "path": "pkg/runtime/distributed/dcfe.go",
+          "line_start": 119,
+          "line_end": 146,
+          "sha256": "49c4fed1ebb8bb656ca3e4b1f8dfc4638456bcc6759ecb137f79cc0443ee22c3",
+          "observation": "Nil means in-process; only in-process handler is auto-registered."
+        },
+        {
+          "path": "pkg/runtime/api/runtime.go",
+          "line_start": 1027,
+          "line_end": 1044,
+          "sha256": "2f1224fd8d3ad5efa8e4a25c12d80d1d2ec6e8ea64b5318ae864137301e02f41",
+          "observation": "An enabled DCFE is initialized and started."
+        }
+      ]
+    },
+    {
+      "name": "actual forward executable",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "trace": "cmd/fabric serve/forward -> forward.NewServer/NewClient with LoadServerTLS/LoadClientTLS; no distributed coordinator or routing engine call in this entrypoint. The optional federation defects below do not establish a bypass in this TLS forwarding path.",
+      "evidence": [
+        {
+          "path": "cmd/fabric/main.go",
+          "line_start": 15,
+          "line_end": 16,
+          "sha256": "fe70cc263c5e6e4db52f95b34777db505ae781a421a07735457e6f117d9a2fac",
+          "observation": "Entrypoint imports forward."
+        },
+        {
+          "path": "cmd/fabric/main.go",
+          "line_start": 116,
+          "line_end": 140,
+          "sha256": "fe70cc263c5e6e4db52f95b34777db505ae781a421a07735457e6f117d9a2fac",
+          "observation": "Server/client construction uses explicit TLS configuration and fixed endpoints."
+        }
+      ]
+    },
+    {
+      "name": "routing decision versus traffic",
+      "status": "IMPLEMENTED_UNWIRED",
+      "trace": "--router constructs an engine exposed through the library. No production ReportRouteFailure caller found in the 311-file snapshot; Route is called only by StartRoute inside the engine. Downstream forwarding over a denied fallback is conditional on an external consumer using the returned route.",
+      "evidence": [
+        {
+          "path": "cmd/fabricd/main.go",
+          "line_start": 73,
+          "line_end": 87,
+          "sha256": "aa65384f06586628785bb744be0c629f6a9bc4f00e627868ed1985475300654f",
+          "observation": "Router option is optional."
+        },
+        {
+          "path": "pkg/runtime/router/engine.go",
+          "line_start": 117,
+          "line_end": 129,
+          "sha256": "e8993a5e6010ddc07f9ca859dafdc9af1b427a46990fee6c9a2cee09ddbeda2a",
+          "observation": "StartRoute delegates once to Route and marks the path; it does not install transport failover."
+        },
+        {
+          "path": "pkg/runtime/router/engine.go",
+          "line_start": 187,
+          "line_end": 199,
+          "sha256": "e8993a5e6010ddc07f9ca859dafdc9af1b427a46990fee6c9a2cee09ddbeda2a",
+          "observation": "Failover is an explicit callable public API."
+        }
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "DIST-ADV-001",
+      "priority": "P1",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "title": "Explicit TCP federation listener accepts unauthenticated plaintext reads and state mutation",
+      "verification": {
+        "static_source_confirmed": true,
+        "runtime_verified": false,
+        "test_executed": false
+      },
+      "reachability": "Requires a consumer to call NewTCPTransport with a listening address and Register a SyncEngineHandler. No such production constructor call was found in the inspected repository; not enabled by default fabricd or cmd/fabric.",
+      "counterexample": "Set EnableMutualTLS=true and configure a TrustToken, create a loopback TCP transport, register a sync engine containing victim node V. A raw gob client without a certificate/token sends frame Type=3, NodeID=the registered handler ID, Payload=SyncBatch{NodeID:attacker, Entries:[metadata:V -> NodeMetadata{Region:attacker-controlled}]}. handleConn directly invokes ReceiveSyncBatch; its metadata branch updates V and returns nil, so the listener sends ack Type=4. Type=1 similarly exposes the handler full sync without peer authentication. Frame NodeID selects a destination handler and is not an authenticated sender.",
+      "root_cause": "Listener is net.Listen, wire frames carry no authentication material, and there is no guard before dispatch. AuthenticatedTransport delegates all operations unchanged and its comment relies on connection authentication that this TCP implementation does not perform. Sync engine is also constructed with the raw transport.",
+      "impact": "A reachable explicitly registered federation listener permits disclosure and metadata/capability poisoning regardless of advertised TLS/token configuration. Remote deployment exposure and use of poisoned metadata are unmeasured.",
+      "evidence": [
+        {
+          "path": "pkg/runtime/distributed/tcp_transport.go",
+          "line_start": 62,
+          "line_end": 83,
+          "sha256": "4d879d8dcc8c5e2aafbb689087fc9d9dbf1f49b27d4e6664c1e29f0d505afa59",
+          "observation": "Constructor opens raw TCP without inspecting TLS/trust fields."
+        },
+        {
+          "path": "pkg/runtime/distributed/tcp_transport.go",
+          "line_start": 89,
+          "line_end": 94,
+          "sha256": "4d879d8dcc8c5e2aafbb689087fc9d9dbf1f49b27d4e6664c1e29f0d505afa59",
+          "observation": "Handlers become reachable by registered ID."
+        },
+        {
+          "path": "pkg/runtime/distributed/tcp_transport.go",
+          "line_start": 160,
+          "line_end": 167,
+          "sha256": "4d879d8dcc8c5e2aafbb689087fc9d9dbf1f49b27d4e6664c1e29f0d505afa59",
+          "observation": "Wire frame contains type, scope, destination ID and payload only."
+        },
+        {
+          "path": "pkg/runtime/distributed/tcp_transport.go",
+          "line_start": 178,
+          "line_end": 215,
+          "sha256": "4d879d8dcc8c5e2aafbb689087fc9d9dbf1f49b27d4e6664c1e29f0d505afa59",
+          "observation": "Decode -> handler lookup -> full-sync export, without authentication."
+        },
+        {
+          "path": "pkg/runtime/distributed/tcp_transport.go",
+          "line_start": 240,
+          "line_end": 253,
+          "sha256": "4d879d8dcc8c5e2aafbb689087fc9d9dbf1f49b27d4e6664c1e29f0d505afa59",
+          "observation": "Incoming batch directly reaches handler and receives success ack."
+        },
+        {
+          "path": "pkg/runtime/distributed/sync.go",
+          "line_start": 283,
+          "line_end": 299,
+          "sha256": "37843413b536ff9bd3c0285fdb50535c3970cfb2a6486da382bd2e2381ab0bbf",
+          "observation": "Node ID from entry key controls metadata update; success accounting does not authenticate sender."
+        },
+        {
+          "path": "pkg/runtime/distributed/node.go",
+          "line_start": 237,
+          "line_end": 249,
+          "sha256": "ecf40fcfd504682b98e30dc353090a476f15224d711846c58b2125b9d33ca79c",
+          "observation": "Metadata is merged into an existing node."
+        },
+        {
+          "path": "pkg/runtime/distributed/session.go",
+          "line_start": 309,
+          "line_end": 338,
+          "sha256": "1f8e9321f8f2b9f4f486e94969f4fda812e61f199d14606f50ff319d08373b46",
+          "observation": "Advertised authenticated transport is a pass-through."
+        },
+        {
+          "path": "pkg/runtime/distributed/config.go",
+          "line_start": 72,
+          "line_end": 80,
+          "sha256": "d3565f45396eac45afaaf8b40ad03e4ef53664988cab109f860a56d67cbee4d5",
+          "observation": "Trust/TLS configuration is exposed."
+        },
+        {
+          "path": "pkg/runtime/distributed/dcfe.go",
+          "line_start": 124,
+          "line_end": 139,
+          "sha256": "49c4fed1ebb8bb656ca3e4b1f8dfc4638456bcc6759ecb137f79cc0443ee22c3",
+          "observation": "Wrapper used for some components; sync engine receives raw transport."
+        }
+      ],
+      "test_ids": [
+        "DIST-PROBE-001"
+      ],
+      "repair_boundary": "Main should enforce authenticated transport and sender/entry ownership before mutation or explicitly reject unsupported secure federation configuration. Keep this separate from forward TLS repair."
+    },
+    {
+      "id": "DIST-ADV-002",
+      "priority": "P1",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "title": "Routing failover returns and activates a policy-denied alternate",
+      "verification": {
+        "static_source_confirmed": true,
+        "runtime_verified": false,
+        "test_executed": false
+      },
+      "reachability": "Public RoutingEngine.ReportRouteFailure; engine can be obtained from the runtime library, but no production caller automatically connects its decisions to application forwarding in the inspected snapshot.",
+      "counterexample": "Register active routes A and B satisfying the same requirements, rank A first, allow A and explicitly deny B with StaticPolicy. Route(req) returns A after policy validation. Set the in-package fallback fixture MaxRetries=1 and call ReportRouteFailure(A,...,req), making A failed. Fallback selects B; ReportRouteFailure creates/activates B path and returns B,nil without calling PolicyEngine.Evaluate. This is policy bypass in the decision API; selection still applies RouteRequirements, so it is not evidence of bypassing those filters.",
+      "root_cause": "Policy enforcement exists in Route but is missing in ReportRouteFailure; the fallback/selection engine only checks requirements and state.",
+      "impact": "A consumer trusting the public failover API can receive a route explicitly forbidden by its own policy. Network egress requires that consumer to act on the route; no packet escape is claimed.",
+      "evidence": [
+        {
+          "path": "pkg/runtime/router/engine.go",
+          "line_start": 53,
+          "line_end": 84,
+          "sha256": "e8993a5e6010ddc07f9ca859dafdc9af1b427a46990fee6c9a2cee09ddbeda2a",
+          "observation": "Initial Route validates requirements and evaluates policy."
+        },
+        {
+          "path": "pkg/runtime/router/engine.go",
+          "line_start": 187,
+          "line_end": 199,
+          "sha256": "e8993a5e6010ddc07f9ca859dafdc9af1b427a46990fee6c9a2cee09ddbeda2a",
+          "observation": "Failover returns a route and activates a path without evaluating policy."
+        },
+        {
+          "path": "pkg/runtime/router/fallback.go",
+          "line_start": 108,
+          "line_end": 127,
+          "sha256": "c90df4b9a357344377adfb748010914ed3587870e5921077787c980a89146489",
+          "observation": "MaxRetries=1 deterministically marks failed route unavailable."
+        },
+        {
+          "path": "pkg/runtime/router/fallback.go",
+          "line_start": 173,
+          "line_end": 175,
+          "sha256": "c90df4b9a357344377adfb748010914ed3587870e5921077787c980a89146489",
+          "observation": "Failure selects the next route without policy evaluation."
+        },
+        {
+          "path": "pkg/runtime/router/selection.go",
+          "line_start": 100,
+          "line_end": 113,
+          "sha256": "af54929c9d96733da76871931eb987c628d565084123f38549e50e4a27083ea6",
+          "observation": "Candidate filtering uses meetsRequirements."
+        },
+        {
+          "path": "pkg/runtime/router/selection.go",
+          "line_start": 263,
+          "line_end": 303,
+          "sha256": "af54929c9d96733da76871931eb987c628d565084123f38549e50e4a27083ea6",
+          "observation": "Requirements filtering checks active state and requested route attributes, not policy."
+        },
+        {
+          "path": "pkg/runtime/router/policy.go",
+          "line_start": 168,
+          "line_end": 186,
+          "sha256": "5269d4580da7db7b246377eebe7c07efa0c283f5677e8944bb884b52483df2d6",
+          "observation": "StaticPolicy denies explicit denied IDs."
+        }
+      ],
+      "test_ids": [
+        "DIST-PROBE-002"
+      ],
+      "repair_boundary": "Apply the same policy gate to every selected alternate before path activation; fail closed if no policy-allowed route remains."
+    },
+    {
+      "id": "DIST-ADV-003",
+      "priority": "P2",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "title": "Full and delta sync truncate entries but still signal successful completion",
+      "verification": {
+        "static_source_confirmed": true,
+        "runtime_verified": false,
+        "test_executed": false
+      },
+      "reachability": "NewDCFE always constructs SyncEngine; enabled coordination starts its periodic sync loop. Trigger requires more generated entries than MaxSyncBatchSize. Library GenerateFullSync/GenerateDeltaSync and SyncWithPeer also expose it without starting loops; it is independent of TCP versus in-process transport.",
+      "counterexample": "One source node advertises capabilities c1 and c2; its registry version is greater than an empty remote vector. With MaxSyncBatchSize=1, both full and delta generators build two entries then slice to one. Complete compares batchSize=1 against the already truncated len(entries)=1, so it is true. A receiver pre-registered with that source node and no capabilities applies only one capability; SyncWithPeer still returns nil and increments SyncCount. Neither caller supplies a continuation request; successful batch processing does not establish full convergence.",
+      "root_cause": "Completion is computed after destructive truncation. SyncBatch has no continuation cursor, and SyncWithPeer performs one request then returns ReceiveSyncBatch without checking Complete or verifying coverage.",
+      "impact": "Partial replicated capabilities/metadata can be counted as completed synchronization; routing or health consumers can observe incomplete state. Default one-million-entry threshold makes this unlikely for small clusters, but a small positive cap is valid configuration and the advertised 1 MB byte budget is not enforced by entry counting.",
+      "evidence": [
+        {
+          "path": "pkg/runtime/distributed/sync.go",
+          "line_start": 147,
+          "line_end": 158,
+          "sha256": "37843413b536ff9bd3c0285fdb50535c3970cfb2a6486da382bd2e2381ab0bbf",
+          "observation": "Multiple capabilities generate multiple entries for one node; delta can therefore use one source node with a nonzero version."
+        },
+        {
+          "path": "pkg/runtime/distributed/sync.go",
+          "line_start": 190,
+          "line_end": 201,
+          "sha256": "37843413b536ff9bd3c0285fdb50535c3970cfb2a6486da382bd2e2381ab0bbf",
+          "observation": "Full-sync completion compares length after truncation."
+        },
+        {
+          "path": "pkg/runtime/distributed/sync.go",
+          "line_start": 209,
+          "line_end": 225,
+          "sha256": "37843413b536ff9bd3c0285fdb50535c3970cfb2a6486da382bd2e2381ab0bbf",
+          "observation": "Delta emits all capabilities for a node newer than remote vector."
+        },
+        {
+          "path": "pkg/runtime/distributed/sync.go",
+          "line_start": 243,
+          "line_end": 254,
+          "sha256": "37843413b536ff9bd3c0285fdb50535c3970cfb2a6486da382bd2e2381ab0bbf",
+          "observation": "Delta repeats the same completion error."
+        },
+        {
+          "path": "pkg/runtime/distributed/sync.go",
+          "line_start": 263,
+          "line_end": 299,
+          "sha256": "37843413b536ff9bd3c0285fdb50535c3970cfb2a6486da382bd2e2381ab0bbf",
+          "observation": "Receive processes only supplied entries and records success."
+        },
+        {
+          "path": "pkg/runtime/distributed/sync.go",
+          "line_start": 302,
+          "line_end": 319,
+          "sha256": "37843413b536ff9bd3c0285fdb50535c3970cfb2a6486da382bd2e2381ab0bbf",
+          "observation": "One request is accepted without completeness validation or continuation."
+        },
+        {
+          "path": "pkg/runtime/distributed/types.go",
+          "line_start": 704,
+          "line_end": 711,
+          "sha256": "0792ad7d3ed788ca51a0d6df21b3d29bad13bc846c418dd7808153978fe1dca4",
+          "observation": "Batch schema has a Complete boolean but no cursor."
+        },
+        {
+          "path": "pkg/runtime/distributed/config.go",
+          "line_start": 35,
+          "line_end": 38,
+          "sha256": "d3565f45396eac45afaaf8b40ad03e4ef53664988cab109f860a56d67cbee4d5",
+          "observation": "Default batch size is described as 1 MB."
+        },
+        {
+          "path": "pkg/runtime/distributed/config.go",
+          "line_start": 115,
+          "line_end": 117,
+          "sha256": "d3565f45396eac45afaaf8b40ad03e4ef53664988cab109f860a56d67cbee4d5",
+          "observation": "Any positive batch size is accepted."
+        },
+        {
+          "path": "pkg/runtime/distributed/sync.go",
+          "line_start": 341,
+          "line_end": 368,
+          "sha256": "37843413b536ff9bd3c0285fdb50535c3970cfb2a6486da382bd2e2381ab0bbf",
+          "observation": "Periodic sync uses the same full batch generator."
+        },
+        {
+          "path": "pkg/runtime/distributed/sync.go",
+          "line_start": 50,
+          "line_end": 91,
+          "sha256": "37843413b536ff9bd3c0285fdb50535c3970cfb2a6486da382bd2e2381ab0bbf",
+          "observation": "In-process full/delta requests return one generated batch, without continuation."
+        }
+      ],
+      "test_ids": [
+        "DIST-PROBE-003"
+      ],
+      "repair_boundary": "Retain original coverage when computing Complete and either implement bounded resumable pages or return an explicit incomplete/oversize error; do not count partial application as completed convergence."
+    }
+  ],
+  "dormant_or_mock_groups": [
+    {
+      "name": "In-process federation",
+      "status": "SIMULATED_IMPLEMENTATION",
+      "prior_ids": [
+        "F-S050",
+        "F-S051"
+      ],
+      "classification": "Real local engine-to-engine calls, not cross-process networking. This is the builder default; not fabrication.",
+      "evidence": [
+        {
+          "path": "pkg/runtime/distributed/dcfe.go",
+          "line_start": 119,
+          "line_end": 139,
+          "sha256": "49c4fed1ebb8bb656ca3e4b1f8dfc4638456bcc6759ecb137f79cc0443ee22c3",
+          "observation": "Private in-process transport is selected when nil and registers the local engine."
+        }
+      ]
+    },
+    {
+      "name": "Session-auth wrapper and unwired security utilities",
+      "status": "MOCK_IMPLEMENTATION",
+      "classification": "Wrapper security behavior is pass-through (DIST-ADV-001). Session token manager, authenticator and federation guard contain executable logic but no incoming TCP dispatch calls to VerifyToken/ValidateNode were found. Their mere construction does not protect the listener; do not attribute utility-only flaws to active remote enforcement.",
+      "evidence": [
+        {
+          "path": "pkg/runtime/distributed/session.go",
+          "line_start": 309,
+          "line_end": 338,
+          "sha256": "1f8e9321f8f2b9f4f486e94969f4fda812e61f199d14606f50ff319d08373b46",
+          "observation": "All wrapper requests directly delegate."
+        },
+        {
+          "path": "pkg/runtime/distributed/dcfe.go",
+          "line_start": 100,
+          "line_end": 111,
+          "sha256": "49c4fed1ebb8bb656ca3e4b1f8dfc4638456bcc6759ecb137f79cc0443ee22c3",
+          "observation": "Security utility instances are constructed."
+        },
+        {
+          "path": "pkg/runtime/distributed/tcp_transport.go",
+          "line_start": 178,
+          "line_end": 253,
+          "sha256": "4d879d8dcc8c5e2aafbb689087fc9d9dbf1f49b27d4e6664c1e29f0d505afa59",
+          "observation": "Complete inbound dispatch has no token/guard gate."
+        }
+      ]
+    },
+    {
+      "name": "SWIM sampling and indirect probes",
+      "status": "IMPLEMENTED_UNWIRED",
+      "prior_ids": [
+        "F-S053"
+      ],
+      "classification": "Sampling helpers exist, SetSwimConfig discards cfg, and active heartbeatLoop calls the full checkNodes scan. No claim that helper unit tests demonstrate a SWIM network protocol.",
+      "evidence": [
+        {
+          "path": "pkg/runtime/distributed/membership_swim.go",
+          "line_start": 151,
+          "line_end": 161,
+          "sha256": "f9a29365dbee06440eaf4ee8fb0c2052a080e252b1d8c3e66928b2ad733d35da",
+          "observation": "SetSwimConfig is a no-op under a lock."
+        },
+        {
+          "path": "pkg/runtime/distributed/membership.go",
+          "line_start": 312,
+          "line_end": 345,
+          "sha256": "4194aad32f373fdc8d60df767525c79aa2092414beb0f9a42f88d551edad4e37",
+          "observation": "Active loop scans nodes and skips self."
+        }
+      ]
+    },
+    {
+      "name": "Local election fallback and rejoin",
+      "status": "SIMULATED_IMPLEMENTATION",
+      "classification": "Nil-transport leader fallback is explicitly local-priority simulation. Rejoin sets joining then active after a 100 ms local delay without a transport acknowledgement; neither path proves distributed agreement or partition recovery.",
+      "evidence": [
+        {
+          "path": "pkg/runtime/distributed/leader.go",
+          "line_start": 317,
+          "line_end": 360,
+          "sha256": "c41d67a986aaa706a4b266fc09e2d378ee7e1e65ae74a43c390b3430b1b5180d",
+          "observation": "Explicit local-priority fallback."
+        },
+        {
+          "path": "pkg/runtime/distributed/node_lifecycle.go",
+          "line_start": 183,
+          "line_end": 208,
+          "sha256": "9b015c5be369ce8e4d51ee557b2631293566b2e2de24ac5359e63a6f70ce7bac",
+          "observation": "Rejoin changes local registry state after a timer."
+        }
+      ]
+    },
+    {
+      "name": "QUIC, HTTP/3, WebSocket and HTTP/2 future transports",
+      "status": "NOT_IMPLEMENTED",
+      "prior_ids": [
+        "F-S010"
+      ],
+      "classification": "Interface declarations only, explicitly documented as deferred. Excluded from active transport defects and from claims of shipped protocol support.",
+      "evidence": [
+        {
+          "path": "pkg/runtime/transport/future/future.go",
+          "line_start": 1,
+          "line_end": 15,
+          "sha256": "8763bb4768f32708abaa1ebfb45d0ffdcad6d286b3b76d6571f79dbcd797ed2e",
+          "observation": "Source expressly states stub interfaces only."
+        }
+      ]
+    }
+  ],
+  "public_claim_checks": [
+    {
+      "assertion": "AuthenticatedTransport authenticates every request; TCP provides connection-level auth",
+      "status": "CONTRADICTED_BY_EVIDENCE",
+      "finding_id": "DIST-ADV-001",
+      "evidence": [
+        {
+          "path": "pkg/runtime/distributed/session.go",
+          "line_start": 309,
+          "line_end": 338,
+          "sha256": "1f8e9321f8f2b9f4f486e94969f4fda812e61f199d14606f50ff319d08373b46",
+          "observation": "Security claim and pass-through implementations appear together."
+        },
+        {
+          "path": "pkg/runtime/distributed/tcp_transport.go",
+          "line_start": 72,
+          "line_end": 80,
+          "sha256": "4d879d8dcc8c5e2aafbb689087fc9d9dbf1f49b27d4e6664c1e29f0d505afa59",
+          "observation": "Network listener uses plain TCP."
+        }
+      ]
+    },
+    {
+      "assertion": "All routing decisions pass through a modular policy chain before selection; denied routes are filtered out",
+      "status": "CONTRADICTED_BY_EVIDENCE",
+      "finding_id": "DIST-ADV-002",
+      "evidence": [
+        {
+          "path": "docs/ARCHITECTURE.md",
+          "line_start": 1480,
+          "line_end": 1484,
+          "sha256": "249242a7240a94ed134d9b1e3580126a946842308c133b9bbdaf73a897f44185",
+          "observation": "Architecture promises policy-driven decisions."
+        },
+        {
+          "path": "docs/ARCHITECTURE.md",
+          "line_start": 1560,
+          "line_end": 1570,
+          "sha256": "249242a7240a94ed134d9b1e3580126a946842308c133b9bbdaf73a897f44185",
+          "observation": "Architecture promises filtering denied candidates."
+        },
+        {
+          "path": "pkg/runtime/router/engine.go",
+          "line_start": 187,
+          "line_end": 199,
+          "sha256": "e8993a5e6010ddc07f9ca859dafdc9af1b427a46990fee6c9a2cee09ddbeda2a",
+          "observation": "Failover skips that gate."
+        }
+      ]
+    },
+    {
+      "assertion": "SyncCount and LastSyncTime describe completed synchronization",
+      "status": "CONTRADICTED_BY_EVIDENCE",
+      "finding_id": "DIST-ADV-003",
+      "evidence": [
+        {
+          "path": "pkg/runtime/distributed/sync.go",
+          "line_start": 296,
+          "line_end": 299,
+          "sha256": "37843413b536ff9bd3c0285fdb50535c3970cfb2a6486da382bd2e2381ab0bbf",
+          "observation": "Any non-nil batch processing increments success."
+        },
+        {
+          "path": "pkg/runtime/distributed/sync.go",
+          "line_start": 322,
+          "line_end": 338,
+          "sha256": "37843413b536ff9bd3c0285fdb50535c3970cfb2a6486da382bd2e2381ab0bbf",
+          "observation": "Public counters are described as completed syncs."
+        }
+      ],
+      "qualification": "Counters show batch-processing activity, not verified convergence when generation truncates."
+    }
+  ],
+  "tests": [
+    {
+      "id": "DIST-PROBE-001",
+      "proposed_name": "TestTCPFederationRejectsUnauthenticatedMutation",
+      "status": "NOT_IMPLEMENTED",
+      "package": "pkg/runtime/distributed",
+      "determinism": "Loopback ephemeral listener; explicit connection deadlines, no sleeps. Send one fresh connection per frame so pool reuse is irrelevant.",
+      "steps": [
+        "Use DefaultConfig, SyncTimeout=1s, EnableMutualTLS=true, TrustToken nonempty. Pre-register victim node V in a real SyncEngine and explicitly TCPTransport.Register(handlerID, engine).",
+        "Raw net.Dial (no TLS or token) gob-encodes a Type=3 wireFrame selecting handlerID; payload is a SyncBatch claiming a different sender and metadata:V with a unique Region sentinel. Decode ack before checking registry.Get(V).",
+        "Baseline prediction from source: ack Type=4 and victim Region changes. Security oracle: unauthorized input must fail before mutation; unsupported TLS settings must fail closed.",
+        "On a second fresh connection request Type=1 and check that unauthorized clients cannot export a batch. Matrix: TLS flag on/off, unknown sender, spoofed entry owner, forged token (when a real protocol is added), legitimate authorized control."
+      ],
+      "expected_current_result": "Security oracle fails by source reasoning only; no run performed.",
+      "evidence_required": "Raw probe result, registry before/after, returned frame/error, trusted positive control, source hashes and race output from main."
+    },
+    {
+      "id": "DIST-PROBE-002",
+      "proposed_name": "TestFailoverNeverActivatesPolicyDeniedRoute",
+      "status": "NOT_IMPLEMENTED",
+      "package": "pkg/runtime/router",
+      "determinism": "In-package fixture sets fallback.config.MaxRetries=1 to avoid clocks/backoff jitter. All objects in memory; Stop engine once at cleanup.",
+      "steps": [
+        "Register active A(priority=100) and B(priority=1), identical remaining metrics/capabilities; use StrategyFailoverOrder. Add StaticPolicy allowing A and denying B.",
+        "Confirm initial Route returns A and policy evaluation denies B. Snapshot B active path count.",
+        "ReportRouteFailure for A with the same requirements. Current source predicts B,nil and a new active B path. Oracle: every non-nil selected route must pass current policy, and denied B must gain no path.",
+        "Property matrix: all nonempty subsets of denied alternates for up to 4 candidates, each failed primary, default-deny policies, and policy changed between initial selection and failure. Assert all failover outputs obey the same gate as Route."
+      ],
+      "expected_current_result": "Policy invariant fails by source reasoning only; no run performed.",
+      "evidence_required": "Selected IDs, errors, policy decisions and path counts for each fixture; main cluster test output."
+    },
+    {
+      "id": "DIST-PROBE-003",
+      "proposed_name": "TestSyncCompletenessMatchesCoverage",
+      "status": "NOT_IMPLEMENTED",
+      "package": "pkg/runtime/distributed",
+      "determinism": "No Start/ticker/network required. One source node with multiple capabilities ensures both full and delta emit multiple entries under a nonzero source version; compare complete key sets.",
+      "steps": [
+        "Source registry self ID source has capabilities c1,c2; receiver registry pre-registers source with an empty capability set. Source config MaxSyncBatchSize=1; use a shared InProcessSyncTransport.",
+        "GenerateFullSync(SyncCapabilities) and GenerateDeltaSync(SyncCapabilities, empty version vector). Both currently return one entry, Complete=true and nil error although two entries qualify.",
+        "SyncWithPeer from fresh receiver in full and delta modes; receiver lacks at least one expected capability despite nil error and incremented SyncCount. Baseline receiver clocks must not already include source version.",
+        "Property matrix: cap k=1..8 and eligible capabilities m=1..16. Completion may be true only for complete coverage; any paged contract must eventually cover the reference key set without duplicate effects, otherwise return an explicit incomplete error. Add oversized single-entry test for the documented byte-limit interpretation."
+      ],
+      "expected_current_result": "Coverage oracle fails for k<m by source reasoning only; no run performed.",
+      "evidence_required": "Reference and applied key sets, Complete/errors, receiver counters, encoded batch byte sizes and reproducible main cluster output."
+    }
+  ],
+  "excluded_hypotheses": [
+    {
+      "assertion": "Leader victory self-deadlocks by emit reacquiring le.mu",
+      "status": "FALSE_POSITIVE",
+      "reason": "emit does not acquire that mutex; no self-deadlock is established by this call chain.",
+      "evidence": [
+        {
+          "path": "pkg/runtime/distributed/leader.go",
+          "line_start": 365,
+          "line_end": 378,
+          "sha256": "c41d67a986aaa706a4b266fc09e2d378ee7e1e65ae74a43c390b3430b1b5180d",
+          "observation": "declareVictory holds the lock and calls emit."
+        },
+        {
+          "path": "pkg/runtime/distributed/leader.go",
+          "line_start": 418,
+          "line_end": 426,
+          "sha256": "c41d67a986aaa706a4b266fc09e2d378ee7e1e65ae74a43c390b3430b1b5180d",
+          "observation": "emit performs nonblocking sends without mutex acquisition."
+        }
+      ]
+    },
+    {
+      "assertion": "Membership checker marks its own node stale",
+      "status": "FALSE_POSITIVE",
+      "reason": "Both active and stale scans explicitly skip SelfID.",
+      "evidence": [
+        {
+          "path": "pkg/runtime/distributed/membership.go",
+          "line_start": 332,
+          "line_end": 335,
+          "sha256": "4194aad32f373fdc8d60df767525c79aa2092414beb0f9a42f88d551edad4e37",
+          "observation": "Active scan skips self."
+        },
+        {
+          "path": "pkg/runtime/distributed/membership.go",
+          "line_start": 371,
+          "line_end": 377,
+          "sha256": "4194aad32f373fdc8d60df767525c79aa2092414beb0f9a42f88d551edad4e37",
+          "observation": "Stale scan skips self."
+        }
+      ]
+    }
+  ],
+  "prooflimits": [
+    "All three findings are static counterexamples, not tests executed or verified remote exploits. No network traffic, cluster activity, running agents or completion statistics were invented.",
+    "Top three selected for trust-boundary impact and deterministic counterexamples; this is not an exhaustive lifecycle, race, transport pooling or dependency audit.",
+    "No new lifecycle defect is promoted to the top three without a sufficiently bounded reachable counterexample. Shutdown under outstanding distributed calls remains a runtime validation limit, not a claimed result.",
+    "Optional library TCP federation is separate from cmd/fabric TLS forwarding. An attacker requires access to an explicitly created and registered listener; no default listener exposure is asserted.",
+    "Routing-policy bypass is a returned/activated decision, not observed unauthorized upstream traffic. RouteRequirements are still checked by selection.",
+    "Source SHA is a SHA-256 digest of the cited path/hash manifest, not a Git commit ID or an atomic repository snapshot. Sources are rehashed before writing; unrelated concurrent main edits are outside this review.",
+    "Prior manual claims were checked for duplication; frozen claims and existing verified work remain untouched. Missing evidence is not evidence of fabrication.",
+    "Proposed tests are specifications only. Main owns implementation, cluster execution, repairs and raw runtime evidence."
+  ],
+  "sourceSHA": "041bcb1fddf8e7c857508ec565cee519284facf78373443f0e438fe31e0d4e5d",
+  "sourceSHA_algorithm": "SHA-256(UTF-8 concatenation of path + NUL + lowercase file SHA-256 + LF for cited paths sorted by JavaScript default string ordering); file hashes are raw bytes; sourceSHA is not Git HEAD",
+  "source_manifest": [
+    {
+      "path": "cmd/fabric/main.go",
+      "sha256": "fe70cc263c5e6e4db52f95b34777db505ae781a421a07735457e6f117d9a2fac",
+      "bytes": 6562
+    },
+    {
+      "path": "cmd/fabricd/main.go",
+      "sha256": "aa65384f06586628785bb744be0c629f6a9bc4f00e627868ed1985475300654f",
+      "bytes": 4722
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "sha256": "249242a7240a94ed134d9b1e3580126a946842308c133b9bbdaf73a897f44185",
+      "bytes": 164993
+    },
+    {
+      "path": "pkg/runtime/api/runtime.go",
+      "sha256": "2f1224fd8d3ad5efa8e4a25c12d80d1d2ec6e8ea64b5318ae864137301e02f41",
+      "bytes": 50989
+    },
+    {
+      "path": "pkg/runtime/distributed/config.go",
+      "sha256": "d3565f45396eac45afaaf8b40ad03e4ef53664988cab109f860a56d67cbee4d5",
+      "bytes": 3344
+    },
+    {
+      "path": "pkg/runtime/distributed/dcfe.go",
+      "sha256": "49c4fed1ebb8bb656ca3e4b1f8dfc4638456bcc6759ecb137f79cc0443ee22c3",
+      "bytes": 8033
+    },
+    {
+      "path": "pkg/runtime/distributed/leader.go",
+      "sha256": "c41d67a986aaa706a4b266fc09e2d378ee7e1e65ae74a43c390b3430b1b5180d",
+      "bytes": 10908
+    },
+    {
+      "path": "pkg/runtime/distributed/membership.go",
+      "sha256": "4194aad32f373fdc8d60df767525c79aa2092414beb0f9a42f88d551edad4e37",
+      "bytes": 10859
+    },
+    {
+      "path": "pkg/runtime/distributed/membership_swim.go",
+      "sha256": "f9a29365dbee06440eaf4ee8fb0c2052a080e252b1d8c3e66928b2ad733d35da",
+      "bytes": 5039
+    },
+    {
+      "path": "pkg/runtime/distributed/node.go",
+      "sha256": "ecf40fcfd504682b98e30dc353090a476f15224d711846c58b2125b9d33ca79c",
+      "bytes": 9686
+    },
+    {
+      "path": "pkg/runtime/distributed/node_lifecycle.go",
+      "sha256": "9b015c5be369ce8e4d51ee557b2631293566b2e2de24ac5359e63a6f70ce7bac",
+      "bytes": 5850
+    },
+    {
+      "path": "pkg/runtime/distributed/session.go",
+      "sha256": "1f8e9321f8f2b9f4f486e94969f4fda812e61f199d14606f50ff319d08373b46",
+      "bytes": 9648
+    },
+    {
+      "path": "pkg/runtime/distributed/sync.go",
+      "sha256": "37843413b536ff9bd3c0285fdb50535c3970cfb2a6486da382bd2e2381ab0bbf",
+      "bytes": 10284
+    },
+    {
+      "path": "pkg/runtime/distributed/tcp_transport.go",
+      "sha256": "4d879d8dcc8c5e2aafbb689087fc9d9dbf1f49b27d4e6664c1e29f0d505afa59",
+      "bytes": 12518
+    },
+    {
+      "path": "pkg/runtime/distributed/types.go",
+      "sha256": "0792ad7d3ed788ca51a0d6df21b3d29bad13bc846c418dd7808153978fe1dca4",
+      "bytes": 23291
+    },
+    {
+      "path": "pkg/runtime/router/engine.go",
+      "sha256": "e8993a5e6010ddc07f9ca859dafdc9af1b427a46990fee6c9a2cee09ddbeda2a",
+      "bytes": 8279
+    },
+    {
+      "path": "pkg/runtime/router/fallback.go",
+      "sha256": "c90df4b9a357344377adfb748010914ed3587870e5921077787c980a89146489",
+      "bytes": 9452
+    },
+    {
+      "path": "pkg/runtime/router/policy.go",
+      "sha256": "5269d4580da7db7b246377eebe7c07efa0c283f5677e8944bb884b52483df2d6",
+      "bytes": 8992
+    },
+    {
+      "path": "pkg/runtime/router/selection.go",
+      "sha256": "af54929c9d96733da76871931eb987c628d565084123f38549e50e4a27083ea6",
+      "bytes": 7352
+    },
+    {
+      "path": "pkg/runtime/transport/future/future.go",
+      "sha256": "8763bb4768f32708abaa1ebfb45d0ffdcad6d286b3b76d6571f79dbcd797ed2e",
+      "bytes": 3170
+    }
+  ],
+  "source_drift_check": {
+    "checked_at": "2026-12-07T11:23:34.446Z",
+    "cited_sources_checked": 20,
+    "changed_sources": [],
+    "frozen_claims_unchanged": true,
+    "atomic_repository_snapshot": false
+  },
+  "counts": {
+    "findings": {
+      "static_confirmed": 3,
+      "runtime_verified": 0,
+      "denominator": 3
+    },
+    "probes": {
+      "specified": 3,
+      "implemented": 0,
+      "executed": 0,
+      "denominator": 3
+    },
+    "cited_sources": 20,
+    "citations": 57
+  },
+  "artifact_validation": {
+    "method": "local Node JSON parse, exact status vocabulary, citation line bounds, file hashes and frozen ledger rehash",
+    "scope": "Artifact structure only; no Go compilation or execution",
+    "checks_passed": true
+  }
+}

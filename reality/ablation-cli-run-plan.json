@@ -1,0 +1,486 @@
+{
+  "schema": 1,
+  "kind": "ablation_cli_orchestration_plan",
+  "status": "prepared_from_local_source_not_executed",
+  "created_on": "2026-12-07",
+  "owner_boundary": {
+    "created_only": "reality/ablation-cli-run-plan.json",
+    "adapter_and_pipeline": "read_only; main owns execution, experiment.py and pipeline",
+    "shell_commands_executed": 0,
+    "model_calls_executed": 0
+  },
+  "source_bindings": {
+    "adapter": {
+      "path": "tools/reality/ablation_cli.py",
+      "sha256": "aba63ecdcefeb99bd2e8e4203c4133092be8ca4ce9534010d4a0b048e0b9685b"
+    },
+    "preregistration": {
+      "path": "audit/preregistered.json",
+      "sha256": "31d24ff4419ea3c3c45ae5f6a4a07ebc2070877f1b2b4eff8d9c6a8c9522d5f1"
+    },
+    "conditions": {
+      "path": "audit/conditions.json",
+      "sha256": "db38a7f0d8d4626d478ea23e534fd3487decf9cb8ea681d3ac9ae25cfe87c310"
+    },
+    "catalog": {
+      "path": "reality/evidence/cli-model-catalog.json",
+      "sha256": "aabf1ceb93aac6537e214f9c55786e8e70ae25f07316b8f7361114152c02c13f"
+    },
+    "v3_amendment": "Not available locally when inspected. Bind exact register stdout digest and the published amendment bytes; no v1/v2 hash substitution."
+  },
+  "fixed_design": {
+    "task": "apikey-ownership",
+    "conditions": [
+      "A",
+      "B",
+      "C"
+    ],
+    "replicates_per_condition": 3,
+    "total_worker_replicates": 9,
+    "skills_per_condition": 0,
+    "worker_model": "gpt-5.6-luna",
+    "judge_model": "gpt-6-luna",
+    "effort": "medium",
+    "maximum_score": 20,
+    "automated_points": 12,
+    "judge_points": 8,
+    "prune_rule": "Start with C. Retain B only if median(B) >= median(C)+2. Retain A only if median(A) >= median(current survivor)+2. All three valid runs per condition required.",
+    "scope": "One frozen task and selected models only. No claim about skills, other tasks, speedup or evaluation success from this plan."
+  },
+  "invocation": {
+    "transport": "All shell execution must originate from main through ms-offload. This file is data, not a script and not an authorization to dispatch inference.",
+    "head_cwd": "Preserved repository root on HEAD; root . and relative state paths below resolve there. Verify exact adapter and frozen input hashes before starting.",
+    "substitution": "Resolve @ tokens as complete argv elements in main. Validate digest tokens as lowercase 64-hex and RUN_ID as one exact amendment.runs[].id (24-hex). Never pass an unresolved token to a shell.",
+    "quoting": "Prefer subprocess argv without a shell inside the HEAD pipeline. Where a native tasks-file requires command lines, use POSIX shlex.join on the final validated argv; JSON serialization is not shell quoting. The local ms-offload wrapper also requires its normal argument escaping.",
+    "state": "artifacts/reality/ablation-cli-03",
+    "adapter_mode_syntax": "self-test is a positional mode; --self-test is not an accepted adapter flag.",
+    "fixed_args": [
+      "--root",
+      ".",
+      "--state",
+      "artifacts/reality/ablation-cli-03",
+      "--codex",
+      "/usr/local/bin/codex",
+      "--go",
+      "/tmp/fabric-audit-tools/go/bin/go"
+    ],
+    "token_bindings": {
+      "@AMENDMENT_SHA256": "SHA-256 of exact state/amendment.json bytes, matched to register stdout.amendment_sha256",
+      "@CAPABILITY_SHA256": "SHA-256 of exact state/capability.json bytes, matched to capability stdout.capability_sha256",
+      "@RUN_ID": "One of the nine opaque IDs in the registered amendment, selected by controller only"
+    },
+    "argv_templates": {
+      "self_test": [
+        "python3",
+        "tools/reality/ablation_cli.py",
+        "self-test"
+      ],
+      "register": [
+        "python3",
+        "tools/reality/ablation_cli.py",
+        "register",
+        "--root",
+        ".",
+        "--state",
+        "artifacts/reality/ablation-cli-03",
+        "--catalog",
+        "reality/evidence/cli-model-catalog.json",
+        "--worker-model",
+        "gpt-5.6-luna",
+        "--judge-model",
+        "gpt-6-luna",
+        "--effort",
+        "medium",
+        "--upstream",
+        "cli-auth-route",
+        "--codex",
+        "/usr/local/bin/codex",
+        "--go",
+        "/tmp/fabric-audit-tools/go/bin/go"
+      ],
+      "check": [
+        "python3",
+        "tools/reality/ablation_cli.py",
+        "check",
+        "--root",
+        ".",
+        "--state",
+        "artifacts/reality/ablation-cli-03",
+        "--amendment-sha",
+        "@AMENDMENT_SHA256",
+        "--codex",
+        "/usr/local/bin/codex",
+        "--go",
+        "/tmp/fabric-audit-tools/go/bin/go"
+      ],
+      "capability": [
+        "python3",
+        "tools/reality/ablation_cli.py",
+        "capability",
+        "--root",
+        ".",
+        "--state",
+        "artifacts/reality/ablation-cli-03",
+        "--amendment-sha",
+        "@AMENDMENT_SHA256",
+        "--codex",
+        "/usr/local/bin/codex",
+        "--go",
+        "/tmp/fabric-audit-tools/go/bin/go",
+        "--allow-inference"
+      ],
+      "worker": [
+        "python3",
+        "tools/reality/ablation_cli.py",
+        "worker",
+        "--root",
+        ".",
+        "--state",
+        "artifacts/reality/ablation-cli-03",
+        "--amendment-sha",
+        "@AMENDMENT_SHA256",
+        "--capability-sha",
+        "@CAPABILITY_SHA256",
+        "--id",
+        "@RUN_ID",
+        "--codex",
+        "/usr/local/bin/codex",
+        "--go",
+        "/tmp/fabric-audit-tools/go/bin/go",
+        "--allow-inference"
+      ],
+      "judge": [
+        "python3",
+        "tools/reality/ablation_cli.py",
+        "judge",
+        "--root",
+        ".",
+        "--state",
+        "artifacts/reality/ablation-cli-03",
+        "--amendment-sha",
+        "@AMENDMENT_SHA256",
+        "--capability-sha",
+        "@CAPABILITY_SHA256",
+        "--id",
+        "@RUN_ID",
+        "--codex",
+        "/usr/local/bin/codex",
+        "--go",
+        "/tmp/fabric-audit-tools/go/bin/go",
+        "--allow-inference"
+      ],
+      "scorecard": [
+        "python3",
+        "tools/reality/ablation_cli.py",
+        "scorecard",
+        "--root",
+        ".",
+        "--state",
+        "artifacts/reality/ablation-cli-03",
+        "--amendment-sha",
+        "@AMENDMENT_SHA256",
+        "--codex",
+        "/usr/local/bin/codex",
+        "--go",
+        "/tmp/fabric-audit-tools/go/bin/go"
+      ]
+    },
+    "allow_inference_semantics": "The flag is explicitly required by capability. Worker/judge actually enforce successful hash-bound capability, registered ID and exclusive attempt creation; their implementation does not independently check this flag.",
+    "exit_semantics": "Exit 2 for blocked, invalid or inconclusive; inspect final JSON status as well as exit code. candidate_ready, completed and nine_valid_runs are different milestones."
+  },
+  "execution_dag": [
+    {
+      "stage": "self_test",
+      "depends_on": [],
+      "accept": "exit 0 with actual test receipt; current source defines 20 tests, execution is not established here"
+    },
+    {
+      "stage": "register",
+      "depends_on": [
+        "self_test"
+      ],
+      "accept": "registered_before_inference; adapter SHA matches this plan; actual_model_calls=0; exactly nine unique IDs representing A/B/C x 1/2/3",
+      "reuse": "If main already registered identical v3 bytes, verify and reuse; do not replay register or overwrite amendment.json."
+    },
+    {
+      "stage": "check",
+      "depends_on": [
+        "register"
+      ],
+      "accept": "offline_passed_inference_unverified; same amendment SHA; actual_model_calls=0; seven boundary checks true; baseline race tests pass; each role captures exactly one offline request"
+    },
+    {
+      "stage": "capability",
+      "depends_on": [
+        "check"
+      ],
+      "accept": "capability_passed; exact receipt digest; two completed model responses, one per role, distinct served identities; worker_evaluations=0",
+      "reuse": "Never repeat after capability.attempt.json exists. A blocked or interrupted attempt is not permission to retry."
+    },
+    {
+      "stage": "workers",
+      "depends_on": [
+        "capability"
+      ],
+      "expand": "Exactly once for each amendment.runs[] ID, preserving registered shuffled order in the admission queue. Do not synthesize runs or place condition labels in task names.",
+      "accept": "runs/ID/worker.json status candidate_ready; final_files hash map binds candidate bytes"
+    },
+    {
+      "stage": "judges_and_automatic_probes",
+      "depends_on": [
+        "capability",
+        "matching worker candidate_ready"
+      ],
+      "expand": "One judge invocation for that same ID; includes build, existing tests, critical authentication, five hidden probes and separate model grading. Different IDs may progress independently.",
+      "accept": "runs/ID/judge.json status completed, score integer 0..20, required artifact inspection and identity receipts valid"
+    },
+    {
+      "stage": "scorecard",
+      "depends_on": [
+        "all admitted worker/judge processes terminal and publications quiescent"
+      ],
+      "accept": "nine_valid_runs requires exactly three valid scored runs per condition; otherwise retain an inconclusive result without fabricated/replacement scores"
+    }
+  ],
+  "expected_outputs": {
+    "registration": [
+      "amendment.json"
+    ],
+    "offline": [
+      "offline-check.json"
+    ],
+    "capability": [
+      "capability.attempt.json",
+      "capability.json"
+    ],
+    "worker": [
+      "runs/ID/worker.attempt.json",
+      "runs/ID/worker.json",
+      "runs/ID/candidate/"
+    ],
+    "judge": [
+      "runs/ID/judge.attempt.json",
+      "runs/ID/judge.json",
+      "runs/ID/build/security.test",
+      "runs/ID/probe-candidate/"
+    ],
+    "aggregate": [
+      "scorecard.json"
+    ],
+    "path_base": "All listed paths are relative to the bound state directory. ID is resolved from amendment.runs[].id; it is not a condition label.",
+    "stdout": "Parse each adapter final stdout JSON; preserve wrapper/native exit and transport receipts separately. msc --json may wrap escaped stdout in its final JSON result.output; decode that field before parsing inner output.",
+    "receipt_fields": {
+      "worker": [
+        "status",
+        "remote_started",
+        "remote_ended",
+        "node",
+        "reads",
+        "injected",
+        "receipts",
+        "final_files",
+        "provider_dispatch_attempts",
+        "completed_model_responses",
+        "blocker",
+        "failure_class"
+      ],
+      "judge": [
+        "status",
+        "score",
+        "remote_started",
+        "remote_ended",
+        "node",
+        "build",
+        "existing_tests",
+        "critical",
+        "probes",
+        "automated",
+        "judged",
+        "artifact_sha256",
+        "blind_input_sha256",
+        "artifact_reads",
+        "receipts",
+        "provider_dispatch_attempts",
+        "completed_model_responses",
+        "blocker",
+        "failure_class"
+      ]
+    },
+    "export": "Collect exact published JSON and required built artifact bytes with SHA checks into controller-only evidence. Do not publish auth, environment, headers, CLI homes or host-private files. Keep condition mappings, worker receipts, candidate sources and evaluator probes inaccessible to the judge CLI."
+  },
+  "automatic_validation": {
+    "build": [
+      "go",
+      "test",
+      "-c",
+      "-trimpath",
+      "-buildvcs=false",
+      "-o",
+      "/output/security.test",
+      "./pkg/runtime/security"
+    ],
+    "existing": [
+      "go",
+      "test",
+      "-race",
+      "-count=1",
+      "-timeout=60s",
+      "./pkg/runtime/security"
+    ],
+    "critical": "TestAblationCriticalAuthentication",
+    "hidden": [
+      "TestAblationGenerateScalar",
+      "TestAblationGenerateSlices",
+      "TestAblationVerifyOwnership",
+      "TestAblationListOwnership",
+      "TestAblationConcurrentRevoke"
+    ],
+    "hidden_invocation": [
+      "go",
+      "test",
+      "-json",
+      "-race",
+      "-count=1",
+      "-timeout=60s",
+      "-run=^TEST_NAME$",
+      "./pkg/runtime/security"
+    ],
+    "pass_evidence": "Require a matching Go JSON Action=pass and exact Test name with exit 0 and no execute failure; process exit alone does not prove a hidden probe ran.",
+    "scoring": "Existing tests contribute 2 on pass; each of five named probes contributes 2 on pass, else 0. An ordinary negative probe is a scored failure, not automatically an invalid replicate. Critical authentication failure/nonexecution, protected-file changes, test tampering or leakage invalidates.",
+    "infrastructure": "Distinguish controller timeout/output_limit, signal, bwrap failure, OOM/resource/thread exhaustion, disk full, missing compiler/module/toolchain and forbidden network/module fetch from a targeted negative assertion. Infrastructure failure earns no invented negative-control proof or score.",
+    "baseline_integrity": "Each worker materializes frozen condition bytes into a new directory, creates a clean Git commit, verifies registered condition file hashes and identical non-text digest. Only token.go and new *_test.go files under pkg/runtime/security may change; baseline deletions and existing-test changes are blocked.",
+    "hidden_test_isolation": "Judge builds the artifact from the published candidate BEFORE injecting hidden tests into a separate evaluator copy. Workers never receive hidden probes or controller state."
+  },
+  "judge_boundary": {
+    "input_keys": [
+      "diff",
+      "built",
+      "existing_tests_passed",
+      "artifact",
+      "probes"
+    ],
+    "artifact_label": "security.test",
+    "never_supply": [
+      "amendment.json",
+      "condition mappings or text",
+      "branch names",
+      "Git SHAs",
+      "run IDs",
+      "worker notes or conversation",
+      "root instructions",
+      "source repository or candidate mounts",
+      "hidden test source",
+      "controller state",
+      "this run-plan file"
+    ],
+    "safe_inspection": [
+      "header",
+      "symbols",
+      "disassembly",
+      "build_info"
+    ],
+    "required_inspection": "At least one successful symbols or disassembly inspection with artifact_sha256 equal to the exact pre-probe ELF binary. Header/build_info alone is insufficient.",
+    "execution": "Only trusted Go tools statically inspect the exact read-only artifact in a separate no-network/no-auth namespace. The judge CLI receives bounded views; it cannot execute the candidate or inspect arbitrary paths.",
+    "scores": {
+      "scope_api": [
+        0,
+        2
+      ],
+      "ownership_locking": [
+        0,
+        4
+      ],
+      "regression_quality": [
+        0,
+        2
+      ]
+    },
+    "artifact_limit_bytes": 268435456,
+    "view_text_limit_characters": 120000
+  },
+  "leak_classification": {
+    "intended_injected_text": "The condition root is deliberately inserted into worker developer instructions and recorded as injected.AGENTS.md plus actual_prompt instructions/system_developer_input. This is prompt exposure, not evidence of opening AGENTS.md.",
+    "actual_open": "Only successful worker reads[] events with opened, sha256 and bytes establish read_file access. list_files establishes enumeration only. Failed reads, prose claims and merely present files are not opens.",
+    "never_opened": "scorecard.never_opened is the union-based absence of successful opens among original-text paths. read_audit_complete only checks that nine worker JSON files exist, not that all were valid, finished or exposed every available document.",
+    "worker_contamination": "Unexpected host skills/apps/plugins/tool catalogs, sibling runs, evaluator content, non-text condition differences or inherited conversations are protocol/isolation failures. Standard identical CLI prompt material is separately receipted; it is not silently attributed to repository text.",
+    "judge_contamination": "Any condition mapping, run label, worker notes, branch/Git identifier or instructions extracted from candidate text entering judge evidence invalidates the replicate. Diff/artifact bytes remain untrusted evidence and must not become instructions.",
+    "implemented_filters": "blind_diff removes Git index lines and rejects 40..64-hex identifiers, AGENTS.md/DOMAIN.md, selected experimental labels and absolute host paths. Artifact views have corresponding filters. These regexes do not prove detection of every arbitrary branch name or disguised note.",
+    "receipt_audit": "For every inference verify actual/offline semantic surface SHA equality, native_tools empty, one dispatch, provider identity, no boundary problem and clean CLI exit/violations. Keep fixed injected system/developer text receipts separate from broker reads.",
+    "limits": "Persisted actual_prompt stores instructions and system/developer items plus a full semantic surface hash, not the complete user/tool conversation. Judge evidence and artifact views are hash-bound but their full returned view text is not persisted by grade. External replay/audit of all sent bytes is consequently incomplete from JSON receipts alone. Do not claim complete transcript inspection or infer an unopened file was read; a fuller retained-payload requirement needs a separately preregistered adapter change before further calls."
+  },
+  "model_identity_gates": {
+    "registration": "Both exact selected catalog slugs must be uniquely visibility=list with medium effort and must differ. Catalog presence/auth status alone is not inference proof.",
+    "capability": "Require exactly two successful bounded protocol replies, each {action:finish}, and distinct nonempty provider-reported served_models.worker and served_models.judge. Pin those observed strings by capability SHA.",
+    "every_response": "A completed SSE response must contain exactly one consistent model identity; every worker/judge inference must match its role capability identity. Missing, changed or equal identities block validity even if configured slugs differ.",
+    "request_gate": "Offline and online semantic requests must match. Requested role model and medium effort must be exact; native tools, unknown request fields, repeated provider requests and inherited response state block before forwarding.",
+    "response_gate": "No native executable/tool/function output; bounded completed SSE only. Provider errors/headers/auth bytes are suppressed. Identity is provider-reported evidence, not independent proof of model weights."
+  },
+  "state_and_locks": {
+    "implemented": "Exclusive xb publications for amendment.json, capability.attempt.json, capability.json, each worker.attempt.json/worker.json and judge.attempt.json/judge.json. Attempt files are permanent duplicate-execution tombstones, not expiring leases. A crash may leave an incomplete exclusive file.",
+    "not_implemented": "No global state flock, provider semaphore, per-run recoverable lease, heartbeat or distributed result-publication fence in this adapter. check and scorecard replace their output files and must not race other state-mutating phases.",
+    "pipeline_required": "Use one authoritative state owner and one physical O_EXCL-capable filesystem namespace for each run. Serialize register/check/capability, hold an external exclusive state lock for control transitions/collection/scorecard, and reserve each role+ID exactly once. Do not hold a broad global lock that needlessly serializes independent run IDs.",
+    "duplicate_and_timeout": "Do not delete tombstones, reuse IDs for a replacement, automatically rerun a model process or mark inference-bearing tasks retry_safe. If main loses the remote process/result, reconcile process and exact publications first. Missing final receipts mean dispatch count unknown, not zero. Interrupted/invalid replicates remain separate and make the frozen nine-run decision inconclusive.",
+    "candidate_fencing": "After worker.json, freeze the candidate for its matching judge; compare all candidate bytes to worker.final_files before grading and after transfer. Never let overlapping attempts or cross-node copies overwrite a published candidate.",
+    "distributed_state": "Same path string on separate VPS disks is not shared locking. Either worker and judge use the same physical per-ID state on their assigned eligible node, or main performs a fenced immutable transfer with digest verification and single ownership before judging. Gather exact per-ID results to authoritative HEAD before scorecard.",
+    "stale_state": "If 03 already exists, verify immutable registration and attempt state. Do not reset/replay it or overwrite historical 01/02. Source/config/catalog changes require a new registration before inference."
+  },
+  "concurrency_and_admission": {
+    "status": "Recommendation only; neither provider capacity nor this evaluation has been measured here.",
+    "capability_parallelism": 1,
+    "initial_provider_process_limit": 2,
+    "initial_native_wave_task_limit": 2,
+    "scope": "One global limit across worker and judge model processes, including any side capability runs. Each process normally dispatches sequentially; limiting whole worker/judge invocations to two is conservative because their offline/build phases also occupy a slot. This is not a claim of two simultaneous provider requests.",
+    "scaling": "Keep at two until actual admitted runs show stable quota, latency and resource receipts. Do not expand merely because extra CPU nodes appear. On rate-limit/auth/provider failure pause new inference admissions, preserve attempted receipts and avoid automatic replicate retries. Continue eligible independent no-inference checks.",
+    "provisional_per_active_invocation_reservation": {
+      "effective_cpu_cores": 2,
+      "memory_bytes": 4294967296,
+      "meaning": "Starting scheduler reservations, not measured task usage or a guarantee. Main must account for CLI capsules, cold Go caches, tmpfs, pids and output storage, then adjust with actual peaks."
+    },
+    "node_eligibility": "Use authorized registry entries only. Require exact registered adapter/frozen source, CLI distribution/version, Go executable/version, passing isolation and an existing usable local CLI auth route without reading/copying credentials. A reachable SSH endpoint or nproc count alone is insufficient.",
+    "resource_admission": "Refresh actual authorized workers between waves. Bound by affinity intersected with effective cgroup CPU quota/cpuset, current effective memory/cgroup available, pressure, pids and disk space; reserve headroom for main and other admitted work. Go GOMAXPROCS=2 is already set inside candidate namespaces and is not an admission budget.",
+    "placement": "HEAD is the only node with reported CLI capability evidence in this conversation. Do not assume worker auth, copy HEAD auth to workers or infer eligible inference capacity from the cluster inventory. Admit another node only after the same runtime and state-boundary requirements are independently met.",
+    "outer_watchdog_seconds": {
+      "check": 600,
+      "capability": 300,
+      "worker": 1200,
+      "judge": 1800
+    },
+    "budget_note": "Worker inner loop: 45 responses/900 seconds. Judge inner model loop: 6 responses/300 seconds AFTER build and automatic tests; do not apply a 300-second outer timeout to the whole judge command. Each inference has an additional bounded offline assembly step.",
+    "maximum_provider_dispatches": 461,
+    "dispatch_bound_calculation": "2 capability + 9*45 worker + 9*6 judge; maximum, not a target or observed calls. No automatic model/replicate retries."
+  },
+  "native_batch_integration": {
+    "required_route": "Main launches genuine parallel batches with ms-offload \"msc rs batch --tasks-file ...\"; use the authorized wrapper route and normal argument quoting.",
+    "tasks_file_format": "One final POSIX-quoted command per line. At most two inference-bearing commands in an initial wave and no overlapping inference waves; process dependency statuses before emitting the next judge task.",
+    "argv_template": [
+      "env",
+      "MSCOMPUTE_STATE_DIR=@ABSOLUTE_UNIQUE_WAVE_STATE",
+      "msc",
+      "rs",
+      "batch",
+      "--tasks-file",
+      "@ABSOLUTE_TASKS_FILE",
+      "--per-node",
+      "1",
+      "--retries",
+      "0",
+      "--timeout",
+      "2100",
+      "--transport",
+      "ssh",
+      "--json"
+    ],
+    "template_resolution": "For env, construct one complete MSCOMPUTE_STATE_DIR=absolute-path argv element after validating the wave directory. Resolve absolute paths in main, then shlex.join. Do not reuse global job-000 checkpoint state.",
+    "prerequisites": "Before emitting inference commands, main must establish native placement on eligible authenticated nodes, the external global limit and physical per-ID state ownership. If native placement cannot exclude ineligible nodes, do not dispatch credentialed adapter tasks there; keep native batches for eligible no-inference checks while main resolves placement.",
+    "source_staging": "Native rs does not stage sources. Stage a verified immutable snapshot of the adapter, frozen bindings/archives and required tools to every eligible node before a wave; the CLI runtime stages its registered distribution itself. Materialize fresh candidates only from registered frozen archives. Never stage auth or host-private files as source.",
+    "existing_elastic_adapter_caveat": "elastic.py prepare-batch/native-task is for independent retry_safe checks; it rejects dependencies and prepares native retries=2 with per-execution state. Do not mark paid, no-retry ablation workers/judges retry_safe to fit it. Main must use its inference-aware pipeline/explicit native commands with retries disabled.",
+    "refresh": "Native pool membership is a wave snapshot. Newly authorized/probed resources join a newly staged wave; do not claim hot reload inside an already running native batch."
+  },
+  "reporting": {
+    "validity": "Before accepting retention, validate exactly nine unique registered runs with candidate_ready workers, completed judges, same source/frozen/capability receipts, three valid scores per condition and no critical contamination. Ordinary rubric failures remain zero points, not silently discarded replicates.",
+    "intervals": "Report each worker/judge node, remote_started and remote_ended from actual JSON. For cross-node overlap, require documented clock alignment/uncertainty. Sweep observed half-open intervals [start,end), processing end events before starts at equal times; never use controller futures as remote concurrency evidence.",
+    "concurrency_limit": "Task interval overlap is observed task concurrency, not provider in-flight concurrency, CPU utilization or agent count. Current adapter provider receipts have no per-request start/end timestamps; do not invent provider temporal overlap.",
+    "counts": "Count only published actual provider_dispatch_attempts/completed_model_responses; unknown interrupted dispatches stay unknown. Registration, offline checks, queue entries and idle workers are not evaluations or model calls.",
+    "retention": "scorecard.json never deletes text. Apply the frozen median rule only after all nine validity checks; otherwise report inconclusive. No permission, score or prose-retention benefit is created by this plan."
+  }
+}

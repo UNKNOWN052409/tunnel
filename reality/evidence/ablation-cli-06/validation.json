@@ -1,0 +1,82 @@
+{
+  "actual_model_calls": 0,
+  "adapter_sha256": "d32839eab0a9bd31196f4f2659ee0b52f4ff806c8f6aeaf8fa86bb31b0f68792",
+  "amendment_sha256": "b8a9bf45fb82a323ad37a5028782b5513f026ea41bdf00f9c59e7cfed7655713",
+  "historical05": {
+    "adapter_sha256": "4ad2698c08deacdd069682fe7ad47cfaa2400ef9ed16eb0db6330f16173a7183",
+    "amendment_sha256": "6d244672adda1683e5a23c445e3bb151b086bce18bf105c8097e92dda944056d",
+    "amendment_unchanged": true,
+    "catalog_tool_modes": [
+      "code_mode_only",
+      "code_mode_only"
+    ],
+    "gate_receipts_found": []
+  },
+  "results": [
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-c",
+        "import runpy,sys,unittest;unittest.defaultTestLoader.testNamePatterns=[\"*test_cli_config_*\",\"*test_model_metadata_*\",\"*test_functions_namespace_*\",\"*test_input_tool_declarations_*\"];sys.exit(runpy.run_path(\"tools/reality/ablation_cli.py\")[\"self_test\"]())"
+      ],
+      "code": 0,
+      "ended": 1796664023.2729757,
+      "started": 1796664022.8464515,
+      "stderr": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.016s\n\nOK\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "/root/projects/network-tunnel-latest/tools/reality/ablation_cli.py",
+        "self-test"
+      ],
+      "code": 0,
+      "ended": 1796664024.2265558,
+      "started": 1796664023.2733443,
+      "stderr": ".............................\n----------------------------------------------------------------------\nRan 29 tests in 0.596s\n\nOK\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "/root/projects/network-tunnel-latest/tools/reality/ablation_cli.py",
+        "register",
+        "--state",
+        "/root/projects/network-tunnel-latest/artifacts/reality/ablation-cli-06",
+        "--catalog",
+        ".reality-input/cli-model-catalog.json",
+        "--worker-model",
+        "gpt-5.6-luna",
+        "--judge-model",
+        "gpt-6-luna",
+        "--effort",
+        "high"
+      ],
+      "code": 0,
+      "ended": 1796664025.4046104,
+      "started": 1796664024.226869,
+      "stderr": "",
+      "stdout": "{\"actual_model_calls\": 0, \"adapter_sha256\": \"d32839eab0a9bd31196f4f2659ee0b52f4ff806c8f6aeaf8fa86bb31b0f68792\", \"amendment_sha256\": \"b8a9bf45fb82a323ad37a5028782b5513f026ea41bdf00f9c59e7cfed7655713\", \"runs\": [{\"condition\": \"C\", \"id\": \"ce27d40816c160873ac17260\", \"replicate\": 1}, {\"condition\": \"A\", \"id\": \"e84652799f8c51d7b45a9b2f\", \"replicate\": 1}, {\"condition\": \"B\", \"id\": \"e7006f120f3982e9a88ab9c1\", \"replicate\": 3}, {\"condition\": \"A\", \"id\": \"016bca5c0968cd0a70de4bd8\", \"replicate\": 3}, {\"condition\": \"A\", \"id\": \"0f3118224853e824bd660eb8\", \"replicate\": 2}, {\"condition\": \"C\", \"id\": \"e0d65d192f0837d25caa04ac\", \"replicate\": 3}, {\"condition\": \"B\", \"id\": \"87b59fcf7fe6370c5cbd5d1f\", \"replicate\": 2}, {\"condition\": \"C\", \"id\": \"5720c7ce71beb66b871c46f4\", \"replicate\": 2}, {\"condition\": \"B\", \"id\": \"50911f18f8f3164a1bb5cb88\", \"replicate\": 1}], \"status\": \"registered_before_inference\", \"worker_evaluations\": 0}\n"
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "/root/projects/network-tunnel-latest/tools/reality/ablation_cli.py",
+        "check",
+        "--state",
+        "/root/projects/network-tunnel-latest/artifacts/reality/ablation-cli-06",
+        "--amendment-sha",
+        "b8a9bf45fb82a323ad37a5028782b5513f026ea41bdf00f9c59e7cfed7655713"
+      ],
+      "code": 2,
+      "ended": 1796664077.9858704,
+      "started": 1796664025.4050655,
+      "stderr": "",
+      "stdout": "{\"blocker\": \"offline prompt assembly failed: native tools embedded in CLI input were not disabled\", \"scores_invented\": false, \"status\": \"blocked\", \"worker_evaluations_claimed\": 0}\n"
+    }
+  ],
+  "schema": 1,
+  "status": "offline_check_blocked",
+  "worker_evaluations": 0
+}

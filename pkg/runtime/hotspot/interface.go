@@ -1,6 +1,9 @@
 package hotspot
 
 import (
+	"errors"
+	"fmt"
+	"math"
 	"sync"
 	"time"
 )
@@ -66,48 +69,96 @@ func (im *InterfaceManager) ProbeAll() {
 	powerProbe := im.powerProbe
 	im.mu.RUnlock()
 
-	// Probe thermal and power state
-	if thermalProbe != nil {
-		if ts, err := thermalProbe.ReadThermal(); err == nil {
-			im.hm.UpdateThermalState(ts)
-		}
-	}
-	if powerProbe != nil {
-		if ps, err := powerProbe.ReadPower(); err == nil {
-			im.hm.UpdatePowerState(ps)
-		}
-	}
-
-	// Probe each interface
-	ifaces := im.hm.ListInterfaces()
-	for _, iface := range ifaces {
-		if !iface.Available {
-			continue
-		}
-
-		// In a real implementation, this would use platform-specific
-		// probes to measure actual latency, loss, bandwidth, etc.
-		// For this phase, we use safe defaults.
-		health := InterfaceHealth{
-			InterfaceID: iface.ID,
-			Latency:     0,
-			PacketLoss:  0,
-			Jitter:      0,
-			Bandwidth:   0,
-			Stability:   1.0,
-			LinkHealth:  1.0,
-			Alive:       true,
-			CheckedAt:   time.Now(),
-		}
-
-		// Run bandwidth probes if available
-		for _, probe := range bwProbes {
-			if bw, err := probe.ProbeBW(iface.ID); err == nil {
-				health.Bandwidth = bw
-				break
+	// A disabled, missing, or failed provider invalidates the prior reading.
+	ts := ThermalState{Status: SensorUnknown, Source: "disabled"}
+	if im.hm.cfg.EnableThermal {
+		ts = ThermalState{Status: SensorUnsupported, Source: "none", Error: errors.ErrUnsupported.Error()}
+		if thermalProbe != nil {
+			reading, err := thermalProbe.ReadThermal()
+			if err != nil {
+				ts = ThermalState{Status: sensorFailureStatus(err), Source: thermalProbe.Name(), Error: err.Error()}
+			} else {
+				ts = reading
+				ts.Source = thermalProbe.Name()
+				if ts.Status == "" {
+					ts.Status = SensorUnknown
+				}
+				if ts.Status == SensorObserved && ts.CheckedAt.IsZero() {
+					ts.CheckedAt = time.Now()
+				}
 			}
 		}
+	}
+	im.hm.UpdateThermalState(ts)
 
+	ps := PowerState{Status: SensorUnknown, Source: PowerUnknown, SourceName: "disabled"}
+	if im.hm.cfg.EnablePower {
+		ps = PowerState{Status: SensorUnsupported, Source: PowerUnknown, SourceName: "none", Error: errors.ErrUnsupported.Error()}
+		if powerProbe != nil {
+			reading, err := powerProbe.ReadPower()
+			if err != nil {
+				ps = PowerState{Status: sensorFailureStatus(err), Source: PowerUnknown, SourceName: powerProbe.Name(), Error: err.Error()}
+			} else {
+				ps = reading
+				ps.SourceName = powerProbe.Name()
+				if ps.Status == "" {
+					ps.Status = SensorUnknown
+				}
+				if ps.Status == SensorObserved && ps.CheckedAt.IsZero() {
+					ps.CheckedAt = time.Now()
+				}
+			}
+		}
+	}
+	im.hm.UpdatePowerState(ps)
+
+	for _, iface := range im.hm.ListInterfaces() {
+		// Polling a partial provider must not erase a fresh complete observation.
+		if previous, ok := im.hm.GetInterfaceHealth(iface.ID); ok && iface.Available &&
+			previous.Status == SensorObserved && previous.Error == "" &&
+			!previous.CheckedAt.IsZero() && !previous.CheckedAt.After(time.Now()) &&
+			time.Since(previous.CheckedAt) <= im.hm.cfg.HealthTTL {
+			continue
+		}
+		health := InterfaceHealth{
+			InterfaceID: iface.ID,
+			Status:      SensorUnsupported,
+			Source:      "interface-manager",
+			Error:       "reachability and QoS sensors are unsupported",
+		}
+		if !iface.Available {
+			health.Status = SensorUnknown
+			health.Error = "interface is unavailable; reachability has not been probed"
+			im.hm.UpdateInterfaceHealth(iface.ID, health)
+			continue
+		}
+		for _, probe := range bwProbes {
+			if probe == nil {
+				continue
+			}
+			bw, err := probe.ProbeBW(iface.ID)
+			health.Source = probe.Name()
+			if err == nil && (math.IsNaN(bw) || math.IsInf(bw, 0) || bw < 0) {
+				err = fmt.Errorf("hotspot: %s returned invalid bandwidth", probe.Name())
+			}
+			if err != nil {
+				health.Status = sensorFailureStatus(err)
+				health.Error = err.Error()
+				continue
+			}
+			health.Bandwidth = bw
+			health.CheckedAt = time.Now()
+			health.Status = SensorUnsupported
+			health.Error = "only bandwidth observed; reachability and other QoS sensors are unsupported"
+			break
+		}
 		im.hm.UpdateInterfaceHealth(iface.ID, health)
 	}
+}
+
+func sensorFailureStatus(err error) SensorStatus {
+	if errors.Is(err, errors.ErrUnsupported) {
+		return SensorUnsupported
+	}
+	return SensorError
 }

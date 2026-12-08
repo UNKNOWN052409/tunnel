@@ -1,0 +1,3 @@
+{"path": "artifacts/reality/task-tunnel-stress.json", "mode": "tunnel-stress", "exit_code": 0, "hostname": "studio-dracmac-d-01-281385-42be-694c85cf56-57lsm", "started_at": 1796643304.0032208, "ended_at": 1796643337.386512}
+ok  	github.com/fabric/fabric-runtime/pkg/runtime/tunnel	30.934s
+

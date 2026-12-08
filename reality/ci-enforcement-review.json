@@ -1,0 +1,1030 @@
+{
+  "schema_version": 1,
+  "artifact": "FABRIC executable CI enforcement review",
+  "status": "PARTIALLY_VERIFIED",
+  "verification_level": "STATIC_SOURCE_ONLY",
+  "review_date": "2026-12-07",
+  "scope": {
+    "only_write": "reality/ci-enforcement-review.json",
+    "method": "Local Node filesystem reads, source tracing, lexical declaration inventory and SHA256; no shell or child process execution.",
+    "shell_commands_executed": 0,
+    "test_runs_executed": 0,
+    "remote_ci_runs_observed": 0,
+    "production_files_edited": 0,
+    "prior_work": "Prior audit inventory, rule map and report were read as historical evidence; no prior experiments were rerun. Existing Go regressions and mission harness tests are reused below."
+  },
+  "summary": {
+    "configured_good": "One workflow has unfiltered push, pull_request and workflow_dispatch triggers. Its check runner selects contracts, vet, build and whole-module race tests; existing security, transport, tunnel and telemetry Go regressions are already selected in principle.",
+    "highest_priority": "Mission Python harnesses are outside CI syntax/test checks, and the fixed CI fuzz list omits seven existing targets. A concrete malformed task.py snapshot observed during the audit was repaired concurrently by main before this report; no current syntax failure is asserted.",
+    "limits": "Configured checks do not establish successful GitHub execution, required merge protection, real network security, measured performance, instruction-ablation benefit or complete invariant proofs."
+  },
+  "counts": {
+    "workflow_files": {
+      "reviewed": 1,
+      "found": 1
+    },
+    "go_source_scan": {
+      "files": 321,
+      "test_files": 123,
+      "top_level_Test_declarations": 1363,
+      "Fuzz_declarations": 16,
+      "roots": [
+        "pkg/runtime",
+        "cmd",
+        "internal",
+        "tools/contracts"
+      ],
+      "counting_limit": "Lexical declarations only; not pass counts, dynamic subtests or proof that every file is build-selected.",
+      "manifest_digest_sha256": "464a1635f93d9abfea8c4c912dc885c081e5cab49989254c8c94911ac8db9364",
+      "manifest_digest_encoding": "SHA256 of compact UTF8 JSON array, sorted by relative path; each object has path then sha256 keys, using forward-slash paths."
+    },
+    "active_ci_fuzz": {
+      "selected": 9,
+      "available_in_scan": 16,
+      "omitted": 7,
+      "seconds_per_selected_target": 5,
+      "parallel_per_target": 2
+    },
+    "mission_python_unittest_modules": {
+      "wired": 0,
+      "found": 5,
+      "paths": [
+        "tools/reality/test_compare.py",
+        "tools/reality/test_control.py",
+        "tools/reality/test_elastic.py",
+        "tools/reality/test_forward_network.py",
+        "tools/reality/test_invariants.py"
+      ]
+    },
+    "historical_audit_inventory": {
+      "files": 49,
+      "bytes": 982204,
+      "claim_units": 8803,
+      "triaged_categories": {
+        "irreducible_judgment": 7134,
+        "mechanically_enforceable": 509,
+        "restates_code_or_types": 1160
+      },
+      "manually_mapped_rule_conversions": 6,
+      "baseline_public_declarations": 4686,
+      "format_debt_entries": 29,
+      "limit": "Historical inventory categories are triage, not semantic proof. Six reviewed rule conversions and 509 mechanically-enforceable claim units are different denominators; no 6/509 completion percentage is asserted."
+    }
+  },
+  "configured_ci": {
+    "workflow": {
+      "path": ".github/workflows/contracts.yml",
+      "lines": [
+        1,
+        21
+      ]
+    },
+    "triggers": [
+      "push",
+      "pull_request",
+      "workflow_dispatch"
+    ],
+    "path_filters": [],
+    "runner_labels": [
+      "self-hosted",
+      "Windows",
+      "ms-cluster"
+    ],
+    "job_timeout_minutes": 20,
+    "steps_sequential": true,
+    "cluster_commands": [
+      "ms-offload \"python3 tools/audit/run.py check\"",
+      "ms-offload \"python3 tools/audit/run.py fuzz\""
+    ],
+    "go_check_commands": [
+      "go run ./tools/contracts",
+      "go vet ./...",
+      "go build ./...",
+      "go test -race -count=1 -timeout=120s ./..."
+    ],
+    "python_test_command": "python -m unittest discover -s tools/audit -p test_*.py",
+    "failure_propagation": "run.py returns nonzero if any recorded child result is nonzero, and emits its bundle before returning. Propagation through the external ms-offload wrapper is not established here.",
+    "runner_evidence": [
+      {
+        "path": "tools/audit/run.py",
+        "lines": [
+          70,
+          90
+        ]
+      },
+      {
+        "path": "tools/audit/common.py",
+        "lines": [
+          48,
+          58
+        ]
+      }
+    ],
+    "merge_required_status": "UNKNOWN",
+    "initial_action_ref": "actions/checkout@v4"
+  },
+  "prose_to_executable": [
+    {
+      "claim": "Race, vet and build rules",
+      "historical_rule_ids": [
+        "docs/CONTRIBUTING.md:51",
+        "docs/CONTRIBUTING.md:52",
+        "docs/CONTRIBUTING.md:53"
+      ],
+      "configured_enforcement": "Whole current Go module selected by ./... in check mode.",
+      "evidence": [
+        {
+          "path": "audit/rule-map.json",
+          "lines": [
+            3,
+            26
+          ]
+        },
+        {
+          "path": "tools/audit/run.py",
+          "lines": [
+            70,
+            71
+          ]
+        }
+      ],
+      "boundary": "Executed build platform, selected tags and exercised interleavings only. Not all platforms, live public networking or exhaustive races."
+    },
+    {
+      "claim": "Canonical Go formatting",
+      "historical_rule_ids": [
+        "docs/CONTRIBUTING.md:64"
+      ],
+      "configured_enforcement": "format.Source comparison with CRLF normalization; 29 exact raw-byte debt hashes grandfathered.",
+      "evidence": [
+        {
+          "path": "tools/contracts/main.go",
+          "lines": [
+            150,
+            159
+          ]
+        },
+        {
+          "path": "tools/contracts/main.go",
+          "lines": [
+            173,
+            204
+          ]
+        }
+      ],
+      "boundary": "All scanned .go files except dot directories and any artifacts directory. Debt baseline can be edited in the same source tree."
+    },
+    {
+      "claim": "Standard-library-only dependency policy",
+      "historical_rule_ids": [
+        "docs/CONTRIBUTING.md:103"
+      ],
+      "configured_enforcement": "go list -m all must produce one field.",
+      "evidence": [
+        {
+          "path": "tools/contracts/main.go",
+          "lines": [
+            123,
+            130
+          ]
+        }
+      ],
+      "boundary": "Current root module graph, not dependency analysis of arbitrary nested modules or every ignored path."
+    },
+    {
+      "claim": "Preserved public API",
+      "historical_rule_ids": [
+        "docs/rule.md:184"
+      ],
+      "configured_enforcement": "4686 frozen exported source-declaration entries must still match.",
+      "evidence": [
+        {
+          "path": "tools/contracts/main.go",
+          "lines": [
+            29,
+            36
+          ]
+        },
+        {
+          "path": "tools/contracts/main.go",
+          "lines": [
+            142,
+            149
+          ]
+        },
+        {
+          "path": "tools/contracts/main.go",
+          "lines": [
+            168,
+            172
+          ]
+        }
+      ],
+      "boundary": "pkg/**/*.go excluding tests; new exports allowed; file path is part of each key. cmd/internal APIs, behavior and ABI are not frozen. Baseline is read from the same revision."
+    },
+    {
+      "claim": "Small root instructions",
+      "configured_enforcement": "Root AGENTS.md size <=800 bytes, if successfully readable.",
+      "evidence": [
+        {
+          "path": "tools/contracts/main.go",
+          "lines": [
+            208,
+            209
+          ]
+        }
+      ],
+      "boundary": "Missing/unreadable root silently skips the limit. Nested AGENTS.md, skills, cursor rules and other Markdown have no equivalent budget in this checker."
+    },
+    {
+      "claim": "Dead-code pruning safety",
+      "configured_enforcement": "Rejects private-function candidates whose identifier occurs once in pkg source.",
+      "evidence": [
+        {
+          "path": "tools/contracts/dead.go",
+          "lines": [
+            17,
+            43
+          ]
+        },
+        {
+          "path": "tools/contracts/dead.go",
+          "lines": [
+            58,
+            64
+          ]
+        }
+      ],
+      "boundary": "Name-count overapproximation includes test identifiers and same-name collisions across packages. Not a resolved call graph, production reachability proof or evidence that half the repository can be deleted."
+    },
+    {
+      "claim": "Security, telemetry and transport correctness",
+      "configured_enforcement": "Existing Go tests and fuzz seeds selected by broad race suite; nine fuzz campaigns explicitly listed.",
+      "evidence": [
+        {
+          "path": "tools/audit/run.py",
+          "lines": [
+            70,
+            82
+          ]
+        }
+      ],
+      "boundary": "No dedicated live-network, mutation, source-bound comparison, model or mission Python harness validation step is configured."
+    },
+    {
+      "claim": "All agent-facing prose has earned its context empirically",
+      "configured_enforcement": "None in this workflow.",
+      "evidence": [
+        {
+          "path": "audit/REPORT.md",
+          "lines": [
+            5,
+            5
+          ]
+        },
+        {
+          "path": "audit/REPORT.md",
+          "lines": [
+            71,
+            84
+          ]
+        }
+      ],
+      "boundary": "Prior report explicitly records blocked historical ablation and six reviewed conversions. It does not certify every triaged claim, later mission outcomes or help/hurt causality."
+    }
+  ],
+  "existing_test_reuse": [
+    {
+      "area": "Authorization state and request isolation",
+      "selected_by": "go test -race ./...",
+      "tests": [
+        {
+          "path": "pkg/runtime/security/authorization_properties_test.go",
+          "lines": [
+            106,
+            106
+          ],
+          "name": "TestZTEngineRequestIsolationMatrix"
+        },
+        {
+          "path": "pkg/runtime/security/authorization_properties_test.go",
+          "lines": [
+            154,
+            154
+          ],
+          "name": "TestZTEngineCredentialStateTransitions"
+        },
+        {
+          "path": "pkg/runtime/security/authorization_properties_test.go",
+          "lines": [
+            287,
+            287
+          ],
+          "name": "TestZTEngineConcurrentVerificationAndRevocation"
+        },
+        {
+          "path": "pkg/runtime/security/authorization_properties_test.go",
+          "lines": [
+            392,
+            392
+          ],
+          "name": "TestZTEngineDoesNotAuditRawCredentials"
+        }
+      ],
+      "needed": "Keep existing tests; add existing FuzzZTEngineRequestIsolation to fuzz selection."
+    },
+    {
+      "area": "Transport encryption and shutdown",
+      "selected_by": "go test -race ./...",
+      "tests": [
+        {
+          "path": "pkg/runtime/transport/registry_properties_test.go",
+          "lines": [
+            48,
+            48
+          ],
+          "name": "TestSelectionPriorityCannotOverrideEncryption"
+        },
+        {
+          "path": "pkg/runtime/transport/lifecycle_properties_test.go",
+          "lines": [
+            17,
+            17
+          ],
+          "name": "TestManagerShutdownClosesOnceAndPreservesAllErrors"
+        }
+      ],
+      "needed": "Reuse registry-encryption mutation and named-pass evidence, not duplicate unit tests."
+    },
+    {
+      "area": "Tunnel ordering and backpressure",
+      "selected_by": "go test -race ./...",
+      "tests": [
+        {
+          "path": "pkg/runtime/tunnel/stream_properties_test.go",
+          "lines": [
+            276,
+            276
+          ],
+          "name": "TestFlushBarrierCannotOvertakeQueuedPayload"
+        },
+        {
+          "path": "pkg/runtime/tunnel/heartbeat_backpressure_test.go",
+          "lines": [
+            113,
+            113
+          ],
+          "name": "TestHeartbeatControlBackpressureClosesBlockedMux"
+        }
+      ],
+      "needed": "Reuse existing stress/mutation selectors. Flush ordered-barrier fix is not reported as an open defect."
+    },
+    {
+      "area": "Health observation, cancellation and runner ownership",
+      "selected_by": "go test -race ./...",
+      "tests": [
+        {
+          "path": "pkg/runtime/observability/health_properties_test.go",
+          "lines": [
+            50,
+            50
+          ],
+          "name": "TestHealthPropertiesRegistrationIsNotAnObservation"
+        },
+        {
+          "path": "pkg/runtime/observability/health_properties_test.go",
+          "lines": [
+            206,
+            206
+          ],
+          "name": "TestHealthPropertiesConcurrentStartStopOwnsOneRunner"
+        },
+        {
+          "path": "pkg/runtime/observability/health_properties_test.go",
+          "lines": [
+            314,
+            314
+          ],
+          "name": "TestHealthPropertiesOverdueProbeAndBoundedStop"
+        }
+      ],
+      "needed": "Keep existing properties; fuzz their existing state-machine target. Context tests cannot prove preemption of hostile checks."
+    },
+    {
+      "area": "API-owned telemetry lifecycle and metric deltas",
+      "selected_by": "go test -race ./...",
+      "tests": [
+        {
+          "path": "pkg/runtime/api/telemetry_lifecycle_test.go",
+          "lines": [
+            13,
+            13
+          ],
+          "name": "TestRuntimeOwnsObservabilitySamplers"
+        },
+        {
+          "path": "pkg/runtime/api/telemetry_lifecycle_test.go",
+          "lines": [
+            49,
+            49
+          ],
+          "name": "TestRuntimeMetricsEnforceLabelBound"
+        },
+        {
+          "path": "pkg/runtime/api/telemetry_lifecycle_test.go",
+          "lines": [
+            65,
+            65
+          ],
+          "name": "TestSchedulerCompletionDeltasReachPerformanceRecorder"
+        }
+      ],
+      "needed": "Reuse existing lifecycle tests, recorder/metrics properties and api-telemetry mutation."
+    },
+    {
+      "area": "CI contract guard behavior",
+      "selected_by": "go test -race ./...",
+      "tests": [
+        {
+          "path": "tools/contracts/main_test.go",
+          "lines": [
+            14,
+            14
+          ],
+          "name": "TestSurfaceDetectsRemovalButIgnoresPrivateImplementation"
+        },
+        {
+          "path": "tools/contracts/main_test.go",
+          "lines": [
+            49,
+            49
+          ],
+          "name": "TestDeadCandidatesKeepInterfaceAndToolchainHooks"
+        },
+        {
+          "path": "tools/contracts/main_test.go",
+          "lines": [
+            79,
+            79
+          ],
+          "name": "TestPolicyGatesRejectContractViolations"
+        }
+      ],
+      "needed": "Existing fixtures already exercise API, formatting, context, dead-function and debt guards; do not duplicate them."
+    }
+  ],
+  "findings": [
+    {
+      "id": "CI-01",
+      "priority": "P1",
+      "status": "PARTIALLY_VERIFIED",
+      "title": "Mission validation Python is outside configured CI syntax and harness checks",
+      "observed_gap": "Workflow invokes tools/audit only. Go vet/build/test ignore Python, and Python unittest discovery is rooted in tools/audit rather than tools/reality. Five existing mission test modules are not selected.",
+      "evidence": [
+        {
+          "path": "tools/reality/task.py",
+          "lines": [
+            54,
+            62
+          ]
+        },
+        {
+          "path": "tools/audit/run.py",
+          "lines": [
+            81,
+            82
+          ]
+        },
+        {
+          "path": ".github/workflows/contracts.yml",
+          "lines": [
+            15,
+            21
+          ]
+        }
+      ],
+      "resolved_during_review": {
+        "status": "PARTIALLY_VERIFIED",
+        "old_source_sha256": "c8fa8b134ec8b8975b02d259ab1d83b0b066d0c936578eb57d08f60203b102ca",
+        "current_source_sha256": "e6e056e662704672a49264b5fbc836a38189de5cd06dbeb49ecc2d1177440605",
+        "old_line_58": "                report['results'].append(execute([go,'test','-p',jobs,'-run=^",
+        "old_trailing_fragment_line_87": ",'-fuzz=^'+target+'",
+        "old_failure": "Unterminated ordinary single-quoted argument at line 58 and duplicated trailing fragments, identified statically.",
+        "current_observation": "Final reread has a complete argument at line 58, restored contracts branch and one __main__ entrypoint. The prior concrete truncation was removed by main during this audit.",
+        "verification_limit": "Source repair observed only; no Python parser, dispatcher mode or tests executed. This is not an outstanding production defect."
+      },
+      "needed_wiring": "Add cluster Python syntax validation and discovery of the five existing tools/reality test modules. Reuse current main-owned dispatcher or direct stable entrypoints after cluster validation.",
+      "validation": "Use the prior malformed line as a disposable negative-control fixture: a Python syntax gate must reject it. Run existing mission Python tests; do not duplicate Go behavioral tests.",
+      "not_executed": true
+    },
+    {
+      "id": "CI-02",
+      "priority": "P1",
+      "status": "PARTIALLY_VERIFIED",
+      "title": "Seven existing fuzz targets receive seeds but no configured mutation campaign",
+      "evidence": [
+        {
+          "path": "tools/audit/run.py",
+          "lines": [
+            78,
+            79
+          ]
+        }
+      ],
+      "omitted_targets": [
+        {
+          "path": "pkg/runtime/acceleration/acceleration_properties_test.go",
+          "line": 125,
+          "name": "FuzzSoftwareCopyFallbackOwnership"
+        },
+        {
+          "path": "pkg/runtime/distributed/membership_properties_test.go",
+          "line": 46,
+          "name": "FuzzMembershipSelectionAlwaysReturnsAnEligibleNode"
+        },
+        {
+          "path": "pkg/runtime/observability/health_properties_test.go",
+          "line": 445,
+          "name": "FuzzHealthPropertiesObservationState"
+        },
+        {
+          "path": "pkg/runtime/resilience/actions_properties_test.go",
+          "line": 361,
+          "name": "FuzzRecoveryUnavailableCannotClaimSuccess"
+        },
+        {
+          "path": "pkg/runtime/scheduler/sharded_queue_properties_test.go",
+          "line": 139,
+          "name": "FuzzShardedQueueConservesTasks"
+        },
+        {
+          "path": "pkg/runtime/security/authorization_properties_test.go",
+          "line": 411,
+          "name": "FuzzZTEngineRequestIsolation"
+        },
+        {
+          "path": "internal/realitylab/realitylab_test.go",
+          "line": 594,
+          "name": "FuzzExactQuery"
+        }
+      ],
+      "path_boundary": "Hardcoded package/name allowlist, not changed-file filters. New Fuzz functions are not automatically added.",
+      "needed_wiring": "Add these seven existing targets to the bounded list, or check a generated target manifest against the selected list with explicit exclusions and reasons. Run one anchored -fuzz selector per invocation.",
+      "validation": "CI selector audit must account for all 16 declarations in the scanned roots. Existing seeds remain part of normal Go tests; do not characterize these targets as wholly untested.",
+      "not_executed": true
+    },
+    {
+      "id": "CI-03",
+      "priority": "P2",
+      "status": "PARTIALLY_VERIFIED",
+      "title": "No explicit true CPU-affinity-one lane",
+      "evidence": [
+        {
+          "path": "tools/audit/common.py",
+          "lines": [
+            48,
+            49
+          ]
+        },
+        {
+          "path": ".github/workflows/contracts.yml",
+          "lines": [
+            7,
+            21
+          ]
+        }
+      ],
+      "path_boundary": "The shared runner overwrites GOMAXPROCS with 2. Merely supplying GOMAXPROCS=1 to its parent is ineffective. GOMAXPROCS=1 alone also does not force runtime.NumCPU()==1.",
+      "needed_wiring": "Reuse scheduler default/one-shard properties and affected lifecycle tests in a separate cluster task bound to one allowed CPU, with observed affinity, runtime.NumCPU and GOMAXPROCS recorded, plus a multi-CPU lane. Do not add a second copy of the scheduler tests.",
+      "validation": "Require positive named-test events and an explicit NumCPU==1/affinity receipt for the single-CPU lane; a misconfigured worker is blocked, not a native-affinity pass.",
+      "not_executed": true
+    },
+    {
+      "id": "CI-04",
+      "priority": "P1",
+      "status": "UNKNOWN",
+      "title": "Fresh source snapshot and required-status prerequisites are unestablished",
+      "evidence": [
+        {
+          "path": ".github/workflows/contracts.yml",
+          "lines": [
+            9,
+            17
+          ]
+        },
+        {
+          "path": "audit/REPORT.md",
+          "lines": [
+            84,
+            84
+          ]
+        }
+      ],
+      "observed": "First action reference is actions/checkout@v4 with persist-credentials:false. No separate source-population command exists in this workflow.",
+      "proof_limit": "The remote action was not looked up or executed. Its existence, intended behavior, runner registration, branch protection and ms-offload exit propagation are not local-source facts. Do not report this as a confirmed remote action failure.",
+      "needed_wiring": "Main should validate the intended action/checkout and exact event revision copied to the cluster, runner availability, nonzero offload exit handling and protected-branch required status.",
+      "validation": "A disposable PR containing a known failing existing probe must fail the required check on the exact PR revision; restored source must produce named pass evidence. Keep real CI execution receipts.",
+      "not_executed": true
+    },
+    {
+      "id": "CI-05",
+      "priority": "P2",
+      "status": "PARTIALLY_VERIFIED",
+      "title": "CI receipts do not bind mission results to a complete tested source snapshot",
+      "evidence": [
+        {
+          "path": "tools/audit/run.py",
+          "lines": [
+            87,
+            90
+          ]
+        },
+        {
+          "path": "tools/audit/run.py",
+          "lines": [
+            14,
+            18
+          ]
+        },
+        {
+          "path": "tools/audit/common.py",
+          "lines": [
+            67,
+            68
+          ]
+        },
+        {
+          "path": ".github/workflows/contracts.yml",
+          "lines": [
+            11,
+            21
+          ]
+        },
+        {
+          "path": ".gitignore",
+          "lines": [
+            25,
+            34
+          ]
+        }
+      ],
+      "observed": "check/fuzz receipts hash six production files only; no test/harness/workflow hashes or complete security/transport/tunnel/telemetry source binding. The workflow has no artifact-upload step. Text bundles are emitted to stdout, so evidence is present in logs but durable retrieval/retention is not separately configured.",
+      "needed_wiring": "Capture a complete tested-input manifest, selected tests, toolchain/environment, commands and exits; bind to the event revision and transferred cluster tree. Collect existing JSON/text bundles and mutation/model/network receipts even on failure, with bounded logs and secret redaction.",
+      "validation": "Changing a tested health/transport source or test must change the receipt digest. A failing child must preserve a retrievable receipt and fail the job; receipt mismatch blocks promotion.",
+      "not_executed": true
+    },
+    {
+      "id": "CI-06",
+      "priority": "P2",
+      "status": "PARTIALLY_VERIFIED",
+      "title": "Contract coverage is intentionally narrower than repository-wide prose and reachability claims",
+      "evidence": [
+        {
+          "path": "tools/contracts/main.go",
+          "lines": [
+            29,
+            36
+          ]
+        },
+        {
+          "path": "tools/contracts/main.go",
+          "lines": [
+            142,
+            159
+          ]
+        },
+        {
+          "path": "tools/contracts/main.go",
+          "lines": [
+            168,
+            180
+          ]
+        },
+        {
+          "path": "tools/contracts/main.go",
+          "lines": [
+            208,
+            209
+          ]
+        },
+        {
+          "path": "tools/contracts/dead.go",
+          "lines": [
+            17,
+            43
+          ]
+        }
+      ],
+      "counterexamples": [
+        {
+          "path": "pkg versus cmd/internal",
+          "effect": "Public source-surface guard and private-function candidate guard walk pkg only. Root Go build/test may still detect compile failures; they do not freeze an external internal/cmd contract."
+        },
+        {
+          "path": "nested AGENTS.md / skills / cursor / docs",
+          "effect": "Only successfully readable root AGENTS.md has a byte budget; nested text can grow without tripping that guard. Removing the root also skips the budget."
+        },
+        {
+          "path": "dot directories and artifacts directories",
+          "effect": "Formatting walker skips them. Hidden-source or separate-module paths are not certified by ordinary ./... root selection."
+        },
+        {
+          "path": "audit/public-api.json and audit/format-debt.json",
+          "effect": "Baselines are read from the submitted revision. A same-change weakened baseline or new exact debt exception is not independently authorized by this checker."
+        },
+        {
+          "path": "same-name identifiers and test-only references in pkg",
+          "effect": "A private production function may remain a noncandidate despite being unreachable in production."
+        }
+      ],
+      "needed_wiring": "Protect baseline/checker changes through independently configured review or a base-revision policy. If repo-wide text budgets are desired, enumerate actual allowed instruction surfaces. Use package-aware reachability evidence for deletion decisions rather than treating the lexical candidate guard as a proof.",
+      "validation": "Extend guard tests only for newly adopted path/baseline policy; reuse current contract fixtures. A deliberate root deletion, nested-text growth or baseline weakening fixture should have an explicit expected outcome.",
+      "not_executed": true
+    },
+    {
+      "id": "CI-07",
+      "priority": "P2",
+      "status": "PARTIALLY_VERIFIED",
+      "title": "Exit-zero suite status does not guarantee a transport capability probe executed",
+      "evidence": [
+        {
+          "path": "pkg/runtime/transport/transport_test.go",
+          "lines": [
+            217,
+            228
+          ]
+        },
+        {
+          "path": "tools/audit/run.py",
+          "lines": [
+            71,
+            71
+          ]
+        },
+        {
+          "path": "tools/audit/common.py",
+          "lines": [
+            55,
+            58
+          ]
+        }
+      ],
+      "static_counterexample": "TestUDSEcho calls t.Skipf for any Listen error. An unexpected UDS listener regression can therefore appear as a skipped test inside an otherwise passing package. CI records process exits/stdout rather than mandatory named pass events.",
+      "needed_wiring": "For declared Linux UDS-capable workers require an existing TestUDSEcho pass event; retain explicit capability skips only on ineligible workers. Parse go test -json named pass/skip events for critical existing security/transport/telemetry probes.",
+      "validation": "A disposable unsupported-listener condition on a worker claiming UDS capability must be a missing-required-probe failure, not accepted package success. No duplicate echo test needed.",
+      "not_executed": true
+    }
+  ],
+  "remaining_ci_wiring": [
+    {
+      "order": 1,
+      "scope": "Preflight and fast harness gate",
+      "reuse": [
+        "python3 -m compileall -q tools/audit tools/reality",
+        "python3 -m unittest discover -s tools/reality -p test_*.py",
+        "python3 tools/reality/regression_mutations.py --self-test",
+        "python3 tools/reality/network.py --self-test",
+        "python3 tools/reality/forward_network.py --self-test"
+      ],
+      "execution": "Recommendations only. Every shell invocation must remain behind ms-offload on eligible cluster workers. Run syntax checks before dispatching mission checks; the concurrent dispatcher source repair is not execution-verified here.",
+      "coverage": "Tests existing comparison, scheduling, orchestration, model-link and forwarding-evidence logic without duplicating Go package tests.",
+      "evidence": [
+        {
+          "path": "tools/reality/regression_mutations.py",
+          "lines": [
+            605,
+            629
+          ]
+        },
+        {
+          "path": "tools/reality/network.py",
+          "lines": [
+            2116,
+            2117
+          ]
+        },
+        {
+          "path": "tools/reality/forward_network.py",
+          "lines": [
+            1340,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "scope": "Bounded fuzz and CPU lanes",
+      "reuse": "Existing seven omitted Fuzz targets plus current nine, existing scheduler and telemetry/security lifecycle tests.",
+      "execution": "Use resource-bounded parallel cluster tasks with separate output paths and source-bound receipts. True CPU-affinity-one task must not pass through the helper that forces GOMAXPROCS=2."
+    },
+    {
+      "order": 3,
+      "scope": "Regression strength and bounded models",
+      "reuse": [
+        "tools/reality/regression_mutations.py executable cases: flush-priority, registry-encryption, api-telemetry",
+        "tools/reality/invariants.py bounded MODEL and existing test_invariants.py"
+      ],
+      "execution": "Select existing bounded cases in a separate periodic or affected-path job, validating baseline named pass, asserted mutant failure and unchanged nonmutated source. Do not count build failures as killed mutants.",
+      "boundary": "security-cache is explicitly omitted by the current mutation runner, not an executed success. MODEL receipts are not proofs of Go memory semantics, hostile checks or live networking.",
+      "evidence": [
+        {
+          "path": "tools/reality/regression_mutations.py",
+          "lines": [
+            57,
+            86
+          ]
+        },
+        {
+          "path": "tools/reality/regression_mutations.py",
+          "lines": [
+            385,
+            395
+          ]
+        },
+        {
+          "path": "tools/reality/invariants.py",
+          "lines": [
+            43,
+            65
+          ]
+        },
+        {
+          "path": "tools/reality/invariants.py",
+          "lines": [
+            641,
+            665
+          ]
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "scope": "Real network / architecture promotion evidence",
+      "reuse": "Existing network.py, forward_network.py and compare.py with current preregistration, trusted build receipts and source-bound security results.",
+      "execution": "Separate eligible-resource integration job, not duplicated local echo tests. Preserve explicit blocked/failed states for missing workers or samples, source mismatch or authorization prerequisites; require comparison output before architecture/performance promotion.",
+      "boundary": "No claim here that any architecture, TLS identity, public data path or speedup was verified. Existing historical measurements were not rerun.",
+      "evidence": [
+        {
+          "path": "tools/reality/compare.py",
+          "lines": [
+            788,
+            803
+          ]
+        }
+      ]
+    },
+    {
+      "order": 5,
+      "scope": "Evidence retention and protected policy",
+      "reuse": "Existing audit text/JSON bundles and mission receipts.",
+      "execution": "Validate bootstrap/required-status prerequisites, complete source digests, always-collect artifacts, named required probe passes and explicit baseline-change review. Avoid rewriting existing production tests solely to create another CI label."
+    }
+  ],
+  "proof_limits": [
+    "Source inspection only: no workflow, compiler, Python parser, Go test, fuzz, mutation, model, benchmark or network run was executed by this audit.",
+    "All cited source files were reread for drift before output. Reads are not an atomic repository snapshot; main is editing disjoint files. Go scan path set and source hashes were stable at the final audit read.",
+    "A configured ./... selector does not prove all 1363 lexical Test declarations execute: build constraints, OS, nested modules and skip conditions still matter.",
+    "Historical report statements, including blocked ablation, are scoped to that report. No later cohort success/failure is inferred from them.",
+    "GitHub branch protection, runner availability, remote action behavior and ms-offload implementation/exit-code propagation were not observed.",
+    "Missing CI coverage or evidence is not evidence of fabrication."
+  ],
+  "sourceSHA": {
+    ".github/workflows/contracts.yml": {
+      "sha256": "e5b2a5ecddfef3cdb813f91ce223e4e96ec37c2b77d466c223cffc54388f67dd",
+      "bytes": 623
+    },
+    ".gitignore": {
+      "sha256": "6ce910f8fdba0136d428cee7184d70559e257cc46d4605e063b10cf5e498ac42",
+      "bytes": 347
+    },
+    "audit/REPORT.md": {
+      "sha256": "ee1cb9379a3c57ada17b2e5860971d7611dc000f8a98ea2259f657a3f603e8ac",
+      "bytes": 21920
+    },
+    "audit/claims.jsonl": {
+      "sha256": "168a61222af41f634068deef488c9f799ca5ebd1c8840c8284f5feda88c4cb74",
+      "bytes": 3252421
+    },
+    "audit/format-debt.json": {
+      "sha256": "b01c87a650050f417608329a86cba22e0f1eb990b8bb9d3f738ad4b1812516f8",
+      "bytes": 3259
+    },
+    "audit/inventory.json": {
+      "sha256": "12b8351ce74961d1968f8bf2fc6b47e10176817cd2da437cf3db284b9d166cfe",
+      "bytes": 30055
+    },
+    "audit/public-api.json": {
+      "sha256": "a802375f5489cee4dde3c8d521929f238e34756ca45dfd02ccd3f9e9ccd78516",
+      "bytes": 682341
+    },
+    "audit/rule-map.json": {
+      "sha256": "94feaef753ce11c35733446865ec15b15ae47ada9776c9007192b39b5b565af2",
+      "bytes": 2053
+    },
+    "internal/realitylab/realitylab_test.go": {
+      "sha256": "c78a805b36b60926440d62a606bc70f39d791b40391432a659453e7ca2069c40",
+      "bytes": 23833
+    },
+    "pkg/runtime/acceleration/acceleration_properties_test.go": {
+      "sha256": "95b9245cdfe36fc7145333bf2f1091f0793cb5b3da641678011b51c7a2d07e53",
+      "bytes": 8412
+    },
+    "pkg/runtime/api/telemetry_lifecycle_test.go": {
+      "sha256": "5a5425d6bb86f32430c8ef47b030061b6b4b7c024230e442c9641970c485ed1d",
+      "bytes": 3270
+    },
+    "pkg/runtime/distributed/membership_properties_test.go": {
+      "sha256": "338a57b1e43621f120ec77793293a6c5577dc12545a34052c585efcbd50f522f",
+      "bytes": 1968
+    },
+    "pkg/runtime/observability/health_properties_test.go": {
+      "sha256": "84e78e10d30ad862c38abf478d31533d884be25d976d4fbf407873564b71d7de",
+      "bytes": 15231
+    },
+    "pkg/runtime/resilience/actions_properties_test.go": {
+      "sha256": "a63f805060e662831337d7d95b04707839ec33e85dd494ded913ba1df61d2d79",
+      "bytes": 14696
+    },
+    "pkg/runtime/scheduler/sharded_queue_properties_test.go": {
+      "sha256": "f940ba6f768dc0d0dabc5e8716133676e5c43f022955cfc43de59b16f3ba50e6",
+      "bytes": 8130
+    },
+    "pkg/runtime/security/authorization_properties_test.go": {
+      "sha256": "5392600391bb0f3e54ae50eea806f7e2aacbcd1059def4f9e462c7fa04ed49ca",
+      "bytes": 16709
+    },
+    "pkg/runtime/transport/lifecycle_properties_test.go": {
+      "sha256": "ed67b8294bf1b0cebfc2b0f5a30a120cc50cf5f43b2f7d2b5f444e8340e88038",
+      "bytes": 1520
+    },
+    "pkg/runtime/transport/registry_properties_test.go": {
+      "sha256": "97b3bd019db7fae32040c1ee919b65a46fbf5a85b1879bb48ec3d045f5bc106a",
+      "bytes": 2273
+    },
+    "pkg/runtime/transport/transport_test.go": {
+      "sha256": "c82d8f89acf2e2a383dd2fb6f267f6bbfdf00aa792e0da92d317f17897054aa3",
+      "bytes": 13594
+    },
+    "pkg/runtime/tunnel/heartbeat_backpressure_test.go": {
+      "sha256": "53624f3f57ccf2329477980c726f49c8bf9220d043c34fdea57851c68f74d2f3",
+      "bytes": 9878
+    },
+    "pkg/runtime/tunnel/stream_properties_test.go": {
+      "sha256": "5c1ca34a8d0a1f454ec2d2f23b955004a743a8bfd6d8582fc8be2180b766d54d",
+      "bytes": 8955
+    },
+    "tools/audit/common.py": {
+      "sha256": "c06a20d144f5b920cc83724f0299310b6c9a1e798df335959f2fe65cc05280a4",
+      "bytes": 2872
+    },
+    "tools/audit/run.py": {
+      "sha256": "9b9a4ac1aa8f11620bc75885758f21f8d1a9782dd1a7d41f9b270cba4ee3d147",
+      "bytes": 6388
+    },
+    "tools/contracts/dead.go": {
+      "sha256": "bb756f2903e044bec694496b7de1b03e2cafbb7a5e80787f2f6c02ddfe2e44e9",
+      "bytes": 2052
+    },
+    "tools/contracts/main.go": {
+      "sha256": "b2dcf79929e424be966cb03064b28324b5aa71afd0096d5d7260a8013b43c3d9",
+      "bytes": 6569
+    },
+    "tools/contracts/main_test.go": {
+      "sha256": "0cb6933bfa562e4637aa9f860eb0cba89debf7439b626494c5d003d1dfa8f222",
+      "bytes": 4631
+    },
+    "tools/reality/compare.py": {
+      "sha256": "ed2ffb62f7b347f1c5cfbced3916b2a3a535310835416ad10672101941d69616",
+      "bytes": 49638
+    },
+    "tools/reality/forward_network.py": {
+      "sha256": "2138d66e0772bc9b08351168d3b3dfbd1abdcc435695193c254021a7263a4c25",
+      "bytes": 76489
+    },
+    "tools/reality/invariants.py": {
+      "sha256": "260e11e71167d5510df8ab27f6ab4cef8113c22d52299f3041c8f594eb17ad88",
+      "bytes": 36650
+    },
+    "tools/reality/network.py": {
+      "sha256": "db5c4014f8650bd9658d7f0e24914236466f298ff5b112e861e7c66bdb8f3bc0",
+      "bytes": 140148
+    },
+    "tools/reality/regression_mutations.py": {
+      "sha256": "db853dab7e1b1f3a5fb642d9a416a4759a1fbeec14a971be6ddfaeb24c90ca19",
+      "bytes": 30386
+    },
+    "tools/reality/task.py": {
+      "sha256": "e6e056e662704672a49264b5fbc836a38189de5cd06dbeb49ecc2d1177440605",
+      "bytes": 8240
+    }
+  },
+  "snapshot": {
+    "observed_at_utc": "2026-12-07T12:27:58.392Z",
+    "hash_algorithm": "SHA256 of raw file bytes",
+    "cited_sources_reread_without_drift": 32,
+    "source_manifest_count": 32,
+    "git_commit": "UNKNOWN; no Git process or atomic Git snapshot used",
+    "note": "Main repaired task.py during the final review; report was updated to its new source hash. Non-cited experiment/diagnostic/cohort files also changed; no outcome claims depend on those snapshots."
+  }
+}

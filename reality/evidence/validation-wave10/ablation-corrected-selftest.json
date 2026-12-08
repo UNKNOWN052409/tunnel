@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "source_digest": "1692f892204dbb774e3090a9cccab232e9e364c6e19c09aab88e51b842d994a9",
+  "source": {
+    "path": "tools/reality/ablation_cli.py",
+    "sha256": "d32839eab0a9bd31196f4f2659ee0b52f4ff806c8f6aeaf8fa86bb31b0f68792"
+  },
+  "command": "ms-offload -NoSync \"msc rs status >/dev/null 2>&1 && python3 .reality-input/snapshots/final10/tools/reality/ablation_cli.py self-test\"",
+  "exit_code": 0,
+  "tests": 29,
+  "failures": 0,
+  "actual_output": ".............................\r\n----------------------------------------------------------------------\r\nRan 29 tests in 0.637s\r\n\r\nOK\r\nConnection to 65.110.40.62 closed.\r\n",
+  "scope": "Corrected invocation after the retained native batch argument error; harness tests only, zero inference calls."
+}

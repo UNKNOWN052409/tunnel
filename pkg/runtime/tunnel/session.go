@@ -54,7 +54,8 @@ type SessionManager struct {
 	onSessionCreated func(SessionID)
 	onSessionClosed  func(SessionID)
 
-	stopReaper chan struct{}
+	stopReaper     chan struct{}
+	stopReaperOnce sync.Once
 }
 
 // sessionState tracks internal session metadata.
@@ -108,11 +109,11 @@ func (sm *SessionManager) CreateSession(tunnelID TunnelID, remotePeer string) (S
 	}
 
 	sm.mu.Lock()
-	defer sm.mu.Unlock()
 
 	// Check per-tunnel session limit
 	if tunnelSessions, ok := sm.tunnelSessions[tunnelID]; ok {
 		if len(tunnelSessions) >= maxSessionsPerTunnel {
+			sm.mu.Unlock()
 			return "", fmt.Errorf("session manager: per-tunnel session limit (%d) reached", maxSessionsPerTunnel)
 		}
 	}
@@ -135,20 +136,27 @@ func (sm *SessionManager) CreateSession(tunnelID TunnelID, remotePeer string) (S
 		sm.tunnelSessions[tunnelID] = make(map[SessionID]struct{})
 	}
 	sm.tunnelSessions[tunnelID][id] = struct{}{}
+	onCreated := sm.onSessionCreated
+	sm.mu.Unlock()
 
-	if sm.onSessionCreated != nil {
-		sm.onSessionCreated(id)
+	if onCreated != nil {
+		onCreated(id)
 	}
 
 	return id, nil
 }
 
-// GetSession returns a session's state.
+// GetSession returns a snapshot of a session's state. Only the stop channel is
+// shared, so a snapshot still observes the session being removed.
 func (sm *SessionManager) GetSession(id SessionID) (*sessionState, bool) {
 	sm.mu.RLock()
 	defer sm.mu.RUnlock()
 	s, ok := sm.sessions[id]
-	return s, ok
+	if !ok {
+		return nil, false
+	}
+	snapshot := *s
+	return &snapshot, true
 }
 
 // UpdateSessionState transitions a session to a new state.
@@ -213,26 +221,15 @@ func (sm *SessionManager) DecrementChannels(id SessionID) {
 // CloseSession closes a session and cleans up.
 func (sm *SessionManager) CloseSession(id SessionID) error {
 	sm.mu.Lock()
-	s, ok := sm.sessions[id]
-	if !ok {
+	if !sm.removeSessionLocked(id) {
 		sm.mu.Unlock()
 		return ErrSessionClosed
 	}
-
-	s.state = SessionStateClosed
-	delete(sm.sessions, id)
-
-	if tunnelSessions, ok := sm.tunnelSessions[s.tunnelID]; ok {
-		delete(tunnelSessions, id)
-		if len(tunnelSessions) == 0 {
-			delete(sm.tunnelSessions, s.tunnelID)
-		}
-	}
+	onClosed := sm.onSessionClosed
 	sm.mu.Unlock()
 
-	// Notify outside lock
-	if sm.onSessionClosed != nil {
-		sm.onSessionClosed(id)
+	if onClosed != nil {
+		onClosed(id)
 	}
 
 	return nil
@@ -241,24 +238,49 @@ func (sm *SessionManager) CloseSession(id SessionID) error {
 // CloseTunnelSessions closes all sessions for a given tunnel.
 func (sm *SessionManager) CloseTunnelSessions(tunnelID TunnelID) []SessionID {
 	sm.mu.Lock()
-	defer sm.mu.Unlock()
 
 	sessions, ok := sm.tunnelSessions[tunnelID]
 	if !ok {
+		sm.mu.Unlock()
 		return nil
 	}
 
 	closed := make([]SessionID, 0, len(sessions))
 	for id := range sessions {
-		if s, exists := sm.sessions[id]; exists {
-			s.state = SessionStateClosed
+		if sm.removeSessionLocked(id) {
 			closed = append(closed, id)
-			delete(sm.sessions, id)
 		}
 	}
 	delete(sm.tunnelSessions, tunnelID)
+	onClosed := sm.onSessionClosed
+	sm.mu.Unlock()
+
+	if onClosed != nil {
+		for _, id := range closed {
+			onClosed(id)
+		}
+	}
 
 	return closed
+}
+
+// removeSessionLocked removes a live entry and signals its lifetime exactly
+// once. The caller must hold sm.mu and invoke any callbacks after unlocking.
+func (sm *SessionManager) removeSessionLocked(id SessionID) bool {
+	s, ok := sm.sessions[id]
+	if !ok {
+		return false
+	}
+	s.state = SessionStateClosed
+	close(s.stopCh)
+	delete(sm.sessions, id)
+	if sessions, ok := sm.tunnelSessions[s.tunnelID]; ok {
+		delete(sessions, id)
+		if len(sessions) == 0 {
+			delete(sm.tunnelSessions, s.tunnelID)
+		}
+	}
+	return true
 }
 
 // SessionCount returns the total number of active sessions.
@@ -327,12 +349,15 @@ func NewPSKAuthenticator(secret string) *PSKAuthenticator {
 // NewPSKAuthenticatorMap creates a PSK authenticator with per-peer secrets.
 func NewPSKAuthenticatorMap(secrets map[string]string) *PSKAuthenticator {
 	return &PSKAuthenticator{
-		knownPeers: secrets,
+		knownPeers: cloneSecrets(secrets),
 	}
 }
 
 func (a *PSKAuthenticator) Authenticate(ctx context.Context, identity TunnelIdentity) (string, error) {
-	if identity.Credential == "" {
+	if ctx.Err() != nil {
+		return "", ctx.Err()
+	}
+	if identity.PeerID == "" || identity.Credential == "" {
 		return "", ErrAuthenticationFailed
 	}
 
@@ -342,9 +367,7 @@ func (a *PSKAuthenticator) Authenticate(ctx context.Context, identity TunnelIden
 		expectedSecret = a.secret
 	}
 
-	// Compare using HMAC to avoid timing attacks on the wire
-	// (In real implementations, this comparison happens between the
-	// HMAC of a challenge, not the raw secret. Phase 3 does challenge-response.)
+	// The wire caller requires authenticated TLS before sending this secret.
 	if !hmac.Equal([]byte(identity.Credential), []byte(expectedSecret)) {
 		return "", ErrAuthenticationFailed
 	}
@@ -359,12 +382,18 @@ type TokenAuthenticator struct {
 
 // NewTokenAuthenticator creates a token-based authenticator.
 func NewTokenAuthenticator(tokens map[string]string) *TokenAuthenticator {
-	return &TokenAuthenticator{tokens: tokens}
+	return &TokenAuthenticator{tokens: cloneSecrets(tokens)}
 }
 
 func (a *TokenAuthenticator) Authenticate(ctx context.Context, identity TunnelIdentity) (string, error) {
+	if ctx.Err() != nil {
+		return "", ctx.Err()
+	}
+	if identity.Credential == "" {
+		return "", ErrAuthenticationFailed
+	}
 	peerID, ok := a.tokens[identity.Credential]
-	if !ok {
+	if !ok || peerID == "" {
 		return "", ErrAuthenticationFailed
 	}
 	return peerID, nil
@@ -388,6 +417,9 @@ type NonceTracker struct {
 
 // NewNonceTracker creates a nonce tracker with a ring buffer of the given size.
 func NewNonceTracker(size int) *NonceTracker {
+	if size < 1 {
+		size = 1
+	}
 	return &NonceTracker{
 		buffer:  make([][]byte, 0, size),
 		maxSize: size,
@@ -411,7 +443,7 @@ func (nt *NonceTracker) IsSeen(nonce []byte) bool {
 	if len(nt.buffer) >= nt.maxSize {
 		nt.buffer = nt.buffer[1:]
 	}
-	nt.buffer = append(nt.buffer, nonce)
+	nt.buffer = append(nt.buffer, append([]byte(nil), nonce...))
 	return false
 }
 
@@ -427,7 +459,7 @@ func ComputeSK(key, label []byte) []byte {
 // ---------------------------------------------------------------------------
 
 // startReaper launches the background goroutine that periodically sweeps
-// expired sessions and closes them. Runs until Stop() is called.
+// expired sessions and closes them. Runs until StopReaper() is called.
 func (sm *SessionManager) startReaper() {
 	sm.stopReaper = make(chan struct{})
 	go sm.reaperLoop()
@@ -435,14 +467,11 @@ func (sm *SessionManager) startReaper() {
 
 // StopReaper signals the reaper goroutine to shut down.
 func (sm *SessionManager) StopReaper() {
-	if sm.stopReaper != nil {
-		select {
-		case <-sm.stopReaper:
-			// already closed
-		default:
+	sm.stopReaperOnce.Do(func() {
+		if sm.stopReaper != nil {
 			close(sm.stopReaper)
 		}
-	}
+	})
 }
 
 func (sm *SessionManager) reaperLoop() {
@@ -461,42 +490,30 @@ func (sm *SessionManager) reaperLoop() {
 
 func (sm *SessionManager) sweepExpired() {
 	sm.mu.Lock()
-	defer sm.mu.Unlock()
 
 	now := time.Now()
+	var closed []SessionID
 	for id, state := range sm.sessions {
-		// Check absolute timeout
-		if now.After(state.expiresAt) {
-			state.state = SessionStateClosed
-			delete(sm.sessions, id)
-			if tSessions, ok := sm.tunnelSessions[state.tunnelID]; ok {
-				delete(tSessions, id)
-				if len(tSessions) == 0 {
-					delete(sm.tunnelSessions, state.tunnelID)
-				}
-			}
-			if sm.onSessionClosed != nil {
-				sm.onSessionClosed(id)
-			}
-			continue
-		}
-
-		// Check idle timeout
-		if sm.defaultIdleTimeout > 0 {
-			idleDuration := now.Sub(state.lastActive)
-			if idleDuration >= sm.defaultIdleTimeout {
-				state.state = SessionStateClosed
-				delete(sm.sessions, id)
-				if tSessions, ok := sm.tunnelSessions[state.tunnelID]; ok {
-					delete(tSessions, id)
-					if len(tSessions) == 0 {
-						delete(sm.tunnelSessions, state.tunnelID)
-					}
-				}
-				if sm.onSessionClosed != nil {
-					sm.onSessionClosed(id)
-				}
-			}
+		if now.After(state.expiresAt) ||
+			(sm.defaultIdleTimeout > 0 && now.Sub(state.lastActive) >= sm.defaultIdleTimeout) {
+			sm.removeSessionLocked(id)
+			closed = append(closed, id)
 		}
 	}
+	onClosed := sm.onSessionClosed
+	sm.mu.Unlock()
+
+	if onClosed != nil {
+		for _, id := range closed {
+			onClosed(id)
+		}
+	}
+}
+
+func cloneSecrets(input map[string]string) map[string]string {
+	result := make(map[string]string, len(input))
+	for key, value := range input {
+		result[key] = value
+	}
+	return result
 }

@@ -1,0 +1,8 @@
+{"path": "artifacts/reality/task-launcher-check.json", "mode": "launcher-check", "exit_code": 0, "hostname": "studio-meowghost-web-terminal-2-281308-9fb1-7659886c66-bwdgq", "started_at": 1796656656.0366497, "ended_at": 1796656656.301437}
+{"path": "artifacts/reality/task-partition.json", "mode": "partition", "exit_code": 1, "hostname": "studio-meowghost-web-terminal-2-281308-9fb1-7659886c66-bwdgq", "started_at": 1796656656.278403, "ended_at": 1796656656.2788045}
+example/p1
+example/p0
+
+FAIL example/p0
+
+

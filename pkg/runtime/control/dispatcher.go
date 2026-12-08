@@ -74,14 +74,23 @@ func (d *CommandDispatcher) RegisterHandlerWithMiddleware(cmd string, handler Ha
 
 // Dispatch executes a command with the registered handler.
 func (d *CommandDispatcher) Dispatch(ctx context.Context, req *ManagementRequest) (*ManagementResponse, error) {
+	if ctx == nil || req == nil {
+		return nil, NewManagementError(ErrManagementValidation, "request and context required")
+	}
+	if err := ctx.Err(); err != nil {
+		return nil, err
+	}
 	d.mu.RLock()
 	handler, exists := d.handlers[req.Command]
 	d.mu.RUnlock()
 
-	if !exists {
+	if !exists || handler == nil {
 		return nil, NewManagementError(ErrManagementNotFound, "command not found: "+req.Command)
 	}
 
+	if err := ctx.Err(); err != nil {
+		return nil, err
+	}
 	return handler(ctx, req)
 }
 

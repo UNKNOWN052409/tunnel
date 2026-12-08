@@ -1,0 +1,13 @@
+{
+  "kind": "native_receipt",
+  "task": "lab-race",
+  "wave": "wave-b0ff7cedf0c4478191ad8a6e94b847a5",
+  "source_digest": "4066c1be7bbfc503940ee393dfe4e78a4aa7a8aab7e337c9bd1083558a949255",
+  "runner_digest": "727d6063ec0a361f1697434126947e35a7ecd89a7ab1c24c6df013dc7ea315ca",
+  "hostname": "studio-dracmac-d-03-281387-f44e-845f9ccfdd-pc4zj",
+  "exit_code": 0,
+  "state_dir": "/tmp/fabric-elastic/wave-b0ff7cedf0c4478191ad8a6e94b847a5/lab-race-fe580c23922b4bf7a251414f5229d2e0",
+  "report_digest": "0a84ef34ba6958cf45edecb41e4b37d38114bc67dd1c837f87d2c564cd4c6c42",
+  "bundle_digest": "f5d4d0d8264f783ac3125d59eda1a7d7adac5ab632d006e9f6099d2125ef019c",
+  "bundle_bytes": 71882
+}

@@ -1,7 +1,6 @@
-﻿
-# Mandatory Cluster Offload (ms-cluster: 20 Nodes / 50 vCPUs / 309 GB RAM)
-- Keep file reading/editing local, and offload ALL shell commands (installs, builds, tests, scripts, linters, heavy runs) to the 20-node cluster:
-  ms-offload "<command>"
-- For parallel multi-task or subagent batches, use:
-  ms-offload "msc rs batch --tasks-file tasks.txt"
-- To pull generated files back locally, run: ms-pull
+# Execution
+Keep file reads/edits local. Run shell via ms-offload "<command>".
+If no %TEMP%\ms-hot.flag and no concurrent projects/agents, single read-only checks under 15s may run locally. At >=80C/60% CPU (flag), or with concurrency, offload all nontrivial/batched work immediately.
+Keep Windows-only Win32/GUI/.exe contracts local. Always offload builds, compiles, suites and heavy scripts. Use -NoSync only when source is unchanged.
+Batch 2+ independent checks in one call: ms-offload "msc rs batch --tasks-file tasks.txt". Discover eligible nodes; do not assume a fixed 20-node pool. Retrieve artifacts with ms-pull.
+Fail fast; never loop-retry a failed offload. High/Max/Ultra quality; 3-5 reads before edits; no audit loops.

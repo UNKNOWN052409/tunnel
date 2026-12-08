@@ -1,0 +1,18 @@
+test_anchors_fail_closed_and_do_not_change_parent (__main__.SelfTests.test_anchors_fail_closed_and_do_not_change_parent) ... ok
+test_baseline_requires_named_pass (__main__.SelfTests.test_baseline_requires_named_pass) ... ok
+test_digest_binds_paths_and_contents (__main__.SelfTests.test_digest_binds_paths_and_contents) ... ok
+test_expected_assertion_kills_only_named_test (__main__.SelfTests.test_expected_assertion_kills_only_named_test) ... ok
+test_historical_hmac_exact_assertion_and_baseline_fixtures (__main__.SelfTests.test_historical_hmac_exact_assertion_and_baseline_fixtures) ... ok
+test_historical_hmac_function_pin_and_truthful_scheduler_omission (__main__.SelfTests.test_historical_hmac_function_pin_and_truthful_scheduler_omission) ... ok
+test_panics_timeouts_build_errors_are_not_kills (__main__.SelfTests.test_panics_timeouts_build_errors_are_not_kills) ... ok
+test_rollback_admission_requires_exact_subtest_assertion (__main__.SelfTests.test_rollback_admission_requires_exact_subtest_assertion) ... ok
+test_snapshot_rejects_symlinks_and_embedded_inputs (__main__.SelfTests.test_snapshot_rejects_symlinks_and_embedded_inputs) ... ok
+test_source_copy_and_security_omission (__main__.SelfTests.test_source_copy_and_security_omission) ... ok
+test_subtest_message_and_failure_are_both_required (__main__.SelfTests.test_subtest_message_and_failure_are_both_required) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.008s
+
+OK
+
+

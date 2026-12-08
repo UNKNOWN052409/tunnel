@@ -4,10 +4,8 @@
 package http11
 
 import (
-	"bufio"
 	"context"
 	"crypto/tls"
-	"fmt"
 	"net"
 	"net/http"
 	"net/url"
@@ -17,7 +15,7 @@ import (
 )
 
 // Transport implements transport.Transport for HTTP/1.1.
-// Supports HTTP and HTTPS (via TLS config).
+// Supports raw TCP streams and CONNECT through HTTP or HTTPS proxies.
 type Transport struct {
 	client        *http.Client
 	tlsConfig     *tls.Config
@@ -28,18 +26,22 @@ type Transport struct {
 // Option configures the HTTP transport.
 type Option func(*Transport)
 
-// WithTLSConfig sets the TLS configuration for HTTPS connections.
+// WithTLSConfig sets the TLS configuration for connections to HTTPS proxies.
 func WithTLSConfig(cfg *tls.Config) Option {
 	return func(t *Transport) { t.tlsConfig = cfg }
 }
 
-// WithProxy sets an HTTP proxy.
+// WithProxy sets an HTTP or HTTPS proxy. Invalid URLs and unsupported proxy
+// features are reported by Dial, since Option cannot return an error.
 func WithProxy(proxyURL string) Option {
 	return func(t *Transport) {
 		u, err := url.Parse(proxyURL)
-		if err == nil {
-			t.proxyURL = u
+		if err != nil {
+			// Keep invalid configuration visible to Dial. Silently dropping it
+			// would bypass the requested proxy and connect directly instead.
+			u = &url.URL{}
 		}
+		t.proxyURL = u
 	}
 }
 
@@ -58,6 +60,7 @@ func New(opts ...Option) *Transport {
 		MaxConnsPerHost:       50,
 	}
 	if t.tlsConfig != nil {
+		t.tlsConfig = t.tlsConfig.Clone()
 		httpTransport.TLSClientConfig = t.tlsConfig.Clone()
 	}
 	if t.proxyURL != nil {
@@ -76,6 +79,9 @@ func New(opts ...Option) *Transport {
 // a tunnel through an HTTP proxy, or by creating a raw TCP connection if
 // no proxy is configured.
 func (t *Transport) Dial(ctx context.Context, endpoint string) (transport.Conn, error) {
+	if err := ctx.Err(); err != nil {
+		return nil, err
+	}
 	if t.proxyURL != nil {
 		return t.connectViaProxy(ctx, endpoint)
 	}
@@ -84,41 +90,25 @@ func (t *Transport) Dial(ctx context.Context, endpoint string) (transport.Conn, 
 	if err != nil {
 		return nil, err
 	}
-	return &transport.ConnWrapper{Conn: conn}, nil
-}
-
-func (t *Transport) connectViaProxy(ctx context.Context, target string) (transport.Conn, error) {
-	proxyConn, err := net.DialTimeout("tcp", t.proxyURL.Host, 10*time.Second)
-	if err != nil {
-		return nil, fmt.Errorf("http: proxy connect: %w", err)
+	if err := ctx.Err(); err != nil {
+		conn.Close()
+		return nil, err
 	}
-
-	req := fmt.Sprintf("CONNECT %s HTTP/1.1\r\nHost: %s\r\n\r\n", target, target)
-	if _, err := proxyConn.Write([]byte(req)); err != nil {
-		proxyConn.Close()
-		return nil, fmt.Errorf("http: write CONNECT: %w", err)
-	}
-
-	// Read response using buffered reader
-	resp, err := http.ReadResponse(bufio.NewReader(proxyConn), nil)
-	if err != nil {
-		proxyConn.Close()
-		return nil, fmt.Errorf("http: read CONNECT response: %w", err)
-	}
-	resp.Body.Close()
-
-	if resp.StatusCode != http.StatusOK {
-		proxyConn.Close()
-		return nil, fmt.Errorf("http: CONNECT failed: %s", resp.Status)
-	}
-
-	return &transport.ConnWrapper{Conn: proxyConn}, nil
+	return &streamConn{Conn: conn}, nil
 }
 
 // Listen creates an HTTP server listener. Accepts raw TCP connections.
 func (t *Transport) Listen(ctx context.Context, address string) (transport.Listener, error) {
-	ln, err := net.Listen("tcp", address)
+	if err := ctx.Err(); err != nil {
+		return nil, err
+	}
+	lc := net.ListenConfig{}
+	ln, err := lc.Listen(ctx, "tcp", address)
 	if err != nil {
+		return nil, err
+	}
+	if err := ctx.Err(); err != nil {
+		ln.Close()
 		return nil, err
 	}
 	return &listener{ln: ln}, nil
@@ -128,7 +118,7 @@ func (t *Transport) Info() transport.TransportInfo {
 	return transport.TransportInfo{
 		Name:        "http",
 		Version:     "1.0.0",
-		Security:    transport.SecurityStream,
+		Security:    transport.SecurityNone,
 		Reliability: transport.ReliabilityReliable,
 		Latency:     transport.LatencyMedium,
 		MuxCapable:  false,
@@ -149,7 +139,10 @@ func (t *Transport) Capabilities() transport.TransportCapabilities {
 }
 
 func (t *Transport) Health(ctx context.Context) transport.TransportHealth {
-	return transport.TransportHealth{Alive: true}
+	if err := ctx.Err(); err != nil {
+		return transport.TransportHealth{Error: err.Error()}
+	}
+	return transport.TransportHealth{Error: "HTTP endpoint health not probed"}
 }
 
 // Close closes idle connections held by the underlying http.Transport.
@@ -170,7 +163,7 @@ func (l *listener) Accept(ctx context.Context) (transport.Conn, error) {
 	if err != nil {
 		return nil, err
 	}
-	return &transport.ConnWrapper{Conn: conn}, nil
+	return &streamConn{Conn: conn}, nil
 }
 
 func (l *listener) Close() error   { return l.ln.Close() }

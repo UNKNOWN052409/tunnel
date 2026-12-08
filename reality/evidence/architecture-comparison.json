@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "status": "blocked",
+  "default": "H1",
+  "preserve_H1": true,
+  "selected": {
+    "full": "H1",
+    "query": "H1"
+  },
+  "winners": [],
+  "H1_verified": false,
+  "gates": {
+    "preregistration": true,
+    "report": false,
+    "plan": false,
+    "oracle": false,
+    "provenance": false,
+    "raw_measurements": false,
+    "replicates": false,
+    "security": false,
+    "recovery": false
+  },
+  "errors": [
+    {
+      "gate": "report",
+      "reason": "report incomplete/failed/cleanup pending"
+    }
+  ],
+  "cohorts": [],
+  "decisions": [],
+  "scope": {
+    "bytes": "HEAD requester application response bodies including metadata; uploads separately recorded; not wire/SSH/operator-last-mile bytes",
+    "query_baseline": "same-topology H1 full-fetch plus local query inside timed Run; independent reference setup excluded",
+    "physical_path_independence": null,
+    "production_integration": false
+  },
+  "preregistration_sha256": "85ff1ef8fde21538e6a9eebe0e1beabf7a610786d09b1a3b91aa9ad2047e9521",
+  "report_sha256": "e1158f85315ff2e7f66cd6327761409bcaf743f07164c90bebab3a99621209bf"
+}

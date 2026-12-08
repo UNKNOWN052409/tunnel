@@ -1,0 +1,490 @@
+{
+  "schemaVersion": 1,
+  "task": "FABRIC scheduler/security remaining property verification",
+  "status": "review-complete-race-unverified-at-user-freeze",
+  "startedAt": "2026-12-07T17:47:48.243Z",
+  "runId": "remaining-properties-20261207-1796666034539",
+  "workspace": "D:/all project/network tunnel-latest",
+  "snapshot": ".reality-input/snapshots/wave09",
+  "scope": {
+    "testDirectories": [
+      "pkg/runtime/scheduler",
+      "pkg/runtime/security"
+    ],
+    "receipt": "reality/evidence/remaining-properties-20261207.json",
+    "ownedTestEdits": [],
+    "productionEdits": [],
+    "forbiddenScripts": [
+      {
+        "path": "tools/reality/network.py",
+        "sha256": "db5c4014f8650bd9658d7f0e24914236466f298ff5b112e861e7c66bdb8f3bc0"
+      },
+      {
+        "path": "tools/reality/cohort.py",
+        "sha256": "443a7309c23a716179e7ef5764576ca724bbbb8fbbf786a03c7bb1ea6eba6ab5"
+      },
+      {
+        "path": "tools/reality/compare.py",
+        "sha256": "1cd53dfcc23269716cd2c6120c271a8aba06c4dfc156ac69c1fb4158bb14bd19"
+      }
+    ],
+    "manifestEdits": []
+  },
+  "protected": {
+    "path": "pkg/runtime/hotspot/hotspot_test.go",
+    "expectedSha256": "5a5ec066bc78874a4c539e34ecb070b2a24b879e9311f9cf53d18ba356fb8f14",
+    "beforeSha256": "5a5ec066bc78874a4c539e34ecb070b2a24b879e9311f9cf53d18ba356fb8f14",
+    "observedSha256": "5a5ec066bc78874a4c539e34ecb070b2a24b879e9311f9cf53d18ba356fb8f14",
+    "matchesExpected": true,
+    "modifiedByThisTask": false
+  },
+  "inventory": [
+    {
+      "path": "pkg/runtime/scheduler/benchmark_test.go",
+      "status": "unchanged",
+      "snapshotSha256": "7bfcb10ea92223cab2b54ddfb59cc8613da523b0f7df41521d00c12427aef0a3",
+      "workspaceSha256": "7bfcb10ea92223cab2b54ddfb59cc8613da523b0f7df41521d00c12427aef0a3",
+      "snapshotBytes": 7713,
+      "workspaceBytes": 7713
+    },
+    {
+      "path": "pkg/runtime/scheduler/scheduler_properties_test.go",
+      "status": "modified",
+      "snapshotSha256": "ee942180ee378b815f50a2e3ce0f6e3e79d43ea143e84ada919e4e03a76390b6",
+      "workspaceSha256": "61a725ef14f36991010b29e39ed9ac644a45433f11d95f1ea9cc3c4d31b7a4b7",
+      "snapshotBytes": 2433,
+      "workspaceBytes": 10262
+    },
+    {
+      "path": "pkg/runtime/scheduler/scheduler_test.go",
+      "status": "unchanged",
+      "snapshotSha256": "bfcffd67eb974d08532999b64412d958f08cd2216ad1c35f19619d669bdd66ba",
+      "workspaceSha256": "bfcffd67eb974d08532999b64412d958f08cd2216ad1c35f19619d669bdd66ba",
+      "snapshotBytes": 5735,
+      "workspaceBytes": 5735
+    },
+    {
+      "path": "pkg/runtime/scheduler/sharded_queue_properties_test.go",
+      "status": "unchanged",
+      "snapshotSha256": "f940ba6f768dc0d0dabc5e8716133676e5c43f022955cfc43de59b16f3ba50e6",
+      "workspaceSha256": "f940ba6f768dc0d0dabc5e8716133676e5c43f022955cfc43de59b16f3ba50e6",
+      "snapshotBytes": 8130,
+      "workspaceBytes": 8130
+    },
+    {
+      "path": "pkg/runtime/security/access_properties_test.go",
+      "status": "unchanged",
+      "snapshotSha256": "9e8bec7485578ad47a3dbbf3e293aa98574f3ee34a27fde397d248e024b74754",
+      "workspaceSha256": "9e8bec7485578ad47a3dbbf3e293aa98574f3ee34a27fde397d248e024b74754",
+      "snapshotBytes": 5088,
+      "workspaceBytes": 5088
+    },
+    {
+      "path": "pkg/runtime/security/access_test.go",
+      "status": "unchanged",
+      "snapshotSha256": "61ad7e57243d9000276149d8238e6e9a6e8af4adf2201792d18f9296fb0bc5c2",
+      "workspaceSha256": "61ad7e57243d9000276149d8238e6e9a6e8af4adf2201792d18f9296fb0bc5c2",
+      "snapshotBytes": 4168,
+      "workspaceBytes": 4168
+    },
+    {
+      "path": "pkg/runtime/security/audit_test.go",
+      "status": "unchanged",
+      "snapshotSha256": "7eb2440534d5ccba59edce210156b50d5d95d5bc7dbd42265b3d7ccb2567a3f0",
+      "workspaceSha256": "7eb2440534d5ccba59edce210156b50d5d95d5bc7dbd42265b3d7ccb2567a3f0",
+      "snapshotBytes": 3694,
+      "workspaceBytes": 3694
+    },
+    {
+      "path": "pkg/runtime/security/authorization_properties_test.go",
+      "status": "unchanged",
+      "snapshotSha256": "5392600391bb0f3e54ae50eea806f7e2aacbcd1059def4f9e462c7fa04ed49ca",
+      "workspaceSha256": "5392600391bb0f3e54ae50eea806f7e2aacbcd1059def4f9e462c7fa04ed49ca",
+      "snapshotBytes": 16709,
+      "workspaceBytes": 16709
+    },
+    {
+      "path": "pkg/runtime/security/identity_properties_test.go",
+      "status": "unchanged",
+      "snapshotSha256": "5590d4d693c2ac17a87147978b8b762f34625e06193834b024389e102885e08b",
+      "workspaceSha256": "5590d4d693c2ac17a87147978b8b762f34625e06193834b024389e102885e08b",
+      "snapshotBytes": 4046,
+      "workspaceBytes": 4046
+    },
+    {
+      "path": "pkg/runtime/security/identity_test.go",
+      "status": "unchanged",
+      "snapshotSha256": "705f2076ff6da0790da528cb5f09af6398925bf6ed790e2a2abf84b7d1cc712c",
+      "workspaceSha256": "705f2076ff6da0790da528cb5f09af6398925bf6ed790e2a2abf84b7d1cc712c",
+      "snapshotBytes": 3401,
+      "workspaceBytes": 3401
+    },
+    {
+      "path": "pkg/runtime/security/keymanager_test.go",
+      "status": "unchanged",
+      "snapshotSha256": "4a360763ad22f9ede24d94a3ce13c8d250c9e650873fc5cf5d0708554a321f10",
+      "workspaceSha256": "4a360763ad22f9ede24d94a3ce13c8d250c9e650873fc5cf5d0708554a321f10",
+      "snapshotBytes": 5016,
+      "workspaceBytes": 5016
+    },
+    {
+      "path": "pkg/runtime/security/pluginsec_test.go",
+      "status": "modified",
+      "snapshotSha256": "4b49682ad97de77766754e41abc0a7249508d7055e06c0256ac67099bd3aae00",
+      "workspaceSha256": "03bd84ddbd4e5874f5c142173a39fb01464ce93e3474e89683737a5f3ab89df1",
+      "snapshotBytes": 4216,
+      "workspaceBytes": 7814
+    },
+    {
+      "path": "pkg/runtime/security/token_properties_test.go",
+      "status": "unchanged",
+      "snapshotSha256": "6f96cb6454f40a5e48f30f0e4674733cbfd1f4503ae0816a0211e37adeb90dfd",
+      "workspaceSha256": "6f96cb6454f40a5e48f30f0e4674733cbfd1f4503ae0816a0211e37adeb90dfd",
+      "snapshotBytes": 2311,
+      "workspaceBytes": 2311
+    },
+    {
+      "path": "pkg/runtime/security/token_test.go",
+      "status": "unchanged",
+      "snapshotSha256": "7e71dd6550b0c90cd988efc9caca6f6b6a3933857a23f92044d3e37a180e5eab",
+      "workspaceSha256": "7e71dd6550b0c90cd988efc9caca6f6b6a3933857a23f92044d3e37a180e5eab",
+      "snapshotBytes": 3011,
+      "workspaceBytes": 3011
+    },
+    {
+      "path": "pkg/runtime/security/ztengine_test.go",
+      "status": "unchanged",
+      "snapshotSha256": "10ef621fe5bafc9a601384dc7f73d4ae518fa3425916eef0d078ec4d18d8a19d",
+      "workspaceSha256": "10ef621fe5bafc9a601384dc7f73d4ae518fa3425916eef0d078ec4d18d8a19d",
+      "snapshotBytes": 7388,
+      "workspaceBytes": 7388
+    }
+  ],
+  "changedTestFiles": [
+    {
+      "path": "pkg/runtime/scheduler/scheduler_properties_test.go",
+      "status": "modified",
+      "snapshotSha256": "ee942180ee378b815f50a2e3ce0f6e3e79d43ea143e84ada919e4e03a76390b6",
+      "workspaceSha256": "61a725ef14f36991010b29e39ed9ac644a45433f11d95f1ea9cc3c4d31b7a4b7",
+      "snapshotBytes": 2433,
+      "workspaceBytes": 10262
+    },
+    {
+      "path": "pkg/runtime/security/pluginsec_test.go",
+      "status": "modified",
+      "snapshotSha256": "4b49682ad97de77766754e41abc0a7249508d7055e06c0256ac67099bd3aae00",
+      "workspaceSha256": "03bd84ddbd4e5874f5c142173a39fb01464ce93e3474e89683737a5f3ab89df1",
+      "snapshotBytes": 4216,
+      "workspaceBytes": 7814
+    }
+  ],
+  "existingTestBodyReview": [
+    {
+      "path": "pkg/runtime/scheduler/scheduler_properties_test.go",
+      "preservedTests": [
+        {
+          "signature": "func TestQueuedWorkCannotLoseWakeupBeforePark(t *testing.T) {",
+          "byteIdenticalBody": true
+        },
+        {
+          "signature": "func FuzzSchedulerAcceptedTasksExecute(f *testing.F) {",
+          "byteIdenticalBody": true
+        }
+      ],
+      "addedTests": [
+        {
+          "signature": "func TestHistoricalNestedLocalPublicationConservesTasks(t *testing.T) {",
+          "line": 84,
+          "sha256": "1626dfca38f9fbd7ca2a4864f273e6b26921221b3a29b25c422064de15ae2b84"
+        }
+      ]
+    },
+    {
+      "path": "pkg/runtime/security/pluginsec_test.go",
+      "preservedTests": [
+        {
+          "signature": "func TestPluginVerifierAddTrustedSigner(t *testing.T) {",
+          "byteIdenticalBody": true
+        },
+        {
+          "signature": "func TestValidateManifest(t *testing.T) {",
+          "byteIdenticalBody": true
+        },
+        {
+          "signature": "func TestValidateManifestEmptyName(t *testing.T) {",
+          "byteIdenticalBody": true
+        },
+        {
+          "signature": "func TestPluginSandbox(t *testing.T) {",
+          "byteIdenticalBody": true
+        },
+        {
+          "signature": "func TestPluginSandboxRevoke(t *testing.T) {",
+          "byteIdenticalBody": true
+        },
+        {
+          "signature": "func TestConfigProtectorSealOpen(t *testing.T) {",
+          "byteIdenticalBody": true
+        },
+        {
+          "signature": "func TestConfigProtectorTampered(t *testing.T) {",
+          "byteIdenticalBody": true
+        },
+        {
+          "signature": "func TestConfigProtectorVerifyIntegrity(t *testing.T) {",
+          "byteIdenticalBody": true
+        },
+        {
+          "signature": "func TestSecretStore(t *testing.T) {",
+          "byteIdenticalBody": true
+        },
+        {
+          "signature": "func TestSecretStoreMissing(t *testing.T) {",
+          "byteIdenticalBody": true
+        },
+        {
+          "signature": "func TestSecretStoreDelete(t *testing.T) {",
+          "byteIdenticalBody": true
+        },
+        {
+          "signature": "func TestSecretStoreNeedsRotation(t *testing.T) {",
+          "byteIdenticalBody": true
+        }
+      ],
+      "addedTests": [
+        {
+          "signature": "func TestHistoricalPluginSignatureAuthenticatesFileBytes(t *testing.T) {",
+          "line": 185,
+          "sha256": "a325167bd3704aaba83d953ba214054e19704e4295812b9b380f0e0f5ba03ffb"
+        }
+      ]
+    }
+  ],
+  "propertyReview": [
+    {
+      "path": "pkg/runtime/scheduler/scheduler_properties_test.go",
+      "test": "TestHistoricalNestedLocalPublicationConservesTasks",
+      "valid": true,
+      "cases": {
+        "workers": [
+          2,
+          4
+        ],
+        "children": [
+          1,
+          17,
+          65
+        ]
+      },
+      "checks": [
+        "fully initialized worker publication at callback entry",
+        "exact accepted task pointer and unique ID membership in owner local queue",
+        "empty global queue before peer release",
+        "owner stays blocked while real peers execute all children",
+        "child payload visibility and exactly-once execution",
+        "submitted/started/completed and max-inflight capacity conservation",
+        "bounded context-aware cleanup and drained queues"
+      ],
+      "limitations": [
+        "bounded generated cases; does not claim exhaustive schedule coverage"
+      ]
+    },
+    {
+      "path": "pkg/runtime/security/pluginsec_test.go",
+      "test": "TestHistoricalPluginSignatureAuthenticatesFileBytes",
+      "valid": true,
+      "cases": {
+        "keys": 2,
+        "bodySizes": [
+          0,
+          1,
+          31,
+          32,
+          33,
+          64,
+          257
+        ],
+        "knownAnswer": "RFC 4231 test case 1, HMAC-SHA256"
+      },
+      "checks": [
+        "accept known-answer fixture and independently assembled valid files",
+        "reject each single-bit body and tag mutation",
+        "reject wrong trusted key and unknown signer",
+        "reject unsigned, appended, truncated and too-short files",
+        "accept original valid file again after rejected mutations"
+      ],
+      "limitations": [
+        "verifies current shared-key HMAC file format; does not claim asymmetric public-key signatures"
+      ]
+    }
+  ],
+  "sourceManifest": [
+    {
+      "path": "pkg/runtime/scheduler/benchmark_test.go",
+      "sha256": "7bfcb10ea92223cab2b54ddfb59cc8613da523b0f7df41521d00c12427aef0a3"
+    },
+    {
+      "path": "pkg/runtime/scheduler/scheduler.go",
+      "sha256": "d45cebdbc3d38b7e788b516ac9e8ad92c8db8c4549209ab1faac7fe69d747b5a"
+    },
+    {
+      "path": "pkg/runtime/scheduler/scheduler_properties_test.go",
+      "sha256": "61a725ef14f36991010b29e39ed9ac644a45433f11d95f1ea9cc3c4d31b7a4b7"
+    },
+    {
+      "path": "pkg/runtime/scheduler/scheduler_test.go",
+      "sha256": "bfcffd67eb974d08532999b64412d958f08cd2216ad1c35f19619d669bdd66ba"
+    },
+    {
+      "path": "pkg/runtime/scheduler/sharded_queue.go",
+      "sha256": "f4cdaf58fb8bfea8b168a93c89d79d6668a3cfbb2792128dc5951999bfc2cf11"
+    },
+    {
+      "path": "pkg/runtime/scheduler/sharded_queue_properties_test.go",
+      "sha256": "f940ba6f768dc0d0dabc5e8716133676e5c43f022955cfc43de59b16f3ba50e6"
+    },
+    {
+      "path": "pkg/runtime/security/access.go",
+      "sha256": "7acca6f039b1beb5fb7357ccfbaefc63d08c52309241bac870b9721713fd3ba7"
+    },
+    {
+      "path": "pkg/runtime/security/access_properties_test.go",
+      "sha256": "9e8bec7485578ad47a3dbbf3e293aa98574f3ee34a27fde397d248e024b74754"
+    },
+    {
+      "path": "pkg/runtime/security/access_test.go",
+      "sha256": "61ad7e57243d9000276149d8238e6e9a6e8af4adf2201792d18f9296fb0bc5c2"
+    },
+    {
+      "path": "pkg/runtime/security/audit.go",
+      "sha256": "7a16c838856f5cc6deaea2e1f5a944807e540c08f700ecb7e2eb87300d50dca3"
+    },
+    {
+      "path": "pkg/runtime/security/audit_test.go",
+      "sha256": "7eb2440534d5ccba59edce210156b50d5d95d5bc7dbd42265b3d7ccb2567a3f0"
+    },
+    {
+      "path": "pkg/runtime/security/authorization_properties_test.go",
+      "sha256": "5392600391bb0f3e54ae50eea806f7e2aacbcd1059def4f9e462c7fa04ed49ca"
+    },
+    {
+      "path": "pkg/runtime/security/certmanager.go",
+      "sha256": "62762c233b9aec09e7fd4c4a23d2056a7e6873c86d4bba1ec5d66107533ae7c9"
+    },
+    {
+      "path": "pkg/runtime/security/doc.go",
+      "sha256": "f31976921052a6a386fbbfab710dd9f3650775ec75c86b3ec37277ba24bcc87e"
+    },
+    {
+      "path": "pkg/runtime/security/identity.go",
+      "sha256": "1a88c0da362ad9bc6ff8bdcd960b9567b3edb904ae8f9402d209c812407ceb23"
+    },
+    {
+      "path": "pkg/runtime/security/identity_properties_test.go",
+      "sha256": "5590d4d693c2ac17a87147978b8b762f34625e06193834b024389e102885e08b"
+    },
+    {
+      "path": "pkg/runtime/security/identity_test.go",
+      "sha256": "705f2076ff6da0790da528cb5f09af6398925bf6ed790e2a2abf84b7d1cc712c"
+    },
+    {
+      "path": "pkg/runtime/security/keymanager.go",
+      "sha256": "81df3cd5f34a10ab7a759390054b32d8ea006d4e02320d95f226720288505337"
+    },
+    {
+      "path": "pkg/runtime/security/keymanager_test.go",
+      "sha256": "4a360763ad22f9ede24d94a3ce13c8d250c9e650873fc5cf5d0708554a321f10"
+    },
+    {
+      "path": "pkg/runtime/security/pluginsec.go",
+      "sha256": "efc7d98343569b57e53d31b286325c2745f4e744c0f18d20f9c7f3b53d454ab3"
+    },
+    {
+      "path": "pkg/runtime/security/pluginsec_test.go",
+      "sha256": "03bd84ddbd4e5874f5c142173a39fb01464ce93e3474e89683737a5f3ab89df1"
+    },
+    {
+      "path": "pkg/runtime/security/threatmodel.go",
+      "sha256": "9eb20f4da96cfdd06245905b556b160c1f8e3c62057c8841f09cf9edce2c1381"
+    },
+    {
+      "path": "pkg/runtime/security/token.go",
+      "sha256": "0f7a4ce8bab71e8896cb14030f8e10e280134210eb4bfcf37f493475bb38443d"
+    },
+    {
+      "path": "pkg/runtime/security/token_properties_test.go",
+      "sha256": "6f96cb6454f40a5e48f30f0e4674733cbfd1f4503ae0816a0211e37adeb90dfd"
+    },
+    {
+      "path": "pkg/runtime/security/token_test.go",
+      "sha256": "7e71dd6550b0c90cd988efc9caca6f6b6a3933857a23f92044d3e37a180e5eab"
+    },
+    {
+      "path": "pkg/runtime/security/ztengine.go",
+      "sha256": "36cbfdf1449bd2f045139909900131270c8ff014fd28a40ea2491c0499b6dc36"
+    },
+    {
+      "path": "pkg/runtime/security/ztengine_test.go",
+      "sha256": "10ef621fe5bafc9a601384dc7f73d4ae518fa3425916eef0d078ec4d18d8a19d"
+    }
+  ],
+  "sourceManifestAggregateSha256": "b7d62e853229633cc5d065c322ab6adf145d23580d02fb5bd4ff5ce79d7ffbbd",
+  "workerPolicy": {
+    "requiredExecution": "ms-offload",
+    "independentChecks": "one command per line in tasks.txt; ms-offload \"msc rs batch --tasks-file tasks.txt\"",
+    "excludedCpuLoadOrigins": [
+      "cluster HEAD",
+      "ms-mw-2",
+      "ms-mw-01"
+    ],
+    "useActualEligibleQuota": true,
+    "batchLaunched": false
+  },
+  "results": [
+    {
+      "package": "./pkg/runtime/scheduler",
+      "addedTest": "TestHistoricalNestedLocalPublicationConservesTasks",
+      "staticPropertyReview": "valid",
+      "uncachedRaceStatus": "not verified",
+      "pass": null,
+      "fail": null,
+      "freshGoOutput": null
+    },
+    {
+      "package": "./pkg/runtime/security",
+      "addedTest": "TestHistoricalPluginSignatureAuthenticatesFileBytes",
+      "staticPropertyReview": "valid",
+      "uncachedRaceStatus": "not verified",
+      "pass": null,
+      "fail": null,
+      "freshGoOutput": null
+    }
+  ],
+  "blockers": [
+    "Fresh uncached race verification was not completed before the requested final snapshot freeze. No Go pass/fail output exists, and the required two-package batch was not launched."
+  ],
+  "finishedAt": "2026-12-07T18:02:09.468Z",
+  "sourceChangesByThisTask": [],
+  "filesWrittenByThisTask": [
+    "reality/evidence/remaining-properties-20261207.json"
+  ],
+  "execution": {
+    "trackedCommandSessionsRunning": [],
+    "attemptedRaceLauncher": {
+      "sessionId": 60747,
+      "status": "canceled",
+      "exitCode": 1,
+      "observedOutput": "Synchronization and worker selection only; no toolchain, worker harness, or Go test output was emitted."
+    },
+    "finalInfrastructureRead": {
+      "sessionId": 82061,
+      "status": "canceled on user freeze",
+      "exitCode": 1
+    },
+    "requiredTwoPackageBatch": "not launched",
+    "testsObservedStarting": false,
+    "remoteProcessState": "not independently rechecked after freeze; remote orphan processes cannot be ruled out from available output",
+    "tasksFileCreated": false,
+    "furtherChecksStartedAfterFreeze": false
+  }
+}

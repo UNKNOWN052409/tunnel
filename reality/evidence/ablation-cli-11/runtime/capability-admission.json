@@ -1,0 +1,32 @@
+{
+  "at": 1796671503.3108506,
+  "probe": {
+    "cpu": 12.0,
+    "memory_bytes": 3411222528,
+    "pids_available": 76736,
+    "identity": "d41a153368b852061e0533cb8ec52f2b3962292b29ed2da99cb5cdd3a033e488",
+    "hostname": "vps-5a8c6940",
+    "affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "cpu_pressure": 1.14,
+    "memory_pressure": 0.0,
+    "sampled_at": 1796671503.3108215,
+    "accounting": "affinity+cgroup_ancestors+MemAvailable",
+    "cgroup_count": 4
+  },
+  "minimum_available_memory_bytes": 2684354560,
+  "minimum_cpu": 2,
+  "parallel_roles": 1
+}

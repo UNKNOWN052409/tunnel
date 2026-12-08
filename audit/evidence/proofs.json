@@ -1,0 +1,37 @@
+{
+  "status": "completed",
+  "solver": "4.13.4",
+  "word_bits": 64,
+  "encoding": "integer arithmetic with signed 64-bit bounds and explicit overflow obligation",
+  "models": {
+    "cursor_bounds_and_no_signed_overflow": {
+      "result": "unsat",
+      "model": null,
+      "smt2": "(declare-fun pos () Int)\n(declare-fun length () Int)\n(declare-fun n () Int)\n(assert (>= pos 0))\n(assert (>= length pos))\n(assert (<= length 9223372036854775807))\n(assert (>= n (- 9223372036854775808)))\n(assert (<= n 9223372036854775807))\n(assert (let ((a!1 (+ pos (ite (< n (- length pos)) n (- length pos)))))\n(let ((a!2 (>= (- length (ite (> n 0) a!1 pos)) 0)))\n(let ((a!3 (and (>= (ite (> n 0) a!1 pos) pos)\n                (<= (ite (> n 0) a!1 pos) length)\n                (<= (ite (> n 0) a!1 pos) 9223372036854775807)\n                a!2)))\n  (not a!3)))))\n",
+      "proof_sha256": "70ed9728314878c0414c03ec10447d6a49bbea0b01c6f874688cf2685cf847f8",
+      "proof_bytes": 15565
+    },
+    "pool_capacity_lower_bound": {
+      "result": "unsat",
+      "model": null,
+      "smt2": "(declare-fun size () Int)\n(assert (> size 0))\n(assert (<= size 9223372036854775807))\n(assert (let ((a!1 (ite (<= size 8192)\n                8192\n                (ite (<= size 16384) 16384 (ite (<= size 32768) 32768 65536)))))\n(let ((a!2 (ite (<= size 1024)\n                1024\n                (ite (<= size 2048) 2048 (ite (<= size 4096) 4096 a!1)))))\n  (< (ite (> size 65536) size (ite (<= size 512) 512 a!2)) size))))\n",
+      "proof_sha256": "1f08053b70ee43ceb3ae7f03ed1a35c013cdde3bbf4f5755b8bf2b377ca0521b",
+      "proof_bytes": 42523
+    },
+    "old_pool_counterexample": {
+      "result": "sat",
+      "model": "(define-fun size () Int\n  65537)",
+      "smt2": "(declare-fun size () Int)\n(assert (= size 65537))\n(assert (let ((a!1 (ite (<= size 8192)\n                8192\n                (ite (<= size 16384) 16384 (ite (<= size 32768) 32768 65536)))))\n(let ((a!2 (ite (<= size 1024)\n                1024\n                (ite (<= size 2048) 2048 (ite (<= size 4096) 4096 a!1)))))\n  (< (ite (<= size 512) 512 a!2) size))))\n(model-add z3name!10 () Int 65536)\n(model-add z3name!16 () Int 65536)\n(model-add z3name!11 () Int 65536)\n(model-add z3name!14 () Int 65536)\n(model-add z3name!13 () Int 65536)\n(model-add size () Int 65537)\n(model-add z3name!15 () Int 65536)\n(model-add z3name!12 () Int 65536)\n"
+    }
+  },
+  "source_sha256": {
+    "pkg/runtime/memory/buffer.go": "16c6eee373f9fc1ccffeb50024e338562f5bc88cae462ef9a5b4a4cfa38570a2"
+  },
+  "assumptions": [
+    "valid initial buffer state: 0 <= cursor <= length <= signed MaxInt64",
+    "Slice and Advance use the modeled clamp expression",
+    "allocation succeeds; exclusive buffer ownership; no concurrent buffer mutation",
+    "capacity model describes a newly allocated buffer, not arbitrary unsafe mutation or pool corruption"
+  ],
+  "limits": "Solver-checked models, not mechanically verified translations of all Go code. No universal correctness claim for the repository."
+}

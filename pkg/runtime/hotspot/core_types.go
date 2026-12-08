@@ -94,8 +94,22 @@ type InterfaceInfo struct {
 	AddedAt   time.Time     `json:"added_at"`
 }
 
+// SensorStatus distinguishes an observation from missing or failed sensor data.
+type SensorStatus string
+
+const (
+	SensorUnknown     SensorStatus = "unknown"
+	SensorObserved    SensorStatus = "observed"
+	SensorUnsupported SensorStatus = "unsupported"
+	SensorError       SensorStatus = "error"
+)
+
 // InterfaceHealth describes current interface conditions.
+// SensorObserved asserts coverage of the whole health vector, including valid zeros.
+// Omitted status is unknown; a bandwidth-only probe is insufficient.
 type InterfaceHealth struct {
+	Status      SensorStatus  `json:"status"`
+	Source      string        `json:"source,omitempty"`
 	InterfaceID InterfaceID   `json:"interface_id"`
 	Latency     time.Duration `json:"latency"`
 	PacketLoss  float64       `json:"packet_loss"` // 0.0-1.0
@@ -107,6 +121,20 @@ type InterfaceHealth struct {
 	CheckedAt   time.Time     `json:"checked_at"`
 	Alive       bool          `json:"alive"`
 	Error       string        `json:"error,omitempty"`
+}
+
+func interfaceSensorStatus(h *InterfaceHealth) SensorStatus {
+	if h == nil {
+		return SensorUnknown
+	}
+	if h.Error != "" && h.Status != SensorUnsupported && h.Status != SensorUnknown {
+		return SensorError
+	}
+	switch h.Status {
+	case SensorUnknown, SensorObserved, SensorUnsupported, SensorError:
+		return h.Status
+	}
+	return SensorUnknown
 }
 
 // QoSClass categorizes overlay session quality requirements.
@@ -237,6 +265,9 @@ func copyMap(m map[string]string) map[string]string {
 
 // OverlayHealth describes the operational status of an overlay session.
 type OverlayHealth struct {
+	Status       SensorStatus  `json:"status"`
+	ScoreStatus  SensorStatus  `json:"score_status"`
+	Source       string        `json:"source,omitempty"`
 	ID           OverlayID     `json:"id"`
 	State        OverlayState  `json:"state"`
 	ActiveOn     InterfaceID   `json:"active_on"`
@@ -288,18 +319,19 @@ const (
 
 // InterfaceScore is the scored evaluation of a single interface for a session.
 type InterfaceScore struct {
-	InterfaceID InterfaceID `json:"interface_id"`
-	Total       float64     `json:"total"`   // composite score 0.0-1.0
-	Latency     float64     `json:"latency"` // 0.0-1.0 sub-score
-	PacketLoss  float64     `json:"packet_loss"`
-	Jitter      float64     `json:"jitter"`
-	Bandwidth   float64     `json:"bandwidth"`
-	Stability   float64     `json:"stability"`
-	LinkHealth  float64     `json:"link_health"`
-	Cost        float64     `json:"cost"`  // inverted: 1.0 = cheap
-	Power       float64     `json:"power"` // inverted: 1.0 = low power
-	PolicyFit   float64     `json:"policy_fit"`
-	Reasons     []string    `json:"reasons,omitempty"`
+	Status      SensorStatus `json:"status"`
+	InterfaceID InterfaceID  `json:"interface_id"`
+	Total       float64      `json:"total"`   // composite score 0.0-1.0
+	Latency     float64      `json:"latency"` // 0.0-1.0 sub-score
+	PacketLoss  float64      `json:"packet_loss"`
+	Jitter      float64      `json:"jitter"`
+	Bandwidth   float64      `json:"bandwidth"`
+	Stability   float64      `json:"stability"`
+	LinkHealth  float64      `json:"link_health"`
+	Cost        float64      `json:"cost"`  // inverted: 1.0 = cheap
+	Power       float64      `json:"power"` // inverted: 1.0 = low power
+	PolicyFit   float64      `json:"policy_fit"`
+	Reasons     []string     `json:"reasons,omitempty"`
 }
 
 // ──────────────────────────────────────────────

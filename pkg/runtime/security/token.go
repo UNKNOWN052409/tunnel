@@ -8,6 +8,8 @@ import (
 	"encoding/hex"
 	"encoding/json"
 	"fmt"
+	"maps"
+	"slices"
 	"sort"
 	"sync"
 	"time"
@@ -60,10 +62,7 @@ type Token struct {
 
 // Clone returns a deep copy.
 func (t *Token) Clone() *Token {
-	claims := make(map[string]string, len(t.Claims))
-	for k, v := range t.Claims {
-		claims[k] = v
-	}
+	claims := maps.Clone(t.Claims)
 	return &Token{
 		ID:         t.ID,
 		Type:       t.Type,
@@ -78,7 +77,7 @@ func (t *Token) Clone() *Token {
 
 // IsExpired returns true if the token has expired.
 func (t *Token) IsExpired() bool {
-	return time.Now().After(t.ExpiresAt)
+	return !time.Now().Before(t.ExpiresAt)
 }
 
 // IsValid returns true if the token is currently valid (not expired).
@@ -100,17 +99,21 @@ type TokenManager struct {
 	tokens  map[string]*Token
 	revoked map[IdentityID]time.Time
 	version int
+	clock   func() time.Time
 }
 
 // NewTokenManager creates a token manager with a random signing key.
 func NewTokenManager() *TokenManager {
 	key := make([]byte, 32)
-	_, _ = rand.Read(key)
+	if _, err := rand.Read(key); err != nil {
+		panic(fmt.Errorf("token signing key generation failed: %w", err))
+	}
 	return &TokenManager{
 		signing: key,
 		tokens:  make(map[string]*Token),
 		revoked: make(map[IdentityID]time.Time),
 		version: 1,
+		clock:   time.Now,
 	}
 }
 
@@ -123,13 +126,14 @@ func (tm *TokenManager) Issue(identityID IdentityID, typ TokenType, claims map[s
 		return nil, fmt.Errorf("identity ID is required")
 	}
 
+	now := tm.now()
 	token := &Token{
 		ID:         identityID, // reuse identity ID as token ID for traceability
 		Type:       typ,
 		IdentityID: identityID,
-		Claims:     claims,
-		IssuedAt:   time.Now(),
-		ExpiresAt:  time.Now().Add(ttl),
+		Claims:     maps.Clone(claims),
+		IssuedAt:   now,
+		ExpiresAt:  now.Add(ttl),
 		Version:    tm.version,
 	}
 
@@ -161,14 +165,14 @@ func (tm *TokenManager) Verify(tokenStr string) (*Token, error) {
 	}
 
 	// Check expiry
-	if token.IsExpired() {
+	if !tm.now().Before(token.ExpiresAt) {
 		return nil, fmt.Errorf("token expired at %s", token.ExpiresAt)
 	}
 
 	// Check revocation
 	tm.mu.RLock()
+	defer tm.mu.RUnlock()
 	_, revoked := tm.revoked[token.IdentityID]
-	tm.mu.RUnlock()
 	if revoked {
 		return nil, fmt.Errorf("identity %s is revoked", token.IdentityID)
 	}
@@ -189,8 +193,22 @@ func (tm *TokenManager) Verify(tokenStr string) (*Token, error) {
 func (tm *TokenManager) Revoke(identityID IdentityID) {
 	tm.mu.Lock()
 	defer tm.mu.Unlock()
-	tm.revoked[identityID] = time.Now()
+	tm.revoked[identityID] = tm.now()
 	delete(tm.tokens, string(identityID))
+}
+
+func (tm *TokenManager) now() time.Time {
+	if tm.clock != nil {
+		return tm.clock()
+	}
+	return time.Now()
+}
+
+func (tm *TokenManager) isRevoked(identityID IdentityID) bool {
+	tm.mu.RLock()
+	defer tm.mu.RUnlock()
+	_, revoked := tm.revoked[identityID]
+	return revoked
 }
 
 // Claims returns the claims map for a valid token string.
@@ -203,14 +221,24 @@ func (tm *TokenManager) Claims(tokenStr string) (map[string]string, error) {
 }
 
 // sign creates an HMAC-SHA256 signature for the token payload.
+type tokenTimestampParts struct {
+	Seconds int64 `json:"seconds"`
+	Nanos   int64 `json:"nanos"`
+}
+
+func canonicalTokenTimestamp(t time.Time) tokenTimestampParts {
+	utc := t.UTC()
+	return tokenTimestampParts{Seconds: utc.Unix(), Nanos: int64(utc.Nanosecond())}
+}
+
 func (tm *TokenManager) sign(token *Token) (string, error) {
 	payload, err := json.Marshal(map[string]interface{}{
 		"id":          token.ID,
 		"type":        token.Type,
 		"identity_id": token.IdentityID,
 		"claims":      token.Claims,
-		"issued_at":   token.IssuedAt.UnixNano(),
-		"expires_at":  token.ExpiresAt.UnixNano(),
+		"issued_at":   canonicalTokenTimestamp(token.IssuedAt),
+		"expires_at":  canonicalTokenTimestamp(token.ExpiresAt),
 		"version":     token.Version,
 	})
 	if err != nil {
@@ -253,7 +281,7 @@ func NewAPIKeyManager() *APIKeyManager {
 	}
 }
 
-// Generate creates a new API key. Returns the raw key (one-time display) and the stored entry.
+// Generate creates a new API key. Returns the raw key (one-time display) and a snapshot.
 func (am *APIKeyManager) Generate(name string, permissions []Permission, roles []string, ttl time.Duration) (string, *APIKey, error) {
 	if name == "" {
 		return "", nil, fmt.Errorf("key name is required")
@@ -261,36 +289,43 @@ func (am *APIKeyManager) Generate(name string, permissions []Permission, roles [
 
 	// Generate raw key
 	raw := make([]byte, 32)
-	_, _ = rand.Read(raw)
+	if _, err := rand.Read(raw); err != nil {
+		return "", nil, fmt.Errorf("API key generation failed: %w", err)
+	}
 	rawKey := base64.RawURLEncoding.EncodeToString(raw)
 
 	// Hash the key
 	hash := sha256.Sum256([]byte(rawKey))
 
-	perms := make([]Permission, len(permissions))
-	copy(perms, permissions)
-
-	rolesCopy := make([]string, len(roles))
-	copy(rolesCopy, roles)
-
-	key := &APIKey{
+	key := cloneAPIKey(&APIKey{
 		ID:          fmt.Sprintf("ak-%x", raw[:8]),
 		Name:        name,
 		Hash:        hex.EncodeToString(hash[:]),
 		Prefix:      rawKey[:8],
-		Permissions: perms,
-		Roles:       rolesCopy,
+		Permissions: permissions,
+		Roles:       roles,
 		Created:     time.Now(),
-	}
+	})
 	if ttl > 0 {
 		key.Expires = time.Now().Add(ttl)
 	}
 
+	result := cloneAPIKey(key)
 	am.mu.Lock()
 	am.keys[key.Hash] = key
 	am.mu.Unlock()
 
-	return rawKey, key, nil
+	return rawKey, result, nil
+}
+
+func cloneAPIKey(key *APIKey) *APIKey {
+	result := *key
+	result.Roles = slices.Clone(key.Roles)
+	result.Permissions = slices.Clone(key.Permissions)
+	for i := range result.Permissions {
+		result.Permissions[i].Conditions = slices.Clone(key.Permissions[i].Conditions)
+	}
+	return &result
 }
 
 // Verify checks a raw key against stored hashes.
@@ -302,9 +337,9 @@ func (am *APIKeyManager) Verify(rawKey string) (*APIKey, bool) {
 	hash := sha256.Sum256([]byte(rawKey))
 	hashStr := hex.EncodeToString(hash[:])
 
-	am.mu.RLock()
+	am.mu.Lock()
+	defer am.mu.Unlock()
 	key, exists := am.keys[hashStr]
-	am.mu.RUnlock()
 
 	if !exists {
 		return nil, false
@@ -316,14 +351,8 @@ func (am *APIKeyManager) Verify(rawKey string) (*APIKey, bool) {
 		return nil, false
 	}
 
-	// Update last used
-	am.mu.Lock()
-	if k, ok := am.keys[hashStr]; ok {
-		k.LastUsed = time.Now()
-	}
-	am.mu.Unlock()
-
-	return key, true
+	key.LastUsed = time.Now()
+	return cloneAPIKey(key), true
 }
 
 // Revoke invalidates an API key by ID.
@@ -347,7 +376,7 @@ func (am *APIKeyManager) List() []*APIKey {
 
 	result := make([]*APIKey, 0, len(am.keys))
 	for _, key := range am.keys {
-		result = append(result, key)
+		result = append(result, cloneAPIKey(key))
 	}
 	sort.Slice(result, func(i, j int) bool { return result[i].ID < result[j].ID })
 	return result

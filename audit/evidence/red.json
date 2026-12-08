@@ -1,0 +1,29 @@
+{
+  "toolchain": "go version go1.26.3 linux/amd64\n",
+  "source_sha256": {
+    "pkg/runtime/memory/buffer.go": "f5d30e715fb863379cf761bca1784faf42dee398a1c6c8ec686059700efcf09e",
+    "pkg/runtime/config/config.go": "8113e9f809ae7d0c3bf125960e26f91a1b7f33b7ea23f7d6dcfc00f550033859",
+    "pkg/runtime/config/history.go": "cef1d8720590bab51902fbeb8efc4731e0ce8355d3d2381aa374687f8169e39a",
+    "pkg/runtime/security/token.go": "3f83d8d12b5369ffc68544bdfb13c33a34ecf17f5cb5fcfd1390a32eea3886f8"
+  },
+  "results": {
+    "./pkg/runtime/memory": {
+      "code": 1,
+      "seconds": 23.57520483600092,
+      "stdout": "--- FAIL: FuzzBufferCursor (0.00s)\n    --- FAIL: FuzzBufferCursor/seed#2 (0.00s)\npanic: runtime error: slice bounds out of range [7:6] [recovered, repanicked]\n\ngoroutine 24 [running]:\ntesting.tRunner.func1.2({0x601480, 0x220d6466e1e0})\n\t/tmp/fabric-audit-tools/go/src/testing/testing.go:1974 +0x232\ntesting.tRunner.func1()\n\t/tmp/fabric-audit-tools/go/src/testing/testing.go:1977 +0x349\npanic({0x601480?, 0x220d6466e1e0?})\n\t/tmp/fabric-audit-tools/go/src/runtime/panic.go:860 +0x13a\ngithub.com/fabric/fabric-runtime/pkg/runtime/memory.(*Buffer).Slice(...)\n\t/tmp/mscompute/network-tunnel-latest/pkg/runtime/memory/buffer.go:54\ngithub.com/fabric/fabric-runtime/pkg/runtime/memory.FuzzBufferCursor.func1(0x220d646766c8, {0x220d6460e4b0, 0xe, 0xe}, 0xffffffffffffffff)\n\t/tmp/mscompute/network-tunnel-latest/pkg/runtime/memory/buffer_properties_test.go:23 +0x6e5\nreflect.Value.call({0x5d9ae0?, 0x627cd8?, 0x13?}, {0x615bef, 0x4}, {0x220d64608300, 0x3, 0x4?})\n\t/tmp/fabric-audit-tools/go/src/reflect/value.go:586 +0xf0c\nreflect.Value.Call({0x5d9ae0?, 0x627cd8?, 0x50a4e0?}, {0x220d64608300?, 0x614a00?, 0x220d646223c0?})\n\t/tmp/fabric-audit-tools/go/src/reflect/value.go:369 +0xb9\ntesting.(*F).Fuzz.func1.1(0x220d646766c8?)\n\t/tmp/fabric-audit-tools/go/src/testing/fuzz.go:341 +0x365\ntesting.tRunner(0x220d646766c8, 0x220d6468a240)\n\t/tmp/fabric-audit-tools/go/src/testing/testing.go:2036 +0xea\ncreated by testing.(*F).Fuzz.func1 in goroutine 21\n\t/tmp/fabric-audit-tools/go/src/testing/fuzz.go:328 +0x668\nFAIL\tgithub.com/fabric/fabric-runtime/pkg/runtime/memory\t0.005s\nFAIL\n",
+      "stderr": ""
+    },
+    "./pkg/runtime/config": {
+      "code": 1,
+      "seconds": 0.7700117510103155,
+      "stdout": "--- FAIL: FuzzConfigIntegerParsing (0.00s)\n    --- FAIL: FuzzConfigIntegerParsing/seed#1 (0.00s)\n        config_properties_test.go:32: GetInt(json.Number(\" 42 \"))=0, want 97\n    --- FAIL: FuzzConfigIntegerParsing/seed#4 (0.00s)\n        config_properties_test.go:23: GetInt(\"12garbage\")=12, want 97\n    --- FAIL: FuzzConfigIntegerParsing/seed#5 (0.00s)\n        config_properties_test.go:23: GetInt(\"12 34\")=12, want 97\n    --- FAIL: FuzzConfigIntegerParsing/seed#6 (0.00s)\n        config_properties_test.go:23: GetInt(\"1.2\")=1, want 97\n    --- FAIL: FuzzConfigIntegerParsing/seed#7 (0.00s)\n        config_properties_test.go:32: GetInt(json.Number(\"9999999999999999999999999999\"))=9223372036854775807, want 97\n    --- FAIL: FuzzConfigIntegerParsing/seed#8 (0.00s)\n        config_properties_test.go:32: GetInt(json.Number(\"\"))=0, want 97\n--- FAIL: FuzzConfigDiffTypedSymmetry (0.00s)\n    --- FAIL: FuzzConfigDiffTypedSymmetry/seed#0 (0.00s)\n        config_properties_test.go:49: Diff must detect type changes and have an empty identity\n    --- FAIL: FuzzConfigDiffTypedSymmetry/seed#1 (0.00s)\n        config_properties_test.go:49: Diff must detect type changes and have an empty identity\nFAIL\nFAIL\tgithub.com/fabric/fabric-runtime/pkg/runtime/config\t0.004s\nFAIL\n",
+      "stderr": ""
+    },
+    "./pkg/runtime/security": {
+      "code": 1,
+      "seconds": 12.70383999600017,
+      "stdout": "--- FAIL: FuzzAPIKeyOwnership (0.00s)\n    --- FAIL: FuzzAPIKeyOwnership/seed#0 (0.00s)\n        token_properties_test.go:46: caller mutation changed manager-owned authentication state\n    --- FAIL: FuzzAPIKeyOwnership/seed#1 (0.00s)\n        token_properties_test.go:46: caller mutation changed manager-owned authentication state\n    --- FAIL: FuzzAPIKeyOwnership/seed#2 (0.00s)\n        token_properties_test.go:46: caller mutation changed manager-owned authentication state\nFAIL\nFAIL\tgithub.com/fabric/fabric-runtime/pkg/runtime/security\t0.005s\nFAIL\n",
+      "stderr": ""
+    }
+  }
+}

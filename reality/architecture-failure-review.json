@@ -1,0 +1,3473 @@
+{
+  "schema_version": 1,
+  "review_kind": "read-only architecture cohort/checkpoint failure diagnosis",
+  "reviewed_at": "2026-12-07T12:50:56.244Z",
+  "status": "INCOMPLETE_COHORT_NO_NETWORK_WINNER",
+  "ownership": {
+    "created_file": "reality/architecture-failure-review.json",
+    "source_or_harness_edits": false,
+    "historical_evidence_edits": false,
+    "shell_commands_executed": 0,
+    "tests_or_network_experiments_executed": 0,
+    "method": "Local Node filesystem reads, SHA256 and deterministic analysis of preserved JSON/source only; no rerun or runtime observation."
+  },
+  "summary": {
+    "finding": "The recorded cross-host configuration genuinely failed completion/gating, predominantly at request-level TLS/header/body deadlines. This is not proof of object corruption, a production forwarder failure, or an inherent architectural limit. Five functionally correct degraded-origin runs also fail the original natural-cohort eligibility gate and remain failures.",
+    "expected_task_ids": 64,
+    "attempted_task_ids": 63,
+    "passed_attempts": 31,
+    "failed_attempts": 32,
+    "unattempted_task_ids": [
+      "recovery-resume-H2"
+    ],
+    "missing_successful_task_ids": 33,
+    "natural_network": {
+      "attempted": 30,
+      "passed": 1,
+      "failed": 29,
+      "client_correct": 6,
+      "client_incomplete": 24,
+      "correct_but_rejected_required_origin": 5
+    },
+    "same_host_baseline": {
+      "attempted": 30,
+      "passed": 30,
+      "failed": 0
+    },
+    "controlled_recovery": {
+      "planned": 4,
+      "attempted": 3,
+      "passed": 0,
+      "failed": 3,
+      "not_attempted": 1
+    },
+    "top_level_errors_array_is_not_failure_denominator": true,
+    "decision": "Keep this run red and preserve every attempt. No eligible five-replicate cross-host full or query comparison exists. Do not integrate H2/H3 or declare H1 a verified cross-host winner from this cohort."
+  },
+  "inputs": {
+    "evidence_directory": "reality/evidence/network-20261207T120412Z-1827a351",
+    "capture_interval": {
+      "started_at": "2026-12-07T12:04:12.536842+00:00",
+      "ended_at": "2026-12-07T12:24:25.092610+00:00"
+    },
+    "source_and_evidence_files": [
+      {
+        "path": "reality/evidence/network-20261207T120412Z-1827a351/checkpoint.json",
+        "bytes": 9761,
+        "sha256": "3a53aac05de486d4d974ca827333de972b4c61a5d5f5c52e184170348a9f617a",
+        "matches_recorded_source_hash": null
+      },
+      {
+        "path": "reality/evidence/network-20261207T120412Z-1827a351/plan.json",
+        "bytes": 9585,
+        "sha256": "27b6842c0931b55417b0cce837a017c4985a204078e452191a3c929f95dccf6e",
+        "matches_recorded_source_hash": null
+      },
+      {
+        "path": "reality/evidence/network-20261207T120412Z-1827a351/report.json",
+        "bytes": 1212332,
+        "sha256": "e1158f85315ff2e7f66cd6327761409bcaf743f07164c90bebab3a99621209bf",
+        "matches_recorded_source_hash": null
+      },
+      {
+        "path": "reality/preregistered-architectures.json",
+        "bytes": 3403,
+        "sha256": "85ff1ef8fde21538e6a9eebe0e1beabf7a610786d09b1a3b91aa9ad2047e9521",
+        "matches_recorded_source_hash": null
+      },
+      {
+        "path": "tools/reality/network.py",
+        "bytes": 140148,
+        "sha256": "db5c4014f8650bd9658d7f0e24914236466f298ff5b112e861e7c66bdb8f3bc0",
+        "matches_recorded_source_hash": true
+      },
+      {
+        "path": "cmd/fabric-lab/main.go",
+        "bytes": 12706,
+        "sha256": "38de23db8d0785d40a8c97ab7312b2b9025b2ffc1dacefad2cb835777312515c",
+        "matches_recorded_source_hash": true
+      },
+      {
+        "path": "internal/realitylab/protocol.go",
+        "bytes": 6037,
+        "sha256": "a2997c2765b7001ae480f5bf0eeb6eddb3ae81e185b22448ea6b2bbcd680e5f8",
+        "matches_recorded_source_hash": true
+      },
+      {
+        "path": "internal/realitylab/client.go",
+        "bytes": 11265,
+        "sha256": "7436c5c2545bfc64df89aaf22701432f5a051d015690ef2f40cf24815c4bdb2a",
+        "matches_recorded_source_hash": true
+      },
+      {
+        "path": "internal/realitylab/run.go",
+        "bytes": 15837,
+        "sha256": "712826de0753164eb13a0ff333095680dca2e7ecc261116723755ea8cd57851e",
+        "matches_recorded_source_hash": true
+      },
+      {
+        "path": "internal/realitylab/server.go",
+        "bytes": 10905,
+        "sha256": "0c864eae5f2fd509b717de6e7ea0a262bd8d7be2f15a67d433682b2aa7817ff5",
+        "matches_recorded_source_hash": true
+      }
+    ],
+    "binary_sha256": "e5303075d031de648f329c62ebdb2d736c3b84a6c035c2ddfd0e990191778d1b",
+    "pki_helper_sha256": "72ed26a7e1e145811ce4975b0c75537bfaddf0b4fe6b8389afeb87cc9e98eaaa",
+    "dataset_bytes": 33554432,
+    "dataset_sha256": "860695d952ff9b0725e73714d248ef898eabadafc55325bce861d25b4cc03fb2",
+    "dataset_seed": 20261207,
+    "recorded_source_sha256": "fe28f5a98953b81991d3af16d0ebfe4076b784af82a3b187412b6a5d00ecc63d",
+    "source_binary_correspondence": {
+      "value": null,
+      "recorded_statement": "unknown; main must build this binary from the recorded source",
+      "note": "Relevant current local source bytes match all corresponding source hashes in this report. That supports source tracing, but does not independently prove that the prebuilt executable was built from these bytes; no build receipt was verified in this review."
+    },
+    "large_integer_handling": "Task seeds exceed IEEE754 exact integer range. No seed comparisons or rewritten plans/checkpoints use parsed JS Number values; hashes are over original bytes."
+  },
+  "denominators": {
+    "derivation": "60 plan.tasks IDs (30 network + 30 same-host baseline) plus four recovery IDs added by scorecard(); all are unique. 63 unique attempts cover 63 unique IDs. 32 failed + 31 passed =63; 32 failed + one unattempted resume =33 missing successes.",
+    "expected_recovery_ids": [
+      "recovery-drop-H2",
+      "recovery-timeout-H2",
+      "recovery-checkpoint-H2",
+      "recovery-resume-H2"
+    ],
+    "grid": [
+      {
+        "phase": "network",
+        "workload": "full",
+        "hypothesis": "H1",
+        "attempted": 5,
+        "passed": 0,
+        "client_correct": 0,
+        "failed": 5
+      },
+      {
+        "phase": "network",
+        "workload": "full",
+        "hypothesis": "H2",
+        "attempted": 5,
+        "passed": 0,
+        "client_correct": 1,
+        "failed": 5
+      },
+      {
+        "phase": "network",
+        "workload": "full",
+        "hypothesis": "H3",
+        "attempted": 5,
+        "passed": 0,
+        "client_correct": 0,
+        "failed": 5
+      },
+      {
+        "phase": "network",
+        "workload": "query",
+        "hypothesis": "H1",
+        "attempted": 5,
+        "passed": 0,
+        "client_correct": 0,
+        "failed": 5
+      },
+      {
+        "phase": "network",
+        "workload": "query",
+        "hypothesis": "H2",
+        "attempted": 5,
+        "passed": 0,
+        "client_correct": 1,
+        "failed": 5
+      },
+      {
+        "phase": "network",
+        "workload": "query",
+        "hypothesis": "H3",
+        "attempted": 5,
+        "passed": 1,
+        "client_correct": 4,
+        "failed": 4
+      },
+      {
+        "phase": "baseline",
+        "workload": "full",
+        "hypothesis": "H1",
+        "attempted": 5,
+        "passed": 5,
+        "client_correct": 5,
+        "failed": 0
+      },
+      {
+        "phase": "baseline",
+        "workload": "full",
+        "hypothesis": "H2",
+        "attempted": 5,
+        "passed": 5,
+        "client_correct": 5,
+        "failed": 0
+      },
+      {
+        "phase": "baseline",
+        "workload": "full",
+        "hypothesis": "H3",
+        "attempted": 5,
+        "passed": 5,
+        "client_correct": 5,
+        "failed": 0
+      },
+      {
+        "phase": "baseline",
+        "workload": "query",
+        "hypothesis": "H1",
+        "attempted": 5,
+        "passed": 5,
+        "client_correct": 5,
+        "failed": 0
+      },
+      {
+        "phase": "baseline",
+        "workload": "query",
+        "hypothesis": "H2",
+        "attempted": 5,
+        "passed": 5,
+        "client_correct": 5,
+        "failed": 0
+      },
+      {
+        "phase": "baseline",
+        "workload": "query",
+        "hypothesis": "H3",
+        "attempted": 5,
+        "passed": 5,
+        "client_correct": 5,
+        "failed": 0
+      }
+    ],
+    "network_failed_attempt_classes": {
+      "stream_body_deadline": 12,
+      "all_manifest_discovery_failed": 9,
+      "correct_but_required_origin_gate_failed": 5,
+      "chunk_attempts_exhausted": 3
+    },
+    "evidence": [
+      {
+        "path": "reality/evidence/network-20261207T120412Z-1827a351/report.json",
+        "sha256": "e1158f85315ff2e7f66cd6327761409bcaf743f07164c90bebab3a99621209bf",
+        "json_pointer": "/results"
+      },
+      {
+        "path": "reality/evidence/network-20261207T120412Z-1827a351/report.json",
+        "sha256": "e1158f85315ff2e7f66cd6327761409bcaf743f07164c90bebab3a99621209bf",
+        "json_pointer": "/failed_attempts"
+      },
+      {
+        "path": "reality/evidence/network-20261207T120412Z-1827a351/report.json",
+        "sha256": "e1158f85315ff2e7f66cd6327761409bcaf743f07164c90bebab3a99621209bf",
+        "json_pointer": "/missing_completed_task_ids"
+      },
+      {
+        "path": "reality/evidence/network-20261207T120412Z-1827a351/checkpoint.json",
+        "sha256": "3a53aac05de486d4d974ca827333de972b4c61a5d5f5c52e184170348a9f617a",
+        "json_pointer": "/completed"
+      },
+      {
+        "path": "tools/reality/network.py",
+        "sha256": "db5c4014f8650bd9658d7f0e24914236466f298ff5b112e861e7c66bdb8f3bc0",
+        "lines": [
+          1770,
+          1779
+        ],
+        "note": "Expected IDs and complete cohort/all-task gates"
+      }
+    ]
+  },
+  "findings": [
+    {
+      "id": "ARCHFAIL001",
+      "severity": "blocking",
+      "title": "15-second request budget includes full response body; 180-second run budget cannot extend it",
+      "classification": "confirmed configuration mechanism; observed deadline failures; environmental root cause unresolved",
+      "observed": {
+        "request_timeout_seconds": 15,
+        "run_timeout_seconds": 180,
+        "controlled_timeout_request_seconds": 1,
+        "experiment_deadline_seconds": 1800,
+        "maximum_client_elapsed_seconds": 137.168983656,
+        "client_watchdog_terminations": 0,
+        "full_stream_body_deadline_failures": 12,
+        "chunk_exhaustion_natural_failures": 3,
+        "natural_request_error_classes": {
+          "success": 290,
+          "deadline_timeout": 55,
+          "tls_handshake_timeout": 18,
+          "eof": 10,
+          "sibling_or_context_canceled": 7
+        }
+      },
+      "mechanism": "Both harness and lab CLI default to 15s request and 180s timed run. NewClient sets http.Client.Timeout as well as Dialer.Timeout, TLSHandshakeTimeout and ResponseHeaderTimeout to the request budget. Thus H1 or H3-full must finish its entire 32 MiB request within 15s even if run context has time left. H2 gets that cap per 256 KiB chunk; the comparison is deadline-policy sensitive, not a uniform full-task timeout.",
+      "derived_budget": {
+        "minimum_full_body_bytes_per_second_ignoring_setup": 2236962.1333333333,
+        "minimum_full_body_megabits_per_second_ignoring_setup": 17.895697066666667,
+        "minimum_chunk_bytes_per_second_ignoring_setup": 17476.266666666666,
+        "interpretation": "Arithmetic admission requirements, not measured link capacity; handshake/header time consumes the same request budget and increases required transfer rate."
+      },
+      "concrete_example": {
+        "task_id": "network-query-r05-H1",
+        "request_body_bytes_received": 28950528,
+        "request_elapsed_seconds": 15.001323143,
+        "result_elapsed_seconds": 15.651000006,
+        "error": "context deadline exceeded (Client.Timeout or context cancellation while reading body)",
+        "interpretation": "Substantial progress was canceled before 33554432 bytes. It is a true incomplete result, not an observed SHA mismatch. No extrapolated completion time is treated as a successful sample.",
+        "evidence": {
+          "path": "reality/evidence/network-20261207T120412Z-1827a351/tasks/network-query-r05-H1-d8cfad444ae848eb.json",
+          "sha256": "e873354225bc4fd30ff57e06ef6677a7c61e6d298bd6316954316e9e54cbee3f",
+          "json_pointer": "/result/requests/2"
+        }
+      },
+      "evidence": [
+        {
+          "path": "reality/evidence/network-20261207T120412Z-1827a351/report.json",
+          "sha256": "e1158f85315ff2e7f66cd6327761409bcaf743f07164c90bebab3a99621209bf",
+          "json_pointer": "/inputs"
+        },
+        {
+          "path": "reality/evidence/network-20261207T120412Z-1827a351/report.json",
+          "sha256": "e1158f85315ff2e7f66cd6327761409bcaf743f07164c90bebab3a99621209bf",
+          "json_pointer": "/limits"
+        },
+        {
+          "path": "tools/reality/network.py",
+          "sha256": "db5c4014f8650bd9658d7f0e24914236466f298ff5b112e861e7c66bdb8f3bc0",
+          "lines": [
+            453,
+            467
+          ],
+          "note": "Exact CLI request/run timeout and chunk arguments"
+        },
+        {
+          "path": "tools/reality/network.py",
+          "sha256": "db5c4014f8650bd9658d7f0e24914236466f298ff5b112e861e7c66bdb8f3bc0",
+          "lines": [
+            1584,
+            1595
+          ],
+          "note": "1s controlled-timeout override and bounded child lifetime"
+        },
+        {
+          "path": "tools/reality/network.py",
+          "sha256": "db5c4014f8650bd9658d7f0e24914236466f298ff5b112e861e7c66bdb8f3bc0",
+          "lines": [
+            2134,
+            2136
+          ],
+          "note": "Harness defaults"
+        },
+        {
+          "path": "cmd/fabric-lab/main.go",
+          "sha256": "38de23db8d0785d40a8c97ab7312b2b9025b2ffc1dacefad2cb835777312515c",
+          "lines": [
+            143,
+            148
+          ],
+          "note": "Lab defaults explicitly include response body"
+        },
+        {
+          "path": "cmd/fabric-lab/main.go",
+          "sha256": "38de23db8d0785d40a8c97ab7312b2b9025b2ffc1dacefad2cb835777312515c",
+          "lines": [
+            283,
+            296
+          ],
+          "note": "Separate run context and fatal result aggregation"
+        },
+        {
+          "path": "internal/realitylab/client.go",
+          "sha256": "7436c5c2545bfc64df89aaf22701432f5a051d015690ef2f40cf24815c4bdb2a",
+          "lines": [
+            96,
+            101
+          ],
+          "note": "Client default and admissible timeout bounds"
+        },
+        {
+          "path": "internal/realitylab/client.go",
+          "sha256": "7436c5c2545bfc64df89aaf22701432f5a051d015690ef2f40cf24815c4bdb2a",
+          "lines": [
+            151,
+            152
+          ],
+          "note": "Transport and whole HTTP request deadlines"
+        }
+      ]
+    },
+    {
+      "id": "ARCHFAIL002",
+      "severity": "blocking",
+      "title": "Discovery timeout/EOF is collapsed into no-authenticated-endpoint and downstream missing-result validation",
+      "classification": "confirmed diagnostics distinction; no corruption proved",
+      "observed": {
+        "all_manifest_discovery_failed_tasks": 9,
+        "failed_endpoint_records_in_those_tasks": 18,
+        "endpoint_error_classes": {
+          "tls_handshake_timeout": 8,
+          "deadline_timeout": 8,
+          "eof": 2
+        },
+        "natural_server_tls_handshake_io_timeout_log_lines": 62
+      },
+      "interpretation": "The nine no-authenticated-endpoint results came from failed TLS/header/EOF manifest requests, not a demonstrated wrong dataset or rejected credential. No reference manifest was established, so harness equality checks also emit manifest/digest/oracle mismatch strings against absent results. These strings are gate failures; counting them as nine corrupt objects or ten incorrect canonical computations would overclaim.",
+      "request_timing_observation": {
+        "successful_natural_manifest_seconds": {
+          "n": 26,
+          "min": 0.620679876,
+          "p50": 0.8481055534999999,
+          "p95": 3.388786811,
+          "p99": 4.914229088,
+          "max": 5.305901531
+        },
+        "successful_natural_chunk_seconds": {
+          "n": 260,
+          "min": 0.217326667,
+          "p50": 1.2223006245,
+          "p95": 5.56409561225,
+          "p99": 6.895283891110003,
+          "max": 14.051165365
+        },
+        "scope": "Descriptive per-request successes across failed and passed network tasks; these are not five-replicate eligible architecture distributions and must not be substituted for them."
+      },
+      "server_budget_note": "ServerHTTP also sets ReadHeaderTimeout=5s, ReadTimeout=30s and WriteTimeout=120s. Natural server stderr contains 62 TLS handshake i/o timeouts. This is a separate server-side timing boundary to inspect in a future diagnostic; this review does not infer the exact time-to-timeout or underlying SSH/overlay/CPU cause from wall-clock log lines.",
+      "clock_note": "Server stderr uses unzoned local wall-clock strings while task timestamps carry UTC offsets. Count log messages; do not align cross-machine times or derive network latency from their apparent wall-clock offsets.",
+      "not_established": [
+        "credential or CA rejection",
+        "object or chunk SHA mismatch among received complete data",
+        "a production transport bug",
+        "physical link throughput or path independence",
+        "which of overlay congestion, SSH multiplexing/flow control, scheduler/CPU pressure or application behavior caused the observed stalls"
+      ],
+      "evidence": [
+        {
+          "path": "reality/evidence/network-20261207T120412Z-1827a351/tasks/network-query-r01-H2-d8c5adf655884af5.json",
+          "sha256": "305803d37a0e65cd69e1d7e32ce2e5b542a23ff9bb1d10892c5e09ac760be731",
+          "json_pointer": "/result/endpoints"
+        },
+        {
+          "path": "reality/evidence/network-20261207T120412Z-1827a351/tasks/network-full-r01-H2-11dea16aa2de4eb5.json",
+          "sha256": "959928501e491135a4fa144474840933f799adc7fbdae23c371396ac7c2a11fb",
+          "json_pointer": "/result/endpoints"
+        },
+        {
+          "path": "reality/evidence/network-20261207T120412Z-1827a351/tasks/network-full-r02-H3-aa8d7f3975ff4ff3.json",
+          "sha256": "8bae6b95076d9fb52fecd0c2c8447c2303a0f37bcdd879fe13d29d731a857fd3",
+          "json_pointer": "/result/endpoints"
+        },
+        {
+          "path": "reality/evidence/network-20261207T120412Z-1827a351/tasks/network-full-r02-H1-9fe89bdec59549d5.json",
+          "sha256": "9bcf5dd9ebe99a5bfd8af5824817c97244d4fe0ec44b01ca6f6b37890419b144",
+          "json_pointer": "/result/endpoints"
+        },
+        {
+          "path": "reality/evidence/network-20261207T120412Z-1827a351/tasks/network-query-r02-H3-aab07d46032d49ec.json",
+          "sha256": "108ebc08eccf731d57c844dec451c858f13551f53617031cd033d31ff50e7ff0",
+          "json_pointer": "/result/endpoints"
+        },
+        {
+          "path": "reality/evidence/network-20261207T120412Z-1827a351/tasks/network-query-r02-H2-74d8fe7b22754dd4.json",
+          "sha256": "1dc4fe9bbdbfc909b5fd8988c433d1e5902935219aa941d03c5d471f69ba3e45",
+          "json_pointer": "/result/endpoints"
+        },
+        {
+          "path": "reality/evidence/network-20261207T120412Z-1827a351/tasks/network-full-r04-H2-eee0180b31434cf7.json",
+          "sha256": "f740dedc995380430bd437163e7027255f02d0fc2da0f635f0dfd041c8d1f15a",
+          "json_pointer": "/result/endpoints"
+        },
+        {
+          "path": "reality/evidence/network-20261207T120412Z-1827a351/tasks/network-query-r04-H1-cd9118adc52f485a.json",
+          "sha256": "f57deae5aee9171e1c8b9f2f1a83e8130849af3f03a1e7eb01344422e8d22561",
+          "json_pointer": "/result/endpoints"
+        },
+        {
+          "path": "reality/evidence/network-20261207T120412Z-1827a351/tasks/network-query-r04-H2-25cd46a21afa4a35.json",
+          "sha256": "2e58364cf17f5a871dff6e2d4ce8afd6d757755332e99ecc9fcb3e288407d776",
+          "json_pointer": "/result/endpoints"
+        },
+        {
+          "path": "internal/realitylab/client.go",
+          "sha256": "7436c5c2545bfc64df89aaf22701432f5a051d015690ef2f40cf24815c4bdb2a",
+          "lines": [
+            289,
+            333
+          ],
+          "note": "Parallel manifest discovery, eligibility checks and generic aggregate error"
+        },
+        {
+          "path": "internal/realitylab/run.go",
+          "sha256": "712826de0753164eb13a0ff333095680dca2e7ecc261116723755ea8cd57851e",
+          "lines": [
+            107,
+            112
+          ],
+          "note": "Return before assigning result.Manifest on discovery failure"
+        },
+        {
+          "path": "tools/reality/network.py",
+          "sha256": "db5c4014f8650bd9658d7f0e24914236466f298ff5b112e861e7c66bdb8f3bc0",
+          "lines": [
+            1471,
+            1488
+          ],
+          "note": "Missing outputs still fail exact correctness and manifest gates"
+        },
+        {
+          "path": "internal/realitylab/server.go",
+          "sha256": "0c864eae5f2fd509b717de6e7ea0a262bd8d7be2f15a67d433682b2aa7817ff5",
+          "lines": [
+            353,
+            354
+          ],
+          "note": "Fixed server HTTP deadline settings"
+        },
+        {
+          "path": "reality/evidence/network-20261207T120412Z-1827a351/report.json",
+          "sha256": "e1158f85315ff2e7f66cd6327761409bcaf743f07164c90bebab3a99621209bf",
+          "json_pointer": "/server_termination/0/raw/stderr"
+        },
+        {
+          "path": "reality/evidence/network-20261207T120412Z-1827a351/report.json",
+          "sha256": "e1158f85315ff2e7f66cd6327761409bcaf743f07164c90bebab3a99621209bf",
+          "json_pointer": "/server_termination/1/raw/stderr"
+        }
+      ]
+    },
+    {
+      "id": "ARCHFAIL003",
+      "severity": "blocking",
+      "title": "Five correct degraded-origin runs remain in failed-attempt denominator",
+      "classification": "confirmed harness topology gate, not result corruption",
+      "tasks": [
+        {
+          "task_id": "network-query-r01-H3",
+          "elapsed_seconds": 16.004156806,
+          "data_response_body_bytes": 0,
+          "retries": 0,
+          "client_correct": true,
+          "eligible_origins": 1,
+          "configured_origins": 2,
+          "validation_errors": [
+            "natural comparison did not retain all configured eligible origins"
+          ],
+          "full_artifact": null,
+          "evidence": {
+            "path": "reality/evidence/network-20261207T120412Z-1827a351/tasks/network-query-r01-H3-790c455f1a6f4d00.json",
+            "sha256": "c9281229a25f0c028552e9d73df6d20a0ba759159a76b0bf72e4ee6f0ea292f8",
+            "json_pointer": "/"
+          }
+        },
+        {
+          "task_id": "network-query-r03-H3",
+          "elapsed_seconds": 15.929294762,
+          "data_response_body_bytes": 0,
+          "retries": 0,
+          "client_correct": true,
+          "eligible_origins": 1,
+          "configured_origins": 2,
+          "validation_errors": [
+            "natural comparison did not retain all configured eligible origins"
+          ],
+          "full_artifact": null,
+          "evidence": {
+            "path": "reality/evidence/network-20261207T120412Z-1827a351/tasks/network-query-r03-H3-2a572b4bd9e7498d.json",
+            "sha256": "24d84041802f6b94f9112f7fd103df2fc69e0ffaa5a931ac22221e4df1417991",
+            "json_pointer": "/"
+          }
+        },
+        {
+          "task_id": "network-query-r04-H3",
+          "elapsed_seconds": 15.773928018,
+          "data_response_body_bytes": 0,
+          "retries": 0,
+          "client_correct": true,
+          "eligible_origins": 1,
+          "configured_origins": 2,
+          "validation_errors": [
+            "natural comparison did not retain all configured eligible origins"
+          ],
+          "full_artifact": null,
+          "evidence": {
+            "path": "reality/evidence/network-20261207T120412Z-1827a351/tasks/network-query-r04-H3-b7f7157081f44b5e.json",
+            "sha256": "2de7cbfee8616d6c3cee43ef6d7d1069bba846368b0f80e62cd5b1dbdc535d68",
+            "json_pointer": "/"
+          }
+        },
+        {
+          "task_id": "network-full-r05-H2",
+          "elapsed_seconds": 137.168983656,
+          "data_response_body_bytes": 33797074,
+          "retries": 8,
+          "client_correct": true,
+          "eligible_origins": 1,
+          "configured_origins": 2,
+          "validation_errors": [
+            "natural comparison did not retain all configured eligible origins"
+          ],
+          "full_artifact": {
+            "bytes": 33554432,
+            "sha256": "860695d952ff9b0725e73714d248ef898eabadafc55325bce861d25b4cc03fb2"
+          },
+          "evidence": {
+            "path": "reality/evidence/network-20261207T120412Z-1827a351/tasks/network-full-r05-H2-ca4382636d0944dc.json",
+            "sha256": "52fc3ad8f21378278bd9f993ad3e14457ce2bd915f39b8045854f5f6a4e8277e",
+            "json_pointer": "/"
+          }
+        },
+        {
+          "task_id": "network-query-r05-H2",
+          "elapsed_seconds": 24.904870548,
+          "data_response_body_bytes": 33554432,
+          "retries": 0,
+          "client_correct": true,
+          "eligible_origins": 1,
+          "configured_origins": 2,
+          "validation_errors": [
+            "natural comparison did not retain all configured eligible origins"
+          ],
+          "full_artifact": null,
+          "evidence": {
+            "path": "reality/evidence/network-20261207T120412Z-1827a351/tasks/network-query-r05-H2-067aee045b934c9b.json",
+            "sha256": "da7f67dd1ff9e784e1617e69b3a54631782594f60cfa0515cc7634d9e401624d",
+            "json_pointer": "/"
+          }
+        }
+      ],
+      "interpretation": "Three H3 queries and two H2 runs (one full, one query) were correct with CLI exit0, but a configured manifest path was unavailable. network-full-r05-H2 actually produced the exact 33554432-byte SHA-verified artifact after137.168983656s; network-query-r05-H2 transferred all data and matched the independent oracle after24.904870548s. Both used only one discovery-eligible origin and cannot establish multi-origin striping. Do not silently remove the required-origin gate or relabel these five as eligible comparison successes.",
+      "only_network_eligible_success": {
+        "task_id": "network-query-r05-H3",
+        "elapsed_seconds": 1.592605456,
+        "response_body_bytes": 18019,
+        "request_body_bytes": 150,
+        "evidence": {
+          "path": "reality/evidence/network-20261207T120412Z-1827a351/tasks/network-query-r05-H3-79adf71a182b4581.json",
+          "sha256": "645ac37d292fd5d480aa19e4ad02efb073c6c259ce3f3976727e5183e65c7cd2",
+          "json_pointer": "/result"
+        }
+      },
+      "evidence": [
+        {
+          "path": "tools/reality/network.py",
+          "sha256": "db5c4014f8650bd9658d7f0e24914236466f298ff5b112e861e7c66bdb8f3bc0",
+          "lines": [
+            1485,
+            1488
+          ],
+          "note": "Every configured endpoint must remain eligible in natural/baseline comparison"
+        },
+        {
+          "path": "tools/reality/network.py",
+          "sha256": "db5c4014f8650bd9658d7f0e24914236466f298ff5b112e861e7c66bdb8f3bc0",
+          "lines": [
+            1650,
+            1653
+          ],
+          "note": "Only passed task records enter checkpoint.completed"
+        }
+      ]
+    },
+    {
+      "id": "ARCHFAIL004",
+      "severity": "blocking",
+      "title": "Drop and slow-path recovery fail; eight-chunk checkpoint never reached; resume was never attempted",
+      "classification": "confirmed bounded failure under recorded network conditions; resume correctness untested",
+      "controls": [
+        {
+          "task_id": "recovery-drop-H2",
+          "passed": false,
+          "elapsed_seconds": 14.018308058,
+          "error": "chunk 0 exhausted 3 attempts: unexpected EOF",
+          "data_response_body_bytes": 363855,
+          "retries": 3,
+          "newly_verified_chunks": 1,
+          "cache": null,
+          "validation_errors": [
+            "client exit/correctness gate failed",
+            "full-object task did not actually receive all object bytes",
+            "published full-object artifact missing or has wrong size/SHA",
+            "result object digest differs from prescribed dataset"
+          ],
+          "request_trace": [
+            {
+              "operation": "manifest",
+              "chunk": null,
+              "attempt": 1,
+              "endpoint": "https://127.0.0.1:24014",
+              "status": 200,
+              "elapsed_seconds": 0.644284771,
+              "response_body_bytes_read": 8803,
+              "error": null,
+              "certificate_verified": true,
+              "tls_version": 772
+            },
+            {
+              "operation": "manifest",
+              "chunk": null,
+              "attempt": 1,
+              "endpoint": "https://127.0.0.1:24040",
+              "status": 200,
+              "elapsed_seconds": 0.826753554,
+              "response_body_bytes_read": 8803,
+              "error": null,
+              "certificate_verified": true,
+              "tls_version": 772
+            },
+            {
+              "operation": "chunk",
+              "chunk": 1,
+              "attempt": 1,
+              "endpoint": "https://127.0.0.1:24014",
+              "status": 200,
+              "elapsed_seconds": 11.529206618,
+              "response_body_bytes_read": 262144,
+              "error": null,
+              "certificate_verified": true,
+              "tls_version": 772
+            },
+            {
+              "operation": "chunk",
+              "chunk": 2,
+              "attempt": 1,
+              "endpoint": "https://127.0.0.1:24040",
+              "status": 200,
+              "elapsed_seconds": 0.414447193,
+              "response_body_bytes_read": 32768,
+              "error": "unexpected EOF",
+              "certificate_verified": true,
+              "tls_version": 772
+            },
+            {
+              "operation": "chunk",
+              "chunk": 0,
+              "attempt": 1,
+              "endpoint": "https://127.0.0.1:24040",
+              "status": 200,
+              "elapsed_seconds": 0.827614768,
+              "response_body_bytes_read": 32768,
+              "error": "unexpected EOF",
+              "certificate_verified": true,
+              "tls_version": 772
+            },
+            {
+              "operation": "chunk",
+              "chunk": 3,
+              "attempt": 1,
+              "endpoint": "https://127.0.0.1:24014",
+              "status": 200,
+              "elapsed_seconds": 13.189494524,
+              "response_body_bytes_read": 3407,
+              "error": "context canceled",
+              "certificate_verified": true,
+              "tls_version": 772
+            },
+            {
+              "operation": "chunk",
+              "chunk": 2,
+              "attempt": 2,
+              "endpoint": "https://127.0.0.1:24014",
+              "status": 0,
+              "elapsed_seconds": 12.775780942,
+              "response_body_bytes_read": 0,
+              "error": "Get \"https://127.0.0.1:24014/v1/chunk?index=2\": context canceled",
+              "certificate_verified": false,
+              "tls_version": 0
+            },
+            {
+              "operation": "chunk",
+              "chunk": 0,
+              "attempt": 2,
+              "endpoint": "https://127.0.0.1:24014",
+              "status": 0,
+              "elapsed_seconds": 11.127047555,
+              "response_body_bytes_read": 0,
+              "error": "Get \"https://127.0.0.1:24014/v1/chunk?index=0\": EOF",
+              "certificate_verified": false,
+              "tls_version": 0
+            },
+            {
+              "operation": "chunk",
+              "chunk": 4,
+              "attempt": 1,
+              "endpoint": "https://127.0.0.1:24014",
+              "status": 0,
+              "elapsed_seconds": 1.661206633,
+              "response_body_bytes_read": 0,
+              "error": "Get \"https://127.0.0.1:24014/v1/chunk?index=4\": context canceled",
+              "certificate_verified": false,
+              "tls_version": 0
+            },
+            {
+              "operation": "chunk",
+              "chunk": 0,
+              "attempt": 3,
+              "endpoint": "https://127.0.0.1:24040",
+              "status": 200,
+              "elapsed_seconds": 1.234938684,
+              "response_body_bytes_read": 32768,
+              "error": "unexpected EOF",
+              "certificate_verified": true,
+              "tls_version": 772
+            }
+          ],
+          "evidence": {
+            "path": "reality/evidence/network-20261207T120412Z-1827a351/tasks/recovery-drop-H2-5397969bdb1c499f.json",
+            "sha256": "c5aafeaac93cbc173bdb15acf8a176ae1179c8737ee090106e30b2561358dce7",
+            "json_pointer": "/"
+          }
+        },
+        {
+          "task_id": "recovery-timeout-H2",
+          "passed": false,
+          "elapsed_seconds": 3.648167617,
+          "error": "chunk 1 exhausted 3 attempts: Get \"https://127.0.0.1:24052/v1/chunk?index=1\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)",
+          "data_response_body_bytes": 585808,
+          "retries": 8,
+          "newly_verified_chunks": 2,
+          "cache": null,
+          "validation_errors": [
+            "client exit/correctness gate failed",
+            "full-object task did not actually receive all object bytes",
+            "published full-object artifact missing or has wrong size/SHA",
+            "result object digest differs from prescribed dataset"
+          ],
+          "request_trace": [
+            {
+              "operation": "manifest",
+              "chunk": null,
+              "attempt": 1,
+              "endpoint": "https://127.0.0.1:24052",
+              "status": 200,
+              "elapsed_seconds": 0.643370134,
+              "response_body_bytes_read": 8803,
+              "error": null,
+              "certificate_verified": true,
+              "tls_version": 772
+            },
+            {
+              "operation": "manifest",
+              "chunk": null,
+              "attempt": 1,
+              "endpoint": "https://127.0.0.1:24051",
+              "status": 200,
+              "elapsed_seconds": 0.621903467,
+              "response_body_bytes_read": 8803,
+              "error": null,
+              "certificate_verified": true,
+              "tls_version": 772
+            },
+            {
+              "operation": "chunk",
+              "chunk": 0,
+              "attempt": 1,
+              "endpoint": "https://127.0.0.1:24051",
+              "status": 0,
+              "elapsed_seconds": 1.001751109,
+              "response_body_bytes_read": 0,
+              "error": "Get \"https://127.0.0.1:24051/v1/chunk?index=0\": net/http: timeout awaiting response headers (Client.Timeout exceeded while awaiting headers)",
+              "certificate_verified": false,
+              "tls_version": 0
+            },
+            {
+              "operation": "chunk",
+              "chunk": 3,
+              "attempt": 1,
+              "endpoint": "https://127.0.0.1:24052",
+              "status": 200,
+              "elapsed_seconds": 0.870268596,
+              "response_body_bytes_read": 262144,
+              "error": null,
+              "certificate_verified": true,
+              "tls_version": 772
+            },
+            {
+              "operation": "chunk",
+              "chunk": 1,
+              "attempt": 1,
+              "endpoint": "https://127.0.0.1:24052",
+              "status": 0,
+              "elapsed_seconds": 1.00180233,
+              "response_body_bytes_read": 0,
+              "error": "Get \"https://127.0.0.1:24052/v1/chunk?index=1\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)",
+              "certificate_verified": false,
+              "tls_version": 0
+            },
+            {
+              "operation": "chunk",
+              "chunk": 2,
+              "attempt": 1,
+              "endpoint": "https://127.0.0.1:24051",
+              "status": 0,
+              "elapsed_seconds": 1.001031979,
+              "response_body_bytes_read": 0,
+              "error": "Get \"https://127.0.0.1:24051/v1/chunk?index=2\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)",
+              "certificate_verified": false,
+              "tls_version": 0
+            },
+            {
+              "operation": "chunk",
+              "chunk": 4,
+              "attempt": 1,
+              "endpoint": "https://127.0.0.1:24051",
+              "status": 0,
+              "elapsed_seconds": 1.000622216,
+              "response_body_bytes_read": 0,
+              "error": "Get \"https://127.0.0.1:24051/v1/chunk?index=4\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)",
+              "certificate_verified": false,
+              "tls_version": 0
+            },
+            {
+              "operation": "chunk",
+              "chunk": 0,
+              "attempt": 2,
+              "endpoint": "https://127.0.0.1:24052",
+              "status": 200,
+              "elapsed_seconds": 0.982910767,
+              "response_body_bytes_read": 262144,
+              "error": null,
+              "certificate_verified": true,
+              "tls_version": 772
+            },
+            {
+              "operation": "chunk",
+              "chunk": 2,
+              "attempt": 2,
+              "endpoint": "https://127.0.0.1:24052",
+              "status": 0,
+              "elapsed_seconds": 1.001086349,
+              "response_body_bytes_read": 0,
+              "error": "Get \"https://127.0.0.1:24052/v1/chunk?index=2\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)",
+              "certificate_verified": false,
+              "tls_version": 0
+            },
+            {
+              "operation": "chunk",
+              "chunk": 1,
+              "attempt": 2,
+              "endpoint": "https://127.0.0.1:24051",
+              "status": 0,
+              "elapsed_seconds": 1.000533343,
+              "response_body_bytes_read": 0,
+              "error": "Get \"https://127.0.0.1:24051/v1/chunk?index=1\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)",
+              "certificate_verified": false,
+              "tls_version": 0
+            },
+            {
+              "operation": "chunk",
+              "chunk": 4,
+              "attempt": 2,
+              "endpoint": "https://127.0.0.1:24052",
+              "status": 200,
+              "elapsed_seconds": 1.001560622,
+              "response_body_bytes_read": 61520,
+              "error": "context deadline exceeded (Client.Timeout or context cancellation while reading body)",
+              "certificate_verified": true,
+              "tls_version": 772
+            },
+            {
+              "operation": "chunk",
+              "chunk": 5,
+              "attempt": 1,
+              "endpoint": "https://127.0.0.1:24052",
+              "status": 0,
+              "elapsed_seconds": 1.000176691,
+              "response_body_bytes_read": 0,
+              "error": "Get \"https://127.0.0.1:24052/v1/chunk?index=5\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)",
+              "certificate_verified": false,
+              "tls_version": 0
+            },
+            {
+              "operation": "chunk",
+              "chunk": 1,
+              "attempt": 3,
+              "endpoint": "https://127.0.0.1:24052",
+              "status": 0,
+              "elapsed_seconds": 1.00041813,
+              "response_body_bytes_read": 0,
+              "error": "Get \"https://127.0.0.1:24052/v1/chunk?index=1\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)",
+              "certificate_verified": false,
+              "tls_version": 0
+            },
+            {
+              "operation": "chunk",
+              "chunk": 2,
+              "attempt": 3,
+              "endpoint": "https://127.0.0.1:24051",
+              "status": 0,
+              "elapsed_seconds": 1.000907494,
+              "response_body_bytes_read": 0,
+              "error": "Get \"https://127.0.0.1:24051/v1/chunk?index=2\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)",
+              "certificate_verified": false,
+              "tls_version": 0
+            },
+            {
+              "operation": "chunk",
+              "chunk": 4,
+              "attempt": 3,
+              "endpoint": "https://127.0.0.1:24051",
+              "status": 0,
+              "elapsed_seconds": 0.130751953,
+              "response_body_bytes_read": 0,
+              "error": "Get \"https://127.0.0.1:24051/v1/chunk?index=4\": context canceled",
+              "certificate_verified": false,
+              "tls_version": 0
+            },
+            {
+              "operation": "chunk",
+              "chunk": 5,
+              "attempt": 2,
+              "endpoint": "https://127.0.0.1:24051",
+              "status": 0,
+              "elapsed_seconds": 0.018586024,
+              "response_body_bytes_read": 0,
+              "error": "Get \"https://127.0.0.1:24051/v1/chunk?index=5\": context canceled",
+              "certificate_verified": false,
+              "tls_version": 0
+            }
+          ],
+          "evidence": {
+            "path": "reality/evidence/network-20261207T120412Z-1827a351/tasks/recovery-timeout-H2-51dd7bd14fc64f44.json",
+            "sha256": "f63d33a150c1e10da0dc8c995b52cb0bc405578971d4be12cd993b9a0172bf70",
+            "json_pointer": "/"
+          }
+        },
+        {
+          "task_id": "recovery-checkpoint-H2",
+          "passed": false,
+          "elapsed_seconds": 38.920948227,
+          "error": "chunk 1 exhausted 3 attempts: context deadline exceeded (Client.Timeout or context cancellation while reading body)",
+          "data_response_body_bytes": 1280754,
+          "retries": 6,
+          "newly_verified_chunks": 4,
+          "cache": {
+            "completed_chunks": 4,
+            "object_sha256": "860695d952ff9b0725e73714d248ef898eabadafc55325bce861d25b4cc03fb2",
+            "resume_manifest_sha256": "5522da93245ea5a768c7ba58b65a17054c5bf2da6eb193342a1b609f1e6d1461",
+            "writer_lock_exists": false
+          },
+          "validation_errors": [
+            "checkpoint did not persist eight verified chunks and release writer lock",
+            "checkpoint did not receive eight complete chunk bodies",
+            "checkpoint failed for a reason other than intentional verified stop"
+          ],
+          "request_trace": [
+            {
+              "operation": "manifest",
+              "chunk": null,
+              "attempt": 1,
+              "endpoint": "https://127.0.0.1:24021",
+              "status": 200,
+              "elapsed_seconds": 0.64182915,
+              "response_body_bytes_read": 8803,
+              "error": null,
+              "certificate_verified": true,
+              "tls_version": 772
+            },
+            {
+              "operation": "manifest",
+              "chunk": null,
+              "attempt": 1,
+              "endpoint": "https://127.0.0.1:24013",
+              "status": 200,
+              "elapsed_seconds": 0.62163585,
+              "response_body_bytes_read": 8803,
+              "error": null,
+              "certificate_verified": true,
+              "tls_version": 772
+            },
+            {
+              "operation": "chunk",
+              "chunk": 0,
+              "attempt": 1,
+              "endpoint": "https://127.0.0.1:24013",
+              "status": 200,
+              "elapsed_seconds": 9.701405387,
+              "response_body_bytes_read": 262144,
+              "error": null,
+              "certificate_verified": true,
+              "tls_version": 772
+            },
+            {
+              "operation": "chunk",
+              "chunk": 3,
+              "attempt": 1,
+              "endpoint": "https://127.0.0.1:24021",
+              "status": 200,
+              "elapsed_seconds": 10.815119667,
+              "response_body_bytes_read": 262144,
+              "error": null,
+              "certificate_verified": true,
+              "tls_version": 772
+            },
+            {
+              "operation": "chunk",
+              "chunk": 1,
+              "attempt": 1,
+              "endpoint": "https://127.0.0.1:24021",
+              "status": 200,
+              "elapsed_seconds": 15.001833244,
+              "response_body_bytes_read": 19792,
+              "error": "context deadline exceeded (Client.Timeout or context cancellation while reading body)",
+              "certificate_verified": true,
+              "tls_version": 772
+            },
+            {
+              "operation": "chunk",
+              "chunk": 2,
+              "attempt": 1,
+              "endpoint": "https://127.0.0.1:24013",
+              "status": 200,
+              "elapsed_seconds": 15.001441993,
+              "response_body_bytes_read": 19792,
+              "error": "context deadline exceeded (Client.Timeout or context cancellation while reading body)",
+              "certificate_verified": true,
+              "tls_version": 772
+            },
+            {
+              "operation": "chunk",
+              "chunk": 4,
+              "attempt": 1,
+              "endpoint": "https://127.0.0.1:24013",
+              "status": 0,
+              "elapsed_seconds": 13.574824857,
+              "response_body_bytes_read": 0,
+              "error": "Get \"https://127.0.0.1:24013/v1/chunk?index=4\": EOF",
+              "certificate_verified": false,
+              "tls_version": 0
+            },
+            {
+              "operation": "chunk",
+              "chunk": 5,
+              "attempt": 1,
+              "endpoint": "https://127.0.0.1:24021",
+              "status": 0,
+              "elapsed_seconds": 14.038521269,
+              "response_body_bytes_read": 0,
+              "error": "Get \"https://127.0.0.1:24021/v1/chunk?index=5\": EOF",
+              "certificate_verified": false,
+              "tls_version": 0
+            },
+            {
+              "operation": "chunk",
+              "chunk": 2,
+              "attempt": 2,
+              "endpoint": "https://127.0.0.1:24021",
+              "status": 0,
+              "elapsed_seconds": 9.851987828,
+              "response_body_bytes_read": 0,
+              "error": "Get \"https://127.0.0.1:24021/v1/chunk?index=2\": EOF",
+              "certificate_verified": false,
+              "tls_version": 0
+            },
+            {
+              "operation": "chunk",
+              "chunk": 1,
+              "attempt": 2,
+              "endpoint": "https://127.0.0.1:24013",
+              "status": 0,
+              "elapsed_seconds": 8.273665648,
+              "response_body_bytes_read": 0,
+              "error": "Get \"https://127.0.0.1:24013/v1/chunk?index=1\": EOF",
+              "certificate_verified": false,
+              "tls_version": 0
+            },
+            {
+              "operation": "chunk",
+              "chunk": 1,
+              "attempt": 3,
+              "endpoint": "https://127.0.0.1:24021",
+              "status": 200,
+              "elapsed_seconds": 15.001467453,
+              "response_body_bytes_read": 61522,
+              "error": "context deadline exceeded (Client.Timeout or context cancellation while reading body)",
+              "certificate_verified": true,
+              "tls_version": 772
+            },
+            {
+              "operation": "chunk",
+              "chunk": 4,
+              "attempt": 2,
+              "endpoint": "https://127.0.0.1:24021",
+              "status": 200,
+              "elapsed_seconds": 9.901677409,
+              "response_body_bytes_read": 262144,
+              "error": null,
+              "certificate_verified": true,
+              "tls_version": 772
+            },
+            {
+              "operation": "chunk",
+              "chunk": 5,
+              "attempt": 2,
+              "endpoint": "https://127.0.0.1:24013",
+              "status": 200,
+              "elapsed_seconds": 6.4080332,
+              "response_body_bytes_read": 262144,
+              "error": null,
+              "certificate_verified": true,
+              "tls_version": 772
+            },
+            {
+              "operation": "chunk",
+              "chunk": 2,
+              "attempt": 3,
+              "endpoint": "https://127.0.0.1:24013",
+              "status": 200,
+              "elapsed_seconds": 13.423916856,
+              "response_body_bytes_read": 131072,
+              "error": "context canceled",
+              "certificate_verified": true,
+              "tls_version": 772
+            },
+            {
+              "operation": "chunk",
+              "chunk": 6,
+              "attempt": 1,
+              "endpoint": "https://127.0.0.1:24013",
+              "status": 0,
+              "elapsed_seconds": 7.016161973,
+              "response_body_bytes_read": 0,
+              "error": "Get \"https://127.0.0.1:24013/v1/chunk?index=6\": context canceled",
+              "certificate_verified": false,
+              "tls_version": 0
+            },
+            {
+              "operation": "chunk",
+              "chunk": 7,
+              "attempt": 1,
+              "endpoint": "https://127.0.0.1:24021",
+              "status": 0,
+              "elapsed_seconds": 5.100007779,
+              "response_body_bytes_read": 0,
+              "error": "Get \"https://127.0.0.1:24021/v1/chunk?index=7\": context canceled",
+              "certificate_verified": false,
+              "tls_version": 0
+            }
+          ],
+          "evidence": {
+            "path": "reality/evidence/network-20261207T120412Z-1827a351/tasks/recovery-checkpoint-H2-3afbbb4aff0e4180.json",
+            "sha256": "5aa6fa5fe2ffc9999065e98d4a137d180ec7574818fb070890ccf52513bfceac",
+            "json_pointer": "/"
+          }
+        }
+      ],
+      "drop_interpretation": "Configured first origin drops its first128 data responses after32768 bytes. Chunk0 attempts go faulty->nominally healthy->faulty: first and third return unexpectedEOF, second fails EOF on the nominally healthy origin. One different chunk completes after11.529206618s; sibling work is canceled after exhaustion. Failover was tried and the injected partial transfer is visible. This is neither a successful recovery nor evidence that only the injected path failed.",
+      "timeout_interpretation": "Injected first origin delays before body by3s; harness globally lowers all endpoint requests to1s for this control. The nominally healthy origin has successful chunks at0.870268596s and0.982910767s but also header/body timeouts atabout1s. Therefore the control does not isolate an unusable path with a reliably healthy alternate under this budget. Keep the recovery failure; do not attribute all failures solely to the deliberate3s path.",
+      "checkpoint_interpretation": "Checkpoint target is exactly8 newly verified chunks (2097152 complete bytes). Actual cache contains4 chunks, correct object identity, writer_lock_exists=false; total body bytes1280754 include partial attempts. Failure is exhausted chunk1 after3 attempts; no intentional verified-chunk-checkpoint error. Lock release succeeded but eight-chunk completion did not. recovery_phase explicitly returns before creating a resume client when checkpoint.passed=false. Resume is unattempted, not an observed resume defect.",
+      "evidence": [
+        {
+          "path": "reality/evidence/network-20261207T120412Z-1827a351/tasks/recovery-checkpoint-H2-3afbbb4aff0e4180.json",
+          "sha256": "5aa6fa5fe2ffc9999065e98d4a137d180ec7574818fb070890ccf52513bfceac",
+          "json_pointer": "/raw/exit/cache"
+        },
+        {
+          "path": "tools/reality/network.py",
+          "sha256": "db5c4014f8650bd9658d7f0e24914236466f298ff5b112e861e7c66bdb8f3bc0",
+          "lines": [
+            1660,
+            1710
+          ],
+          "note": "Independent measured tasks continue; controlled faults and checkpoint-before-resume dependency"
+        },
+        {
+          "path": "tools/reality/network.py",
+          "sha256": "db5c4014f8650bd9658d7f0e24914236466f298ff5b112e861e7c66bdb8f3bc0",
+          "lines": [
+            1462,
+            1469
+          ],
+          "note": "Eight-chunk persisted cache and released-lock gate"
+        },
+        {
+          "path": "tools/reality/network.py",
+          "sha256": "db5c4014f8650bd9658d7f0e24914236466f298ff5b112e861e7c66bdb8f3bc0",
+          "lines": [
+            1547,
+            1553
+          ],
+          "note": "Complete-byte and resumed-chunk gates"
+        },
+        {
+          "path": "internal/realitylab/run.go",
+          "sha256": "712826de0753164eb13a0ff333095680dca2e7ecc261116723755ea8cd57851e",
+          "lines": [
+            336,
+            389
+          ],
+          "note": "Worker failure cancels siblings; checkpoint error only after requested chunk set finishes"
+        },
+        {
+          "path": "internal/realitylab/run.go",
+          "sha256": "712826de0753164eb13a0ff333095680dca2e7ecc261116723755ea8cd57851e",
+          "lines": [
+            411,
+            450
+          ],
+          "note": "Bounded attempts alternate eligible endpoints"
+        },
+        {
+          "path": "internal/realitylab/server.go",
+          "sha256": "0c864eae5f2fd509b717de6e7ea0a262bd8d7be2f15a67d433682b2aa7817ff5",
+          "lines": [
+            295,
+            307
+          ],
+          "note": "Controlled delay/drop behavior"
+        }
+      ]
+    },
+    {
+      "id": "ARCHFAIL005",
+      "severity": "blocking",
+      "title": "Checkpoint arithmetic and failure retention are internally consistent; one aggregate error is not one failed task",
+      "classification": "confirmed artifact/checkpoint accounting",
+      "observed": {
+        "task_files_on_disk": 63,
+        "indexed_results": 63,
+        "unique_task_ids": 63,
+        "unique_attempt_ids": 63,
+        "all_63_raw_task_hashes_match_result_index": true,
+        "failed_attempt_index_equals_all_failed_results": true,
+        "all_31_checkpoint_completed_entries_match_passed_files": true,
+        "plan_byte_hash_matches_checkpoint": true,
+        "expected_missing_ids_exactly_match_report": true,
+        "unindexed_task_files": [],
+        "raw_capture_truncated_tasks": 0,
+        "top_level_errors": [
+          {
+            "error": "verified checkpoint gate failed",
+            "task_id": "recovery-checkpoint-H2"
+          }
+        ]
+      },
+      "interpretation": "completed means a passed verified task, not merely a dispatched or completed process. All60 natural/baseline tasks were attempted; recovery attempted3 of4. There are no duplicate attempts or orphan task JSON files in this capture. The only top-level error summarizes checkpoint gate failure; actual per-task failure denominator is32. active_stages is retained staging history; its presence alone does not establish a live process leak when explicit cleanup receipts and owned stops exist.",
+      "cleanup": {
+        "reported_complete": true,
+        "pending_worker_keys": [],
+        "server_owned_stop_receipts": 10,
+        "scope": "Historical receipts only; no current process or filesystem cleanup verification performed."
+      },
+      "evidence": [
+        {
+          "path": "reality/evidence/network-20261207T120412Z-1827a351/checkpoint.json",
+          "sha256": "3a53aac05de486d4d974ca827333de972b4c61a5d5f5c52e184170348a9f617a",
+          "json_pointer": "/completed"
+        },
+        {
+          "path": "reality/evidence/network-20261207T120412Z-1827a351/report.json",
+          "sha256": "e1158f85315ff2e7f66cd6327761409bcaf743f07164c90bebab3a99621209bf",
+          "json_pointer": "/errors"
+        },
+        {
+          "path": "reality/evidence/network-20261207T120412Z-1827a351/report.json",
+          "sha256": "e1158f85315ff2e7f66cd6327761409bcaf743f07164c90bebab3a99621209bf",
+          "json_pointer": "/failed_attempts"
+        },
+        {
+          "path": "reality/evidence/network-20261207T120412Z-1827a351/report.json",
+          "sha256": "e1158f85315ff2e7f66cd6327761409bcaf743f07164c90bebab3a99621209bf",
+          "json_pointer": "/cleanup"
+        },
+        {
+          "path": "tools/reality/network.py",
+          "sha256": "db5c4014f8650bd9658d7f0e24914236466f298ff5b112e861e7c66bdb8f3bc0",
+          "lines": [
+            1421,
+            1432
+          ],
+          "note": "Checkpoint read verifies file fence, SHA and passed/task ID"
+        },
+        {
+          "path": "tools/reality/network.py",
+          "sha256": "db5c4014f8650bd9658d7f0e24914236466f298ff5b112e861e7c66bdb8f3bc0",
+          "lines": [
+            1646,
+            1653
+          ],
+          "note": "Every task appended; only successes marked completed"
+        },
+        {
+          "path": "tools/reality/network.py",
+          "sha256": "db5c4014f8650bd9658d7f0e24914236466f298ff5b112e861e7c66bdb8f3bc0",
+          "lines": [
+            1772,
+            1779
+          ],
+          "note": "Expected/failed/incomplete calculation"
+        },
+        {
+          "path": "tools/reality/network.py",
+          "sha256": "db5c4014f8650bd9658d7f0e24914236466f298ff5b112e861e7c66bdb8f3bc0",
+          "lines": [
+            1793,
+            1810
+          ],
+          "note": "Cleanup receipt status and final save"
+        }
+      ]
+    },
+    {
+      "id": "ARCHFAIL006",
+      "severity": "reporting_boundary",
+      "title": "Two distinct remote origins are verified overlay/SSH identities; same-host baseline is direct loopback TLS",
+      "classification": "confirmed topology scope and misleading generic baseline label",
+      "observed": {
+        "mode": "ssh-forward",
+        "distinct_remote_origin_hosts": 2,
+        "natural_topology_id": "08dfd3860e721f9228da6711",
+        "baseline_topology_id": "534d04f35d76ab5951a4bedb",
+        "baseline_distinct_host_identities": 1,
+        "physical_path_independence": null,
+        "ip_wire_bytes": null,
+        "tls_wire_bytes": null,
+        "ssh_wire_bytes": null
+      },
+      "interpretation": "Natural network data traverses CA/hostname-verified TLS1.3 inside two authorized SSH forwarding sessions over Tailscale to two actual remote origin identities. This is real cross-host application traffic, with SSH/double-encryption/flow-control confounds. Baseline deliberately uses HEAD twice, both worker.local=true and forward=false; its sockets are direct same-host loopback TLS without SSH data forwarding. Generic baseline topology.network text still says TLS insideSSH, which overdescribes that baseline. Use placement/process/forward receipts rather than that generic label. Same-host timings cannot substitute for cross-host results.",
+      "cpu_boundary": "No per-task SSH CPU, server CPU or wire counters were measured; retain null. Client wait4 CPU provenance names a single fabric-lab child; do not import the separately acknowledged forward receipt mixed-child CPU claim. No historical receipt is rewritten.",
+      "evidence": [
+        {
+          "path": "reality/evidence/network-20261207T120412Z-1827a351/report.json",
+          "sha256": "e1158f85315ff2e7f66cd6327761409bcaf743f07164c90bebab3a99621209bf",
+          "json_pointer": "/topologies"
+        },
+        {
+          "path": "reality/evidence/network-20261207T120412Z-1827a351/report.json",
+          "sha256": "e1158f85315ff2e7f66cd6327761409bcaf743f07164c90bebab3a99621209bf",
+          "json_pointer": "/server_instances"
+        },
+        {
+          "path": "reality/evidence/network-20261207T120412Z-1827a351/report.json",
+          "sha256": "e1158f85315ff2e7f66cd6327761409bcaf743f07164c90bebab3a99621209bf",
+          "json_pointer": "/ssh_forward_instances"
+        },
+        {
+          "path": "tools/reality/network.py",
+          "sha256": "db5c4014f8650bd9658d7f0e24914236466f298ff5b112e861e7c66bdb8f3bc0",
+          "lines": [
+            1320,
+            1355
+          ],
+          "note": "Baseline HEAD placement and SSH forward only for nonlocal worker"
+        }
+      ]
+    },
+    {
+      "id": "ARCHFAIL007",
+      "severity": "blocking",
+      "title": "Architecture preregistration is distinct from run plan hash; no registered cross-host keep rule can pass",
+      "classification": "confirmed preregistration boundary",
+      "registered_rules": {
+        "H2": "Keep for full retrieval only if all correctness/security/recovery gates pass AND median elapsed <= 0.87 * H1 AND requester body bytes <= 1.10 * H1; else retain simpler H1 default",
+        "H3": "Keep for remote query only if all result equivalence/security/cancellation gates pass AND requester body bytes <= 0.10 * local-materialization baseline AND median elapsed <= local reference pipeline; full transfer cannot claim query savings",
+        "no_winner": "Keep verified H1 baseline; report rejected hypotheses rather than force integration"
+      },
+      "replicates": 5,
+      "controlled_stress": [
+        "one configured path unavailable",
+        "mid-transfer connection loss",
+        "wrong object hash",
+        "slow reader",
+        "bounded memory",
+        "deadline cancellation",
+        "peer rejection"
+      ],
+      "run_plan_hash": {
+        "sha256": "27b6842c0931b55417b0cce837a017c4985a204078e452191a3c929f95dccf6e",
+        "report_field": "preregistration_sha256",
+        "meaning": "This field hashes the local run plan.json, not reality/preregistered-architectures.json."
+      },
+      "architecture_preregistration_hash": "85ff1ef8fde21538e6a9eebe0e1beabf7a610786d09b1a3b91aa9ad2047e9521",
+      "boundaries": {
+        "H2_full": {
+          "all_correctness_security_recovery_required": true,
+          "maximum_median_elapsed_ratio_to_H1": 0.87,
+          "maximum_requester_body_ratio_to_H1": 1.1,
+          "network_eligible_H1_samples": 0,
+          "network_eligible_H2_samples": 0,
+          "latency_ratio": null,
+          "body_ratio": null,
+          "decision": "NOT_DEMONSTRATED; recovery failures independently block keeping H2."
+        },
+        "H3_query": {
+          "all_equivalence_security_cancellation_required": true,
+          "maximum_requester_body_ratio_to_local_materialization": 0.1,
+          "maximum_median_elapsed_ratio_to_local_reference_pipeline": 1,
+          "network_eligible_H1_samples": 0,
+          "network_eligible_H2_samples": 0,
+          "network_eligible_H3_samples": 1,
+          "latency_ratio": null,
+          "body_ratio": null,
+          "decision": "NOT_DEMONSTRATED; no complete matched materialization cohort and no completed cancellation/security stress suite in this run."
+        },
+        "full_H3": "Must actually send33554432 object bytes; cannot use selective-query savings to satisfy full retrieval.",
+        "timeouts": "Architecture preregistration contains no15s/180s numerical latency budgets. They are measured-run inputs/defaults included in the fingerprint. The original run remains failed; treating timeouts as nonfailures after observation would change the experiment.",
+        "natural_all_origin_gate": "Exact all-origin eligibility gate is implemented in validate at1485-1488 and the five-complete condition in scorecard. It is an additional fixed run/topology admissibility check; do not conflate it with a cryptographic equivalence error or silently remove it post hoc.",
+        "coverage": "The three attempted recovery tasks do not discharge every named architecture stress gate (wrong object hash, peer rejection, explicit cancellation etc.). No separate test receipt was assessed in this review."
+      },
+      "same_host_descriptive_only": {
+        "H1_full_s": 0.14698988,
+        "H2_full_s": 0.313982444,
+        "H3_full_s": 0.141494099,
+        "H1_query_s": 0.298532762,
+        "H2_query_s": 0.515634323,
+        "H3_query_s": 0.276854759,
+        "H1_query_response_bytes": 33572038,
+        "H3_query_response_bytes": 18019,
+        "H2_to_H1_full_elapsed_ratio": 2.1360820486417165,
+        "H2_0_87_elapsed_clause_met": false,
+        "H3_to_H1_query_elapsed_ratio": 0.9273848442805082,
+        "H3_to_H1_response_body_ratio": 0.0005367264269151607,
+        "interpretation": "Six same-host conditions each have5passed replicates. H2 fails the0.87 elapsed clause here; H3 query shows smaller application responses and a lower same-host median. Neither observation authorizes a cross-host or production winner; security/cancellation/recovery and complete matching network cohorts remain required."
+      },
+      "evidence": [
+        {
+          "path": "reality/preregistered-architectures.json",
+          "sha256": "85ff1ef8fde21538e6a9eebe0e1beabf7a610786d09b1a3b91aa9ad2047e9521",
+          "lines": [
+            26,
+            70
+          ],
+          "note": "Object/query requirements, stress list,5replicates and exact prune/prohibited claims"
+        },
+        {
+          "path": "tools/reality/network.py",
+          "sha256": "db5c4014f8650bd9658d7f0e24914236466f298ff5b112e861e7c66bdb8f3bc0",
+          "lines": [
+            1245,
+            1279
+          ],
+          "note": "Plan contents/hash and descriptive-only comparison"
+        },
+        {
+          "path": "tools/reality/network.py",
+          "sha256": "db5c4014f8650bd9658d7f0e24914236466f298ff5b112e861e7c66bdb8f3bc0",
+          "lines": [
+            1773,
+            1779
+          ],
+          "note": "Cohort/task completeness"
+        },
+        {
+          "path": "reality/evidence/network-20261207T120412Z-1827a351/report.json",
+          "sha256": "e1158f85315ff2e7f66cd6327761409bcaf743f07164c90bebab3a99621209bf",
+          "json_pointer": "/scorecard"
+        }
+      ]
+    }
+  ],
+  "future_validation_proposals": {
+    "executed": false,
+    "changes_authorized_or_applied": false,
+    "keep_current_red_evidence": true,
+    "items": [
+      {
+        "proposal": "Before another architecture comparison, independently diagnose forward/TLS handshake and data-response stalls under the same authorized remote placement. Calibrate separate finite connect/TLS/header/body-idle/whole-task budgets against genuine healthy-path observations; consider that server HTTP defaults also impose5s/30s/120s limits.",
+        "objective_probe": "Transfer the exact fixed object with observed server/client timestamps and application byte counters; record all timeouts and control-path health. Do not infer wire capacity or a successful completion from partial bytes."
+      },
+      {
+        "proposal": "Treat any changed timeout policy, origin admissibility or harness semantics as a new identified experiment; preregister it before collection and run all5replicates for every same-topology comparator.",
+        "objective_probe": "Require5eligible H1,H2,H3 samples per applicable workload, retain slow successful samples and all failed attempts, and apply unchanged0.87/1.10/0.10 criteria only after all correctness/security/recovery/cancellation gates."
+      },
+      {
+        "proposal": "Isolate path-failure recovery with a genuinely healthy alternate at the intended request budget before injecting delay/drop on exactly one origin.",
+        "objective_probe": "Show pre-control alternate successes at full chunk size/concurrency, identify actual attempted origin on every retry, then require exact artifact+hash and bounded retries under injection; a healthy-origin timeout is a failed isolation precondition, not proof of recovery."
+      },
+      {
+        "proposal": "Checkpoint/resume must be tested as two independently observed processes after eight persisted verified chunks, lock release and identical object/ETag fencing.",
+        "objective_probe": "First require intentional ErrCheckpoint plus8complete chunks and no writer lock; then separately observe resumed_chunks=8, remaining transfer and full finalSHA. Do not call the presently unattempted resume a failure or a pass."
+      },
+      {
+        "proposal": "Prevent reporting collapses with focused artifact-consumer tests, not new operational prose.",
+        "objective_probe": "Fixtures distinguish planned/attempted/passed/failed/blocked IDs; distinguish absent digest after timeout from observed badSHA; preserve correct-but-ineligible samples in failures; forbid zero/one-sample winners and distinguish same-host loopbackTLS fromTLSinsideSSH."
+      }
+    ]
+  },
+  "attempts": [
+    {
+      "task_id": "network-full-r01-H3",
+      "phase": "network",
+      "workload": "full",
+      "hypothesis": "H3",
+      "replicate": 1,
+      "attempt_id": "3984ef2b51d54ef2",
+      "passed": false,
+      "client_correct": false,
+      "classification": "stream_body_deadline",
+      "returncode": 1,
+      "termination_reason": null,
+      "elapsed_seconds": 16.096994763,
+      "data_response_body_bytes": 704512,
+      "retries": 0,
+      "newly_verified_chunks": 0,
+      "error": "context deadline exceeded (Client.Timeout or context cancellation while reading body)",
+      "validation_errors": [
+        "client exit/correctness gate failed",
+        "full-object task did not actually receive all object bytes",
+        "published full-object artifact missing or has wrong size/SHA",
+        "result object digest differs from prescribed dataset"
+      ],
+      "evidence": {
+        "path": "reality/evidence/network-20261207T120412Z-1827a351/tasks/network-full-r01-H3-3984ef2b51d54ef2.json",
+        "sha256": "4b1b6b2dd8f7e21bfde5373aee73d0fbc933548bfcc04e619041b2fb9fc5430b",
+        "json_pointer": "/"
+      }
+    },
+    {
+      "task_id": "network-query-r01-H1",
+      "phase": "network",
+      "workload": "query",
+      "hypothesis": "H1",
+      "replicate": 1,
+      "attempt_id": "3a2341309d9c466b",
+      "passed": false,
+      "client_correct": false,
+      "classification": "stream_body_deadline",
+      "returncode": 1,
+      "termination_reason": null,
+      "elapsed_seconds": 30.008794325,
+      "data_response_body_bytes": 360448,
+      "retries": 0,
+      "newly_verified_chunks": 0,
+      "error": "context deadline exceeded (Client.Timeout or context cancellation while reading body)",
+      "validation_errors": [
+        "H1/H2 exact query did not first transfer the verified object",
+        "client exit/correctness gate failed",
+        "natural comparison did not retain all configured eligible origins",
+        "remote/local canonical query differs from independent Python oracle",
+        "result object digest differs from prescribed dataset"
+      ],
+      "evidence": {
+        "path": "reality/evidence/network-20261207T120412Z-1827a351/tasks/network-query-r01-H1-3a2341309d9c466b.json",
+        "sha256": "c4c47fb7d27461ec05aab8d47c58b06d8eeeac14803f1b0f7d922676a937cf5c",
+        "json_pointer": "/"
+      }
+    },
+    {
+      "task_id": "network-query-r01-H2",
+      "phase": "network",
+      "workload": "query",
+      "hypothesis": "H2",
+      "replicate": 1,
+      "attempt_id": "d8c5adf655884af5",
+      "passed": false,
+      "client_correct": false,
+      "classification": "all_manifest_discovery_failed",
+      "returncode": 1,
+      "termination_reason": null,
+      "elapsed_seconds": 15.015604173,
+      "data_response_body_bytes": 0,
+      "retries": 0,
+      "newly_verified_chunks": 0,
+      "error": "no authenticated endpoint serves the expected object",
+      "validation_errors": [
+        "H1/H2 exact query did not first transfer the verified object",
+        "client exit/correctness gate failed",
+        "natural comparison did not retain all configured eligible origins",
+        "remote/local canonical query differs from independent Python oracle",
+        "result object digest differs from prescribed dataset",
+        "server manifest differs from independent chunk/object hashes"
+      ],
+      "evidence": {
+        "path": "reality/evidence/network-20261207T120412Z-1827a351/tasks/network-query-r01-H2-d8c5adf655884af5.json",
+        "sha256": "305803d37a0e65cd69e1d7e32ce2e5b542a23ff9bb1d10892c5e09ac760be731",
+        "json_pointer": "/"
+      }
+    },
+    {
+      "task_id": "network-query-r01-H3",
+      "phase": "network",
+      "workload": "query",
+      "hypothesis": "H3",
+      "replicate": 1,
+      "attempt_id": "790c455f1a6f4d00",
+      "passed": false,
+      "client_correct": true,
+      "classification": "correct_but_required_origin_gate_failed",
+      "returncode": 0,
+      "termination_reason": null,
+      "elapsed_seconds": 16.004156806,
+      "data_response_body_bytes": 0,
+      "retries": 0,
+      "newly_verified_chunks": 0,
+      "error": null,
+      "validation_errors": [
+        "natural comparison did not retain all configured eligible origins"
+      ],
+      "evidence": {
+        "path": "reality/evidence/network-20261207T120412Z-1827a351/tasks/network-query-r01-H3-790c455f1a6f4d00.json",
+        "sha256": "c9281229a25f0c028552e9d73df6d20a0ba759159a76b0bf72e4ee6f0ea292f8",
+        "json_pointer": "/"
+      }
+    },
+    {
+      "task_id": "network-full-r01-H1",
+      "phase": "network",
+      "workload": "full",
+      "hypothesis": "H1",
+      "replicate": 1,
+      "attempt_id": "24bf248ddbb24f29",
+      "passed": false,
+      "client_correct": false,
+      "classification": "stream_body_deadline",
+      "returncode": 1,
+      "termination_reason": null,
+      "elapsed_seconds": 30.015933325,
+      "data_response_body_bytes": 671744,
+      "retries": 0,
+      "newly_verified_chunks": 0,
+      "error": "context deadline exceeded (Client.Timeout or context cancellation while reading body)",
+      "validation_errors": [
+        "client exit/correctness gate failed",
+        "full-object task did not actually receive all object bytes",
+        "natural comparison did not retain all configured eligible origins",
+        "published full-object artifact missing or has wrong size/SHA",
+        "result object digest differs from prescribed dataset"
+      ],
+      "evidence": {
+        "path": "reality/evidence/network-20261207T120412Z-1827a351/tasks/network-full-r01-H1-24bf248ddbb24f29.json",
+        "sha256": "12046da3d5df52dea40f39ab04d628ed526904ceb1d85231fff19ddf41894037",
+        "json_pointer": "/"
+      }
+    },
+    {
+      "task_id": "network-full-r01-H2",
+      "phase": "network",
+      "workload": "full",
+      "hypothesis": "H2",
+      "replicate": 1,
+      "attempt_id": "11dea16aa2de4eb5",
+      "passed": false,
+      "client_correct": false,
+      "classification": "all_manifest_discovery_failed",
+      "returncode": 1,
+      "termination_reason": null,
+      "elapsed_seconds": 15.001850142,
+      "data_response_body_bytes": 0,
+      "retries": 0,
+      "newly_verified_chunks": 0,
+      "error": "no authenticated endpoint serves the expected object",
+      "validation_errors": [
+        "client exit/correctness gate failed",
+        "full-object task did not actually receive all object bytes",
+        "natural comparison did not retain all configured eligible origins",
+        "published full-object artifact missing or has wrong size/SHA",
+        "result object digest differs from prescribed dataset",
+        "server manifest differs from independent chunk/object hashes"
+      ],
+      "evidence": {
+        "path": "reality/evidence/network-20261207T120412Z-1827a351/tasks/network-full-r01-H2-11dea16aa2de4eb5.json",
+        "sha256": "959928501e491135a4fa144474840933f799adc7fbdae23c371396ac7c2a11fb",
+        "json_pointer": "/"
+      }
+    },
+    {
+      "task_id": "network-query-r02-H1",
+      "phase": "network",
+      "workload": "query",
+      "hypothesis": "H1",
+      "replicate": 2,
+      "attempt_id": "36b4609b18774a42",
+      "passed": false,
+      "client_correct": false,
+      "classification": "stream_body_deadline",
+      "returncode": 1,
+      "termination_reason": null,
+      "elapsed_seconds": 30.016575146,
+      "data_response_body_bytes": 835584,
+      "retries": 0,
+      "newly_verified_chunks": 0,
+      "error": "context deadline exceeded (Client.Timeout or context cancellation while reading body)",
+      "validation_errors": [
+        "H1/H2 exact query did not first transfer the verified object",
+        "client exit/correctness gate failed",
+        "natural comparison did not retain all configured eligible origins",
+        "remote/local canonical query differs from independent Python oracle",
+        "result object digest differs from prescribed dataset"
+      ],
+      "evidence": {
+        "path": "reality/evidence/network-20261207T120412Z-1827a351/tasks/network-query-r02-H1-36b4609b18774a42.json",
+        "sha256": "173cecce019d77d1075e9b32ca914485bb6fd7edd3fa07f06b6830cbc5da47dc",
+        "json_pointer": "/"
+      }
+    },
+    {
+      "task_id": "network-full-r02-H3",
+      "phase": "network",
+      "workload": "full",
+      "hypothesis": "H3",
+      "replicate": 2,
+      "attempt_id": "aa8d7f3975ff4ff3",
+      "passed": false,
+      "client_correct": false,
+      "classification": "all_manifest_discovery_failed",
+      "returncode": 1,
+      "termination_reason": null,
+      "elapsed_seconds": 15.01431745,
+      "data_response_body_bytes": 0,
+      "retries": 0,
+      "newly_verified_chunks": 0,
+      "error": "no authenticated endpoint serves the expected object",
+      "validation_errors": [
+        "client exit/correctness gate failed",
+        "full-object task did not actually receive all object bytes",
+        "natural comparison did not retain all configured eligible origins",
+        "published full-object artifact missing or has wrong size/SHA",
+        "result object digest differs from prescribed dataset",
+        "server manifest differs from independent chunk/object hashes"
+      ],
+      "evidence": {
+        "path": "reality/evidence/network-20261207T120412Z-1827a351/tasks/network-full-r02-H3-aa8d7f3975ff4ff3.json",
+        "sha256": "8bae6b95076d9fb52fecd0c2c8447c2303a0f37bcdd879fe13d29d731a857fd3",
+        "json_pointer": "/"
+      }
+    },
+    {
+      "task_id": "network-full-r02-H1",
+      "phase": "network",
+      "workload": "full",
+      "hypothesis": "H1",
+      "replicate": 2,
+      "attempt_id": "9fe89bdec59549d5",
+      "passed": false,
+      "client_correct": false,
+      "classification": "all_manifest_discovery_failed",
+      "returncode": 1,
+      "termination_reason": null,
+      "elapsed_seconds": 15.016721398,
+      "data_response_body_bytes": 0,
+      "retries": 0,
+      "newly_verified_chunks": 0,
+      "error": "no authenticated endpoint serves the expected object",
+      "validation_errors": [
+        "client exit/correctness gate failed",
+        "full-object task did not actually receive all object bytes",
+        "natural comparison did not retain all configured eligible origins",
+        "published full-object artifact missing or has wrong size/SHA",
+        "result object digest differs from prescribed dataset",
+        "server manifest differs from independent chunk/object hashes"
+      ],
+      "evidence": {
+        "path": "reality/evidence/network-20261207T120412Z-1827a351/tasks/network-full-r02-H1-9fe89bdec59549d5.json",
+        "sha256": "9bcf5dd9ebe99a5bfd8af5824817c97244d4fe0ec44b01ca6f6b37890419b144",
+        "json_pointer": "/"
+      }
+    },
+    {
+      "task_id": "network-query-r02-H3",
+      "phase": "network",
+      "workload": "query",
+      "hypothesis": "H3",
+      "replicate": 2,
+      "attempt_id": "aab07d46032d49ec",
+      "passed": false,
+      "client_correct": false,
+      "classification": "all_manifest_discovery_failed",
+      "returncode": 1,
+      "termination_reason": null,
+      "elapsed_seconds": 15.015562618,
+      "data_response_body_bytes": 0,
+      "retries": 0,
+      "newly_verified_chunks": 0,
+      "error": "no authenticated endpoint serves the expected object",
+      "validation_errors": [
+        "client exit/correctness gate failed",
+        "natural comparison did not retain all configured eligible origins",
+        "remote/local canonical query differs from independent Python oracle",
+        "result object digest differs from prescribed dataset",
+        "server manifest differs from independent chunk/object hashes"
+      ],
+      "evidence": {
+        "path": "reality/evidence/network-20261207T120412Z-1827a351/tasks/network-query-r02-H3-aab07d46032d49ec.json",
+        "sha256": "108ebc08eccf731d57c844dec451c858f13551f53617031cd033d31ff50e7ff0",
+        "json_pointer": "/"
+      }
+    },
+    {
+      "task_id": "network-query-r02-H2",
+      "phase": "network",
+      "workload": "query",
+      "hypothesis": "H2",
+      "replicate": 2,
+      "attempt_id": "74d8fe7b22754dd4",
+      "passed": false,
+      "client_correct": false,
+      "classification": "all_manifest_discovery_failed",
+      "returncode": 1,
+      "termination_reason": null,
+      "elapsed_seconds": 15.005317326,
+      "data_response_body_bytes": 0,
+      "retries": 0,
+      "newly_verified_chunks": 0,
+      "error": "no authenticated endpoint serves the expected object",
+      "validation_errors": [
+        "H1/H2 exact query did not first transfer the verified object",
+        "client exit/correctness gate failed",
+        "natural comparison did not retain all configured eligible origins",
+        "remote/local canonical query differs from independent Python oracle",
+        "result object digest differs from prescribed dataset",
+        "server manifest differs from independent chunk/object hashes"
+      ],
+      "evidence": {
+        "path": "reality/evidence/network-20261207T120412Z-1827a351/tasks/network-query-r02-H2-74d8fe7b22754dd4.json",
+        "sha256": "1dc4fe9bbdbfc909b5fd8988c433d1e5902935219aa941d03c5d471f69ba3e45",
+        "json_pointer": "/"
+      }
+    },
+    {
+      "task_id": "network-full-r02-H2",
+      "phase": "network",
+      "workload": "full",
+      "hypothesis": "H2",
+      "replicate": 2,
+      "attempt_id": "a27aa71c296f4e48",
+      "passed": false,
+      "client_correct": false,
+      "classification": "chunk_attempts_exhausted",
+      "returncode": 1,
+      "termination_reason": null,
+      "elapsed_seconds": 60.038446582,
+      "data_response_body_bytes": 475136,
+      "retries": 8,
+      "newly_verified_chunks": 1,
+      "error": "chunk 2 exhausted 3 attempts: Get \"https://127.0.0.1:24018/v1/chunk?index=2\": net/http: TLS handshake timeout (Client.Timeout exceeded while awaiting headers)",
+      "validation_errors": [
+        "client exit/correctness gate failed",
+        "full-object task did not actually receive all object bytes",
+        "natural comparison did not retain all configured eligible origins",
+        "published full-object artifact missing or has wrong size/SHA",
+        "result object digest differs from prescribed dataset"
+      ],
+      "evidence": {
+        "path": "reality/evidence/network-20261207T120412Z-1827a351/tasks/network-full-r02-H2-a27aa71c296f4e48.json",
+        "sha256": "61cddd93a47b0b1d7877ba82e23117faa0e2a7f9fc91703938022b0871f6c257",
+        "json_pointer": "/"
+      }
+    },
+    {
+      "task_id": "network-query-r03-H2",
+      "phase": "network",
+      "workload": "query",
+      "hypothesis": "H2",
+      "replicate": 3,
+      "attempt_id": "3657fc24ce8f4d5f",
+      "passed": false,
+      "client_correct": false,
+      "classification": "chunk_attempts_exhausted",
+      "returncode": 1,
+      "termination_reason": null,
+      "elapsed_seconds": 57.389104196,
+      "data_response_body_bytes": 655360,
+      "retries": 8,
+      "newly_verified_chunks": 2,
+      "error": "chunk 0 exhausted 3 attempts: Get \"https://127.0.0.1:24004/v1/chunk?index=0\": net/http: TLS handshake timeout (Client.Timeout exceeded while awaiting headers)",
+      "validation_errors": [
+        "H1/H2 exact query did not first transfer the verified object",
+        "client exit/correctness gate failed",
+        "natural comparison did not retain all configured eligible origins",
+        "remote/local canonical query differs from independent Python oracle",
+        "result object digest differs from prescribed dataset"
+      ],
+      "evidence": {
+        "path": "reality/evidence/network-20261207T120412Z-1827a351/tasks/network-query-r03-H2-3657fc24ce8f4d5f.json",
+        "sha256": "fdcfdb080fc87b121288fd2848bab477f7ff76f6c56947370ec044b90119d98c",
+        "json_pointer": "/"
+      }
+    },
+    {
+      "task_id": "network-full-r03-H1",
+      "phase": "network",
+      "workload": "full",
+      "hypothesis": "H1",
+      "replicate": 3,
+      "attempt_id": "2e23583c1c514746",
+      "passed": false,
+      "client_correct": false,
+      "classification": "stream_body_deadline",
+      "returncode": 1,
+      "termination_reason": null,
+      "elapsed_seconds": 26.469659739,
+      "data_response_body_bytes": 393216,
+      "retries": 0,
+      "newly_verified_chunks": 0,
+      "error": "context deadline exceeded (Client.Timeout or context cancellation while reading body)",
+      "validation_errors": [
+        "client exit/correctness gate failed",
+        "full-object task did not actually receive all object bytes",
+        "natural comparison did not retain all configured eligible origins",
+        "published full-object artifact missing or has wrong size/SHA",
+        "result object digest differs from prescribed dataset"
+      ],
+      "evidence": {
+        "path": "reality/evidence/network-20261207T120412Z-1827a351/tasks/network-full-r03-H1-2e23583c1c514746.json",
+        "sha256": "d51deb5e286dbb2d80e2d3a81a16a955633bd750d3ad1331d37a8a01553c437e",
+        "json_pointer": "/"
+      }
+    },
+    {
+      "task_id": "network-full-r03-H2",
+      "phase": "network",
+      "workload": "full",
+      "hypothesis": "H2",
+      "replicate": 3,
+      "attempt_id": "b2b8183012944fae",
+      "passed": false,
+      "client_correct": false,
+      "classification": "chunk_attempts_exhausted",
+      "returncode": 1,
+      "termination_reason": null,
+      "elapsed_seconds": 59.284888654,
+      "data_response_body_bytes": 472308,
+      "retries": 8,
+      "newly_verified_chunks": 1,
+      "error": "chunk 3 exhausted 3 attempts: Get \"https://127.0.0.1:24004/v1/chunk?index=3\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)",
+      "validation_errors": [
+        "client exit/correctness gate failed",
+        "full-object task did not actually receive all object bytes",
+        "natural comparison did not retain all configured eligible origins",
+        "published full-object artifact missing or has wrong size/SHA",
+        "result object digest differs from prescribed dataset"
+      ],
+      "evidence": {
+        "path": "reality/evidence/network-20261207T120412Z-1827a351/tasks/network-full-r03-H2-b2b8183012944fae.json",
+        "sha256": "091583b01a64dbc76e4013939573e4e4d0c728e3e4fbbd1858ae685f86dafe54",
+        "json_pointer": "/"
+      }
+    },
+    {
+      "task_id": "network-full-r03-H3",
+      "phase": "network",
+      "workload": "full",
+      "hypothesis": "H3",
+      "replicate": 3,
+      "attempt_id": "4767b37a898c49d9",
+      "passed": false,
+      "client_correct": false,
+      "classification": "stream_body_deadline",
+      "returncode": 1,
+      "termination_reason": null,
+      "elapsed_seconds": 30.017226413,
+      "data_response_body_bytes": 327680,
+      "retries": 0,
+      "newly_verified_chunks": 0,
+      "error": "context deadline exceeded (Client.Timeout or context cancellation while reading body)",
+      "validation_errors": [
+        "client exit/correctness gate failed",
+        "full-object task did not actually receive all object bytes",
+        "natural comparison did not retain all configured eligible origins",
+        "published full-object artifact missing or has wrong size/SHA",
+        "result object digest differs from prescribed dataset"
+      ],
+      "evidence": {
+        "path": "reality/evidence/network-20261207T120412Z-1827a351/tasks/network-full-r03-H3-4767b37a898c49d9.json",
+        "sha256": "373d12f4e8ceaea8e119e03eedb3f09f2262def0bbd9f06e0aa2680cf8d039a3",
+        "json_pointer": "/"
+      }
+    },
+    {
+      "task_id": "network-query-r03-H3",
+      "phase": "network",
+      "workload": "query",
+      "hypothesis": "H3",
+      "replicate": 3,
+      "attempt_id": "2a572b4bd9e7498d",
+      "passed": false,
+      "client_correct": true,
+      "classification": "correct_but_required_origin_gate_failed",
+      "returncode": 0,
+      "termination_reason": null,
+      "elapsed_seconds": 15.929294762,
+      "data_response_body_bytes": 0,
+      "retries": 0,
+      "newly_verified_chunks": 0,
+      "error": null,
+      "validation_errors": [
+        "natural comparison did not retain all configured eligible origins"
+      ],
+      "evidence": {
+        "path": "reality/evidence/network-20261207T120412Z-1827a351/tasks/network-query-r03-H3-2a572b4bd9e7498d.json",
+        "sha256": "24d84041802f6b94f9112f7fd103df2fc69e0ffaa5a931ac22221e4df1417991",
+        "json_pointer": "/"
+      }
+    },
+    {
+      "task_id": "network-query-r03-H1",
+      "phase": "network",
+      "workload": "query",
+      "hypothesis": "H1",
+      "replicate": 3,
+      "attempt_id": "f64b64ce33a04dc1",
+      "passed": false,
+      "client_correct": false,
+      "classification": "stream_body_deadline",
+      "returncode": 1,
+      "termination_reason": null,
+      "elapsed_seconds": 30.016979567,
+      "data_response_body_bytes": 1228800,
+      "retries": 0,
+      "newly_verified_chunks": 0,
+      "error": "context deadline exceeded (Client.Timeout or context cancellation while reading body)",
+      "validation_errors": [
+        "H1/H2 exact query did not first transfer the verified object",
+        "client exit/correctness gate failed",
+        "natural comparison did not retain all configured eligible origins",
+        "remote/local canonical query differs from independent Python oracle",
+        "result object digest differs from prescribed dataset"
+      ],
+      "evidence": {
+        "path": "reality/evidence/network-20261207T120412Z-1827a351/tasks/network-query-r03-H1-f64b64ce33a04dc1.json",
+        "sha256": "703cf879e7659a506b3a1fab665052d5c962ce0e459d05e3257d3dd870dc12d9",
+        "json_pointer": "/"
+      }
+    },
+    {
+      "task_id": "network-full-r04-H2",
+      "phase": "network",
+      "workload": "full",
+      "hypothesis": "H2",
+      "replicate": 4,
+      "attempt_id": "eee0180b31434cf7",
+      "passed": false,
+      "client_correct": false,
+      "classification": "all_manifest_discovery_failed",
+      "returncode": 1,
+      "termination_reason": null,
+      "elapsed_seconds": 15.015950117,
+      "data_response_body_bytes": 0,
+      "retries": 0,
+      "newly_verified_chunks": 0,
+      "error": "no authenticated endpoint serves the expected object",
+      "validation_errors": [
+        "client exit/correctness gate failed",
+        "full-object task did not actually receive all object bytes",
+        "natural comparison did not retain all configured eligible origins",
+        "published full-object artifact missing or has wrong size/SHA",
+        "result object digest differs from prescribed dataset",
+        "server manifest differs from independent chunk/object hashes"
+      ],
+      "evidence": {
+        "path": "reality/evidence/network-20261207T120412Z-1827a351/tasks/network-full-r04-H2-eee0180b31434cf7.json",
+        "sha256": "f740dedc995380430bd437163e7027255f02d0fc2da0f635f0dfd041c8d1f15a",
+        "json_pointer": "/"
+      }
+    },
+    {
+      "task_id": "network-query-r04-H1",
+      "phase": "network",
+      "workload": "query",
+      "hypothesis": "H1",
+      "replicate": 4,
+      "attempt_id": "cd9118adc52f485a",
+      "passed": false,
+      "client_correct": false,
+      "classification": "all_manifest_discovery_failed",
+      "returncode": 1,
+      "termination_reason": null,
+      "elapsed_seconds": 15.016660698,
+      "data_response_body_bytes": 0,
+      "retries": 0,
+      "newly_verified_chunks": 0,
+      "error": "no authenticated endpoint serves the expected object",
+      "validation_errors": [
+        "H1/H2 exact query did not first transfer the verified object",
+        "client exit/correctness gate failed",
+        "natural comparison did not retain all configured eligible origins",
+        "remote/local canonical query differs from independent Python oracle",
+        "result object digest differs from prescribed dataset",
+        "server manifest differs from independent chunk/object hashes"
+      ],
+      "evidence": {
+        "path": "reality/evidence/network-20261207T120412Z-1827a351/tasks/network-query-r04-H1-cd9118adc52f485a.json",
+        "sha256": "f57deae5aee9171e1c8b9f2f1a83e8130849af3f03a1e7eb01344422e8d22561",
+        "json_pointer": "/"
+      }
+    },
+    {
+      "task_id": "network-full-r04-H3",
+      "phase": "network",
+      "workload": "full",
+      "hypothesis": "H3",
+      "replicate": 4,
+      "attempt_id": "160d1b34b1a84ce7",
+      "passed": false,
+      "client_correct": false,
+      "classification": "stream_body_deadline",
+      "returncode": 1,
+      "termination_reason": null,
+      "elapsed_seconds": 30.016694088,
+      "data_response_body_bytes": 1228800,
+      "retries": 0,
+      "newly_verified_chunks": 0,
+      "error": "context deadline exceeded (Client.Timeout or context cancellation while reading body)",
+      "validation_errors": [
+        "client exit/correctness gate failed",
+        "full-object task did not actually receive all object bytes",
+        "natural comparison did not retain all configured eligible origins",
+        "published full-object artifact missing or has wrong size/SHA",
+        "result object digest differs from prescribed dataset"
+      ],
+      "evidence": {
+        "path": "reality/evidence/network-20261207T120412Z-1827a351/tasks/network-full-r04-H3-160d1b34b1a84ce7.json",
+        "sha256": "cc9a5947bf996e16a16670ed95b4ad26c4312e73005c3189c2f2840d76958b9e",
+        "json_pointer": "/"
+      }
+    },
+    {
+      "task_id": "network-query-r04-H2",
+      "phase": "network",
+      "workload": "query",
+      "hypothesis": "H2",
+      "replicate": 4,
+      "attempt_id": "25cd46a21afa4a35",
+      "passed": false,
+      "client_correct": false,
+      "classification": "all_manifest_discovery_failed",
+      "returncode": 1,
+      "termination_reason": null,
+      "elapsed_seconds": 15.001127635,
+      "data_response_body_bytes": 0,
+      "retries": 0,
+      "newly_verified_chunks": 0,
+      "error": "no authenticated endpoint serves the expected object",
+      "validation_errors": [
+        "H1/H2 exact query did not first transfer the verified object",
+        "client exit/correctness gate failed",
+        "natural comparison did not retain all configured eligible origins",
+        "remote/local canonical query differs from independent Python oracle",
+        "result object digest differs from prescribed dataset",
+        "server manifest differs from independent chunk/object hashes"
+      ],
+      "evidence": {
+        "path": "reality/evidence/network-20261207T120412Z-1827a351/tasks/network-query-r04-H2-25cd46a21afa4a35.json",
+        "sha256": "2e58364cf17f5a871dff6e2d4ce8afd6d757755332e99ecc9fcb3e288407d776",
+        "json_pointer": "/"
+      }
+    },
+    {
+      "task_id": "network-query-r04-H3",
+      "phase": "network",
+      "workload": "query",
+      "hypothesis": "H3",
+      "replicate": 4,
+      "attempt_id": "b7f7157081f44b5e",
+      "passed": false,
+      "client_correct": true,
+      "classification": "correct_but_required_origin_gate_failed",
+      "returncode": 0,
+      "termination_reason": null,
+      "elapsed_seconds": 15.773928018,
+      "data_response_body_bytes": 0,
+      "retries": 0,
+      "newly_verified_chunks": 0,
+      "error": null,
+      "validation_errors": [
+        "natural comparison did not retain all configured eligible origins"
+      ],
+      "evidence": {
+        "path": "reality/evidence/network-20261207T120412Z-1827a351/tasks/network-query-r04-H3-b7f7157081f44b5e.json",
+        "sha256": "2de7cbfee8616d6c3cee43ef6d7d1069bba846368b0f80e62cd5b1dbdc535d68",
+        "json_pointer": "/"
+      }
+    },
+    {
+      "task_id": "network-full-r04-H1",
+      "phase": "network",
+      "workload": "full",
+      "hypothesis": "H1",
+      "replicate": 4,
+      "attempt_id": "3ad09fcd0f694f62",
+      "passed": false,
+      "client_correct": false,
+      "classification": "stream_body_deadline",
+      "returncode": 1,
+      "termination_reason": null,
+      "elapsed_seconds": 30.015677449,
+      "data_response_body_bytes": 458752,
+      "retries": 0,
+      "newly_verified_chunks": 0,
+      "error": "context deadline exceeded (Client.Timeout or context cancellation while reading body)",
+      "validation_errors": [
+        "client exit/correctness gate failed",
+        "full-object task did not actually receive all object bytes",
+        "natural comparison did not retain all configured eligible origins",
+        "published full-object artifact missing or has wrong size/SHA",
+        "result object digest differs from prescribed dataset"
+      ],
+      "evidence": {
+        "path": "reality/evidence/network-20261207T120412Z-1827a351/tasks/network-full-r04-H1-3ad09fcd0f694f62.json",
+        "sha256": "ac51e7eb5c3723d01b0c35914e31f5e4b12d18ca7d9b72b210a1f4380a0d1a2f",
+        "json_pointer": "/"
+      }
+    },
+    {
+      "task_id": "network-full-r05-H2",
+      "phase": "network",
+      "workload": "full",
+      "hypothesis": "H2",
+      "replicate": 5,
+      "attempt_id": "ca4382636d0944dc",
+      "passed": false,
+      "client_correct": true,
+      "classification": "correct_but_required_origin_gate_failed",
+      "returncode": 0,
+      "termination_reason": null,
+      "elapsed_seconds": 137.168983656,
+      "data_response_body_bytes": 33797074,
+      "retries": 8,
+      "newly_verified_chunks": 128,
+      "error": null,
+      "validation_errors": [
+        "natural comparison did not retain all configured eligible origins"
+      ],
+      "evidence": {
+        "path": "reality/evidence/network-20261207T120412Z-1827a351/tasks/network-full-r05-H2-ca4382636d0944dc.json",
+        "sha256": "52fc3ad8f21378278bd9f993ad3e14457ce2bd915f39b8045854f5f6a4e8277e",
+        "json_pointer": "/"
+      }
+    },
+    {
+      "task_id": "network-full-r05-H3",
+      "phase": "network",
+      "workload": "full",
+      "hypothesis": "H3",
+      "replicate": 5,
+      "attempt_id": "468fb7f473a94c45",
+      "passed": false,
+      "client_correct": false,
+      "classification": "stream_body_deadline",
+      "returncode": 1,
+      "termination_reason": null,
+      "elapsed_seconds": 15.643610998,
+      "data_response_body_bytes": 3457024,
+      "retries": 0,
+      "newly_verified_chunks": 0,
+      "error": "context deadline exceeded (Client.Timeout or context cancellation while reading body)",
+      "validation_errors": [
+        "client exit/correctness gate failed",
+        "full-object task did not actually receive all object bytes",
+        "published full-object artifact missing or has wrong size/SHA",
+        "result object digest differs from prescribed dataset"
+      ],
+      "evidence": {
+        "path": "reality/evidence/network-20261207T120412Z-1827a351/tasks/network-full-r05-H3-468fb7f473a94c45.json",
+        "sha256": "328d7f573f74f220590e4b25b2025eda89b418efd6799d7c176db90a9ca252e8",
+        "json_pointer": "/"
+      }
+    },
+    {
+      "task_id": "network-query-r05-H2",
+      "phase": "network",
+      "workload": "query",
+      "hypothesis": "H2",
+      "replicate": 5,
+      "attempt_id": "067aee045b934c9b",
+      "passed": false,
+      "client_correct": true,
+      "classification": "correct_but_required_origin_gate_failed",
+      "returncode": 0,
+      "termination_reason": null,
+      "elapsed_seconds": 24.904870548,
+      "data_response_body_bytes": 33554432,
+      "retries": 0,
+      "newly_verified_chunks": 128,
+      "error": null,
+      "validation_errors": [
+        "natural comparison did not retain all configured eligible origins"
+      ],
+      "evidence": {
+        "path": "reality/evidence/network-20261207T120412Z-1827a351/tasks/network-query-r05-H2-067aee045b934c9b.json",
+        "sha256": "da7f67dd1ff9e784e1617e69b3a54631782594f60cfa0515cc7634d9e401624d",
+        "json_pointer": "/"
+      }
+    },
+    {
+      "task_id": "network-full-r05-H1",
+      "phase": "network",
+      "workload": "full",
+      "hypothesis": "H1",
+      "replicate": 5,
+      "attempt_id": "8ce1a6a094a048eb",
+      "passed": false,
+      "client_correct": false,
+      "classification": "stream_body_deadline",
+      "returncode": 1,
+      "termination_reason": null,
+      "elapsed_seconds": 15.866093394,
+      "data_response_body_bytes": 9633792,
+      "retries": 0,
+      "newly_verified_chunks": 0,
+      "error": "context deadline exceeded (Client.Timeout or context cancellation while reading body)",
+      "validation_errors": [
+        "client exit/correctness gate failed",
+        "full-object task did not actually receive all object bytes",
+        "published full-object artifact missing or has wrong size/SHA",
+        "result object digest differs from prescribed dataset"
+      ],
+      "evidence": {
+        "path": "reality/evidence/network-20261207T120412Z-1827a351/tasks/network-full-r05-H1-8ce1a6a094a048eb.json",
+        "sha256": "27904861ff4b3300fc177066d2d15d6a3287323ead975ca02fd3f940d53696a5",
+        "json_pointer": "/"
+      }
+    },
+    {
+      "task_id": "network-query-r05-H1",
+      "phase": "network",
+      "workload": "query",
+      "hypothesis": "H1",
+      "replicate": 5,
+      "attempt_id": "d8cfad444ae848eb",
+      "passed": false,
+      "client_correct": false,
+      "classification": "stream_body_deadline",
+      "returncode": 1,
+      "termination_reason": null,
+      "elapsed_seconds": 15.651000006,
+      "data_response_body_bytes": 28950528,
+      "retries": 0,
+      "newly_verified_chunks": 0,
+      "error": "context deadline exceeded (Client.Timeout or context cancellation while reading body)",
+      "validation_errors": [
+        "H1/H2 exact query did not first transfer the verified object",
+        "client exit/correctness gate failed",
+        "remote/local canonical query differs from independent Python oracle",
+        "result object digest differs from prescribed dataset"
+      ],
+      "evidence": {
+        "path": "reality/evidence/network-20261207T120412Z-1827a351/tasks/network-query-r05-H1-d8cfad444ae848eb.json",
+        "sha256": "e873354225bc4fd30ff57e06ef6677a7c61e6d298bd6316954316e9e54cbee3f",
+        "json_pointer": "/"
+      }
+    },
+    {
+      "task_id": "network-query-r05-H3",
+      "phase": "network",
+      "workload": "query",
+      "hypothesis": "H3",
+      "replicate": 5,
+      "attempt_id": "79adf71a182b4581",
+      "passed": true,
+      "client_correct": true,
+      "classification": "passed",
+      "returncode": 0,
+      "termination_reason": null,
+      "elapsed_seconds": 1.592605456,
+      "data_response_body_bytes": 0,
+      "retries": 0,
+      "newly_verified_chunks": 0,
+      "error": null,
+      "validation_errors": [],
+      "evidence": {
+        "path": "reality/evidence/network-20261207T120412Z-1827a351/tasks/network-query-r05-H3-79adf71a182b4581.json",
+        "sha256": "645ac37d292fd5d480aa19e4ad02efb073c6c259ce3f3976727e5183e65c7cd2",
+        "json_pointer": "/"
+      }
+    },
+    {
+      "task_id": "baseline-query-r01-H2",
+      "phase": "baseline",
+      "workload": "query",
+      "hypothesis": "H2",
+      "replicate": 1,
+      "attempt_id": "76ea53a12b854b92",
+      "passed": true,
+      "client_correct": true,
+      "classification": "passed",
+      "returncode": 0,
+      "termination_reason": null,
+      "elapsed_seconds": 0.58251487,
+      "data_response_body_bytes": 33554432,
+      "retries": 0,
+      "newly_verified_chunks": 128,
+      "error": null,
+      "validation_errors": [],
+      "evidence": {
+        "path": "reality/evidence/network-20261207T120412Z-1827a351/tasks/baseline-query-r01-H2-76ea53a12b854b92.json",
+        "sha256": "5c27fe95a1135fab683e9b6d9be82a006fc49d3a562b9bc92de90d11ec88da67",
+        "json_pointer": "/"
+      }
+    },
+    {
+      "task_id": "baseline-query-r01-H1",
+      "phase": "baseline",
+      "workload": "query",
+      "hypothesis": "H1",
+      "replicate": 1,
+      "attempt_id": "d685da8767734904",
+      "passed": true,
+      "client_correct": true,
+      "classification": "passed",
+      "returncode": 0,
+      "termination_reason": null,
+      "elapsed_seconds": 0.308041551,
+      "data_response_body_bytes": 33554432,
+      "retries": 0,
+      "newly_verified_chunks": 0,
+      "error": null,
+      "validation_errors": [],
+      "evidence": {
+        "path": "reality/evidence/network-20261207T120412Z-1827a351/tasks/baseline-query-r01-H1-d685da8767734904.json",
+        "sha256": "4ef8c270671402d00f91b0f695cf99e94540396b385935fbcd0241122f946b73",
+        "json_pointer": "/"
+      }
+    },
+    {
+      "task_id": "baseline-query-r01-H3",
+      "phase": "baseline",
+      "workload": "query",
+      "hypothesis": "H3",
+      "replicate": 1,
+      "attempt_id": "3b0747d1168d4d48",
+      "passed": true,
+      "client_correct": true,
+      "classification": "passed",
+      "returncode": 0,
+      "termination_reason": null,
+      "elapsed_seconds": 0.282025339,
+      "data_response_body_bytes": 0,
+      "retries": 0,
+      "newly_verified_chunks": 0,
+      "error": null,
+      "validation_errors": [],
+      "evidence": {
+        "path": "reality/evidence/network-20261207T120412Z-1827a351/tasks/baseline-query-r01-H3-3b0747d1168d4d48.json",
+        "sha256": "e5be067f1d3512db7c785e38d45ad51eafa91a9119ef5c4efb5abef2477e55df",
+        "json_pointer": "/"
+      }
+    },
+    {
+      "task_id": "baseline-full-r01-H3",
+      "phase": "baseline",
+      "workload": "full",
+      "hypothesis": "H3",
+      "replicate": 1,
+      "attempt_id": "cf760b9d79b344e7",
+      "passed": true,
+      "client_correct": true,
+      "classification": "passed",
+      "returncode": 0,
+      "termination_reason": null,
+      "elapsed_seconds": 0.157379284,
+      "data_response_body_bytes": 33554432,
+      "retries": 0,
+      "newly_verified_chunks": 0,
+      "error": null,
+      "validation_errors": [],
+      "evidence": {
+        "path": "reality/evidence/network-20261207T120412Z-1827a351/tasks/baseline-full-r01-H3-cf760b9d79b344e7.json",
+        "sha256": "bdbdc029f40cf7f324591c63d45492de256333826e2835012feb5bef0e117c9b",
+        "json_pointer": "/"
+      }
+    },
+    {
+      "task_id": "baseline-full-r01-H1",
+      "phase": "baseline",
+      "workload": "full",
+      "hypothesis": "H1",
+      "replicate": 1,
+      "attempt_id": "c901525135444467",
+      "passed": true,
+      "client_correct": true,
+      "classification": "passed",
+      "returncode": 0,
+      "termination_reason": null,
+      "elapsed_seconds": 0.160460765,
+      "data_response_body_bytes": 33554432,
+      "retries": 0,
+      "newly_verified_chunks": 0,
+      "error": null,
+      "validation_errors": [],
+      "evidence": {
+        "path": "reality/evidence/network-20261207T120412Z-1827a351/tasks/baseline-full-r01-H1-c901525135444467.json",
+        "sha256": "9d489e600041870e21d65b917ffd750e95e1b0e4a1c0fcae1801cb9158185a9a",
+        "json_pointer": "/"
+      }
+    },
+    {
+      "task_id": "baseline-full-r01-H2",
+      "phase": "baseline",
+      "workload": "full",
+      "hypothesis": "H2",
+      "replicate": 1,
+      "attempt_id": "be1d79da2ebb43a1",
+      "passed": true,
+      "client_correct": true,
+      "classification": "passed",
+      "returncode": 0,
+      "termination_reason": null,
+      "elapsed_seconds": 0.333161136,
+      "data_response_body_bytes": 33554432,
+      "retries": 0,
+      "newly_verified_chunks": 128,
+      "error": null,
+      "validation_errors": [],
+      "evidence": {
+        "path": "reality/evidence/network-20261207T120412Z-1827a351/tasks/baseline-full-r01-H2-be1d79da2ebb43a1.json",
+        "sha256": "093b2e4f3ba39a32570cc5054658a7f02d4ef982c28f018d51be4a36e5af9219",
+        "json_pointer": "/"
+      }
+    },
+    {
+      "task_id": "baseline-query-r02-H3",
+      "phase": "baseline",
+      "workload": "query",
+      "hypothesis": "H3",
+      "replicate": 2,
+      "attempt_id": "309908d4a13a48e0",
+      "passed": true,
+      "client_correct": true,
+      "classification": "passed",
+      "returncode": 0,
+      "termination_reason": null,
+      "elapsed_seconds": 0.272182151,
+      "data_response_body_bytes": 0,
+      "retries": 0,
+      "newly_verified_chunks": 0,
+      "error": null,
+      "validation_errors": [],
+      "evidence": {
+        "path": "reality/evidence/network-20261207T120412Z-1827a351/tasks/baseline-query-r02-H3-309908d4a13a48e0.json",
+        "sha256": "229ebb6bd05767c58944b04a004393255847914f3ba33fc568daa6bb34d09e36",
+        "json_pointer": "/"
+      }
+    },
+    {
+      "task_id": "baseline-query-r02-H1",
+      "phase": "baseline",
+      "workload": "query",
+      "hypothesis": "H1",
+      "replicate": 2,
+      "attempt_id": "a5d976d318f44fb8",
+      "passed": true,
+      "client_correct": true,
+      "classification": "passed",
+      "returncode": 0,
+      "termination_reason": null,
+      "elapsed_seconds": 0.288754746,
+      "data_response_body_bytes": 33554432,
+      "retries": 0,
+      "newly_verified_chunks": 0,
+      "error": null,
+      "validation_errors": [],
+      "evidence": {
+        "path": "reality/evidence/network-20261207T120412Z-1827a351/tasks/baseline-query-r02-H1-a5d976d318f44fb8.json",
+        "sha256": "e1189f5ff306c5ffdd4e177ffcc8d98092f7e2bfd2f39b59a189edc0dfc70a0f",
+        "json_pointer": "/"
+      }
+    },
+    {
+      "task_id": "baseline-full-r02-H1",
+      "phase": "baseline",
+      "workload": "full",
+      "hypothesis": "H1",
+      "replicate": 2,
+      "attempt_id": "d9733d9c1b964556",
+      "passed": true,
+      "client_correct": true,
+      "classification": "passed",
+      "returncode": 0,
+      "termination_reason": null,
+      "elapsed_seconds": 0.126968064,
+      "data_response_body_bytes": 33554432,
+      "retries": 0,
+      "newly_verified_chunks": 0,
+      "error": null,
+      "validation_errors": [],
+      "evidence": {
+        "path": "reality/evidence/network-20261207T120412Z-1827a351/tasks/baseline-full-r02-H1-d9733d9c1b964556.json",
+        "sha256": "01e237e0150ee003cc108215a94c4e892e2011b488a55e8abbb612892c40c27a",
+        "json_pointer": "/"
+      }
+    },
+    {
+      "task_id": "baseline-full-r02-H3",
+      "phase": "baseline",
+      "workload": "full",
+      "hypothesis": "H3",
+      "replicate": 2,
+      "attempt_id": "f3924f292d524c05",
+      "passed": true,
+      "client_correct": true,
+      "classification": "passed",
+      "returncode": 0,
+      "termination_reason": null,
+      "elapsed_seconds": 0.162159984,
+      "data_response_body_bytes": 33554432,
+      "retries": 0,
+      "newly_verified_chunks": 0,
+      "error": null,
+      "validation_errors": [],
+      "evidence": {
+        "path": "reality/evidence/network-20261207T120412Z-1827a351/tasks/baseline-full-r02-H3-f3924f292d524c05.json",
+        "sha256": "b11f76954c551a3ddb1f996beb5f0519f391f2f13fba503eab92d741f9e46dbc",
+        "json_pointer": "/"
+      }
+    },
+    {
+      "task_id": "baseline-full-r02-H2",
+      "phase": "baseline",
+      "workload": "full",
+      "hypothesis": "H2",
+      "replicate": 2,
+      "attempt_id": "e94d0416bd0243d0",
+      "passed": true,
+      "client_correct": true,
+      "classification": "passed",
+      "returncode": 0,
+      "termination_reason": null,
+      "elapsed_seconds": 0.306126794,
+      "data_response_body_bytes": 33554432,
+      "retries": 0,
+      "newly_verified_chunks": 128,
+      "error": null,
+      "validation_errors": [],
+      "evidence": {
+        "path": "reality/evidence/network-20261207T120412Z-1827a351/tasks/baseline-full-r02-H2-e94d0416bd0243d0.json",
+        "sha256": "f6ffbf2c3785c2c9996a8b15bf4f32c385ac13b10d8f8454149effce9071494f",
+        "json_pointer": "/"
+      }
+    },
+    {
+      "task_id": "baseline-query-r02-H2",
+      "phase": "baseline",
+      "workload": "query",
+      "hypothesis": "H2",
+      "replicate": 2,
+      "attempt_id": "f67564ec18a54951",
+      "passed": true,
+      "client_correct": true,
+      "classification": "passed",
+      "returncode": 0,
+      "termination_reason": null,
+      "elapsed_seconds": 0.515634323,
+      "data_response_body_bytes": 33554432,
+      "retries": 0,
+      "newly_verified_chunks": 128,
+      "error": null,
+      "validation_errors": [],
+      "evidence": {
+        "path": "reality/evidence/network-20261207T120412Z-1827a351/tasks/baseline-query-r02-H2-f67564ec18a54951.json",
+        "sha256": "3db0a7b474cf37d94807e3b6aeb14626b19fd918f89455cb2715fae6a0252e0f",
+        "json_pointer": "/"
+      }
+    },
+    {
+      "task_id": "baseline-full-r03-H3",
+      "phase": "baseline",
+      "workload": "full",
+      "hypothesis": "H3",
+      "replicate": 3,
+      "attempt_id": "e8e457487c874411",
+      "passed": true,
+      "client_correct": true,
+      "classification": "passed",
+      "returncode": 0,
+      "termination_reason": null,
+      "elapsed_seconds": 0.141494099,
+      "data_response_body_bytes": 33554432,
+      "retries": 0,
+      "newly_verified_chunks": 0,
+      "error": null,
+      "validation_errors": [],
+      "evidence": {
+        "path": "reality/evidence/network-20261207T120412Z-1827a351/tasks/baseline-full-r03-H3-e8e457487c874411.json",
+        "sha256": "6c926a1d908439ca159880a82c025449c38fc00a0ecbe5e12d2c64be6168ad04",
+        "json_pointer": "/"
+      }
+    },
+    {
+      "task_id": "baseline-query-r03-H3",
+      "phase": "baseline",
+      "workload": "query",
+      "hypothesis": "H3",
+      "replicate": 3,
+      "attempt_id": "e53437d4ba9d43a3",
+      "passed": true,
+      "client_correct": true,
+      "classification": "passed",
+      "returncode": 0,
+      "termination_reason": null,
+      "elapsed_seconds": 0.280220387,
+      "data_response_body_bytes": 0,
+      "retries": 0,
+      "newly_verified_chunks": 0,
+      "error": null,
+      "validation_errors": [],
+      "evidence": {
+        "path": "reality/evidence/network-20261207T120412Z-1827a351/tasks/baseline-query-r03-H3-e53437d4ba9d43a3.json",
+        "sha256": "15386640e5fc08868df20de21aa0bf2f7bc39e2bf4d4c9dcffaeee1d29907661",
+        "json_pointer": "/"
+      }
+    },
+    {
+      "task_id": "baseline-full-r03-H1",
+      "phase": "baseline",
+      "workload": "full",
+      "hypothesis": "H1",
+      "replicate": 3,
+      "attempt_id": "61b74b95863f4bd7",
+      "passed": true,
+      "client_correct": true,
+      "classification": "passed",
+      "returncode": 0,
+      "termination_reason": null,
+      "elapsed_seconds": 0.14698988,
+      "data_response_body_bytes": 33554432,
+      "retries": 0,
+      "newly_verified_chunks": 0,
+      "error": null,
+      "validation_errors": [],
+      "evidence": {
+        "path": "reality/evidence/network-20261207T120412Z-1827a351/tasks/baseline-full-r03-H1-61b74b95863f4bd7.json",
+        "sha256": "5dfcc0a827eaa4516792f0c2708362775946632472bb2fb00977326302f81737",
+        "json_pointer": "/"
+      }
+    },
+    {
+      "task_id": "baseline-query-r03-H1",
+      "phase": "baseline",
+      "workload": "query",
+      "hypothesis": "H1",
+      "replicate": 3,
+      "attempt_id": "efba85c4a6c5411a",
+      "passed": true,
+      "client_correct": true,
+      "classification": "passed",
+      "returncode": 0,
+      "termination_reason": null,
+      "elapsed_seconds": 0.297769171,
+      "data_response_body_bytes": 33554432,
+      "retries": 0,
+      "newly_verified_chunks": 0,
+      "error": null,
+      "validation_errors": [],
+      "evidence": {
+        "path": "reality/evidence/network-20261207T120412Z-1827a351/tasks/baseline-query-r03-H1-efba85c4a6c5411a.json",
+        "sha256": "9cef00666764f8f4583b83680750360c00ac6afe9f3f8dc782aafd228b13b1ab",
+        "json_pointer": "/"
+      }
+    },
+    {
+      "task_id": "baseline-query-r03-H2",
+      "phase": "baseline",
+      "workload": "query",
+      "hypothesis": "H2",
+      "replicate": 3,
+      "attempt_id": "5adeb49a2448410d",
+      "passed": true,
+      "client_correct": true,
+      "classification": "passed",
+      "returncode": 0,
+      "termination_reason": null,
+      "elapsed_seconds": 0.538176883,
+      "data_response_body_bytes": 33554432,
+      "retries": 0,
+      "newly_verified_chunks": 128,
+      "error": null,
+      "validation_errors": [],
+      "evidence": {
+        "path": "reality/evidence/network-20261207T120412Z-1827a351/tasks/baseline-query-r03-H2-5adeb49a2448410d.json",
+        "sha256": "f6f4de7c6bad3233bfdda178bc16dbc64a18e06eae6da4d79bec3e8940e15b56",
+        "json_pointer": "/"
+      }
+    },
+    {
+      "task_id": "baseline-full-r03-H2",
+      "phase": "baseline",
+      "workload": "full",
+      "hypothesis": "H2",
+      "replicate": 3,
+      "attempt_id": "371074ea61e64e29",
+      "passed": true,
+      "client_correct": true,
+      "classification": "passed",
+      "returncode": 0,
+      "termination_reason": null,
+      "elapsed_seconds": 0.395398566,
+      "data_response_body_bytes": 33554432,
+      "retries": 0,
+      "newly_verified_chunks": 128,
+      "error": null,
+      "validation_errors": [],
+      "evidence": {
+        "path": "reality/evidence/network-20261207T120412Z-1827a351/tasks/baseline-full-r03-H2-371074ea61e64e29.json",
+        "sha256": "c3f2de7ae46e01239df827e14401e63fd7297f88871909eb826780928889f0d3",
+        "json_pointer": "/"
+      }
+    },
+    {
+      "task_id": "baseline-query-r04-H1",
+      "phase": "baseline",
+      "workload": "query",
+      "hypothesis": "H1",
+      "replicate": 4,
+      "attempt_id": "fbeb1a62215f43f0",
+      "passed": true,
+      "client_correct": true,
+      "classification": "passed",
+      "returncode": 0,
+      "termination_reason": null,
+      "elapsed_seconds": 0.298532762,
+      "data_response_body_bytes": 33554432,
+      "retries": 0,
+      "newly_verified_chunks": 0,
+      "error": null,
+      "validation_errors": [],
+      "evidence": {
+        "path": "reality/evidence/network-20261207T120412Z-1827a351/tasks/baseline-query-r04-H1-fbeb1a62215f43f0.json",
+        "sha256": "d1691283bc0a28f185f23ddea4354434f72a29db59666bf33d6534a75e59f5c1",
+        "json_pointer": "/"
+      }
+    },
+    {
+      "task_id": "baseline-query-r04-H3",
+      "phase": "baseline",
+      "workload": "query",
+      "hypothesis": "H3",
+      "replicate": 4,
+      "attempt_id": "b00772279b9e4490",
+      "passed": true,
+      "client_correct": true,
+      "classification": "passed",
+      "returncode": 0,
+      "termination_reason": null,
+      "elapsed_seconds": 0.276854759,
+      "data_response_body_bytes": 0,
+      "retries": 0,
+      "newly_verified_chunks": 0,
+      "error": null,
+      "validation_errors": [],
+      "evidence": {
+        "path": "reality/evidence/network-20261207T120412Z-1827a351/tasks/baseline-query-r04-H3-b00772279b9e4490.json",
+        "sha256": "02c853e161c0b918bdef5715a240fa2e4d2582e7500209384dddb9126d16f859",
+        "json_pointer": "/"
+      }
+    },
+    {
+      "task_id": "baseline-full-r04-H3",
+      "phase": "baseline",
+      "workload": "full",
+      "hypothesis": "H3",
+      "replicate": 4,
+      "attempt_id": "198bb9bf47d845a2",
+      "passed": true,
+      "client_correct": true,
+      "classification": "passed",
+      "returncode": 0,
+      "termination_reason": null,
+      "elapsed_seconds": 0.135217386,
+      "data_response_body_bytes": 33554432,
+      "retries": 0,
+      "newly_verified_chunks": 0,
+      "error": null,
+      "validation_errors": [],
+      "evidence": {
+        "path": "reality/evidence/network-20261207T120412Z-1827a351/tasks/baseline-full-r04-H3-198bb9bf47d845a2.json",
+        "sha256": "3d5219145c4d87857ed63d08a4ddffb673c96cc90d1f30d3996832640496e806",
+        "json_pointer": "/"
+      }
+    },
+    {
+      "task_id": "baseline-query-r04-H2",
+      "phase": "baseline",
+      "workload": "query",
+      "hypothesis": "H2",
+      "replicate": 4,
+      "attempt_id": "fc32a288b76a4d25",
+      "passed": true,
+      "client_correct": true,
+      "classification": "passed",
+      "returncode": 0,
+      "termination_reason": null,
+      "elapsed_seconds": 0.456810733,
+      "data_response_body_bytes": 33554432,
+      "retries": 0,
+      "newly_verified_chunks": 128,
+      "error": null,
+      "validation_errors": [],
+      "evidence": {
+        "path": "reality/evidence/network-20261207T120412Z-1827a351/tasks/baseline-query-r04-H2-fc32a288b76a4d25.json",
+        "sha256": "ca00cb64dbe77d1ccd8c5f19e62d0d3a65a9ac5b6b68496b800ad1c516b10bea",
+        "json_pointer": "/"
+      }
+    },
+    {
+      "task_id": "baseline-full-r04-H2",
+      "phase": "baseline",
+      "workload": "full",
+      "hypothesis": "H2",
+      "replicate": 4,
+      "attempt_id": "8c72eefb142748a9",
+      "passed": true,
+      "client_correct": true,
+      "classification": "passed",
+      "returncode": 0,
+      "termination_reason": null,
+      "elapsed_seconds": 0.313982444,
+      "data_response_body_bytes": 33554432,
+      "retries": 0,
+      "newly_verified_chunks": 128,
+      "error": null,
+      "validation_errors": [],
+      "evidence": {
+        "path": "reality/evidence/network-20261207T120412Z-1827a351/tasks/baseline-full-r04-H2-8c72eefb142748a9.json",
+        "sha256": "aa870f89dc9d17031d16d594e68fa9f4624b8870327db6d568de21cbda927b48",
+        "json_pointer": "/"
+      }
+    },
+    {
+      "task_id": "baseline-full-r04-H1",
+      "phase": "baseline",
+      "workload": "full",
+      "hypothesis": "H1",
+      "replicate": 4,
+      "attempt_id": "e0a182ee68be4e33",
+      "passed": true,
+      "client_correct": true,
+      "classification": "passed",
+      "returncode": 0,
+      "termination_reason": null,
+      "elapsed_seconds": 0.186342051,
+      "data_response_body_bytes": 33554432,
+      "retries": 0,
+      "newly_verified_chunks": 0,
+      "error": null,
+      "validation_errors": [],
+      "evidence": {
+        "path": "reality/evidence/network-20261207T120412Z-1827a351/tasks/baseline-full-r04-H1-e0a182ee68be4e33.json",
+        "sha256": "6ec1e0c301a3e6bb503afd9939cafd9374e61492fc237253a89a7e9ac0f5a3c5",
+        "json_pointer": "/"
+      }
+    },
+    {
+      "task_id": "baseline-query-r05-H1",
+      "phase": "baseline",
+      "workload": "query",
+      "hypothesis": "H1",
+      "replicate": 5,
+      "attempt_id": "f6a16a1022364555",
+      "passed": true,
+      "client_correct": true,
+      "classification": "passed",
+      "returncode": 0,
+      "termination_reason": null,
+      "elapsed_seconds": 0.306300559,
+      "data_response_body_bytes": 33554432,
+      "retries": 0,
+      "newly_verified_chunks": 0,
+      "error": null,
+      "validation_errors": [],
+      "evidence": {
+        "path": "reality/evidence/network-20261207T120412Z-1827a351/tasks/baseline-query-r05-H1-f6a16a1022364555.json",
+        "sha256": "251153cc199a5c3036e9494e7f6cf969e763b10066156f1db690f5d9a2f0e29d",
+        "json_pointer": "/"
+      }
+    },
+    {
+      "task_id": "baseline-full-r05-H2",
+      "phase": "baseline",
+      "workload": "full",
+      "hypothesis": "H2",
+      "replicate": 5,
+      "attempt_id": "f8ca23db349e4faa",
+      "passed": true,
+      "client_correct": true,
+      "classification": "passed",
+      "returncode": 0,
+      "termination_reason": null,
+      "elapsed_seconds": 0.289631033,
+      "data_response_body_bytes": 33554432,
+      "retries": 0,
+      "newly_verified_chunks": 128,
+      "error": null,
+      "validation_errors": [],
+      "evidence": {
+        "path": "reality/evidence/network-20261207T120412Z-1827a351/tasks/baseline-full-r05-H2-f8ca23db349e4faa.json",
+        "sha256": "a662b4d51b71dfeb896d4e2dd8cc8e069a8176a3ccc21e9caf33488377f8fb19",
+        "json_pointer": "/"
+      }
+    },
+    {
+      "task_id": "baseline-full-r05-H1",
+      "phase": "baseline",
+      "workload": "full",
+      "hypothesis": "H1",
+      "replicate": 5,
+      "attempt_id": "1f58a5362eab49bf",
+      "passed": true,
+      "client_correct": true,
+      "classification": "passed",
+      "returncode": 0,
+      "termination_reason": null,
+      "elapsed_seconds": 0.136279717,
+      "data_response_body_bytes": 33554432,
+      "retries": 0,
+      "newly_verified_chunks": 0,
+      "error": null,
+      "validation_errors": [],
+      "evidence": {
+        "path": "reality/evidence/network-20261207T120412Z-1827a351/tasks/baseline-full-r05-H1-1f58a5362eab49bf.json",
+        "sha256": "7f39720dd2e03f5a392a745fb8559abe33e4bc0d2c2931542a4cc9e9204dbb75",
+        "json_pointer": "/"
+      }
+    },
+    {
+      "task_id": "baseline-query-r05-H3",
+      "phase": "baseline",
+      "workload": "query",
+      "hypothesis": "H3",
+      "replicate": 5,
+      "attempt_id": "5cb6b0d8f1454fcc",
+      "passed": true,
+      "client_correct": true,
+      "classification": "passed",
+      "returncode": 0,
+      "termination_reason": null,
+      "elapsed_seconds": 0.272648155,
+      "data_response_body_bytes": 0,
+      "retries": 0,
+      "newly_verified_chunks": 0,
+      "error": null,
+      "validation_errors": [],
+      "evidence": {
+        "path": "reality/evidence/network-20261207T120412Z-1827a351/tasks/baseline-query-r05-H3-5cb6b0d8f1454fcc.json",
+        "sha256": "47daad5f654d07e90539ea2bb76b94f758a8ad67c8f419c6749363e216235036",
+        "json_pointer": "/"
+      }
+    },
+    {
+      "task_id": "baseline-query-r05-H2",
+      "phase": "baseline",
+      "workload": "query",
+      "hypothesis": "H2",
+      "replicate": 5,
+      "attempt_id": "97181ed74fde4c70",
+      "passed": true,
+      "client_correct": true,
+      "classification": "passed",
+      "returncode": 0,
+      "termination_reason": null,
+      "elapsed_seconds": 0.446973565,
+      "data_response_body_bytes": 33554432,
+      "retries": 0,
+      "newly_verified_chunks": 128,
+      "error": null,
+      "validation_errors": [],
+      "evidence": {
+        "path": "reality/evidence/network-20261207T120412Z-1827a351/tasks/baseline-query-r05-H2-97181ed74fde4c70.json",
+        "sha256": "9abc5aeab58a4d2fd514252b47097b29317d09c4bed5e12eb9898a945a8ae367",
+        "json_pointer": "/"
+      }
+    },
+    {
+      "task_id": "baseline-full-r05-H3",
+      "phase": "baseline",
+      "workload": "full",
+      "hypothesis": "H3",
+      "replicate": 5,
+      "attempt_id": "565b42e31e8343f9",
+      "passed": true,
+      "client_correct": true,
+      "classification": "passed",
+      "returncode": 0,
+      "termination_reason": null,
+      "elapsed_seconds": 0.12099551,
+      "data_response_body_bytes": 33554432,
+      "retries": 0,
+      "newly_verified_chunks": 0,
+      "error": null,
+      "validation_errors": [],
+      "evidence": {
+        "path": "reality/evidence/network-20261207T120412Z-1827a351/tasks/baseline-full-r05-H3-565b42e31e8343f9.json",
+        "sha256": "de4fab6300c138bfa6a159c9b1fec59c2674f976d177c943d6dcb4708c438084",
+        "json_pointer": "/"
+      }
+    },
+    {
+      "task_id": "recovery-drop-H2",
+      "phase": "recovery",
+      "workload": "full",
+      "hypothesis": "H2",
+      "replicate": 1,
+      "attempt_id": "5397969bdb1c499f",
+      "passed": false,
+      "client_correct": false,
+      "classification": "chunk_attempts_exhausted",
+      "returncode": 1,
+      "termination_reason": null,
+      "elapsed_seconds": 14.018308058,
+      "data_response_body_bytes": 363855,
+      "retries": 3,
+      "newly_verified_chunks": 1,
+      "error": "chunk 0 exhausted 3 attempts: unexpected EOF",
+      "validation_errors": [
+        "client exit/correctness gate failed",
+        "full-object task did not actually receive all object bytes",
+        "published full-object artifact missing or has wrong size/SHA",
+        "result object digest differs from prescribed dataset"
+      ],
+      "evidence": {
+        "path": "reality/evidence/network-20261207T120412Z-1827a351/tasks/recovery-drop-H2-5397969bdb1c499f.json",
+        "sha256": "c5aafeaac93cbc173bdb15acf8a176ae1179c8737ee090106e30b2561358dce7",
+        "json_pointer": "/"
+      }
+    },
+    {
+      "task_id": "recovery-timeout-H2",
+      "phase": "recovery",
+      "workload": "full",
+      "hypothesis": "H2",
+      "replicate": 1,
+      "attempt_id": "51dd7bd14fc64f44",
+      "passed": false,
+      "client_correct": false,
+      "classification": "chunk_attempts_exhausted",
+      "returncode": 1,
+      "termination_reason": null,
+      "elapsed_seconds": 3.648167617,
+      "data_response_body_bytes": 585808,
+      "retries": 8,
+      "newly_verified_chunks": 2,
+      "error": "chunk 1 exhausted 3 attempts: Get \"https://127.0.0.1:24052/v1/chunk?index=1\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)",
+      "validation_errors": [
+        "client exit/correctness gate failed",
+        "full-object task did not actually receive all object bytes",
+        "published full-object artifact missing or has wrong size/SHA",
+        "result object digest differs from prescribed dataset"
+      ],
+      "evidence": {
+        "path": "reality/evidence/network-20261207T120412Z-1827a351/tasks/recovery-timeout-H2-51dd7bd14fc64f44.json",
+        "sha256": "f63d33a150c1e10da0dc8c995b52cb0bc405578971d4be12cd993b9a0172bf70",
+        "json_pointer": "/"
+      }
+    },
+    {
+      "task_id": "recovery-checkpoint-H2",
+      "phase": "recovery",
+      "workload": "full",
+      "hypothesis": "H2",
+      "replicate": 1,
+      "attempt_id": "3afbbb4aff0e4180",
+      "passed": false,
+      "client_correct": false,
+      "classification": "chunk_attempts_exhausted",
+      "returncode": 1,
+      "termination_reason": null,
+      "elapsed_seconds": 38.920948227,
+      "data_response_body_bytes": 1280754,
+      "retries": 6,
+      "newly_verified_chunks": 4,
+      "error": "chunk 1 exhausted 3 attempts: context deadline exceeded (Client.Timeout or context cancellation while reading body)",
+      "validation_errors": [
+        "checkpoint did not persist eight verified chunks and release writer lock",
+        "checkpoint did not receive eight complete chunk bodies",
+        "checkpoint failed for a reason other than intentional verified stop"
+      ],
+      "evidence": {
+        "path": "reality/evidence/network-20261207T120412Z-1827a351/tasks/recovery-checkpoint-H2-3afbbb4aff0e4180.json",
+        "sha256": "5aa6fa5fe2ffc9999065e98d4a137d180ec7574818fb070890ccf52513bfceac",
+        "json_pointer": "/"
+      }
+    }
+  ],
+  "server_log_summary": [
+    {
+      "index": 0,
+      "name": "server-network-2a68bac007b5462c",
+      "lines": 30,
+      "tls_handshake_errors": 30,
+      "tls_handshake_io_timeouts": 30,
+      "tls_handshake_eof": 0,
+      "returncode": 0,
+      "termination_reason": "owned stop request",
+      "evidence": {
+        "path": "reality/evidence/network-20261207T120412Z-1827a351/report.json",
+        "sha256": "e1158f85315ff2e7f66cd6327761409bcaf743f07164c90bebab3a99621209bf",
+        "json_pointer": "/server_termination/0/raw/stderr"
+      }
+    },
+    {
+      "index": 1,
+      "name": "server-network-27f279550159476c",
+      "lines": 32,
+      "tls_handshake_errors": 32,
+      "tls_handshake_io_timeouts": 32,
+      "tls_handshake_eof": 0,
+      "returncode": 0,
+      "termination_reason": "owned stop request",
+      "evidence": {
+        "path": "reality/evidence/network-20261207T120412Z-1827a351/report.json",
+        "sha256": "e1158f85315ff2e7f66cd6327761409bcaf743f07164c90bebab3a99621209bf",
+        "json_pointer": "/server_termination/1/raw/stderr"
+      }
+    },
+    {
+      "index": 2,
+      "name": "server-baseline-b3ff6629ea304775",
+      "lines": 0,
+      "tls_handshake_errors": 0,
+      "tls_handshake_io_timeouts": 0,
+      "tls_handshake_eof": 0,
+      "returncode": 0,
+      "termination_reason": "owned stop request",
+      "evidence": {
+        "path": "reality/evidence/network-20261207T120412Z-1827a351/report.json",
+        "sha256": "e1158f85315ff2e7f66cd6327761409bcaf743f07164c90bebab3a99621209bf",
+        "json_pointer": "/server_termination/2/raw/stderr"
+      }
+    },
+    {
+      "index": 3,
+      "name": "server-baseline-d6d2602408c843d3",
+      "lines": 0,
+      "tls_handshake_errors": 0,
+      "tls_handshake_io_timeouts": 0,
+      "tls_handshake_eof": 0,
+      "returncode": 0,
+      "termination_reason": "owned stop request",
+      "evidence": {
+        "path": "reality/evidence/network-20261207T120412Z-1827a351/report.json",
+        "sha256": "e1158f85315ff2e7f66cd6327761409bcaf743f07164c90bebab3a99621209bf",
+        "json_pointer": "/server_termination/3/raw/stderr"
+      }
+    },
+    {
+      "index": 4,
+      "name": "server-recovery-cbe49cf232424edf",
+      "lines": 0,
+      "tls_handshake_errors": 0,
+      "tls_handshake_io_timeouts": 0,
+      "tls_handshake_eof": 0,
+      "returncode": 0,
+      "termination_reason": "owned stop request",
+      "evidence": {
+        "path": "reality/evidence/network-20261207T120412Z-1827a351/report.json",
+        "sha256": "e1158f85315ff2e7f66cd6327761409bcaf743f07164c90bebab3a99621209bf",
+        "json_pointer": "/server_termination/4/raw/stderr"
+      }
+    },
+    {
+      "index": 5,
+      "name": "server-recovery-c928232390bd4320",
+      "lines": 5,
+      "tls_handshake_errors": 5,
+      "tls_handshake_io_timeouts": 5,
+      "tls_handshake_eof": 0,
+      "returncode": 0,
+      "termination_reason": "owned stop request",
+      "evidence": {
+        "path": "reality/evidence/network-20261207T120412Z-1827a351/report.json",
+        "sha256": "e1158f85315ff2e7f66cd6327761409bcaf743f07164c90bebab3a99621209bf",
+        "json_pointer": "/server_termination/5/raw/stderr"
+      }
+    },
+    {
+      "index": 6,
+      "name": "server-recovery-37dbd2bd3947431a",
+      "lines": 2,
+      "tls_handshake_errors": 2,
+      "tls_handshake_io_timeouts": 0,
+      "tls_handshake_eof": 2,
+      "returncode": 0,
+      "termination_reason": "owned stop request",
+      "evidence": {
+        "path": "reality/evidence/network-20261207T120412Z-1827a351/report.json",
+        "sha256": "e1158f85315ff2e7f66cd6327761409bcaf743f07164c90bebab3a99621209bf",
+        "json_pointer": "/server_termination/6/raw/stderr"
+      }
+    },
+    {
+      "index": 7,
+      "name": "server-recovery-ed043726fb1143b4",
+      "lines": 3,
+      "tls_handshake_errors": 3,
+      "tls_handshake_io_timeouts": 0,
+      "tls_handshake_eof": 3,
+      "returncode": 0,
+      "termination_reason": "owned stop request",
+      "evidence": {
+        "path": "reality/evidence/network-20261207T120412Z-1827a351/report.json",
+        "sha256": "e1158f85315ff2e7f66cd6327761409bcaf743f07164c90bebab3a99621209bf",
+        "json_pointer": "/server_termination/7/raw/stderr"
+      }
+    },
+    {
+      "index": 8,
+      "name": "server-recovery-d032fd757dcb43e6",
+      "lines": 4,
+      "tls_handshake_errors": 4,
+      "tls_handshake_io_timeouts": 4,
+      "tls_handshake_eof": 0,
+      "returncode": 0,
+      "termination_reason": "owned stop request",
+      "evidence": {
+        "path": "reality/evidence/network-20261207T120412Z-1827a351/report.json",
+        "sha256": "e1158f85315ff2e7f66cd6327761409bcaf743f07164c90bebab3a99621209bf",
+        "json_pointer": "/server_termination/8/raw/stderr"
+      }
+    },
+    {
+      "index": 9,
+      "name": "server-recovery-32915c0ad0f6462c",
+      "lines": 5,
+      "tls_handshake_errors": 5,
+      "tls_handshake_io_timeouts": 5,
+      "tls_handshake_eof": 0,
+      "returncode": 0,
+      "termination_reason": "owned stop request",
+      "evidence": {
+        "path": "reality/evidence/network-20261207T120412Z-1827a351/report.json",
+        "sha256": "e1158f85315ff2e7f66cd6327761409bcaf743f07164c90bebab3a99621209bf",
+        "json_pointer": "/server_termination/9/raw/stderr"
+      }
+    }
+  ],
+  "validation": {
+    "method": "Static source trace and local artifact consistency calculations only",
+    "checks_performed": [
+      {
+        "check": "Every report.results referenced task JSON was locally read and exact-byte SHA256 compared",
+        "count": 63,
+        "passed": true
+      },
+      {
+        "check": "No unindexed task JSON or duplicate task/attempt IDs",
+        "passed": true
+      },
+      {
+        "check": "All checkpoint completed entries map to passed indexed task bytes",
+        "count": 31,
+        "passed": true
+      },
+      {
+        "check": "failed_attempts equals every false result entry",
+        "count": 32,
+        "passed": true
+      },
+      {
+        "check": "Expected planned plus recovery IDs minus completed equals report missing list",
+        "count": 33,
+        "passed": true
+      },
+      {
+        "check": "plan.json SHA matches both checkpoint and report plan fingerprint",
+        "passed": true
+      },
+      {
+        "check": "All 6 locally inspected code/harness files match corresponding recorded source bytes",
+        "passed": true
+      }
+    ],
+    "runtime_tests_run": [],
+    "residual_unknowns": [
+      "source-to-prebuilt-binary build attestation not independently verified",
+      "root cause of SSH/overlay/TLS handshake and data stalls",
+      "no complete cross-host latency/body comparison",
+      "actual wire traffic, retransmissions and physical path independence",
+      "per-task server/SSH CPU usage",
+      "resume outcome because no resume process started"
+    ]
+  }
+}

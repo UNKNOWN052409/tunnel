@@ -1,8 +1,10 @@
 package observability
 
 import (
+	"math"
 	"runtime"
 	"sort"
+	"strconv"
 	"sync"
 	"sync/atomic"
 	"time"
@@ -15,7 +17,9 @@ import (
 // PerformanceSnapshot captures runtime performance at a point in time.
 type PerformanceSnapshot struct {
 	Time            time.Time `json:"time"`
-	CPU             float64   `json:"cpu_fraction"` // estimated CPU usage (0.0-1.0)
+	CPU             float64   `json:"cpu_fraction"` // meaningful only when CPUStatus reports a measurement
+	CPUStatus       string    `json:"cpu_status"`
+	CPUSource       string    `json:"cpu_source"`
 	AllocBytes      uint64    `json:"alloc_bytes"`
 	TotalAllocBytes uint64    `json:"total_alloc_bytes"`
 	SysBytes        uint64    `json:"sys_bytes"`
@@ -34,7 +38,16 @@ type PerformanceSnapshot struct {
 	QueueLength     int64     `json:"queue_length,omitempty"`
 }
 
-// PerformanceSample is a single measurement point for the recorder.
+// LatencyBucket is a cumulative count of retained interval observations. UpperBound
+// is a millisecond boundary, or "+Inf" for the total retained count.
+type LatencyBucket struct {
+	UpperBound string `json:"le_ms"`
+	Count      uint64 `json:"count"`
+}
+
+// PerformanceSample is a single measurement point for the recorder. Runtime
+// memory gauges come from runtime.ReadMemStats; event counts come only from the
+// Record methods, not inferred application traffic. CPU is not measured.
 type PerformanceSample struct {
 	Timestamp    time.Time `json:"timestamp"`
 	AllocBytes   uint64    `json:"alloc_bytes"`
@@ -45,7 +58,28 @@ type PerformanceSample struct {
 	PauseNs      uint64    `json:"pause_ns"`
 	AllocOps     int64     `json:"alloc_ops"`
 	FreeOps      int64     `json:"free_ops"`
-	MetricValue  float64   `json:"metric_value,omitempty"` // generic metric
+	MetricValue  float64   `json:"metric_value,omitempty"` // runtime allocation bytes/second
+
+	IntervalStart      time.Time       `json:"interval_start"`
+	IntervalSeconds    float64         `json:"interval_seconds"`
+	MemorySource       string          `json:"memory_source"`
+	CPUStatus          string          `json:"cpu_status"`
+	CPUSource          string          `json:"cpu_source"`
+	RecordedAllocBytes uint64          `json:"recorded_alloc_bytes"`
+	ThroughputEvents   int64           `json:"throughput_events"`
+	Throughput         float64         `json:"throughput"` // caller-observed events/second
+	ThroughputSource   string          `json:"throughput_source"`
+	ThroughputStatus   string          `json:"throughput_status"`
+	LatencyP50         float64         `json:"latency_p50_ms"`
+	LatencyP90         float64         `json:"latency_p90_ms"`
+	LatencyP99         float64         `json:"latency_p99_ms"`
+	LatencyCount       uint64          `json:"latency_count"`   // retained, valid observations
+	LatencyDropped     uint64          `json:"latency_dropped"` // valid observations overwritten by the bound
+	LatencyInvalid     uint64          `json:"latency_invalid"` // negative, NaN or infinite inputs
+	LatencySource      string          `json:"latency_source"`
+	LatencyStatus      string          `json:"latency_status"`
+	LatencyMethod      string          `json:"latency_method"`
+	LatencyHistogram   []LatencyBucket `json:"latency_histogram"`
 }
 
 // ──────────────────────────────────────────────
@@ -80,10 +114,10 @@ func NewRollingWindow(maxSamples int, windowSize time.Duration) *RollingWindow {
 	}
 }
 
-// Record adds a sample to the window.
+// Record adds a sample to the window, taking ownership of a private copy.
 func (rw *RollingWindow) Record(s PerformanceSample) {
 	rw.mu.Lock()
-	rw.samples[rw.nextIdx] = s
+	rw.samples[rw.nextIdx] = clonePerformanceSample(s)
 	rw.nextIdx = (rw.nextIdx + 1) % rw.maxSamples
 	if rw.count < rw.maxSamples {
 		rw.count++
@@ -91,88 +125,96 @@ func (rw *RollingWindow) Record(s PerformanceSample) {
 	rw.mu.Unlock()
 }
 
-// Query returns samples within the given time range, up to limit.
+func clonePerformanceSample(s PerformanceSample) PerformanceSample {
+	if s.LatencyHistogram != nil {
+		s.LatencyHistogram = append([]LatencyBucket{}, s.LatencyHistogram...)
+	}
+	return s
+}
+
+func (rw *RollingWindow) contains(s PerformanceSample, now time.Time) bool {
+	return !s.Timestamp.IsZero() && !s.Timestamp.After(now) &&
+		!s.Timestamp.Before(now.Add(-rw.windowSize))
+}
+
+// Query returns private copies in newest-recorded order. Both query endpoints
+// and the retention cutoff are inclusive. Expired and future samples are omitted.
 func (rw *RollingWindow) Query(since, until time.Time, limit int) []PerformanceSample {
+	return rw.queryAt(time.Now(), since, until, limit)
+}
+
+func (rw *RollingWindow) queryAt(now, since, until time.Time, limit int) []PerformanceSample {
 	rw.mu.RLock()
 	defer rw.mu.RUnlock()
-
 	if limit <= 0 || limit > rw.maxSamples {
 		limit = rw.maxSamples
 	}
-
 	result := make([]PerformanceSample, 0, limit)
-	now := time.Now()
-
 	for i := 0; i < rw.count && len(result) < limit; i++ {
 		idx := (rw.nextIdx - 1 - i + rw.maxSamples) % rw.maxSamples
 		s := rw.samples[idx]
-
-		// Skip entries outside the window
-		if now.Sub(s.Timestamp) > rw.windowSize {
+		if !rw.contains(s, now) || (!since.IsZero() && s.Timestamp.Before(since)) ||
+			(!until.IsZero() && s.Timestamp.After(until)) {
 			continue
 		}
-		if !since.IsZero() && s.Timestamp.Before(since) {
-			continue
-		}
-		if !until.IsZero() && s.Timestamp.After(until) {
-			continue
-		}
-		result = append(result, s)
+		result = append(result, clonePerformanceSample(s))
 	}
 	return result
 }
 
-// Latest returns the most recent sample, if any.
+// Latest returns a private copy of the newest-recorded unexpired sample, if any.
 func (rw *RollingWindow) Latest() (PerformanceSample, bool) {
-	rw.mu.RLock()
-	defer rw.mu.RUnlock()
-
-	if rw.count == 0 {
-		return PerformanceSample{}, false
-	}
-	idx := (rw.nextIdx - 1 + rw.maxSamples) % rw.maxSamples
-	return rw.samples[idx], true
+	return rw.latestAt(time.Now())
 }
 
-// Stats returns statistics over the current window.
-func (rw *RollingWindow) Stats() (min, max, avg PerformanceSample, count int) {
+func (rw *RollingWindow) latestAt(now time.Time) (PerformanceSample, bool) {
 	rw.mu.RLock()
 	defer rw.mu.RUnlock()
-
-	if rw.count == 0 {
-		return
-	}
-
-	now := time.Now()
-	first := true
-	count = 0
-
 	for i := 0; i < rw.count; i++ {
 		idx := (rw.nextIdx - 1 - i + rw.maxSamples) % rw.maxSamples
-		s := rw.samples[idx]
-		if now.Sub(s.Timestamp) > rw.windowSize {
-			continue
-		}
-		count++
-		if first {
-			min, max = s, s
-			avg = s
-			first = false
-		} else {
-			if s.AllocBytes < min.AllocBytes {
-				min = s
-			}
-			if s.AllocBytes > max.AllocBytes {
-				max = s
-			}
-			avg.AllocBytes += s.AllocBytes
-			avg.NumGoroutine += s.NumGoroutine
+		if s := rw.samples[idx]; rw.contains(s, now) {
+			return clonePerformanceSample(s), true
 		}
 	}
-	if count > 0 {
-		avg.AllocBytes /= uint64(count)
-		avg.NumGoroutine /= count
+	return PerformanceSample{}, false
+}
+
+// Stats returns the samples with minimum/maximum AllocBytes, and the mean of
+// AllocBytes and NumGoroutine only. Other average measurements are unset; rates
+// and latency percentiles are not averaged. All returned histograms are private.
+func (rw *RollingWindow) Stats() (min, max, avg PerformanceSample, count int) {
+	return rw.statsAt(time.Now())
+}
+
+func (rw *RollingWindow) statsAt(now time.Time) (min, max, avg PerformanceSample, count int) {
+	samples := rw.queryAt(now, time.Time{}, time.Time{}, 0)
+	count = len(samples)
+	if count == 0 {
+		return
 	}
+	min, max = samples[0], samples[0]
+	var allocRemainder uint64
+	var goroutineRemainder int
+	for _, s := range samples {
+		if s.AllocBytes < min.AllocBytes {
+			min = s
+		}
+		if s.AllocBytes > max.AllocBytes {
+			max = s
+		}
+		// Divide before summing to avoid overflowing the allocation mean.
+		avg.AllocBytes += s.AllocBytes / uint64(count)
+		allocRemainder += s.AllocBytes % uint64(count)
+		avg.NumGoroutine += s.NumGoroutine / count
+		goroutineRemainder += s.NumGoroutine % count
+	}
+	avg.AllocBytes += allocRemainder / uint64(count)
+	avg.NumGoroutine += goroutineRemainder / count
+	avg.Timestamp = now
+	avg.MemorySource = "window_mean_alloc_bytes_and_goroutines"
+	avg.CPUStatus, avg.CPUSource = "unknown", "not_measured"
+	avg.ThroughputStatus, avg.LatencyStatus = "not_aggregated", "not_aggregated"
+	min, max = clonePerformanceSample(min), clonePerformanceSample(max)
 	return
 }
 
@@ -186,24 +228,41 @@ func (rw *RollingWindow) Stats() (min, max, avg PerformanceSample, count int) {
 type PerformanceRecorder struct {
 	window   *RollingWindow
 	interval time.Duration
-	running  atomic.Bool
-	stopCh   chan struct{}
 
-	// Atomic accumulators for hot-path counters
+	// Stop holds lifecycleMu until its generation has joined. The worker uses
+	// captured channels and never acquires lifecycleMu, so restart cannot overlap.
+	lifecycleMu sync.Mutex
+	running     atomic.Bool
+	stopCh      chan struct{}
+	doneCh      chan struct{}
+
+	// Counters drain independently via Swap: a concurrent event belongs to this
+	// interval or the next, never neither. Multi-counter events are not one
+	// transactional snapshot (allocation bytes and operations can straddle it).
 	totalAlloc      atomic.Uint64
-	lastAlloc       uint64
 	allocOps        atomic.Int64
 	freeOps         atomic.Int64
 	sampleCount     atomic.Int64
 	throughputCount atomic.Int64
 
-	// Latency tracking (simple histogram via mutex)
+	sampleMu sync.Mutex
+	lastMem  memSnapshot
+	lastTime time.Time
+
+	// The most recent valid latency observations in the current interval.
+	// Quantiles and the fixed-size histogram describe this retained set, with
+	// overwritten and invalid observations reported separately.
 	mu                sync.Mutex
-	latencyValues     []float64 // in milliseconds
+	latencyValues     []float64
+	latencyNext       int
+	latencyDropped    uint64
+	latencyInvalid    uint64
 	maxLatencySamples int
 }
 
-// NewPerformanceRecorder creates a performance recorder.
+// NewPerformanceRecorder creates a performance recorder. The first interval
+// begins at construction; later intervals begin at the preceding sample. Record
+// calls while stopped remain pending, so a restart's interval includes downtime.
 func NewPerformanceRecorder(interval time.Duration, windowSize time.Duration, maxSamples int) *PerformanceRecorder {
 	if interval <= 0 {
 		interval = 15 * time.Second
@@ -214,145 +273,213 @@ func NewPerformanceRecorder(interval time.Duration, windowSize time.Duration, ma
 	if windowSize <= 0 {
 		windowSize = 5 * time.Minute
 	}
+	mem := collectMemStats()
 	return &PerformanceRecorder{
 		window:            NewRollingWindow(maxSamples, windowSize),
 		interval:          interval,
-		stopCh:            make(chan struct{}),
+		lastMem:           mem,
+		lastTime:          time.Now(),
 		maxLatencySamples: 10000,
 	}
 }
 
-// Start begins periodic performance sampling.
+// Start begins one sampler generation. Concurrent/repeated starts are no-ops
+// while that generation is running. A start racing with Stop waits for its join.
 func (pr *PerformanceRecorder) Start() {
+	pr.lifecycleMu.Lock()
+	defer pr.lifecycleMu.Unlock()
 	if pr.running.Load() {
 		return
 	}
+	pr.stopCh, pr.doneCh = make(chan struct{}), make(chan struct{})
 	pr.running.Store(true)
-	pr.stopCh = make(chan struct{})
-	go pr.run()
+	go pr.run(pr.stopCh, pr.doneCh)
 }
 
-// Stop terminates sampling.
+// Stop requests a final sample and joins the active sampler. Repeated stops are
+// safe. Another concurrent Start may begin a new generation after this join.
 func (pr *PerformanceRecorder) Stop() {
+	pr.lifecycleMu.Lock()
+	defer pr.lifecycleMu.Unlock()
 	if !pr.running.Load() {
 		return
 	}
-	pr.running.Store(false)
 	close(pr.stopCh)
+	<-pr.doneCh
+	pr.running.Store(false)
 }
 
-// RecordAllocation records an allocation event (hot path).
+// RecordAllocation records caller-reported allocation bytes and one operation.
 func (pr *PerformanceRecorder) RecordAllocation(bytes uint64) {
 	pr.totalAlloc.Add(bytes)
 	pr.allocOps.Add(1)
 }
 
-// RecordFree records a free event (hot path).
+// RecordFree records a caller-reported free event.
 func (pr *PerformanceRecorder) RecordFree() {
 	pr.freeOps.Add(1)
 }
 
-// RecordThroughput records a throughput event (hot path).
+// RecordThroughput records one caller-observed event.
 func (pr *PerformanceRecorder) RecordThroughput() {
-	pr.throughputCount.Add(1)
+	pr.RecordThroughputCount(1)
 }
 
-// RecordLatency records a latency measurement in milliseconds.
+// RecordThroughputCount records n caller-observed events with one atomic addition.
+// Zero and negative counts are ignored. A polled completion delta records event
+// observations at the time of the call; it does not supply per-event timestamps,
+// measured latency, or inferred network I/O.
+func (pr *PerformanceRecorder) RecordThroughputCount(n int64) {
+	if n > 0 {
+		pr.throughputCount.Add(n)
+	}
+}
+
+// RecordLatency records milliseconds. Negative and non-finite inputs are
+// excluded and counted. At most 10000 recent observations are retained per
+// interval; older observations are overwritten and reported as dropped.
 func (pr *PerformanceRecorder) RecordLatency(ms float64) {
 	pr.mu.Lock()
-	if len(pr.latencyValues) >= pr.maxLatencySamples {
-		// Drop oldest half
-		pr.latencyValues = pr.latencyValues[len(pr.latencyValues)/2:]
+	defer pr.mu.Unlock()
+	if ms < 0 || math.IsNaN(ms) || math.IsInf(ms, 0) {
+		pr.latencyInvalid++
+		return
 	}
-	pr.latencyValues = append(pr.latencyValues, ms)
-	pr.mu.Unlock()
+	if pr.maxLatencySamples <= 0 {
+		pr.latencyDropped++
+		return
+	}
+	if len(pr.latencyValues) < pr.maxLatencySamples {
+		pr.latencyValues = append(pr.latencyValues, ms)
+		return
+	}
+	pr.latencyValues[pr.latencyNext] = ms
+	pr.latencyNext = (pr.latencyNext + 1) % pr.maxLatencySamples
+	pr.latencyDropped++
 }
 
-func (pr *PerformanceRecorder) run() {
+func (pr *PerformanceRecorder) run(stopCh <-chan struct{}, doneCh chan<- struct{}) {
+	defer close(doneCh)
 	ticker := time.NewTicker(pr.interval)
 	defer ticker.Stop()
-
-	lastMem := collectMemStats()
-	lastTime := time.Now()
-
 	for {
 		select {
+		case <-stopCh:
+			pr.sample()
+			return
+		default:
+		}
+		select {
 		case <-ticker.C:
-			pr.sample(lastMem, lastTime)
-			lastMem = collectMemStats()
-			lastTime = time.Now()
-			pr.sampleCount.Add(1)
-		case <-pr.stopCh:
+			pr.sample()
+		case <-stopCh:
+			pr.sample()
 			return
 		}
 	}
 }
 
-func (pr *PerformanceRecorder) sample(lastMem memSnapshot, lastTime time.Time) {
-	currentMem := collectMemStats()
-	now := time.Now()
-	elapsed := now.Sub(lastTime).Seconds()
-
-	// Calculate throughput
-	throughput := float64(pr.throughputCount.Load()) / elapsed
-	pr.throughputCount.Store(0)
-
-	// Calculate allocation rate
-	allocDelta := currentMem.TotalAlloc - lastMem.TotalAlloc
-	allocRate := float64(allocDelta) / elapsed
-
-	// Latency percentiles
-	p50, p90, p99 := pr.computeLatencyPercentiles()
-
-	sample := PerformanceSample{
-		Timestamp:    now,
-		AllocBytes:   currentMem.Alloc,
-		TotalAlloc:   currentMem.TotalAlloc,
-		SysBytes:     currentMem.Sys,
-		NumGoroutine: runtimeNumGoroutine(),
-		NumGC:        currentMem.NumGC - lastMem.NumGC,
-		PauseNs:      currentMem.PauseTotalNs - lastMem.PauseTotalNs,
-		AllocOps:     pr.allocOps.Load(),
-		FreeOps:      pr.freeOps.Load(),
-		MetricValue:  allocRate,
-	}
-	pr.window.Record(sample)
-
-	// Reset accumulators
-	pr.allocOps.Store(0)
-	pr.freeOps.Store(0)
-
-	// Store throughput in a simpler way — update a field we track
-	_ = throughput
-	_ = p50
-	_ = p90
-	_ = p99
+func (pr *PerformanceRecorder) sample() {
+	mem := collectMemStats()
+	pr.sampleAt(time.Now(), mem, runtimeNumGoroutine())
 }
 
-func (pr *PerformanceRecorder) computeLatencyPercentiles() (p50, p90, p99 float64) {
-	pr.mu.Lock()
-	values := make([]float64, len(pr.latencyValues))
-	copy(values, pr.latencyValues)
-	pr.mu.Unlock()
-
-	if len(values) == 0 {
-		return 0, 0, 0
+// sampleAt separates interval arithmetic from clocks/runtime reads for tests.
+// Nonpositive intervals leave all pending counters and observations untouched.
+func (pr *PerformanceRecorder) sampleAt(now time.Time, currentMem memSnapshot, goroutines int) bool {
+	pr.sampleMu.Lock()
+	defer pr.sampleMu.Unlock()
+	elapsed := now.Sub(pr.lastTime).Seconds()
+	if elapsed <= 0 {
+		return false
 	}
-
+	throughputEvents := pr.throughputCount.Swap(0)
+	allocOps, freeOps := pr.allocOps.Swap(0), pr.freeOps.Swap(0)
+	allocBytes := pr.totalAlloc.Swap(0)
+	values, dropped, invalid := pr.latencySnapshot(true)
 	sort.Float64s(values)
-	n := len(values)
-	p50 = values[n*50/100]
-	p90 = values[n*90/100]
-	p99 = values[n*99/100]
+	p50, p90, p99 := recorderPercentiles(values)
+	sample := PerformanceSample{
+		Timestamp: now, IntervalStart: pr.lastTime, IntervalSeconds: elapsed,
+		AllocBytes: currentMem.Alloc, TotalAlloc: currentMem.TotalAlloc, SysBytes: currentMem.Sys,
+		NumGoroutine: goroutines, NumGC: currentMem.NumGC - pr.lastMem.NumGC,
+		PauseNs:  recorderCounterDelta(currentMem.PauseTotalNs, pr.lastMem.PauseTotalNs),
+		AllocOps: allocOps, FreeOps: freeOps, RecordedAllocBytes: allocBytes,
+		MetricValue:  float64(recorderCounterDelta(currentMem.TotalAlloc, pr.lastMem.TotalAlloc)) / elapsed,
+		MemorySource: "runtime.ReadMemStats", CPUStatus: "unknown", CPUSource: "not_measured",
+		ThroughputEvents: throughputEvents, Throughput: float64(throughputEvents) / elapsed,
+		ThroughputSource: "recorded_event_observations", ThroughputStatus: "no_events_recorded",
+		LatencyP50: p50, LatencyP90: p90, LatencyP99: p99,
+		LatencyCount: uint64(len(values)), LatencyDropped: dropped, LatencyInvalid: invalid,
+		LatencySource: "RecordLatency", LatencyStatus: "no_observations",
+		LatencyMethod: "nearest_rank_retained_interval", LatencyHistogram: recorderHistogram(values),
+	}
+	if currentMem.NumGC < pr.lastMem.NumGC {
+		sample.NumGC = currentMem.NumGC
+	}
+	if throughputEvents > 0 {
+		sample.ThroughputStatus = "observed"
+	}
+	if len(values) > 0 {
+		sample.LatencyStatus = "observed"
+	}
+	pr.window.Record(sample)
+	pr.lastMem, pr.lastTime = currentMem, now
+	pr.sampleCount.Add(1)
+	return true
+}
+
+func recorderCounterDelta(current, previous uint64) uint64 {
+	if current < previous {
+		return current
+	}
+	return current - previous
+}
+
+func (pr *PerformanceRecorder) latencySnapshot(drain bool) (values []float64, dropped, invalid uint64) {
+	pr.mu.Lock()
+	defer pr.mu.Unlock()
+	values = append([]float64(nil), pr.latencyValues...)
+	dropped, invalid = pr.latencyDropped, pr.latencyInvalid
+	if drain {
+		pr.latencyValues = pr.latencyValues[:0]
+		pr.latencyNext, pr.latencyDropped, pr.latencyInvalid = 0, 0, 0
+	}
 	return
 }
 
-// Window returns the underlying rolling window.
+// computeLatencyPercentiles is a non-destructive view of pending observations.
+func (pr *PerformanceRecorder) computeLatencyPercentiles() (p50, p90, p99 float64) {
+	values, _, _ := pr.latencySnapshot(false)
+	sort.Float64s(values)
+	return recorderPercentiles(values)
+}
+
+// recorderPercentiles uses nearest rank on an owned, sorted observation slice.
+func recorderPercentiles(values []float64) (p50, p90, p99 float64) {
+	if n := len(values); n > 0 {
+		return values[(n*50+99)/100-1], values[(n*90+99)/100-1], values[(n*99+99)/100-1]
+	}
+	return 0, 0, 0
+}
+
+func recorderHistogram(sortedValues []float64) []LatencyBucket {
+	// Fixed finite millisecond boundaries, followed by an explicit +Inf bucket.
+	bounds := [...]float64{0, 0.1, 0.25, 0.5, 1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000, 10000, 30000, 60000}
+	buckets := make([]LatencyBucket, 0, len(bounds)+1)
+	for _, bound := range bounds {
+		count := sort.Search(len(sortedValues), func(i int) bool { return sortedValues[i] > bound })
+		buckets = append(buckets, LatencyBucket{UpperBound: strconv.FormatFloat(bound, 'g', -1, 64), Count: uint64(count)})
+	}
+	return append(buckets, LatencyBucket{UpperBound: "+Inf", Count: uint64(len(sortedValues))})
+}
+
+// Window returns the underlying rolling window. Its reads return private copies.
 func (pr *PerformanceRecorder) Window() *RollingWindow {
 	return pr.window
 }
 
-// SampleCount returns the total number of samples taken.
+// SampleCount returns samples persisted, including final samples from Stop.
 func (pr *PerformanceRecorder) SampleCount() int64 {
 	return pr.sampleCount.Load()
 }

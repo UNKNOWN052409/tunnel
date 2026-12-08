@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "status": "fixed-before-any-model-replicate",
+  "files": {
+    "audit/preregistered.json": "31d24ff4419ea3c3c45ae5f6a4a07ebc2070877f1b2b4eff8d9c6a8c9522d5f1",
+    "audit/conditions.json": "db38a7f0d8d4626d478ea23e534fd3487decf9cb8ea681d3ac9ae25cfe87c310",
+    "tools/audit/ablation.py": "b314853bfca9d393b76e647b7c856d8daf33525551286d5c6725fc614fbfe644",
+    "tools/audit/probes/security_test.go.txt": "61c0d1a13ff4da850f78e7edce934f65238e02b823fa32a14891eceea131eecd",
+    "tools/audit/restore_inputs.py": "d175eac516f81b224d54a9c3153aaa76d077b8b12592154b1eed87955b55cd9c"
+  }
+}

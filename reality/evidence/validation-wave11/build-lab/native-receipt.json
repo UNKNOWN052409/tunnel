@@ -1,0 +1,13 @@
+{
+  "kind": "native_receipt",
+  "task": "build-lab",
+  "wave": "wave-b0ff7cedf0c4478191ad8a6e94b847a5",
+  "source_digest": "4066c1be7bbfc503940ee393dfe4e78a4aa7a8aab7e337c9bd1083558a949255",
+  "runner_digest": "727d6063ec0a361f1697434126947e35a7ecd89a7ab1c24c6df013dc7ea315ca",
+  "hostname": "vps-5a8c6940",
+  "exit_code": 0,
+  "state_dir": "/tmp/fabric-elastic/wave-b0ff7cedf0c4478191ad8a6e94b847a5/build-lab-6bea4833c9e14bf390d2be5d65fa4a9a",
+  "report_digest": "fa95f4a447d1dd9ddd89c713cff51932a9234995681f751eb589fe1b6bfd95b9",
+  "bundle_digest": "460ab1a56e975965e5ab0905e9a526ff205a57144529445755abf597644b8f01",
+  "bundle_bytes": 15172401
+}

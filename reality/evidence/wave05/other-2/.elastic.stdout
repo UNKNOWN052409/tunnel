@@ -1,0 +1,14 @@
+{"path": "artifacts/reality/task-packages.json", "mode": "packages", "exit_code": 1, "hostname": "studio-meowghost-fastghost-281276-a297-99848dc9b-2r9l2", "started_at": 1796643304.050764, "ended_at": 1796643318.6421978}
+ok  	github.com/fabric/fabric-runtime/pkg/runtime/automation	1.066s
+--- FAIL: TestPickOneRandom (0.00s)
+    new_components_test.go:330: expected to pick a node
+FAIL
+FAIL	github.com/fabric/fabric-runtime/pkg/runtime/distributed	3.347s
+ok  	github.com/fabric/fabric-runtime/pkg/runtime/hotspot	1.078s
+ok  	github.com/fabric/fabric-runtime/pkg/runtime/knowledge/decision	1.045s
+ok  	github.com/fabric/fabric-runtime/pkg/runtime/knowledge/store	1.036s
+ok  	github.com/fabric/fabric-runtime/pkg/runtime/optimize/cpu	1.072s
+ok  	github.com/fabric/fabric-runtime/pkg/runtime/optimize/task	1.040s
+ok  	github.com/fabric/fabric-runtime/pkg/runtime/plugin	1.145s
+FAIL
+

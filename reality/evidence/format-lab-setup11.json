@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "command": "ms-offload \"msc rs status >/dev/null 2>&1 && python3 tools/reality/format.py reality/format-lab-setup11.json\"",
+  "result": {
+    "code": 0,
+    "seconds": 0.01575771695934236,
+    "stdout": "",
+    "stderr": ""
+  },
+  "files": [
+    {
+      "path": "internal/realitylab/client.go",
+      "bytes": 12865,
+      "sha256": "cafd4e95a98fb8570fe796249e2c9856fb28d9dabf5bf40b502ed82424ab31a9"
+    },
+    {
+      "path": "cmd/fabric-lab/main.go",
+      "bytes": 12895,
+      "sha256": "46d1933ac65199d86decc591390bd42c98a71c63f7fa337272d4ed10895b65e2"
+    },
+    {
+      "path": "internal/realitylab/setup_timeout_properties_test.go",
+      "bytes": 7593,
+      "sha256": "d3dcaf6b2951dd9bd1eec3af2587d0af07d5955bf79e967885e966ca11499cc8"
+    }
+  ]
+}

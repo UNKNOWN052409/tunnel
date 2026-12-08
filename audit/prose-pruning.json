@@ -1,0 +1,126 @@
+{
+  "schema": 1,
+  "method": "structural redundancy and direct enforcement; no causal ablation result",
+  "edits": [
+    {
+      "path": "AGENTS.md",
+      "before_bytes": 407,
+      "after_bytes": 202,
+      "reason": "Keep only the explicitly required host/cluster routing boundary.",
+      "empirical_retention": "not_established; structural pruning, not an ablation result"
+    },
+    {
+      "path": ".clinerules",
+      "before_bytes": 407,
+      "after_bytes": 0,
+      "reason": "Exact duplicate of original AGENTS.md; preserved in frozen original-text archive.",
+      "empirical_retention": "not_established; structural pruning, not an ablation result"
+    },
+    {
+      "path": "CLAUDE.md",
+      "before_bytes": 407,
+      "after_bytes": 0,
+      "reason": "Exact duplicate of original AGENTS.md; preserved in frozen original-text archive.",
+      "empirical_retention": "not_established; structural pruning, not an ablation result"
+    },
+    {
+      "path": "GEMINI.md",
+      "before_bytes": 407,
+      "after_bytes": 0,
+      "reason": "Exact duplicate of original AGENTS.md; preserved in frozen original-text archive.",
+      "empirical_retention": "not_established; structural pruning, not an ablation result"
+    },
+    {
+      "path": "docs/rule.md",
+      "before_bytes": 7475,
+      "after_bytes": 0,
+      "reason": "Generic role/phase/output prompting; enforceable API/build/style requirements now have executable gates. No empirical benefit is claimed for the deleted role directives.",
+      "empirical_retention": "not_established; structural pruning, not an ablation result"
+    },
+    {
+      "path": "docs/CONTRIBUTING.md",
+      "before_bytes": 5264,
+      "after_bytes": 611,
+      "reason": "Replace duplicated commands, naming/type explanations and mandatory bulk-document reads with executable gates; keep human review and disclosure decisions.",
+      "empirical_retention": "not_established; structural pruning, not an ablation result"
+    },
+    {
+      "path": "README.md",
+      "before_bytes": 6028,
+      "after_bytes": 962,
+      "reason": "Remove code-derived package catalogs, blanket completion assertions contradicted by implementations, and stale documentation links; centralize checks.",
+      "empirical_retention": "not_established; structural pruning, not an ablation result"
+    },
+    {
+      "path": "mockup.md",
+      "before_bytes": 42717,
+      "after_bytes": 42341,
+      "reason": "Delete the duplicated generic engineering hierarchy and reference to the removed master prompt. Domain requirements remain as unmeasured candidates.",
+      "empirical_retention": "not_established; structural pruning, not an ablation result"
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "before_bytes": 166707,
+      "after_bytes": 164993,
+      "reason": "Replace reviewed static verification tables and blanket completion assertions with current executable build/vet/race gates and evidence; original historical text is frozen for the ablation.",
+      "empirical_retention": "not_established; structural pruning, not an ablation result"
+    },
+    {
+      "path": "docs/report.md",
+      "before_bytes": 277664,
+      "after_bytes": 276324,
+      "reason": "Replace reviewed static verification tables and blanket completion assertions with current executable build/vet/race gates and evidence; original historical text is frozen for the ablation.",
+      "empirical_retention": "not_established; structural pruning, not an ablation result"
+    }
+  ],
+  "removed_verification_sections": [
+    {
+      "file": "docs/ARCHITECTURE.md",
+      "start": 2258,
+      "end": 2275,
+      "bytes": 422
+    },
+    {
+      "file": "docs/ARCHITECTURE.md",
+      "start": 2399,
+      "end": 2419,
+      "bytes": 528
+    },
+    {
+      "file": "docs/ARCHITECTURE.md",
+      "start": 2552,
+      "end": 2567,
+      "bytes": 362
+    },
+    {
+      "file": "docs/ARCHITECTURE.md",
+      "start": 2711,
+      "end": 2724,
+      "bytes": 402
+    },
+    {
+      "file": "docs/report.md",
+      "start": 2021,
+      "end": 2031,
+      "bytes": 393
+    },
+    {
+      "file": "docs/report.md",
+      "start": 2173,
+      "end": 2181,
+      "bytes": 231
+    },
+    {
+      "file": "docs/report.md",
+      "start": 2332,
+      "end": 2341,
+      "bytes": 236
+    },
+    {
+      "file": "docs/report.md",
+      "start": 2604,
+      "end": 2615,
+      "bytes": 480
+    }
+  ]
+}

@@ -1,21 +1,19 @@
-// Package acceleration implements the Acceleration Manager for CPHAPF.
-//
-// It provides an Accelerator interface with hardware-specific implementations
-// (SIMD, kernel bypass, zero-copy, NIC offload, async I/O), each with a
-// portable software fallback. The AccelerationManager discovers, registers,
-// and coordinates accelerators at runtime.
+// Package acceleration records platform feature hints and selects implemented
+// execution paths. Hardware executors are currently unsupported; the zero-copy
+// capability has an in-memory software copy fallback.
 package acceleration
 
 import (
 	"bytes"
+	"errors"
 	"fmt"
 	"io"
 	"os"
 	"runtime"
+	"sort"
 	"strings"
 	"sync"
 	"sync/atomic"
-	"time"
 )
 
 // ──────────────────────────────────────────────
@@ -24,20 +22,49 @@ import (
 
 // Accelerator provides optional hardware acceleration for an operation.
 // Each accelerator has a name, availability check, and a fallback chain.
-// The Execute method runs the operation using the fastest available path.
+// Detection hints alone do not make an execution path available.
 type Accelerator interface {
 	// Name returns a unique identifier for this accelerator.
 	Name() string
-	// Available returns true if the accelerator can be used on this system.
+	// Available reports an implemented, usable execution path, not a platform hint.
 	Available() bool
 	// Fallback returns the next-best accelerator (or nil if this is the
 	// software fallback).
 	Fallback() Accelerator
-	// Execute runs the operation, returning results or an error.
+	// Execute runs this implementation; the manager selects fallback paths.
 	// input is the operation payload; opts provide per-call parameters.
 	Execute(input []byte, opts map[string]interface{}) ([]byte, error)
 	// Description returns a human-readable summary.
 	Description() string
+}
+
+// ErrUnsupported identifies an operation with no implemented execution path.
+var ErrUnsupported = errors.ErrUnsupported
+
+// UnsupportedError identifies the requested executor and why it cannot run.
+type UnsupportedError struct {
+	Accelerator string
+	Reason      string
+}
+
+func (e *UnsupportedError) Error() string {
+	return fmt.Sprintf("acceleration %q: %s: %v", e.Accelerator, e.Reason, ErrUnsupported)
+}
+func (e *UnsupportedError) Unwrap() error { return ErrUnsupported }
+
+func unsupportedExecution(name, reason string) ([]byte, error) {
+	return nil, &UnsupportedError{Accelerator: name, Reason: reason}
+}
+
+func detectedHints(features map[string]bool) []string {
+	var hints []string
+	for name, detected := range features {
+		if detected {
+			hints = append(hints, name)
+		}
+	}
+	sort.Strings(hints)
+	return hints
 }
 
 // ──────────────────────────────────────────────
@@ -61,9 +88,7 @@ func (b *baseAccelerator) Fallback() Accelerator { return b.fallback }
 // SIMD Vector Accelerator
 // ──────────────────────────────────────────────
 
-// SIMDVectorAccelerator accelerates vector operations using CPU SIMD
-// instructions (SSE, AVX, NEON, SVE). Detects available instruction sets
-// and routes to the widest available vector path.
+// SIMDVectorAccelerator records CPU feature hints; SIMD execution is not implemented.
 type SIMDVectorAccelerator struct {
 	baseAccelerator
 	vectorWidth int // 128 (SSE/NEON), 256 (AVX2), 512 (AVX-512), 0 = none
@@ -80,7 +105,7 @@ func DetectSIMD() *SIMDVectorAccelerator {
 	acc := &SIMDVectorAccelerator{
 		baseAccelerator: baseAccelerator{
 			name:        "simd_vector",
-			description: "CPU SIMD vector instructions (SSE/AVX/NEON/SVE)",
+			description: "CPU SIMD feature hints (SSE/AVX/NEON/SVE); execution unsupported",
 		},
 	}
 
@@ -128,61 +153,54 @@ func DetectSIMD() *SIMDVectorAccelerator {
 	switch {
 	case acc.hasAVX512:
 		acc.vectorWidth = 512
-		acc.available = true
+
 	case acc.hasAVX2:
 		acc.vectorWidth = 256
-		acc.available = true
+
 	case acc.hasAVX || acc.hasSSE4:
 		acc.vectorWidth = 128
-		acc.available = true
+
 	case acc.hasSVE:
 		acc.vectorWidth = 256 // SVE minimum 128, typically 256
-		acc.available = true
+
 	case acc.hasNEON:
 		acc.vectorWidth = 128
-		acc.available = true
+
 	}
 
-	// Software fallback: plain Go loop
+	// Retain the fallback name, but vector operations remain unsupported.
 	acc.fallback = &softwareVectorAccelerator{}
 
 	return acc
 }
 
-// Execute runs a vector operation using SIMD instructions.
-// For this implementation, Execute is a no-op that returns the input
-// unchanged — actual SIMD execution requires assembly or CGo. The
-// accelerator exists to signal SIMD availability to upper layers.
+func (a *SIMDVectorAccelerator) Available() bool { return false }
+
 func (a *SIMDVectorAccelerator) Execute(input []byte, opts map[string]interface{}) ([]byte, error) {
-	if !a.available {
-		return a.fallback.Execute(input, opts)
-	}
-	// SIMD path: report availability; actual vectorized operations
-	// are implemented at the call site using this accelerator's detection.
-	// For now, pass through to demonstrate the pattern.
-	return append([]byte{}, input...), nil
+	return unsupportedExecution(a.Name(), "SIMD operations are not implemented")
 }
 
-// softwareVectorAccelerator is the pure-Go fallback for SIMD operations.
+// softwareVectorAccelerator reserves the fallback name for unimplemented vector operations.
 type softwareVectorAccelerator struct {
 	baseAccelerator
 }
 
-func (s *softwareVectorAccelerator) Name() string          { return "simd_vector_fallback" }
-func (s *softwareVectorAccelerator) Description() string   { return "Pure Go vector fallback (no SIMD)" }
-func (s *softwareVectorAccelerator) Available() bool       { return true }
+func (s *softwareVectorAccelerator) Name() string { return "simd_vector_fallback" }
+func (s *softwareVectorAccelerator) Description() string {
+	return "Pure Go vector operations are not implemented"
+}
+func (s *softwareVectorAccelerator) Available() bool       { return false }
 func (s *softwareVectorAccelerator) Fallback() Accelerator { return nil }
 
 func (s *softwareVectorAccelerator) Execute(input []byte, opts map[string]interface{}) ([]byte, error) {
-	return append([]byte{}, input...), nil
+	return unsupportedExecution(s.Name(), "vector operations are not implemented")
 }
 
 // ──────────────────────────────────────────────
 // Kernel Bypass Accelerator
 // ──────────────────────────────────────────────
 
-// KernelBypassAccelerator detects and provides kernel bypass networking
-// (XDP, AF_XDP, DPDK). Falls back to standard socket operations.
+// KernelBypassAccelerator records platform hints without provisioning bypass sockets.
 type KernelBypassAccelerator struct {
 	baseAccelerator
 	hasXDP   bool // eXpress Data Path (generic / native / offloaded)
@@ -195,7 +213,7 @@ func DetectKernelBypass() *KernelBypassAccelerator {
 	acc := &KernelBypassAccelerator{
 		baseAccelerator: baseAccelerator{
 			name:        "kernel_bypass",
-			description: "Kernel bypass networking (XDP, AF_XDP, DPDK)",
+			description: "Kernel bypass hints (XDP, AF_XDP, DPDK); no provisioned executor",
 		},
 	}
 
@@ -205,7 +223,6 @@ func DetectKernelBypass() *KernelBypassAccelerator {
 		acc.hasAFXDP = probeAFXDP()
 	}
 
-	acc.available = acc.hasXDP || acc.hasAFXDP || acc.hasDPDK
 	acc.fallback = &softwareSocketAccelerator{}
 
 	return acc
@@ -263,35 +280,33 @@ func parseVersion(version string) (int, int, int) {
 	return 0, 0, 0
 }
 
+func (a *KernelBypassAccelerator) Available() bool { return false }
+
 func (a *KernelBypassAccelerator) Execute(input []byte, opts map[string]interface{}) ([]byte, error) {
-	if !a.available {
-		return a.fallback.Execute(input, opts)
-	}
-	// Kernel bypass path: reports availability; actual bypass
-	// requires socket creation with AF_XDP or DPDK init.
-	return append([]byte{}, input...), nil
+	return unsupportedExecution(a.Name(), "kernel-bypass sockets are not provisioned")
 }
 
-// softwareSocketAccelerator is the standard socket fallback.
+// softwareSocketAccelerator reserves the fallback name; it does not perform socket I/O.
 type softwareSocketAccelerator struct {
 	baseAccelerator
 }
 
-func (s *softwareSocketAccelerator) Name() string          { return "kernel_bypass_fallback" }
-func (s *softwareSocketAccelerator) Description() string   { return "Standard socket I/O fallback" }
-func (s *softwareSocketAccelerator) Available() bool       { return true }
+func (s *softwareSocketAccelerator) Name() string { return "kernel_bypass_fallback" }
+func (s *softwareSocketAccelerator) Description() string {
+	return "Socket I/O fallback is not implemented"
+}
+func (s *softwareSocketAccelerator) Available() bool       { return false }
 func (s *softwareSocketAccelerator) Fallback() Accelerator { return nil }
 
 func (s *softwareSocketAccelerator) Execute(input []byte, opts map[string]interface{}) ([]byte, error) {
-	return append([]byte{}, input...), nil
+	return unsupportedExecution(s.Name(), "socket I/O is not implemented by this byte-slice API")
 }
 
 // ──────────────────────────────────────────────
 // Zero-Copy Accelerator
 // ──────────────────────────────────────────────
 
-// ZeroCopyAccelerator provides zero-copy data transfer using sendfile,
-// splice, or copy_file_range on Linux. Falls back to io.Copy.
+// ZeroCopyAccelerator records platform hints without provisioning zero-copy I/O.
 type ZeroCopyAccelerator struct {
 	baseAccelerator
 	hasSendfile      bool
@@ -304,23 +319,23 @@ func DetectZeroCopy() *ZeroCopyAccelerator {
 	acc := &ZeroCopyAccelerator{
 		baseAccelerator: baseAccelerator{
 			name:        "zero_copy",
-			description: "Zero-copy data transfer (sendfile, splice)",
+			description: "Zero-copy platform hints (sendfile, splice); no provisioned executor",
 		},
 	}
 
 	switch runtime.GOOS {
 	case "linux":
-		// sendfile is available on all Linux
+		// Linux platform hints; syscall/device support is not probed here.
 		acc.hasSendfile = true
 		// splice requires kernel 2.6.17+
 		acc.hasSplice = true
 		// copy_file_range requires kernel 4.5+
 		acc.hasCopyFileRange = true
-		acc.available = true
+
 	case "darwin":
-		// macOS has sendfile (different API but available)
+		// macOS platform hint; no sendfile transfer is configured here.
 		acc.hasSendfile = true
-		acc.available = true
+
 	}
 
 	acc.fallback = &softwareCopyAccelerator{}
@@ -328,26 +343,26 @@ func DetectZeroCopy() *ZeroCopyAccelerator {
 	return acc
 }
 
+func (a *ZeroCopyAccelerator) Available() bool { return false }
+
 func (a *ZeroCopyAccelerator) Execute(input []byte, opts map[string]interface{}) ([]byte, error) {
-	if !a.available {
-		return a.fallback.Execute(input, opts)
-	}
-	// Zero-copy path: report availability; actual zero-copy operations
-	// require file descriptors and are implemented at the call site.
-	return append([]byte{}, input...), nil
+	return unsupportedExecution(a.Name(), "zero-copy I/O is not provisioned; use the software fallback for an in-memory copy")
 }
 
-// softwareCopyAccelerator is the io.Copy-based fallback.
+// softwareCopyAccelerator copies a byte slice into independently owned memory.
 type softwareCopyAccelerator struct{ baseAccelerator }
 
 func (s *softwareCopyAccelerator) Name() string { return "zero_copy_fallback" }
 func (s *softwareCopyAccelerator) Description() string {
-	return "Standard io.Copy-based transfer fallback"
+	return "In-memory byte-slice copy via io.Copy (software; no file or network I/O)"
 }
 func (s *softwareCopyAccelerator) Available() bool       { return true }
 func (s *softwareCopyAccelerator) Fallback() Accelerator { return nil }
 
 func (s *softwareCopyAccelerator) Execute(input []byte, opts map[string]interface{}) ([]byte, error) {
+	if len(opts) != 0 {
+		return unsupportedExecution(s.Name(), "in-memory copy supports no options")
+	}
 	var buf bytes.Buffer
 	_, err := io.Copy(&buf, bytes.NewReader(input))
 	return buf.Bytes(), err
@@ -357,8 +372,7 @@ func (s *softwareCopyAccelerator) Execute(input []byte, opts map[string]interfac
 // NIC Offload Accelerator
 // ──────────────────────────────────────────────
 
-// NICOffloadAccelerator detects and uses NIC hardware offloads
-// (checksum, TSO, GSO, LRO, GRO, RSS).
+// NICOffloadAccelerator records observed NIC feature hints without executing offloads.
 type NICOffloadAccelerator struct {
 	baseAccelerator
 	nicsWithOffload int
@@ -369,7 +383,7 @@ func DetectNICOffload() *NICOffloadAccelerator {
 	acc := &NICOffloadAccelerator{
 		baseAccelerator: baseAccelerator{
 			name:        "nic_offload",
-			description: "NIC hardware offload (TSO, GSO, LRO, GRO, checksum, RSS)",
+			description: "NIC offload feature hints; execution unsupported",
 		},
 	}
 
@@ -389,7 +403,7 @@ func DetectNICOffload() *NICOffloadAccelerator {
 			}
 		}
 		acc.nicsWithOffload = count
-		acc.available = count > 0
+
 	}
 
 	acc.fallback = &softwareOffloadAccelerator{}
@@ -397,33 +411,31 @@ func DetectNICOffload() *NICOffloadAccelerator {
 	return acc
 }
 
+func (a *NICOffloadAccelerator) Available() bool { return false }
+
 func (a *NICOffloadAccelerator) Execute(input []byte, opts map[string]interface{}) ([]byte, error) {
-	if !a.available {
-		return a.fallback.Execute(input, opts)
-	}
-	return append([]byte{}, input...), nil
+	return unsupportedExecution(a.Name(), "NIC offload operations are not implemented")
 }
 
-// softwareOffloadAccelerator is the software offload fallback.
+// softwareOffloadAccelerator reserves the fallback name; checksum and segmentation are unsupported.
 type softwareOffloadAccelerator struct{ baseAccelerator }
 
 func (s *softwareOffloadAccelerator) Name() string { return "nic_offload_fallback" }
 func (s *softwareOffloadAccelerator) Description() string {
-	return "Software checksum/segmentation fallback"
+	return "Software checksum/segmentation fallback is not implemented"
 }
-func (s *softwareOffloadAccelerator) Available() bool       { return true }
+func (s *softwareOffloadAccelerator) Available() bool       { return false }
 func (s *softwareOffloadAccelerator) Fallback() Accelerator { return nil }
 
 func (s *softwareOffloadAccelerator) Execute(input []byte, opts map[string]interface{}) ([]byte, error) {
-	return append([]byte{}, input...), nil
+	return unsupportedExecution(s.Name(), "software checksum and segmentation are not implemented")
 }
 
 // ──────────────────────────────────────────────
 // Async I/O Accelerator
 // ──────────────────────────────────────────────
 
-// AsyncIOAccelerator provides async I/O using platform drivers.
-// Wraps io_uring (Linux 5.1+), IOCP (Windows), kqueue (macOS).
+// AsyncIOAccelerator records platform hints without creating an async I/O driver.
 type AsyncIOAccelerator struct {
 	baseAccelerator
 	hasIOUring bool
@@ -436,7 +448,7 @@ func DetectAsyncIO() *AsyncIOAccelerator {
 	acc := &AsyncIOAccelerator{
 		baseAccelerator: baseAccelerator{
 			name:        "async_io",
-			description: "Platform async I/O (io_uring, IOCP, kqueue)",
+			description: "Platform async I/O hints (io_uring, IOCP, kqueue); no provisioned driver",
 		},
 	}
 
@@ -447,17 +459,17 @@ func DetectAsyncIO() *AsyncIOAccelerator {
 			major, minor, _ := parseVersion(strings.TrimSpace(string(data)))
 			if major > 5 || (major == 5 && minor >= 1) {
 				acc.hasIOUring = true
-				acc.available = true
+
 			}
 		}
 	case "windows":
-		// IOCP available on all Windows via Go
+		// Windows platform hint; no IOCP driver is created here.
 		acc.hasIOCP = true
-		acc.available = true
+
 	case "darwin":
-		// kqueue available on all macOS
+		// macOS platform hint; no kqueue driver is created here.
 		acc.hasKqueue = true
-		acc.available = true
+
 	}
 
 	acc.fallback = &goroutineAsyncIOAccelerator{}
@@ -465,39 +477,55 @@ func DetectAsyncIO() *AsyncIOAccelerator {
 	return acc
 }
 
+func (a *AsyncIOAccelerator) Available() bool { return false }
+
 func (a *AsyncIOAccelerator) Execute(input []byte, opts map[string]interface{}) ([]byte, error) {
-	if !a.available {
-		return a.fallback.Execute(input, opts)
-	}
-	return append([]byte{}, input...), nil
+	return unsupportedExecution(a.Name(), "an asynchronous I/O driver is not provisioned")
 }
 
-// goroutineAsyncIOAccelerator is the goroutine-based fallback.
+// goroutineAsyncIOAccelerator reserves the fallback name; async I/O is unsupported.
 type goroutineAsyncIOAccelerator struct{ baseAccelerator }
 
 func (g *goroutineAsyncIOAccelerator) Name() string { return "async_io_fallback" }
 func (g *goroutineAsyncIOAccelerator) Description() string {
-	return "Goroutine-based async I/O fallback"
+	return "Async I/O fallback is not implemented"
 }
-func (g *goroutineAsyncIOAccelerator) Available() bool       { return true }
+func (g *goroutineAsyncIOAccelerator) Available() bool       { return false }
 func (g *goroutineAsyncIOAccelerator) Fallback() Accelerator { return nil }
 
 func (g *goroutineAsyncIOAccelerator) Execute(input []byte, opts map[string]interface{}) ([]byte, error) {
-	result := make(chan []byte, 1)
-	errCh := make(chan error, 1)
-	go func() {
-		result <- append([]byte{}, input...)
-		errCh <- nil
-	}()
+	return unsupportedExecution(g.Name(), "asynchronous I/O is not implemented by this byte-slice API")
+}
 
-	// Wait for goroutine with timeout
-	select {
-	case res := <-result:
-		err := <-errCh
-		return res, err
-	case <-time.After(30 * time.Second):
-		return nil, fmt.Errorf("async I/O timeout")
+// DetectionHints returns detached probe hints, not proof of operational SIMD.
+func (a *SIMDVectorAccelerator) DetectionHints() []string {
+	return detectedHints(map[string]bool{"avx512f": a.hasAVX512, "avx2": a.hasAVX2, "avx": a.hasAVX,
+		"sse4": a.hasSSE4, "neon": a.hasNEON, "sve": a.hasSVE})
+}
+
+// DetectionHints returns detached kernel/version hints, not provisioned sockets.
+func (a *KernelBypassAccelerator) DetectionHints() []string {
+	return detectedHints(map[string]bool{"xdp_kernel_hint": a.hasXDP, "af_xdp_kernel_hint": a.hasAFXDP, "dpdk_hint": a.hasDPDK})
+}
+
+// DetectionHints returns detached platform hints, not configured transfers.
+func (a *ZeroCopyAccelerator) DetectionHints() []string {
+	return detectedHints(map[string]bool{"sendfile_platform_hint": a.hasSendfile, "splice_platform_hint": a.hasSplice,
+		"copy_file_range_platform_hint": a.hasCopyFileRange})
+}
+
+// DetectionHints returns the observed sysfs hint count, not an offload executor.
+func (a *NICOffloadAccelerator) DetectionHints() []string {
+	if a.nicsWithOffload == 0 {
+		return nil
 	}
+	return []string{fmt.Sprintf("tso_sysfs_hint_nics=%d", a.nicsWithOffload)}
+}
+
+// DetectionHints returns detached version/platform hints, not initialized drivers.
+func (a *AsyncIOAccelerator) DetectionHints() []string {
+	return detectedHints(map[string]bool{"io_uring_kernel_hint": a.hasIOUring, "iocp_platform_hint": a.hasIOCP,
+		"kqueue_platform_hint": a.hasKqueue})
 }
 
 // ──────────────────────────────────────────────
@@ -615,12 +643,15 @@ func (am *AccelerationManager) Execute(name string, input []byte, opts map[strin
 
 	atomic.AddInt64(&am.totalExecutions, 1)
 
+	var primaryResult []byte
+	var primaryErr error
 	// Try primary accelerator
 	if enabled && acc.Available() {
 		result, err := acc.Execute(input, opts)
 		if err == nil {
 			return acc, result, nil
 		}
+		primaryResult, primaryErr = result, err
 	}
 
 	// Walk fallback chain
@@ -639,15 +670,18 @@ func (am *AccelerationManager) Execute(name string, input []byte, opts map[strin
 		return fb, result, err
 	}
 
-	return nil, nil, fmt.Errorf("accelerator %q: no available path", name)
+	if primaryErr != nil {
+		return acc, primaryResult, primaryErr
+	}
+	return nil, nil, &UnsupportedError{Accelerator: name, Reason: "no implemented execution path"}
 }
 
-// Stats returns usage statistics.
+// Stats returns registered execution requests and fallback attempts, including failures.
 func (am *AccelerationManager) Stats() (executions, fallbacks int64) {
 	return atomic.LoadInt64(&am.totalExecutions), atomic.LoadInt64(&am.totalFallbacks)
 }
 
-// FallbackStats returns per-accelerator fallback counts.
+// FallbackStats returns per-capability fallback attempt counts, including failures.
 func (am *AccelerationManager) FallbackStats() map[string]int64 {
 	am.mu.RLock()
 	defer am.mu.RUnlock()

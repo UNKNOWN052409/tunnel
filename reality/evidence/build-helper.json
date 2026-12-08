@@ -1,0 +1,19 @@
+{
+  "command": [
+    "/tmp/fabric-audit-tools/go/bin/go",
+    "build",
+    "-p",
+    "2",
+    "-trimpath",
+    "-ldflags=-s -w",
+    "-o",
+    "artifacts/reality/fabric-pki",
+    "./tools/reality/pki.go"
+  ],
+  "code": 0,
+  "stdout": "",
+  "stderr": "",
+  "seconds": 23.34019078791607,
+  "source_sha256": "db9f4ee749f67449084549db013912a533cde963339832c52bc1a5e507ce6f0e",
+  "binary_sha256": "72ed26a7e1e145811ce4975b0c75537bfaddf0b4fe6b8389afeb87cc9e98eaaa"
+}

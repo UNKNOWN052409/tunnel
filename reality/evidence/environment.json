@@ -1,0 +1,96 @@
+{
+  "hostname": "vps-5a8c6940",
+  "platform": "Linux-7.0.0-34-generic-x86_64-with-glibc2.43",
+  "cpu_reported": 12,
+  "cpu_affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "cpu_max": null,
+  "memory_max": null,
+  "pids_max": null,
+  "limits": {
+    "RLIMIT_NOFILE": [
+      1024,
+      524288
+    ],
+    "RLIMIT_NPROC": [
+      116846,
+      116846
+    ],
+    "RLIMIT_AS": [
+      -1,
+      -1
+    ]
+  },
+  "meminfo": "MemTotal:       32859432 kB\nMemFree:          488856 kB\nMemAvailable:   18765748 kB\nBuffers:          190480 kB\nCached:         22028540 kB\nSwapCached:            0 kB\nActive:          9181388 kB\nInactive:       19909792 kB\nActive(anon):    5466860 kB\nInactive(anon):  6268476 kB\nActive(file):    3714528 kB\nInactive(file): 13641316 kB\nUnevictable:        9356 kB\nMlocked:            5356 kB\nSwapTotal:             0 kB\nSwapFree:              0 kB\nZswap:                 0 kB\nZswapped:              0 kB\nDirty:             69340 kB\nWriteback:             0 kB\nAnonPages:       6882192 kB\nMapped:           435480 kB\nShmem:           4876376 kB\nKReclaimable:    1424432 kB\nSlab:            2441820 kB\nSReclaimable:    1424432 kB\nSUnreclaim:      1017388 kB\nKernelStack:       71604 kB\nPageTables:       316372 kB\nSecPageTables:         0 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:    16429716 kB\nCommitted_AS:   14249300 kB\nVmallocTotal:   34359738367 kB\nVmallocUsed:      115732 kB\nVmallocChunk:          0 kB\nPercpu:           143568 kB\nHardwareCorrupted:     0 kB\nAnonHugePages:         0 kB\nShmemHugePages:        0 kB\nShmemPmdMapped:        0 kB\nFileHugePages:    788480 kB\nFilePmdMapped:         0 kB\nCmaTotal:              0 kB\nCmaFree:           32968 kB\nUnaccepted:            0 kB\nBalloon:               0 kB\nHugePages_Total:       0\nHugePages_Free:        0\nHugePages_Rsvd:        0\nHugePages_Surp:        0\nHugepagesize:       2048 kB\nHugetlb:               0 kB\nDirectMap4k:      251752 kB\nDirectMap2M:    14428160 kB\nDirectMap1G:    20971520 kB",
+  "capabilities": {
+    "CapEff": "CapEff:\t000001ffffffffff",
+    "Seccomp": "Seccomp:\t0"
+  },
+  "tools": {
+    "go": null,
+    "git": "/usr/bin/git",
+    "gh": null,
+    "msc": null,
+    "mscompute": null,
+    "ssh": "/usr/bin/ssh",
+    "iperf3": null,
+    "tc": "/usr/sbin/tc",
+    "ip": "/usr/sbin/ip",
+    "bwrap": "/usr/bin/bwrap",
+    "codex": "/usr/local/bin/codex",
+    "claude": null,
+    "opencode": null,
+    "agent-reach": null,
+    "mcporter": null,
+    "perf": "/usr/bin/perf",
+    "strace": "/usr/bin/strace",
+    "rustc": "/usr/bin/rustc"
+  },
+  "model_configuration_present": {
+    "AUDIT_API_BASE": false,
+    "AUDIT_API_KEY": false,
+    "AUDIT_WORKER_MODEL": false,
+    "AUDIT_JUDGE_MODEL": false,
+    "OPENAI_API_KEY": false,
+    "ANTHROPIC_API_KEY": false
+  },
+  "network": {
+    "interfaces": {
+      "eth0": {
+        "mtu": "1500",
+        "operstate": "up",
+        "speed": "-1"
+      },
+      "lo": {
+        "mtu": "65536",
+        "operstate": "unknown",
+        "speed": null
+      },
+      "docker0": {
+        "mtu": "1500",
+        "operstate": "down",
+        "speed": "-1"
+      },
+      "tailscale0": {
+        "mtu": "1280",
+        "operstate": "unknown",
+        "speed": "-1"
+      }
+    },
+    "tun_device": true,
+    "mptcp_enabled": "1"
+  },
+  "scope": "One actually selected cluster node; no claim of summed capacity or measured bandwidth"
+}

@@ -1,0 +1,52 @@
+{
+  "command": [
+    "/tmp/fabric-audit-tools/go/bin/go",
+    "test",
+    "-race",
+    "-p",
+    "2",
+    "-count=1",
+    "-timeout=180s",
+    "./internal/realitylab",
+    "./cmd/fabric-lab"
+  ],
+  "hostname": "vps-5a8c6940",
+  "started_at": "2026-12-07T12:29:25.447765+00:00",
+  "source_receipt": {
+    "go.mod": "0b21bb5aca481ff92d79fed81f18f9672549752650c048b6dcbd11b5abeefe0c",
+    "cmd/fabric-lab/main.go": "38de23db8d0785d40a8c97ab7312b2b9025b2ffc1dacefad2cb835777312515c",
+    "tools/reality/network.py": "db5c4014f8650bd9658d7f0e24914236466f298ff5b112e861e7c66bdb8f3bc0",
+    "tools/reality/pki.go": "db9f4ee749f67449084549db013912a533cde963339832c52bc1a5e507ce6f0e",
+    "internal/realitylab/cache.go": "fa69ea3fbee119a5755419e80de7d9704806602d147e98a1b68637b3e3148c4c",
+    "internal/realitylab/client.go": "7436c5c2545bfc64df89aaf22701432f5a051d015690ef2f40cf24815c4bdb2a",
+    "internal/realitylab/cpu_other.go": "bd1da209a22a4b6d4a568fa8b151774fe9d805abef1cd2634a5c3b8e8fefd93c",
+    "internal/realitylab/cpu_unix.go": "deb82d696fa8f851a63a5e186d6ad166b40532e1aa80d0b7ceca611e6c2a0892",
+    "internal/realitylab/dataset.go": "a694cc34e030781895024832697e07cefe422c3431653f64f35f91d26c708279",
+    "internal/realitylab/measure.go": "c75469f646e34aa30ad83433efa7ee85f83ba737b8d61d787f34504baadd7f3a",
+    "internal/realitylab/protocol.go": "a2997c2765b7001ae480f5bf0eeb6eddb3ae81e185b22448ea6b2bbcd680e5f8",
+    "internal/realitylab/realitylab_test.go": "c78a805b36b60926440d62a606bc70f39d791b40391432a659453e7ca2069c40",
+    "internal/realitylab/run.go": "712826de0753164eb13a0ff333095680dca2e7ecc261116723755ea8cd57851e",
+    "internal/realitylab/security.go": "7d6ae7ea9c93f1756308f257762bc76c9cba4865617aa7146eec89d464ef5138",
+    "internal/realitylab/server.go": "0c864eae5f2fd509b717de6e7ea0a262bd8d7be2f15a67d433682b2aa7817ff5",
+    "internal/realitylab/servername_test.go": "574467b9a4a3da1792247d2be7f43ea7b3560173ec879774da0c290c4f626ff0"
+  },
+  "result": {
+    "code": 0,
+    "stdout": "ok  \tgithub.com/fabric/fabric-runtime/internal/realitylab\t11.215s\n?   \tgithub.com/fabric/fabric-runtime/cmd/fabric-lab\t[no test files]\n",
+    "stderr": "",
+    "command": [
+      "/tmp/fabric-audit-tools/go/bin/go",
+      "test",
+      "-race",
+      "-p",
+      "2",
+      "-count=1",
+      "-timeout=180s",
+      "./internal/realitylab",
+      "./cmd/fabric-lab"
+    ],
+    "seconds": 12.578588948934339,
+    "child_cpu_seconds": 14.011007,
+    "max_child_rss_kib": 306072
+  }
+}

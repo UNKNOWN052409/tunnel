@@ -40,12 +40,13 @@ func (p *PlatformHealthChecker) Check(ctx context.Context) core.HealthStatus {
 	return core.HealthOK
 }
 
-// HardwareHealthChecker implements HealthCheck for hardware detection.
+// HardwareHealthChecker reports degraded until an active hardware health probe is available.
 type HardwareHealthChecker struct{}
 
 func (h *HardwareHealthChecker) Name() string { return "hardware" }
 func (h *HardwareHealthChecker) Check(ctx context.Context) core.HealthStatus {
-	return core.HealthOK
+	// Detected hardware inventory does not establish current hardware health.
+	return core.HealthDegraded
 }
 
 // AccelerationHealthChecker implements HealthCheck for acceleration state.

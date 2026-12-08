@@ -1,0 +1,212 @@
+{
+  "schema_version": 1,
+  "claim_id": "HC-20",
+  "status": "current-pass-mutation-killed",
+  "scope": {
+    "changed_test": "pkg/runtime/security/pluginsec_test.go",
+    "production_edits": false,
+    "property": "Exact plugin file bytes must authenticate under the named trusted HMAC key.",
+    "not_claimed": [
+      "asymmetric publisher signatures",
+      "plugin loading path or TOCTOU",
+      "other historical claims",
+      "full security package suite"
+    ],
+    "production_falsified": false,
+    "existing_test_content_preserved": true
+  },
+  "source": {
+    "ledger": "reality/history-properties.json",
+    "ledger_sha256": "c3bc184331342af610465bdce4ff5a540766e38ad112ff1bb6fa23786a428dbe",
+    "production": "pkg/runtime/security/pluginsec.go",
+    "production_sha256": "efc7d98343569b57e53d31b286325c2745f4e744c0f18d20f9c7f3b53d454ab3",
+    "test": "pkg/runtime/security/pluginsec_test.go",
+    "test_sha256": "03bd84ddbd4e5874f5c142173a39fb01464ce93e3474e89683737a5f3ab89df1",
+    "previous_test_sha256": "4b49682ad97de77766754e41abc0a7249508d7055e06c0256ac67099bd3aae00"
+  },
+  "bounded_domain": {
+    "key_variants": 2,
+    "body_lengths": [
+      0,
+      1,
+      31,
+      32,
+      33,
+      64,
+      257
+    ],
+    "generated_conditions": 14,
+    "body_single_bit_changes": 6688,
+    "tag_single_bit_changes": 3584,
+    "rfc4231_fixture": true,
+    "verification_calls_if_current_passes": 11253
+  },
+  "execution": {
+    "entry_command": "ms-offload ([System.Text.Json.JsonDocument]::Parse([System.IO.File]::ReadAllText('D:\\all project\\network tunnel-latest\\reality\\evidence\\hc20-plugin-signature-03bd84dd.json')).RootElement.GetProperty('execution').GetProperty('remote_command').GetString()) 2>$null",
+    "timeout_seconds": 600,
+    "failed_attempts": [
+      {
+        "command": "ms-offload 'python3 -c \"import json;exec(json.load(open(''reality/evidence/hc20-plugin-signature-03bd84dd.json''))[''execution''][''dispatcher''])\"' 2>$null",
+        "session_id": 15330,
+        "code": 1,
+        "worker": "node-13 (ms-node-04.tail42abc9.ts.net)",
+        "outcome": "evidence JSON missing on synced worker; stopped before Go execution"
+      }
+    ],
+    "transport": "ms-offload selects eligible worker; self-contained inline job, no nested scheduling",
+    "remote_command": "python3 -c 'import base64,zlib;exec(zlib.decompress(base64.b64decode(\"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\")))'",
+    "infrastructure_probes": [
+      {
+        "command": "ms-offload \"msc rs --help\"",
+        "code": 1,
+        "outcome": "unsupported help subcommand; no Go run"
+      },
+      {
+        "command": "ms-offload \"msc rs run\" 2>$null",
+        "code": 1,
+        "outcome": "--exec required; no Go run"
+      }
+    ]
+  },
+  "observed": {
+    "receipt_source": {
+      "exec_session_id": 88852,
+      "receipt_chunks": [
+        "bf4ddb",
+        "eeeaff"
+      ],
+      "offload_exit_code": 0,
+      "marker": "HC20_RECEIPT_BEGIN ... HC20_RECEIPT_END"
+    },
+    "eligible_worker": {
+      "node": "node-05",
+      "address": "ms-dm-01.tail42abc9.ts.net",
+      "hostname": "studio-dracmac-d-01-281385-42be-694c85cf56-57lsm",
+      "root": "/tmp/mscompute/network-tunnel-latest"
+    },
+    "go_version": "go version go1.26.3 linux/amd64",
+    "input_files": 22,
+    "go_mod_sha256": "0b21bb5aca481ff92d79fed81f18f9672549752650c048b6dcbd11b5abeefe0c",
+    "formatting": {
+      "command": [
+        "/tmp/fabric-audit-tools/go/bin/gofmt",
+        "-l",
+        "pkg/runtime/security/pluginsec_test.go"
+      ],
+      "code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "current": {
+      "command": [
+        "/tmp/fabric-audit-tools/go/bin/go",
+        "test",
+        "-json",
+        "-count=1",
+        "-race",
+        "-p",
+        "1",
+        "-parallel",
+        "1",
+        "-mod=readonly",
+        "-run",
+        "^TestHistoricalPluginSignatureAuthenticatesFileBytes$",
+        "-timeout",
+        "60s",
+        "./pkg/runtime/security"
+      ],
+      "code": 0,
+      "wall_seconds": 6.310922340955585,
+      "parent_elapsed_seconds": 3.11,
+      "package_elapsed_seconds": 4.131,
+      "passed_subtests": 15,
+      "failed_tests": [],
+      "race_or_panic": false,
+      "source_unchanged_by_test": true,
+      "stderr": "",
+      "events": [
+        {
+          "Time": "2026-12-08T01:31:19.250301342+08:00",
+          "Action": "pass",
+          "Test": "TestHistoricalPluginSignatureAuthenticatesFileBytes/key=0/bytes=1",
+          "Elapsed": 0.09
+        },
+        {
+          "Time": "2026-12-08T01:31:22.181940365+08:00",
+          "Action": "pass",
+          "Test": "TestHistoricalPluginSignatureAuthenticatesFileBytes",
+          "Elapsed": 3.11
+        },
+        {
+          "Time": "2026-12-08T01:31:23.186718417+08:00",
+          "Action": "pass",
+          "Package": "github.com/fabric/fabric-runtime/pkg/runtime/security",
+          "Elapsed": 4.131
+        }
+      ]
+    },
+    "mutation": {
+      "kind": "scoped discard of HMAC comparison result; not a full historical source restoration",
+      "source": "pkg/runtime/security/pluginsec.go",
+      "before": "\tif !hmac.Equal(expectedSig, embeddedSig) {\n\t\treturn fmt.Errorf(\"plugin signature mismatch for signer %s\", expectedSigner)\n\t}\n",
+      "after": "\t_ = hmac.Equal(expectedSig, embeddedSig) // HC-20 negative control: ignore authentication failure.\n",
+      "mutant_sha256": "2b603c2f5187b63730afb9378e9f7c7f7833a7bbdfdf64f55909d86c2c2e6021",
+      "command": [
+        "/tmp/fabric-audit-tools/go/bin/go",
+        "test",
+        "-json",
+        "-count=1",
+        "-race",
+        "-p",
+        "1",
+        "-parallel",
+        "1",
+        "-mod=readonly",
+        "-run",
+        "^TestHistoricalPluginSignatureAuthenticatesFileBytes$",
+        "-timeout",
+        "60s",
+        "./pkg/runtime/security"
+      ],
+      "code": 1,
+      "wall_seconds": 2.0696997098857537,
+      "status": "killed",
+      "assertion_test": "TestHistoricalPluginSignatureAuthenticatesFileBytes/key=0/bytes=1",
+      "assertion": "modified plugin body byte 0 bit 0 accepted",
+      "named_witness_assertion": true,
+      "failed_generated_subtests": 14,
+      "rfc4231_subtest": "pass",
+      "race_or_panic": false,
+      "source_unchanged_by_test": true,
+      "stderr": "",
+      "events": [
+        {
+          "Time": "2026-12-08T01:31:25.246709619+08:00",
+          "Action": "output",
+          "Test": "TestHistoricalPluginSignatureAuthenticatesFileBytes/key=0/bytes=1",
+          "Output": "    pluginsec_test.go:240: modified plugin body byte 0 bit 0 accepted\n"
+        },
+        {
+          "Time": "2026-12-08T01:31:25.247013669+08:00",
+          "Action": "fail",
+          "Test": "TestHistoricalPluginSignatureAuthenticatesFileBytes/key=0/bytes=1",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-08T01:31:25.260674061+08:00",
+          "Action": "fail",
+          "Package": "github.com/fabric/fabric-runtime/pkg/runtime/security",
+          "Elapsed": 0.034
+        }
+      ]
+    },
+    "limits": [
+      "one worker, one current run and one mutation run",
+      "existing package tests compiled; only the named property executed",
+      "bounded generated domain, not exhaustive cryptographic assurance",
+      "HMAC file verification only; no claim about publisher public-key signatures or loading integration",
+      "HC-21/22/23 and FCTR-072 were not exercised",
+      "receipt stores exact selected observed events, not the full raw stdout stream"
+    ]
+  }
+}

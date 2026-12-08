@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "checked_at": "2026-12-07T14:25:00.391Z",
+  "path": "pkg/runtime/hotspot/hotspot_test.go",
+  "expected_sha256": "5a5ec066bc78874a4c539e34ecb070b2a24b879e9311f9cf53d18ba356fb8f14",
+  "actual_sha256": "5a5ec066bc78874a4c539e34ecb070b2a24b879e9311f9cf53d18ba356fb8f14",
+  "status": "preserved"
+}

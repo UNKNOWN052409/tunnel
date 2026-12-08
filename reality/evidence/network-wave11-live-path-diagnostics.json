@@ -1,0 +1,2145 @@
+{
+  "schema": "fabric.network-wave11-live-path-diagnostics.v1",
+  "created_at_utc": "2026-12-07T19:37:35.076Z",
+  "analysis_status": "bounded_observation_complete_cause_unresolved",
+  "cohort_id": "architecture-wave11-independent-setup",
+  "topology_id": "62ff939e9c2a2459e8d9eab1",
+  "scope": {
+    "new_file_only": "reality/evidence/network-wave11-live-path-diagnostics.json",
+    "source_edits": 0,
+    "cohort_or_gate_changes": 0,
+    "resource_samples_per_target": 2,
+    "targets": [
+      "HEAD",
+      "ms-mw-2.tail42abc9.ts.net",
+      "ms-mw-01.tail42abc9.ts.net"
+    ],
+    "scheduled_sample_start_separation_seconds": 6,
+    "additional_samples_for_log_hypothesis": 0,
+    "endpoint_requests": 0,
+    "sample_reruns": 0,
+    "packet_capture": false,
+    "model_calls": false,
+    "remote_files_written": false,
+    "log_contents_read": false,
+    "auth_private_config_or_pki_contents_read": false,
+    "previous_frozen_cutoff_review": {
+      "path": "reality/evidence/network-wave11-progress-failure-analysis.json",
+      "previously_recorded_sha256": "d77e184cd3e346f533dfeb44e3394f464a3beff99bb675440495a609392ba244",
+      "unchanged_by_this_task": true,
+      "rehash_at_completion": false
+    },
+    "wave09_samples_pooled": false
+  },
+  "source_provenance": {
+    "reported_runtime_source_sha256": "847c6038025655efe17ce3eef353d169f06d16f15794a0eafc4f3b5601c06bf0",
+    "runtime_source_pin_independently_verified": false,
+    "source_pin_origin": "Running cohort report; not independent runtime binary/source integrity proof.",
+    "existing_resource_probe": {
+      "path": "tools/reality/elastic.py",
+      "head_read_source_sha256": "727d6063ec0a361f1697434126947e35a7ecd89a7ab1c24c6df013dc7ea315ca",
+      "functions": [
+        "cgroup_dirs",
+        "digest",
+        "effective_budget",
+        "pressure",
+        "resource_probe",
+        "text"
+      ],
+      "execution": "AST-extracted existing functions; module discovery not executed."
+    },
+    "sampler_sha256": "dd96248d9a538dc9cf800f58d455bbb427f0842f8d8c6d1da6e7502d3a191fb4",
+    "local_network_py_content_observed_sha256": "0b5092ca720cd5ee3c2fa45686a9cf03a6a53cd287f014a00f1d77fb0ab75d0b",
+    "network_py_observation": "Local source read for MAX_LOG and watchdog reason semantics only; no production edits or runtime-source equivalence claim."
+  },
+  "execution_provenance": {
+    "all_shell_execution_wrapper": "ms-offload -NoSync",
+    "initial_remote_command": "msc rs status",
+    "two_sample_command_utf8_sha256": "bf8fb54d1a6eb8a3ce4758a22d71709d1f45d4cbf7e139466f8a6d8e25a27a7f",
+    "raw_sample_json_sha256": "324e6ed933a9e7bcb111c4f453723a43f23d470eb7e52170f61d02a5cd8206f0",
+    "raw_sample_json_bytes": 90689,
+    "raw_sample_json_hash_definition": "SHA256 of original decompressed JSON bytes emitted by the completed sampling command; checksum verified after retrieving stored command output, with no new remote execution.",
+    "followup_metadata_stdout_json_sha256": "7af7f040e110d9aa6bdcf66a2dbcac4080830ec0ad8319ce3b29e6086f0e3a5c",
+    "followup_hash_definition": "SHA256 of original single stdout JSON line, excluding newline.",
+    "retention": "Selected nonprivate process/resource/socket fields retained below; unrelated peer socket metadata and probe hostname/accounting labels omitted. Individual ss full-output hashes are observations, not hashes of the retained prefix."
+  },
+  "observation_window": {
+    "ended_at_utc": "2026-12-07T19:28:11.513364+00:00",
+    "started_at_utc": "2026-12-07T19:28:01.830749+00:00",
+    "report_before_observed_at_utc": "2026-12-07T19:28:01.775346+00:00",
+    "report_after_observed_at_utc": "2026-12-07T19:28:11.521499+00:00",
+    "cohort_running_during_samples": true,
+    "resource_samples_preceded_forward_cleanup": true,
+    "followup_metadata_observed_at_utc": "2026-12-07T19:31:37.877587+00:00",
+    "followup_report_status": "running recovery-drop-H2"
+  },
+  "main_reported_final_state": {
+    "provenance": "User message from main after this collection; not independently reread for this receipt.",
+    "ended_at_utc": "2026-12-07T19:33:19.967955Z",
+    "attempts": 64,
+    "passed": 52,
+    "failed": 12,
+    "status": "incomplete",
+    "errors": [],
+    "resource_sampling_repeated_after_final_state": false
+  },
+  "findings": [
+    {
+      "id": "F1",
+      "classification": "direct_metadata_observation",
+      "statement": "Both pinned SSH forwards and both reported fabric-lab origins were present and sleeping at each resource sample; boot ID and start ticks matched the report pins and remained stable.",
+      "limits": "SSH bindings matched exact reported local/remote port arguments. Origin cohort directory-name checks were false, so origin attribution rests on report pin + matching boot/start identity + fabric-lab executable + expected-port socket owner, not a successfully validated per-process cohort pathname."
+    },
+    {
+      "id": "F2",
+      "classification": "bounded_resource_observation",
+      "statement": "Over approximately six seconds, forward CPU-time deltas were 0 and 0.11 seconds; origin CPU-time deltas were 0 and 0.59 seconds. Thread counts were stable at 1 per forward and 8 per origin. No sampled cgroup nr_throttled or throttled-time increase was observed.",
+      "limits": "Two short observations do not exclude earlier or intermittent resource stalls. Worker /proc/pressure files were absent; resource_probe pressure=0 on those workers is not measured evidence of zero pressure. Origin memory.failcnt stayed 0; worker v1 memory OOM-event counters were not collected."
+    },
+    {
+      "id": "F3",
+      "classification": "bounded_socket_observation",
+      "statement": "At sample two, both HEAD forward listeners were present on expected loopback ports. Both origins retained the expected fabric-lab listener, and each showed a loopback ESTAB pair with sshd at sample two.",
+      "limits": "HEAD sample-one ss timed out at 1.5 seconds. HEAD sample-two full stdout was 667024 bytes, with only a 32768-character prefix retained; that prefix contains the pinned listeners but no pinned forward outer-SSH connection. Retransmit/RTT facts for unrelated SSH PIDs are not attributable to these forwards. Origin socket traffic is not tied to the failed task or to application body validation."
+    },
+    {
+      "id": "F4",
+      "classification": "report_bracket_overlap",
+      "statement": "During the report observation bracket, network-query-r04-H2 appeared as failed and network-query-r04-H3 appeared as passed. Counts changed from 21 attempts / 10 passed / 11 failed to 23 / 11 / 12.",
+      "limits": "The report summary entries provide null started_at, ended_at, and error. Only completion becoming visible within the HEAD report bracket is established; exact terminal time, request stage, and sample-by-sample causal overlap are unknown. No additional task-receipt execution/read was performed to infer those facts."
+    },
+    {
+      "id": "F5",
+      "classification": "log_budget_hypothesis_not_supported_for_observed_forwards",
+      "statement": "Retained forward stderr sizes were 36455 and 25845 bytes, with stdout and watchdog.log zero bytes. Both retained exit records explicitly report owned stop request, and their identities match the pinned forwards. Neither exit reports raw log byte limit reached.",
+      "limits": "Sizes were observed at the later metadata check, not sampled twice. No log contents or writer history were read. The stop-request issuer and motivation are unknown. These recorded stops occurred after the resource observation window; they do not explain the earlier failed attempt. No claim is made about other process logs or unobserved historical truncation."
+    }
+  ],
+  "failure_overlap": {
+    "report_before_sha256": "77e249a3777e440eb6d26fbb5b5ede4db6c81a3f3cdb14dcf102a1a18616b45d",
+    "report_after_sha256": "94ff2d5508e97fd9f4be143d63cb69e5340ce1d187dbe16612c47c9ba315ecc4",
+    "failed_completion_first_observed_in_bracket": {
+      "task_id": "network-query-r04-H2",
+      "attempt_id": "35a306d0e2e94ff5",
+      "report_receipt_reference": "tasks/network-query-r04-H2-35a306d0e2e94ff5.json",
+      "earliest_visibility_bound_utc": "2026-12-07T19:28:01.775346+00:00",
+      "latest_visibility_bound_utc": "2026-12-07T19:28:11.521499+00:00",
+      "exact_started_at_utc": null,
+      "exact_terminal_at_utc": null,
+      "task_receipt_hash": null,
+      "task_receipt_hash_not_collected_in_this_metadata_scope": true
+    },
+    "causation_proven": false
+  },
+  "process_summary": [
+    {
+      "cpu_seconds_delta": 0,
+      "identity_stable": true,
+      "interval_seconds": 6.000185927,
+      "mean_cpu_cores": 0,
+      "name": "forward-f1a49e01cfc04839",
+      "pid": 2444281,
+      "rss_bytes_delta": 0,
+      "threads_delta": 0,
+      "label": "HEAD",
+      "sample_utc": [
+        "2026-12-07T19:28:01.885099+00:00",
+        "2026-12-07T19:28:07.881377+00:00"
+      ],
+      "cpu_seconds": [
+        2.76,
+        2.76
+      ],
+      "rss_bytes": [
+        10018816,
+        10018816
+      ],
+      "threads": [
+        1,
+        1
+      ],
+      "states": [
+        "S",
+        "S"
+      ],
+      "boot_and_start_identity_matched": [
+        true,
+        true
+      ],
+      "cohort_path_name_matched": [
+        false,
+        false
+      ],
+      "cohort_forward_binding_matched": [
+        true,
+        true
+      ],
+      "executable_basename": "ssh"
+    },
+    {
+      "cpu_seconds_delta": 0.10999999999999988,
+      "identity_stable": true,
+      "interval_seconds": 6.000185927,
+      "mean_cpu_cores": 0.018332765240659493,
+      "name": "forward-53237960ce0d45f0",
+      "pid": 2444916,
+      "rss_bytes_delta": -999424,
+      "threads_delta": 0,
+      "label": "HEAD",
+      "sample_utc": [
+        "2026-12-07T19:28:01.896389+00:00",
+        "2026-12-07T19:28:07.887481+00:00"
+      ],
+      "cpu_seconds": [
+        3.02,
+        3.13
+      ],
+      "rss_bytes": [
+        10964992,
+        9965568
+      ],
+      "threads": [
+        1,
+        1
+      ],
+      "states": [
+        "S",
+        "S"
+      ],
+      "boot_and_start_identity_matched": [
+        true,
+        true
+      ],
+      "cohort_path_name_matched": [
+        false,
+        false
+      ],
+      "cohort_forward_binding_matched": [
+        true,
+        true
+      ],
+      "executable_basename": "ssh"
+    },
+    {
+      "cpu_seconds_delta": 0,
+      "identity_stable": true,
+      "interval_seconds": 6.000100967,
+      "mean_cpu_cores": 0,
+      "name": "server-network-acf347d6984c4991",
+      "pid": 1403829,
+      "rss_bytes_delta": -1609728,
+      "threads_delta": 0,
+      "label": "ms-mw-2.tail42abc9.ts.net",
+      "sample_utc": [
+        "2026-12-07T19:28:05.061964+00:00",
+        "2026-12-07T19:28:11.059686+00:00"
+      ],
+      "cpu_seconds": [
+        2.36,
+        2.36
+      ],
+      "rss_bytes": [
+        11194368,
+        9584640
+      ],
+      "threads": [
+        8,
+        8
+      ],
+      "states": [
+        "S",
+        "S"
+      ],
+      "boot_and_start_identity_matched": [
+        true,
+        true
+      ],
+      "cohort_path_name_matched": [
+        false,
+        false
+      ],
+      "cohort_forward_binding_matched": [
+        false,
+        false
+      ],
+      "executable_basename": "fabric-lab"
+    },
+    {
+      "cpu_seconds_delta": 0.5899999999999999,
+      "identity_stable": true,
+      "interval_seconds": 6.000146556,
+      "mean_cpu_cores": 0.09833093150200045,
+      "name": "server-network-c0d12e8171ad42ff",
+      "pid": 132627,
+      "rss_bytes_delta": 0,
+      "threads_delta": 0,
+      "label": "ms-mw-01.tail42abc9.ts.net",
+      "sample_utc": [
+        "2026-12-07T19:28:04.799098+00:00",
+        "2026-12-07T19:28:10.803234+00:00"
+      ],
+      "cpu_seconds": [
+        2.94,
+        3.53
+      ],
+      "rss_bytes": [
+        14700544,
+        14700544
+      ],
+      "threads": [
+        8,
+        8
+      ],
+      "states": [
+        "S",
+        "S"
+      ],
+      "boot_and_start_identity_matched": [
+        true,
+        true
+      ],
+      "cohort_path_name_matched": [
+        false,
+        false
+      ],
+      "cohort_forward_binding_matched": [
+        false,
+        false
+      ],
+      "executable_basename": "fabric-lab"
+    }
+  ],
+  "cgroup_delta_summary": [
+    {
+      "label": "HEAD",
+      "processes": [
+        {
+          "pid": 2444281,
+          "cgroups": [
+            {
+              "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-5727.scope",
+              "cpu_max": "max 100000",
+              "cpu_stat_deltas": {
+                "usage_usec": 5128432,
+                "user_usec": 4122449,
+                "system_usec": 1005982,
+                "nr_periods": 0,
+                "nr_throttled": 0,
+                "throttled_usec": 0
+              },
+              "memory_event_deltas": {
+                "low": 0,
+                "high": 0,
+                "max": 0,
+                "oom": 0,
+                "oom_kill": 0,
+                "oom_group_kill": 0,
+                "sock_throttled": 0
+              },
+              "memory_failcnt": [
+                null,
+                null
+              ],
+              "pids_current": [
+                "16",
+                "15"
+              ],
+              "pids_max": "max"
+            },
+            {
+              "path": "/sys/fs/cgroup/user.slice/user-0.slice",
+              "cpu_max": "max 100000",
+              "cpu_stat_deltas": {
+                "usage_usec": 9742336,
+                "user_usec": 6262082,
+                "system_usec": 3480253,
+                "nr_periods": 0,
+                "nr_throttled": 0,
+                "throttled_usec": 0
+              },
+              "memory_event_deltas": {
+                "low": 0,
+                "high": 0,
+                "max": 0,
+                "oom": 0,
+                "oom_kill": 0,
+                "oom_group_kill": 0,
+                "sock_throttled": 0
+              },
+              "memory_failcnt": [
+                null,
+                null
+              ],
+              "pids_current": [
+                "378",
+                "376"
+              ],
+              "pids_max": "77118"
+            },
+            {
+              "path": "/sys/fs/cgroup/user.slice",
+              "cpu_max": "max 100000",
+              "cpu_stat_deltas": {
+                "usage_usec": 9744789,
+                "user_usec": 6262645,
+                "system_usec": 3482143,
+                "nr_periods": 0,
+                "nr_throttled": 0,
+                "throttled_usec": 0
+              },
+              "memory_event_deltas": {
+                "low": 0,
+                "high": 0,
+                "max": 0,
+                "oom": 0,
+                "oom_kill": 0,
+                "oom_group_kill": 0,
+                "sock_throttled": 0
+              },
+              "memory_failcnt": [
+                null,
+                null
+              ],
+              "pids_current": [
+                "382",
+                "380"
+              ],
+              "pids_max": "max"
+            },
+            {
+              "path": "/sys/fs/cgroup",
+              "cpu_stat_deltas": {
+                "usage_usec": 11202825,
+                "user_usec": 6522562,
+                "system_usec": 4680262,
+                "nr_periods": 0,
+                "nr_throttled": 0,
+                "throttled_usec": 0
+              },
+              "memory_event_deltas": {},
+              "memory_failcnt": [
+                null,
+                null
+              ],
+              "pids_current": [
+                null,
+                null
+              ]
+            }
+          ]
+        },
+        {
+          "pid": 2444916,
+          "cgroups": [
+            {
+              "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-5727.scope",
+              "cpu_max": "max 100000",
+              "cpu_stat_deltas": {
+                "usage_usec": 5123695,
+                "user_usec": 4117851,
+                "system_usec": 1005844,
+                "nr_periods": 0,
+                "nr_throttled": 0,
+                "throttled_usec": 0
+              },
+              "memory_event_deltas": {
+                "low": 0,
+                "high": 0,
+                "max": 0,
+                "oom": 0,
+                "oom_kill": 0,
+                "oom_group_kill": 0,
+                "sock_throttled": 0
+              },
+              "memory_failcnt": [
+                null,
+                null
+              ],
+              "pids_current": [
+                "16",
+                "15"
+              ],
+              "pids_max": "max"
+            },
+            {
+              "path": "/sys/fs/cgroup/user.slice/user-0.slice",
+              "cpu_max": "max 100000",
+              "cpu_stat_deltas": {
+                "usage_usec": 9733304,
+                "user_usec": 6259295,
+                "system_usec": 3474009,
+                "nr_periods": 0,
+                "nr_throttled": 0,
+                "throttled_usec": 0
+              },
+              "memory_event_deltas": {
+                "low": 0,
+                "high": 0,
+                "max": 0,
+                "oom": 0,
+                "oom_kill": 0,
+                "oom_group_kill": 0,
+                "sock_throttled": 0
+              },
+              "memory_failcnt": [
+                null,
+                null
+              ],
+              "pids_current": [
+                "378",
+                "376"
+              ],
+              "pids_max": "77118"
+            },
+            {
+              "path": "/sys/fs/cgroup/user.slice",
+              "cpu_max": "max 100000",
+              "cpu_stat_deltas": {
+                "usage_usec": 9741838,
+                "user_usec": 6261818,
+                "system_usec": 3480019,
+                "nr_periods": 0,
+                "nr_throttled": 0,
+                "throttled_usec": 0
+              },
+              "memory_event_deltas": {
+                "low": 0,
+                "high": 0,
+                "max": 0,
+                "oom": 0,
+                "oom_kill": 0,
+                "oom_group_kill": 0,
+                "sock_throttled": 0
+              },
+              "memory_failcnt": [
+                null,
+                null
+              ],
+              "pids_current": [
+                "382",
+                "380"
+              ],
+              "pids_max": "max"
+            },
+            {
+              "path": "/sys/fs/cgroup",
+              "cpu_stat_deltas": {
+                "usage_usec": 11188507,
+                "user_usec": 6517132,
+                "system_usec": 4671374,
+                "nr_periods": 0,
+                "nr_throttled": 0,
+                "throttled_usec": 0
+              },
+              "memory_event_deltas": {},
+              "memory_failcnt": [
+                null,
+                null
+              ],
+              "pids_current": [
+                null,
+                null
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "ms-mw-2.tail42abc9.ts.net",
+      "processes": [
+        {
+          "pid": 1403829,
+          "cgroups": [
+            {
+              "path": "/sys/fs/cgroup/pids",
+              "cpu_stat_deltas": {},
+              "memory_event_deltas": {},
+              "memory_failcnt": [
+                null,
+                null
+              ],
+              "pids_current": [
+                "6998",
+                "7033"
+              ],
+              "pids_max": "max"
+            },
+            {
+              "path": "/sys/fs/cgroup/cpu,cpuacct",
+              "cpu_cfs_quota_us": "200000",
+              "cpu_cfs_period_us": "100000",
+              "cpu_stat_deltas": {
+                "nr_periods": 60,
+                "nr_throttled": 0,
+                "throttled_time": 0
+              },
+              "memory_event_deltas": {},
+              "memory_failcnt": [
+                null,
+                null
+              ],
+              "pids_current": [
+                null,
+                null
+              ]
+            },
+            {
+              "path": "/sys/fs/cgroup/memory",
+              "cpu_stat_deltas": {},
+              "memory_event_deltas": {},
+              "memory_failcnt": [
+                "0",
+                "0"
+              ],
+              "pids_current": [
+                null,
+                null
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "ms-mw-01.tail42abc9.ts.net",
+      "processes": [
+        {
+          "pid": 132627,
+          "cgroups": [
+            {
+              "path": "/sys/fs/cgroup/cpu,cpuacct",
+              "cpu_cfs_quota_us": "200000",
+              "cpu_cfs_period_us": "100000",
+              "cpu_stat_deltas": {
+                "nr_periods": 60,
+                "nr_throttled": 0,
+                "throttled_time": 0
+              },
+              "memory_event_deltas": {},
+              "memory_failcnt": [
+                null,
+                null
+              ],
+              "pids_current": [
+                null,
+                null
+              ]
+            },
+            {
+              "path": "/sys/fs/cgroup/memory",
+              "cpu_stat_deltas": {},
+              "memory_event_deltas": {},
+              "memory_failcnt": [
+                "0",
+                "0"
+              ],
+              "pids_current": [
+                null,
+                null
+              ]
+            },
+            {
+              "path": "/sys/fs/cgroup/pids",
+              "cpu_stat_deltas": {},
+              "memory_event_deltas": {},
+              "memory_failcnt": [
+                null,
+                null
+              ],
+              "pids_current": [
+                "1178",
+                "1180"
+              ],
+              "pids_max": "max"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "forward_log_budget_summary": [
+    {
+      "worker": "ms-mw-2.tail42abc9.ts.net",
+      "forward_name": "forward-f1a49e01cfc04839",
+      "pinned_pid": 2444281,
+      "pid_json_sha256": "41009f0f39003709487a96c39dbabc68c9559467c33c6c138e2309d5116d82e2",
+      "exit_json_sha256": "1b347814668f11f2685b53e00202ceff37733e198cfeb2a9832ee9f6ae9ec176",
+      "stderr_bytes": 36455,
+      "stdout_bytes": 0,
+      "watchdog_log_bytes": 0,
+      "log_limit_bytes": 4194304,
+      "stderr_limit_fraction": 0.008691549301147461,
+      "alive_at_two_resource_samples": true,
+      "alive_at_followup": false,
+      "exit_ended_at_utc": "2026-12-07T19:29:11.769902+00:00",
+      "termination_reason": "owned stop request",
+      "returncode": 255,
+      "exit_identity_matches_topology": true,
+      "seconds_after_resource_window_end": 60.256
+    },
+    {
+      "worker": "ms-mw-01.tail42abc9.ts.net",
+      "forward_name": "forward-53237960ce0d45f0",
+      "pinned_pid": 2444916,
+      "pid_json_sha256": "3f417a166f3349ecb0b5620d9ce6114de4197a01708a8196f60ab814ebfe2939",
+      "exit_json_sha256": "68a6e52d92eee8deac4f8af1134fa49a42542399ffacc74ab466a9799d24c69b",
+      "stderr_bytes": 25845,
+      "stdout_bytes": 0,
+      "watchdog_log_bytes": 0,
+      "log_limit_bytes": 4194304,
+      "stderr_limit_fraction": 0.006161928176879883,
+      "alive_at_two_resource_samples": true,
+      "alive_at_followup": false,
+      "exit_ended_at_utc": "2026-12-07T19:29:17.775292+00:00",
+      "termination_reason": "owned stop request",
+      "returncode": 255,
+      "exit_identity_matches_topology": true,
+      "seconds_after_resource_window_end": 66.262
+    }
+  ],
+  "raw_forward_metadata": {
+    "MAX_LOG_reported_by_main_and_local_source": 4194304,
+    "additional_resource_samples": 0,
+    "forward_metadata": [
+      {
+        "candidate_roots_from_report_or_pinned_process": 3,
+        "current_identity": {
+          "alive": false,
+          "pid": 2444281,
+          "present": false,
+          "unavailable": "FileNotFoundError"
+        },
+        "directory_count": 1,
+        "exit.json": {
+          "exists": true,
+          "metadata": {
+            "ended_at": "2026-12-07T19:29:11.769902+00:00",
+            "maxrss_bytes": 25415680,
+            "pid_identity": {
+              "boot_id": "6996b601-fac9-437e-ad54-542e98612dca",
+              "command_sha256": "6861a8c1fc5e2bdc56ada41521834d6cd1b3794d1e80b4f887135f548baf041d",
+              "cpu_seconds": 0,
+              "pid": 2444281,
+              "start_ticks": 70069501,
+              "uid": 0
+            },
+            "process_tree_cpu_seconds": 3.6796290000000003,
+            "returncode": 255,
+            "started_at": "2026-12-07T19:00:56.565734+00:00",
+            "termination_reason": "owned stop request"
+          },
+          "sha256": "1b347814668f11f2685b53e00202ceff37733e198cfeb2a9832ee9f6ae9ec176",
+          "symlink": false
+        },
+        "log_files": {
+          "stderr": {
+            "bytes": 36455,
+            "contents_read": false,
+            "mtime_ns": 1796671751761837600,
+            "symlink": false
+          },
+          "stdout": {
+            "bytes": 0,
+            "contents_read": false,
+            "mtime_ns": 1796670056564325000,
+            "symlink": false
+          },
+          "watchdog.log": {
+            "bytes": 0,
+            "contents_read": false,
+            "mtime_ns": 1796670056354064400,
+            "symlink": false
+          }
+        },
+        "name": "forward-f1a49e01cfc04839",
+        "owned_directory_found": true,
+        "pid.json": {
+          "exists": true,
+          "metadata": {
+            "boot_id": "6996b601-fac9-437e-ad54-542e98612dca",
+            "pid": 2444281,
+            "start_ticks": 70069501,
+            "uid": 0
+          },
+          "sha256": "41009f0f39003709487a96c39dbabc68c9559467c33c6c138e2309d5116d82e2",
+          "symlink": false
+        },
+        "pinned_pid_identity": {
+          "boot_id": "6996b601-fac9-437e-ad54-542e98612dca",
+          "command_sha256": "6861a8c1fc5e2bdc56ada41521834d6cd1b3794d1e80b4f887135f548baf041d",
+          "cpu_seconds": 0,
+          "pid": 2444281,
+          "start_ticks": 70069501,
+          "uid": 0
+        },
+        "process_directory": "/tmp/fabric-reality-567f9495aca7-x6tyn2v7/forward-f1a49e01cfc04839",
+        "worker": "ms-mw-2.tail42abc9.ts.net"
+      },
+      {
+        "candidate_roots_from_report_or_pinned_process": 3,
+        "current_identity": {
+          "alive": false,
+          "pid": 2444916,
+          "present": false,
+          "unavailable": "FileNotFoundError"
+        },
+        "directory_count": 1,
+        "exit.json": {
+          "exists": true,
+          "metadata": {
+            "ended_at": "2026-12-07T19:29:17.775292+00:00",
+            "maxrss_bytes": 25522176,
+            "pid_identity": {
+              "boot_id": "6996b601-fac9-437e-ad54-542e98612dca",
+              "command_sha256": "2254943660e822ab326c2f92fa349d8a8329adc6d862cad8f8dc6ef010c92532",
+              "cpu_seconds": 0,
+              "pid": 2444916,
+              "start_ticks": 70070369,
+              "uid": 0
+            },
+            "process_tree_cpu_seconds": 3.696133,
+            "returncode": 255,
+            "started_at": "2026-12-07T19:01:05.248692+00:00",
+            "termination_reason": "owned stop request"
+          },
+          "sha256": "68a6e52d92eee8deac4f8af1134fa49a42542399ffacc74ab466a9799d24c69b",
+          "symlink": false
+        },
+        "log_files": {
+          "stderr": {
+            "bytes": 25845,
+            "contents_read": false,
+            "mtime_ns": 1796671757767013600,
+            "symlink": false
+          },
+          "stdout": {
+            "bytes": 0,
+            "contents_read": false,
+            "mtime_ns": 1796670065248765400,
+            "symlink": false
+          },
+          "watchdog.log": {
+            "bytes": 0,
+            "contents_read": false,
+            "mtime_ns": 1796670065027057700,
+            "symlink": false
+          }
+        },
+        "name": "forward-53237960ce0d45f0",
+        "owned_directory_found": true,
+        "pid.json": {
+          "exists": true,
+          "metadata": {
+            "boot_id": "6996b601-fac9-437e-ad54-542e98612dca",
+            "pid": 2444916,
+            "start_ticks": 70070369,
+            "uid": 0
+          },
+          "sha256": "3f417a166f3349ecb0b5620d9ce6114de4197a01708a8196f60ab814ebfe2939",
+          "symlink": false
+        },
+        "pinned_pid_identity": {
+          "boot_id": "6996b601-fac9-437e-ad54-542e98612dca",
+          "command_sha256": "2254943660e822ab326c2f92fa349d8a8329adc6d862cad8f8dc6ef010c92532",
+          "cpu_seconds": 0,
+          "pid": 2444916,
+          "start_ticks": 70070369,
+          "uid": 0
+        },
+        "process_directory": "/tmp/fabric-reality-567f9495aca7-x6tyn2v7/forward-53237960ce0d45f0",
+        "worker": "ms-mw-01.tail42abc9.ts.net"
+      }
+    ],
+    "log_contents_read": false,
+    "observed_at_utc": "2026-12-07T19:31:37.877587+00:00",
+    "recent_completed_failure_metadata": [],
+    "report_sha256": "da05ad18a16ab6e9dc79105cb22e1971a10aa9c264d5c2e88cd2ad7c5789e97b",
+    "report_status": "running recovery-drop-H2",
+    "source_sha256_reported_pin": "847c6038025655efe17ce3eef353d169f06d16f15794a0eafc4f3b5601c06bf0"
+  },
+  "selected_two_sample_evidence": {
+    "collection_window": {
+      "ended_at_utc": "2026-12-07T19:28:11.513364+00:00",
+      "started_at_utc": "2026-12-07T19:28:01.830749+00:00"
+    },
+    "existing_resource_probe_source_sha256": "727d6063ec0a361f1697434126947e35a7ecd89a7ab1c24c6df013dc7ea315ca",
+    "new_completed_entries_during_observation": [
+      {
+        "attempt_id": "35a306d0e2e94ff5",
+        "ended_at": null,
+        "error": null,
+        "file": "tasks/network-query-r04-H2-35a306d0e2e94ff5.json",
+        "passed": false,
+        "started_at": null,
+        "task_id": "network-query-r04-H2"
+      },
+      {
+        "attempt_id": "783bd73af1c143e6",
+        "ended_at": null,
+        "error": null,
+        "file": "tasks/network-query-r04-H3-783bd73af1c143e6.json",
+        "passed": true,
+        "started_at": null,
+        "task_id": "network-query-r04-H3"
+      }
+    ],
+    "pinned_mapping": [
+      {
+        "forward": {
+          "boot_id": "6996b601-fac9-437e-ad54-542e98612dca",
+          "local_port": 24041,
+          "name": "forward-f1a49e01cfc04839",
+          "pid": 2444281,
+          "remote_port": 24012,
+          "role": "ssh_forward",
+          "start_ticks": 70069501
+        },
+        "local_port": 24041,
+        "origin": {
+          "boot_id": "c5b83c9d-c363-465b-aa26-6c56db31d307",
+          "name": "server-network-acf347d6984c4991",
+          "pid": 1403829,
+          "role": "fabric_lab_origin",
+          "start_ticks": 35342297
+        },
+        "origin_host_identity_sha256": "bac471bccf79744f6e566b07456145b7b29eb58e58d3694340eb6e3df5dbbc6a",
+        "remote_port": 24012,
+        "ssh_peer": {
+          "ip": "100.109.2.91",
+          "port": 2222
+        },
+        "worker": "ms-mw-2.tail42abc9.ts.net"
+      },
+      {
+        "forward": {
+          "boot_id": "6996b601-fac9-437e-ad54-542e98612dca",
+          "local_port": 24016,
+          "name": "forward-53237960ce0d45f0",
+          "pid": 2444916,
+          "remote_port": 24054,
+          "role": "ssh_forward",
+          "start_ticks": 70070369
+        },
+        "local_port": 24016,
+        "origin": {
+          "boot_id": "aac0d4d2-2d5f-4d67-8a7b-dbd4327f81bc",
+          "name": "server-network-c0d12e8171ad42ff",
+          "pid": 132627,
+          "role": "fabric_lab_origin",
+          "start_ticks": 35353402
+        },
+        "origin_host_identity_sha256": "0b7a57507bdf1b3288fd0a17d4917c02eb800ac82754442b01d41827b136289b",
+        "remote_port": 24054,
+        "ssh_peer": {
+          "ip": "100.127.54.12",
+          "port": 2222
+        },
+        "worker": "ms-mw-01.tail42abc9.ts.net"
+      }
+    ],
+    "report_after": {
+      "counts": {
+        "attempts": 23,
+        "failed": 12,
+        "passed": 11
+      },
+      "observed_at_utc": "2026-12-07T19:28:11.521499+00:00",
+      "report_mtime_ns": 1796671690015027200,
+      "report_sha256": "94ff2d5508e97fd9f4be143d63cb69e5340ce1d187dbe16612c47c9ba315ecc4",
+      "source_sha256_reported_pin": "847c6038025655efe17ce3eef353d169f06d16f15794a0eafc4f3b5601c06bf0",
+      "status": "running network-full-r04-H1",
+      "completed_entries_omitted": 23
+    },
+    "report_before": {
+      "counts": {
+        "attempts": 21,
+        "failed": 11,
+        "passed": 10
+      },
+      "observed_at_utc": "2026-12-07T19:28:01.775346+00:00",
+      "report_mtime_ns": 1796671598005329400,
+      "report_sha256": "77e249a3777e440eb6d26fbb5b5ede4db6c81a3f3cdb14dcf102a1a18616b45d",
+      "source_sha256_reported_pin": "847c6038025655efe17ce3eef353d169f06d16f15794a0eafc4f3b5601c06bf0",
+      "status": "running network-query-r04-H2",
+      "completed_entries_omitted": 21
+    },
+    "reported_runtime_source_pin": "847c6038025655efe17ce3eef353d169f06d16f15794a0eafc4f3b5601c06bf0",
+    "resource_probe_functions": [
+      "cgroup_dirs",
+      "digest",
+      "effective_budget",
+      "pressure",
+      "resource_probe",
+      "text"
+    ],
+    "results": [
+      {
+        "label": "HEAD",
+        "process_deltas": [
+          {
+            "cpu_seconds_delta": 0,
+            "identity_stable": true,
+            "interval_seconds": 6.000185927,
+            "mean_cpu_cores": 0,
+            "name": "forward-f1a49e01cfc04839",
+            "pid": 2444281,
+            "rss_bytes_delta": 0,
+            "threads_delta": 0
+          },
+          {
+            "cpu_seconds_delta": 0.10999999999999988,
+            "identity_stable": true,
+            "interval_seconds": 6.000185927,
+            "mean_cpu_cores": 0.018332765240659493,
+            "name": "forward-53237960ce0d45f0",
+            "pid": 2444916,
+            "rss_bytes_delta": -999424,
+            "threads_delta": 0
+          }
+        ],
+        "sample_count": 2,
+        "samples": [
+          {
+            "ended_at_utc": "2026-12-07T19:28:03.415362+00:00",
+            "hostname": "vps-5a8c6940",
+            "index": 1,
+            "loadavg": "2.29 2.74 4.16 2/8845 2507387",
+            "monotonic_ns": 702320318330464,
+            "proc_stat_cpu": "cpu  7218563 18336 3956435 824029343 89735 0 2273582 6582819 0 0",
+            "processes": [
+              {
+                "cgroup_membership": "0::/user.slice/user-0.slice/session-5727.scope",
+                "cgroups": [
+                  {
+                    "metadata": {
+                      "cpu.max": "max 100000",
+                      "cpu.pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=3547939\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=3198378",
+                      "cpu.stat": "usage_usec 902277213\nuser_usec 718072237\nsystem_usec 184204976\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 0\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+                      "memory.current": "219734016",
+                      "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+                      "memory.max": "max",
+                      "memory.pressure": "some avg10=0.00 avg60=0.03 avg300=0.06 total=437712\nfull avg10=0.00 avg60=0.03 avg300=0.06 total=437712",
+                      "pids.current": "16",
+                      "pids.events": "max 0",
+                      "pids.max": "max"
+                    },
+                    "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-5727.scope"
+                  },
+                  {
+                    "metadata": {
+                      "cpu.max": "max 100000",
+                      "cpu.pressure": "some avg10=0.23 avg60=0.30 avg300=0.40 total=1255189592\nfull avg10=0.18 avg60=0.07 avg300=0.06 total=325766556",
+                      "cpu.stat": "usage_usec 92814223753\nuser_usec 67292645990\nsystem_usec 25521577763\nnice_usec 55180239\ncore_sched.force_idle_usec 0\nnr_periods 0\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+                      "memory.current": "15956701184",
+                      "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 79",
+                      "memory.max": "max",
+                      "memory.pressure": "some avg10=0.00 avg60=0.05 avg300=0.11 total=17145554\nfull avg10=0.00 avg60=0.05 avg300=0.11 total=15880396",
+                      "pids.current": "378",
+                      "pids.events": "max 0",
+                      "pids.max": "77118"
+                    },
+                    "path": "/sys/fs/cgroup/user.slice/user-0.slice"
+                  },
+                  {
+                    "metadata": {
+                      "cpu.max": "max 100000",
+                      "cpu.pressure": "some avg10=0.23 avg60=0.31 avg300=0.41 total=1257531497\nfull avg10=0.21 avg60=0.08 avg300=0.06 total=327971054",
+                      "cpu.stat": "usage_usec 93196263472\nuser_usec 67549551101\nsystem_usec 25646712371\nnice_usec 55180239\ncore_sched.force_idle_usec 0\nnr_periods 0\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+                      "memory.current": "15965810688",
+                      "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 79",
+                      "memory.max": "max",
+                      "memory.pressure": "some avg10=0.00 avg60=0.04 avg300=0.09 total=16880351\nfull avg10=0.00 avg60=0.04 avg300=0.09 total=15624470",
+                      "pids.current": "382",
+                      "pids.events": "max 0",
+                      "pids.max": "max"
+                    },
+                    "path": "/sys/fs/cgroup/user.slice"
+                  },
+                  {
+                    "metadata": {
+                      "cpu.pressure": "some avg10=2.16 avg60=1.66 avg300=1.81 total=3010873335\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+                      "cpu.stat": "usage_usec 134665858516\nuser_usec 72367741306\nsystem_usec 62298117210\nnice_usec 183367114\ncore_sched.force_idle_usec 0\nnr_periods 0\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+                      "memory.pressure": "some avg10=0.00 avg60=0.08 avg300=0.15 total=30420963\nfull avg10=0.00 avg60=0.08 avg300=0.15 total=28805484"
+                    },
+                    "path": "/sys/fs/cgroup"
+                  }
+                ],
+                "clock_ticks_per_second": 100,
+                "cohort_forward_binding_match": true,
+                "cohort_path_name_match": false,
+                "cohort_pin_validated": true,
+                "cpu_seconds": 2.76,
+                "executable_basename": "ssh",
+                "observed_at_utc": "2026-12-07T19:28:01.885099+00:00",
+                "pid_identity_matches_report": true,
+                "pin": {
+                  "boot_id": "6996b601-fac9-437e-ad54-542e98612dca",
+                  "local_port": 24041,
+                  "name": "forward-f1a49e01cfc04839",
+                  "pid": 2444281,
+                  "remote_port": 24012,
+                  "role": "ssh_forward",
+                  "start_ticks": 70069501
+                },
+                "ppid": 2444279,
+                "present": true,
+                "rss_bytes": 10018816,
+                "start_ticks": 70069501,
+                "state": "S",
+                "status": {
+                  "Name": "ssh",
+                  "State": "S (sleeping)",
+                  "Threads": "1",
+                  "VmHWM": "10688 kB",
+                  "VmRSS": "10476 kB",
+                  "VmSize": "18024 kB",
+                  "nonvoluntary_ctxt_switches": "1224",
+                  "voluntary_ctxt_switches": "7405"
+                },
+                "stime_ticks": 168,
+                "threads": 1,
+                "utime_ticks": 108
+              },
+              {
+                "cgroup_membership": "0::/user.slice/user-0.slice/session-5727.scope",
+                "cgroups": [
+                  {
+                    "metadata": {
+                      "cpu.max": "max 100000",
+                      "cpu.pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=3547968\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=3198407",
+                      "cpu.stat": "usage_usec 902288945\nuser_usec 718083831\nsystem_usec 184205114\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 0\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+                      "memory.current": "220254208",
+                      "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+                      "memory.max": "max",
+                      "memory.pressure": "some avg10=0.00 avg60=0.03 avg300=0.06 total=437712\nfull avg10=0.00 avg60=0.03 avg300=0.06 total=437712",
+                      "pids.current": "16",
+                      "pids.events": "max 0",
+                      "pids.max": "max"
+                    },
+                    "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-5727.scope"
+                  },
+                  {
+                    "metadata": {
+                      "cpu.max": "max 100000",
+                      "cpu.pressure": "some avg10=0.23 avg60=0.30 avg300=0.40 total=1255189621\nfull avg10=0.18 avg60=0.07 avg300=0.06 total=325766586",
+                      "cpu.stat": "usage_usec 92814251275\nuser_usec 67292663560\nsystem_usec 25521587714\nnice_usec 55180239\ncore_sched.force_idle_usec 0\nnr_periods 0\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+                      "memory.current": "15957295104",
+                      "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 79",
+                      "memory.max": "max",
+                      "memory.pressure": "some avg10=0.00 avg60=0.05 avg300=0.11 total=17145554\nfull avg10=0.00 avg60=0.05 avg300=0.11 total=15880396",
+                      "pids.current": "378",
+                      "pids.events": "max 0",
+                      "pids.max": "77118"
+                    },
+                    "path": "/sys/fs/cgroup/user.slice/user-0.slice"
+                  },
+                  {
+                    "metadata": {
+                      "cpu.max": "max 100000",
+                      "cpu.pressure": "some avg10=0.23 avg60=0.31 avg300=0.41 total=1257531739\nfull avg10=0.21 avg60=0.08 avg300=0.06 total=327971296",
+                      "cpu.stat": "usage_usec 93196284919\nuser_usec 67549566716\nsystem_usec 25646718203\nnice_usec 55180239\ncore_sched.force_idle_usec 0\nnr_periods 0\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+                      "memory.current": "15966466048",
+                      "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 79",
+                      "memory.max": "max",
+                      "memory.pressure": "some avg10=0.00 avg60=0.04 avg300=0.09 total=16880351\nfull avg10=0.00 avg60=0.04 avg300=0.09 total=15624470",
+                      "pids.current": "382",
+                      "pids.events": "max 0",
+                      "pids.max": "max"
+                    },
+                    "path": "/sys/fs/cgroup/user.slice"
+                  },
+                  {
+                    "metadata": {
+                      "cpu.pressure": "some avg10=2.16 avg60=1.66 avg300=1.81 total=3010874210\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+                      "cpu.stat": "usage_usec 134665891808\nuser_usec 72367761710\nsystem_usec 62298130098\nnice_usec 183367114\ncore_sched.force_idle_usec 0\nnr_periods 0\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+                      "memory.pressure": "some avg10=0.00 avg60=0.08 avg300=0.15 total=30420963\nfull avg10=0.00 avg60=0.08 avg300=0.15 total=28805484"
+                    },
+                    "path": "/sys/fs/cgroup"
+                  }
+                ],
+                "clock_ticks_per_second": 100,
+                "cohort_forward_binding_match": true,
+                "cohort_path_name_match": false,
+                "cohort_pin_validated": true,
+                "cpu_seconds": 3.02,
+                "executable_basename": "ssh",
+                "observed_at_utc": "2026-12-07T19:28:01.896389+00:00",
+                "pid_identity_matches_report": true,
+                "pin": {
+                  "boot_id": "6996b601-fac9-437e-ad54-542e98612dca",
+                  "local_port": 24016,
+                  "name": "forward-53237960ce0d45f0",
+                  "pid": 2444916,
+                  "remote_port": 24054,
+                  "role": "ssh_forward",
+                  "start_ticks": 70070369
+                },
+                "ppid": 2444914,
+                "present": true,
+                "rss_bytes": 10964992,
+                "start_ticks": 70070369,
+                "state": "S",
+                "status": {
+                  "Name": "ssh",
+                  "State": "S (sleeping)",
+                  "Threads": "1",
+                  "VmHWM": "11396 kB",
+                  "VmRSS": "11396 kB",
+                  "VmSize": "18964 kB",
+                  "nonvoluntary_ctxt_switches": "1166",
+                  "voluntary_ctxt_switches": "6472"
+                },
+                "stime_ticks": 186,
+                "threads": 1,
+                "utime_ticks": 116
+              }
+            ],
+            "resource_probe": {
+              "affinity": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11
+              ],
+              "cgroup_count": 4,
+              "cpu": 12,
+              "cpu_pressure": 2.16,
+              "identity": "bbbb8598e315f09f8f580cbcd30535c382add8004abb179094b1e42f07d13a36",
+              "memory_bytes": 4301402112,
+              "memory_pressure": 0,
+              "pids_available": 76740,
+              "sampled_at": 1796671681.885054
+            },
+            "ss": {
+              "available": true,
+              "error": "metadata_command_timeout"
+            },
+            "started_at_utc": "2026-12-07T19:28:01.876387+00:00",
+            "system_pressure": {
+              "cpu": "some avg10=2.68 avg60=1.77 avg300=1.83 total=3010920726\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+              "io": "some avg10=0.00 avg60=0.13 avg300=0.20 total=147899015\nfull avg10=0.00 avg60=0.12 avg300=0.19 total=130236318",
+              "memory": "some avg10=0.00 avg60=0.08 avg300=0.15 total=30420963\nfull avg10=0.00 avg60=0.08 avg300=0.15 total=28805484"
+            }
+          },
+          {
+            "ended_at_utc": "2026-12-07T19:28:08.988692+00:00",
+            "hostname": "vps-5a8c6940",
+            "index": 2,
+            "loadavg": "2.43 2.76 4.16 3/8844 2507558",
+            "monotonic_ns": 702326318516391,
+            "proc_stat_cpu": "cpu  7219273 18336 3956812 824034674 89771 0 2273611 6583092 0 0",
+            "processes": [
+              {
+                "cgroup_membership": "0::/user.slice/user-0.slice/session-5727.scope",
+                "cgroups": [
+                  {
+                    "metadata": {
+                      "cpu.max": "max 100000",
+                      "cpu.pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=3557137\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=3207352",
+                      "cpu.stat": "usage_usec 907405645\nuser_usec 722194686\nsystem_usec 185210958\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 0\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+                      "memory.current": "191746048",
+                      "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+                      "memory.max": "max",
+                      "memory.pressure": "some avg10=0.00 avg60=0.02 avg300=0.06 total=437712\nfull avg10=0.00 avg60=0.02 avg300=0.06 total=437712",
+                      "pids.current": "15",
+                      "pids.events": "max 0",
+                      "pids.max": "max"
+                    },
+                    "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-5727.scope"
+                  },
+                  {
+                    "metadata": {
+                      "cpu.max": "max 100000",
+                      "cpu.pressure": "some avg10=0.25 avg60=0.30 avg300=0.40 total=1255222265\nfull avg10=0.22 avg60=0.09 avg300=0.06 total=325796337",
+                      "cpu.stat": "usage_usec 92823966089\nuser_usec 67298908072\nsystem_usec 25525058016\nnice_usec 55180239\ncore_sched.force_idle_usec 0\nnr_periods 0\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+                      "memory.current": "16019963904",
+                      "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 79",
+                      "memory.max": "max",
+                      "memory.pressure": "some avg10=0.00 avg60=0.04 avg300=0.10 total=17145554\nfull avg10=0.00 avg60=0.04 avg300=0.10 total=15880396",
+                      "pids.current": "376",
+                      "pids.events": "max 0",
+                      "pids.max": "77118"
+                    },
+                    "path": "/sys/fs/cgroup/user.slice/user-0.slice"
+                  },
+                  {
+                    "metadata": {
+                      "cpu.max": "max 100000",
+                      "cpu.pressure": "some avg10=0.25 avg60=0.31 avg300=0.41 total=1257563911\nfull avg10=0.23 avg60=0.11 avg300=0.07 total=328000830",
+                      "cpu.stat": "usage_usec 93206008261\nuser_usec 67555813746\nsystem_usec 25650194514\nnice_usec 55180239\ncore_sched.force_idle_usec 0\nnr_periods 0\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+                      "memory.current": "16028925952",
+                      "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 79",
+                      "memory.max": "max",
+                      "memory.pressure": "some avg10=0.00 avg60=0.04 avg300=0.09 total=16880351\nfull avg10=0.00 avg60=0.04 avg300=0.09 total=15624470",
+                      "pids.current": "380",
+                      "pids.events": "max 0",
+                      "pids.max": "max"
+                    },
+                    "path": "/sys/fs/cgroup/user.slice"
+                  },
+                  {
+                    "metadata": {
+                      "cpu.pressure": "some avg10=2.27 avg60=1.75 avg300=1.82 total=3011011109\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+                      "cpu.stat": "usage_usec 134677061341\nuser_usec 72374263868\nsystem_usec 62302797472\nnice_usec 183367114\ncore_sched.force_idle_usec 0\nnr_periods 0\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+                      "memory.pressure": "some avg10=0.00 avg60=0.07 avg300=0.15 total=30420963\nfull avg10=0.00 avg60=0.07 avg300=0.15 total=28805484"
+                    },
+                    "path": "/sys/fs/cgroup"
+                  }
+                ],
+                "clock_ticks_per_second": 100,
+                "cohort_forward_binding_match": true,
+                "cohort_path_name_match": false,
+                "cohort_pin_validated": true,
+                "cpu_seconds": 2.76,
+                "executable_basename": "ssh",
+                "observed_at_utc": "2026-12-07T19:28:07.881377+00:00",
+                "pid_identity_matches_report": true,
+                "pin": {
+                  "boot_id": "6996b601-fac9-437e-ad54-542e98612dca",
+                  "local_port": 24041,
+                  "name": "forward-f1a49e01cfc04839",
+                  "pid": 2444281,
+                  "remote_port": 24012,
+                  "role": "ssh_forward",
+                  "start_ticks": 70069501
+                },
+                "ppid": 2444279,
+                "present": true,
+                "rss_bytes": 10018816,
+                "start_ticks": 70069501,
+                "state": "S",
+                "status": {
+                  "Name": "ssh",
+                  "State": "S (sleeping)",
+                  "Threads": "1",
+                  "VmHWM": "10688 kB",
+                  "VmRSS": "10476 kB",
+                  "VmSize": "18024 kB",
+                  "nonvoluntary_ctxt_switches": "1224",
+                  "voluntary_ctxt_switches": "7413"
+                },
+                "stime_ticks": 168,
+                "threads": 1,
+                "utime_ticks": 108
+              },
+              {
+                "cgroup_membership": "0::/user.slice/user-0.slice/session-5727.scope",
+                "cgroups": [
+                  {
+                    "metadata": {
+                      "cpu.max": "max 100000",
+                      "cpu.pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=3557137\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=3207352",
+                      "cpu.stat": "usage_usec 907412640\nuser_usec 722201682\nsystem_usec 185210958\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 0\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+                      "memory.current": "192008192",
+                      "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+                      "memory.max": "max",
+                      "memory.pressure": "some avg10=0.00 avg60=0.02 avg300=0.06 total=437712\nfull avg10=0.00 avg60=0.02 avg300=0.06 total=437712",
+                      "pids.current": "15",
+                      "pids.events": "max 0",
+                      "pids.max": "max"
+                    },
+                    "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-5727.scope"
+                  },
+                  {
+                    "metadata": {
+                      "cpu.max": "max 100000",
+                      "cpu.pressure": "some avg10=0.25 avg60=0.30 avg300=0.40 total=1255222265\nfull avg10=0.22 avg60=0.09 avg300=0.06 total=325796337",
+                      "cpu.stat": "usage_usec 92823984579\nuser_usec 67298922855\nsystem_usec 25525061723\nnice_usec 55180239\ncore_sched.force_idle_usec 0\nnr_periods 0\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+                      "memory.current": "16020226048",
+                      "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 79",
+                      "memory.max": "max",
+                      "memory.pressure": "some avg10=0.00 avg60=0.04 avg300=0.10 total=17145554\nfull avg10=0.00 avg60=0.04 avg300=0.10 total=15880396",
+                      "pids.current": "376",
+                      "pids.events": "max 0",
+                      "pids.max": "77118"
+                    },
+                    "path": "/sys/fs/cgroup/user.slice/user-0.slice"
+                  },
+                  {
+                    "metadata": {
+                      "cpu.max": "max 100000",
+                      "cpu.pressure": "some avg10=0.25 avg60=0.31 avg300=0.41 total=1257563911\nfull avg10=0.23 avg60=0.11 avg300=0.07 total=328000830",
+                      "cpu.stat": "usage_usec 93206026757\nuser_usec 67555828534\nsystem_usec 25650198222\nnice_usec 55180239\ncore_sched.force_idle_usec 0\nnr_periods 0\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+                      "memory.current": "16029188096",
+                      "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 79",
+                      "memory.max": "max",
+                      "memory.pressure": "some avg10=0.00 avg60=0.04 avg300=0.09 total=16880351\nfull avg10=0.00 avg60=0.04 avg300=0.09 total=15624470",
+                      "pids.current": "380",
+                      "pids.events": "max 0",
+                      "pids.max": "max"
+                    },
+                    "path": "/sys/fs/cgroup/user.slice"
+                  },
+                  {
+                    "metadata": {
+                      "cpu.pressure": "some avg10=2.27 avg60=1.75 avg300=1.82 total=3011011109\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+                      "cpu.stat": "usage_usec 134677080315\nuser_usec 72374278842\nsystem_usec 62302801472\nnice_usec 183367114\ncore_sched.force_idle_usec 0\nnr_periods 0\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+                      "memory.pressure": "some avg10=0.00 avg60=0.07 avg300=0.15 total=30420963\nfull avg10=0.00 avg60=0.07 avg300=0.15 total=28805484"
+                    },
+                    "path": "/sys/fs/cgroup"
+                  }
+                ],
+                "clock_ticks_per_second": 100,
+                "cohort_forward_binding_match": true,
+                "cohort_path_name_match": false,
+                "cohort_pin_validated": true,
+                "cpu_seconds": 3.13,
+                "executable_basename": "ssh",
+                "observed_at_utc": "2026-12-07T19:28:07.887481+00:00",
+                "pid_identity_matches_report": true,
+                "pin": {
+                  "boot_id": "6996b601-fac9-437e-ad54-542e98612dca",
+                  "local_port": 24016,
+                  "name": "forward-53237960ce0d45f0",
+                  "pid": 2444916,
+                  "remote_port": 24054,
+                  "role": "ssh_forward",
+                  "start_ticks": 70070369
+                },
+                "ppid": 2444914,
+                "present": true,
+                "rss_bytes": 9965568,
+                "start_ticks": 70070369,
+                "state": "S",
+                "status": {
+                  "Name": "ssh",
+                  "State": "S (sleeping)",
+                  "Threads": "1",
+                  "VmHWM": "11292 kB",
+                  "VmRSS": "10344 kB",
+                  "VmSize": "17784 kB",
+                  "nonvoluntary_ctxt_switches": "1169",
+                  "voluntary_ctxt_switches": "6568"
+                },
+                "stime_ticks": 192,
+                "threads": 1,
+                "utime_ticks": 121
+              }
+            ],
+            "resource_probe": {
+              "affinity": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11
+              ],
+              "cgroup_count": 4,
+              "cpu": 12,
+              "cpu_pressure": 2.27,
+              "identity": "bbbb8598e315f09f8f580cbcd30535c382add8004abb179094b1e42f07d13a36",
+              "memory_bytes": 4288708608,
+              "memory_pressure": 0,
+              "pids_available": 76742,
+              "sampled_at": 1796671687.881341
+            },
+            "ss": {
+              "available": true,
+              "captured_bytes": 667024,
+              "metadata_sha256": "6289dd71142e7da837c350b43fb227e802ef44fc53fb8fd20023fd21aed16686",
+              "returncode": 0,
+              "stderr_bytes": 0,
+              "truncated": true,
+              "retained_cohort_socket_blocks": [
+                {
+                  "header": "LISTEN    0      128        127.0.0.1:24016       0.0.0.0:*     users:((\"ssh\",pid=2444916,fd=4)) ino:13040289 sk:4001 cgroup:/user.slice/user-0.slice/session-5727.scope <->",
+                  "detail": "cubic cwnd:10"
+                },
+                {
+                  "header": "LISTEN    0      128        127.0.0.1:24041       0.0.0.0:*     users:((\"ssh\",pid=2444281,fd=4)) ino:13036281 sk:4002 cgroup:/user.slice/user-0.slice/session-5727.scope <->",
+                  "detail": "cubic cwnd:10"
+                },
+                {
+                  "header": "TIME-WAIT 0      0          127.0.0.1:38728     127.0.0.1:24041                                  timer:(timewait,11sec,0) ino:0 sk:4003",
+                  "detail": ""
+                },
+                {
+                  "header": "TIME-WAIT 0      0          127.0.0.1:24016     127.0.0.1:41472                                  timer:(timewait,28sec,0) ino:0 sk:402c",
+                  "detail": ""
+                }
+              ],
+              "original_retained_prefix_bytes": 32768,
+              "retention_note": "Only cohort port/PID blocks from the captured 32768-character prefix retained here; unrelated peer sockets omitted. Full command output SHA is metadata_sha256; captured_bytes is full stdout length before truncation."
+            },
+            "started_at_utc": "2026-12-07T19:28:07.876547+00:00",
+            "system_pressure": {
+              "cpu": "some avg10=2.04 avg60=1.73 avg300=1.82 total=3011028698\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+              "io": "some avg10=0.36 avg60=0.18 avg300=0.21 total=147973724\nfull avg10=0.36 avg60=0.17 avg300=0.20 total=130307423",
+              "memory": "some avg10=0.00 avg60=0.07 avg300=0.15 total=30420963\nfull avg10=0.00 avg60=0.07 avg300=0.15 total=28805484"
+            }
+          }
+        ]
+      },
+      {
+        "label": "ms-mw-2.tail42abc9.ts.net",
+        "returncode": 0,
+        "sample_result": {
+          "label": "ms-mw-2.tail42abc9.ts.net",
+          "process_deltas": [
+            {
+              "cpu_seconds_delta": 0,
+              "identity_stable": true,
+              "interval_seconds": 6.000100967,
+              "mean_cpu_cores": 0,
+              "name": "server-network-acf347d6984c4991",
+              "pid": 1403829,
+              "rss_bytes_delta": -1609728,
+              "threads_delta": 0
+            }
+          ],
+          "sample_count": 2,
+          "samples": [
+            {
+              "ended_at_utc": "2026-12-07T19:28:05.718849+00:00",
+              "hostname": "studio-meowghost-web-terminal-2-281308-9fb1-7659886c66-bwdgq",
+              "index": 1,
+              "loadavg": "8.52 4.37 4.42 21/7484 1436828",
+              "monotonic_ns": 355051903547497,
+              "proc_stat_cpu": "cpu  5692900 98 3157544 60838160 62049 627408 122169 0 0 0",
+              "processes": [
+                {
+                  "cgroup_membership": "13:cpuset:/kubepods/burstable/pod47ceee4d-a337-4efc-a782-35119d27f591/dbafc13f1141064d76db416ac30d7dba36838e739692136745654f7cfba361d2\n12:perf_event:/kubepods/burstable/pod47ceee4d-a337-4efc-a782-35119d27f591/dbafc13f1141064d76db416ac30d7dba36838e739692136745654f7cfba361d2\n11:blkio:/kubepods/burstable/pod47ceee4d-a337-4efc-a782-35119d27f591/dbafc13f1141064d76db416ac30d7dba36838e739692136745654f7cfba361d2\n10:memory:/kubepods/burstable/pod47ceee4d-a337-4efc-a782-35119d27f591/dbafc13f1141064d76db416ac30d7dba36838e739692136745654f7cfba361d2\n9:rdma:/kubepods/burstable/pod47ceee4d-a337-4efc-a782-35119d27f591/dbafc13f1141064d76db416ac30d7dba36838e739692136745654f7cfba361d2\n8:net_cls,net_prio:/kubepods/burstable/pod47ceee4d-a337-4efc-a782-35119d27f591/dbafc13f1141064d76db416ac30d7dba36838e739692136745654f7cfba361d2\n7:cpu,cpuacct:/kubepods/burstable/pod47ceee4d-a337-4efc-a782-35119d27f591/dbafc13f1141064d76db416ac30d7dba36838e739692136745654f7cfba361d2\n6:hugetlb:/kubepods/burstable/pod47ceee4d-a337-4efc-a782-35119d27f591/dbafc13f1141064d76db416ac30d7dba36838e739692136745654f7cfba361d2\n5:devices:/kubepods/burstable/pod47ceee4d-a337-4efc-a782-35119d27f591/dbafc13f1141064d76db416ac30d7dba36838e739692136745654f7cfba361d2\n4:pids:/kubepods/burstable/pod47ceee4d-a337-4efc-a782-35119d27f591/dbafc13f1141064d76db416ac30d7dba36838e739692136745654f7cfba361d2\n3:freezer:/kubepods/burstable/pod47ceee4d-a337-4efc-a782-35119d27f591/dbafc13f1141064d76db416ac30d7dba36838e739692136745654f7cfba361d2\n2:ioasids:/\n1:name=systemd:/kubepods/burstable/pod47ceee4d-a337-4efc-a782-35119d27f591/dbafc13f1141064d76db416ac30d7dba36838e739692136745654f7cfba361d2",
+                  "cgroups": [
+                    {
+                      "metadata": {},
+                      "path": "/sys/fs/cgroup/systemd"
+                    },
+                    {
+                      "metadata": {},
+                      "path": "/sys/fs/cgroup/ioasids"
+                    },
+                    {
+                      "metadata": {},
+                      "path": "/sys/fs/cgroup/freezer"
+                    },
+                    {
+                      "metadata": {
+                        "pids.current": "6998",
+                        "pids.events": "max 0",
+                        "pids.max": "max"
+                      },
+                      "path": "/sys/fs/cgroup/pids"
+                    },
+                    {
+                      "metadata": {},
+                      "path": "/sys/fs/cgroup/devices"
+                    },
+                    {
+                      "metadata": {},
+                      "path": "/sys/fs/cgroup/hugetlb"
+                    },
+                    {
+                      "metadata": {
+                        "cpu.cfs_period_us": "100000",
+                        "cpu.cfs_quota_us": "200000",
+                        "cpu.stat": "nr_periods 3550270\nnr_throttled 0\nthrottled_time 0\ncurrent_bw 105132346\nnr_burst 0\nburst_time 0"
+                      },
+                      "path": "/sys/fs/cgroup/cpu,cpuacct"
+                    },
+                    {
+                      "metadata": {},
+                      "path": "/sys/fs/cgroup/net_cls,net_prio"
+                    },
+                    {
+                      "metadata": {},
+                      "path": "/sys/fs/cgroup/rdma"
+                    },
+                    {
+                      "metadata": {
+                        "memory.failcnt": "0"
+                      },
+                      "path": "/sys/fs/cgroup/memory"
+                    },
+                    {
+                      "metadata": {},
+                      "path": "/sys/fs/cgroup/blkio"
+                    },
+                    {
+                      "metadata": {},
+                      "path": "/sys/fs/cgroup/perf_event"
+                    },
+                    {
+                      "metadata": {},
+                      "path": "/sys/fs/cgroup/cpuset"
+                    }
+                  ],
+                  "clock_ticks_per_second": 100,
+                  "cohort_forward_binding_match": false,
+                  "cohort_path_name_match": false,
+                  "cohort_pin_validated": false,
+                  "cpu_seconds": 2.36,
+                  "executable_basename": "fabric-lab",
+                  "observed_at_utc": "2026-12-07T19:28:05.061964+00:00",
+                  "pid_identity_matches_report": true,
+                  "pin": {
+                    "boot_id": "c5b83c9d-c363-465b-aa26-6c56db31d307",
+                    "name": "server-network-acf347d6984c4991",
+                    "pid": 1403829,
+                    "role": "fabric_lab_origin",
+                    "start_ticks": 35342297
+                  },
+                  "ppid": 1403826,
+                  "present": true,
+                  "rss_bytes": 11194368,
+                  "start_ticks": 35342297,
+                  "state": "S",
+                  "status": {
+                    "Name": "fabric-lab",
+                    "State": "S (sleeping)",
+                    "Threads": "8",
+                    "VmHWM": "13368 kB",
+                    "VmRSS": "10932 kB",
+                    "VmSize": "1785352 kB",
+                    "nonvoluntary_ctxt_switches": "1",
+                    "voluntary_ctxt_switches": "4"
+                  },
+                  "stime_ticks": 28,
+                  "threads": 8,
+                  "utime_ticks": 208
+                }
+              ],
+              "resource_probe": {
+                "affinity": [
+                  0,
+                  1
+                ],
+                "cgroup_count": 13,
+                "cpu": 2,
+                "cpu_pressure": 0,
+                "identity": "840ff0612cf7f25f93496349cb7c111e0711f7d57d64e798bffdbe435568eb05",
+                "memory_bytes": 12476424192,
+                "memory_pressure": 0,
+                "pids_available": null,
+                "sampled_at": 1796671685.0619304
+              },
+              "ss": {
+                "available": true,
+                "captured_bytes": 156,
+                "metadata": "LISTEN 0      9000   127.0.0.1:24012 0.0.0.0:* users:((\"fabric-lab\",pid=1403829,fd=8)) uid:1000 ino:37674711 sk:5a cgroup:unreachable:1 <->\n\t cubic cwnd:10\n",
+                "metadata_sha256": "ee30b87d222d798bb0ec974f986d59f6dfc6d0594236cab90fa628a7a38be8c6",
+                "returncode": 0,
+                "stderr_bytes": 58,
+                "truncated": false
+              },
+              "started_at_utc": "2026-12-07T19:28:05.053544+00:00",
+              "system_pressure": {
+                "cpu": {
+                  "unavailable": "FileNotFoundError"
+                },
+                "io": {
+                  "unavailable": "FileNotFoundError"
+                },
+                "memory": {
+                  "unavailable": "FileNotFoundError"
+                }
+              }
+            },
+            {
+              "ended_at_utc": "2026-12-07T19:28:11.189736+00:00",
+              "hostname": "studio-meowghost-web-terminal-2-281308-9fb1-7659886c66-bwdgq",
+              "index": 2,
+              "loadavg": "10.16 4.78 4.55 3/7477 1437128",
+              "monotonic_ns": 355057903648464,
+              "proc_stat_cpu": "cpu  5693138 98 3157695 60838836 62052 627420 122174 0 0 0",
+              "processes": [
+                {
+                  "cgroup_membership": "13:cpuset:/kubepods/burstable/pod47ceee4d-a337-4efc-a782-35119d27f591/dbafc13f1141064d76db416ac30d7dba36838e739692136745654f7cfba361d2\n12:perf_event:/kubepods/burstable/pod47ceee4d-a337-4efc-a782-35119d27f591/dbafc13f1141064d76db416ac30d7dba36838e739692136745654f7cfba361d2\n11:blkio:/kubepods/burstable/pod47ceee4d-a337-4efc-a782-35119d27f591/dbafc13f1141064d76db416ac30d7dba36838e739692136745654f7cfba361d2\n10:memory:/kubepods/burstable/pod47ceee4d-a337-4efc-a782-35119d27f591/dbafc13f1141064d76db416ac30d7dba36838e739692136745654f7cfba361d2\n9:rdma:/kubepods/burstable/pod47ceee4d-a337-4efc-a782-35119d27f591/dbafc13f1141064d76db416ac30d7dba36838e739692136745654f7cfba361d2\n8:net_cls,net_prio:/kubepods/burstable/pod47ceee4d-a337-4efc-a782-35119d27f591/dbafc13f1141064d76db416ac30d7dba36838e739692136745654f7cfba361d2\n7:cpu,cpuacct:/kubepods/burstable/pod47ceee4d-a337-4efc-a782-35119d27f591/dbafc13f1141064d76db416ac30d7dba36838e739692136745654f7cfba361d2\n6:hugetlb:/kubepods/burstable/pod47ceee4d-a337-4efc-a782-35119d27f591/dbafc13f1141064d76db416ac30d7dba36838e739692136745654f7cfba361d2\n5:devices:/kubepods/burstable/pod47ceee4d-a337-4efc-a782-35119d27f591/dbafc13f1141064d76db416ac30d7dba36838e739692136745654f7cfba361d2\n4:pids:/kubepods/burstable/pod47ceee4d-a337-4efc-a782-35119d27f591/dbafc13f1141064d76db416ac30d7dba36838e739692136745654f7cfba361d2\n3:freezer:/kubepods/burstable/pod47ceee4d-a337-4efc-a782-35119d27f591/dbafc13f1141064d76db416ac30d7dba36838e739692136745654f7cfba361d2\n2:ioasids:/\n1:name=systemd:/kubepods/burstable/pod47ceee4d-a337-4efc-a782-35119d27f591/dbafc13f1141064d76db416ac30d7dba36838e739692136745654f7cfba361d2",
+                  "cgroups": [
+                    {
+                      "metadata": {},
+                      "path": "/sys/fs/cgroup/systemd"
+                    },
+                    {
+                      "metadata": {},
+                      "path": "/sys/fs/cgroup/ioasids"
+                    },
+                    {
+                      "metadata": {},
+                      "path": "/sys/fs/cgroup/freezer"
+                    },
+                    {
+                      "metadata": {
+                        "pids.current": "7033",
+                        "pids.events": "max 0",
+                        "pids.max": "max"
+                      },
+                      "path": "/sys/fs/cgroup/pids"
+                    },
+                    {
+                      "metadata": {},
+                      "path": "/sys/fs/cgroup/devices"
+                    },
+                    {
+                      "metadata": {},
+                      "path": "/sys/fs/cgroup/hugetlb"
+                    },
+                    {
+                      "metadata": {
+                        "cpu.cfs_period_us": "100000",
+                        "cpu.cfs_quota_us": "200000",
+                        "cpu.stat": "nr_periods 3550330\nnr_throttled 0\nthrottled_time 0\ncurrent_bw 186049127\nnr_burst 0\nburst_time 0"
+                      },
+                      "path": "/sys/fs/cgroup/cpu,cpuacct"
+                    },
+                    {
+                      "metadata": {},
+                      "path": "/sys/fs/cgroup/net_cls,net_prio"
+                    },
+                    {
+                      "metadata": {},
+                      "path": "/sys/fs/cgroup/rdma"
+                    },
+                    {
+                      "metadata": {
+                        "memory.failcnt": "0"
+                      },
+                      "path": "/sys/fs/cgroup/memory"
+                    },
+                    {
+                      "metadata": {},
+                      "path": "/sys/fs/cgroup/blkio"
+                    },
+                    {
+                      "metadata": {},
+                      "path": "/sys/fs/cgroup/perf_event"
+                    },
+                    {
+                      "metadata": {},
+                      "path": "/sys/fs/cgroup/cpuset"
+                    }
+                  ],
+                  "clock_ticks_per_second": 100,
+                  "cohort_forward_binding_match": false,
+                  "cohort_path_name_match": false,
+                  "cohort_pin_validated": false,
+                  "cpu_seconds": 2.36,
+                  "executable_basename": "fabric-lab",
+                  "observed_at_utc": "2026-12-07T19:28:11.059686+00:00",
+                  "pid_identity_matches_report": true,
+                  "pin": {
+                    "boot_id": "c5b83c9d-c363-465b-aa26-6c56db31d307",
+                    "name": "server-network-acf347d6984c4991",
+                    "pid": 1403829,
+                    "role": "fabric_lab_origin",
+                    "start_ticks": 35342297
+                  },
+                  "ppid": 1403826,
+                  "present": true,
+                  "rss_bytes": 9584640,
+                  "start_ticks": 35342297,
+                  "state": "S",
+                  "status": {
+                    "Name": "fabric-lab",
+                    "State": "S (sleeping)",
+                    "Threads": "8",
+                    "VmHWM": "13368 kB",
+                    "VmRSS": "9360 kB",
+                    "VmSize": "1785352 kB",
+                    "nonvoluntary_ctxt_switches": "1",
+                    "voluntary_ctxt_switches": "4"
+                  },
+                  "stime_ticks": 28,
+                  "threads": 8,
+                  "utime_ticks": 208
+                }
+              ],
+              "resource_probe": {
+                "affinity": [
+                  0,
+                  1
+                ],
+                "cgroup_count": 13,
+                "cpu": 2,
+                "cpu_pressure": 0,
+                "identity": "840ff0612cf7f25f93496349cb7c111e0711f7d57d64e798bffdbe435568eb05",
+                "memory_bytes": 12605173760,
+                "memory_pressure": 0,
+                "pids_available": null,
+                "sampled_at": 1796671691.0596578
+              },
+              "ss": {
+                "available": true,
+                "captured_bytes": 2239,
+                "metadata": "LISTEN    0      9000   127.0.0.1:24012   0.0.0.0:*     users:((\"fabric-lab\",pid=1403829,fd=8)) uid:1000 ino:37674711 sk:5a cgroup:unreachable:1 <->\n\t cubic cwnd:10                                                                                                                                                                                                                                                                                                                                                                                               \nTIME-WAIT 0      0      127.0.0.1:52096 127.0.0.1:24012 timer:(timewait,56sec,0) ino:0 sk:1003\n\t                                                                                                                                                                                                                                                                                                                                                                                                                                                                   \nESTAB     0      0      127.0.0.1:52098 127.0.0.1:24012 users:((\"sshd\",pid=1403838,fd=5)) uid:1000 ino:38810815 sk:1004 cgroup:unreachable:1 <->\n\t ts sack cubic wscale:7,7 rto:201 rtt:0.03/0.012 ato:40 mss:32768 pmtu:65535 rcvmss:4766 advmss:65483 cwnd:10 bytes_sent:1755 bytes_acked:1756 bytes_received:11374 segs_out:10 segs_in:9 data_segs_out:2 data_segs_in:6 send 87381333333bps lastsnd:453 lastrcv:453 lastack:453 pacing_rate 174037510368bps delivery_rate 11915636360bps delivered:3 app_limited rcv_space:65495 rcv_ssthresh:65495 minrtt:0.022\nESTAB     0      0      127.0.0.1:24012 127.0.0.1:52098 users:((\"fabric-lab\",pid=1403829,fd=9)) timer:(keepalive,14sec,0) uid:1000 ino:38809331 sk:1005 cgroup:unreachable:1 <->\n\t ts sack cubic wscale:7,7 rto:201 rtt:0.015/0.007 ato:40 mss:32768 pmtu:65535 rcvmss:1470 advmss:65483 cwnd:10 bytes_sent:11374 bytes_acked:11374 bytes_received:1755 segs_out:8 segs_in:10 data_segs_out:6 data_segs_in:2 send 174762666667bps lastsnd:453 lastrcv:453 lastack:453 pacing_rate 330260157480bps delivery_rate 43690666664bps delivered:7 app_limited rcv_rtt:204 rcv_space:65483 rcv_ssthresh:65483 minrtt:0.006\n",
+                "metadata_sha256": "46458c0e4b2d21c6a9d58d7a8bb2b67b776a769fc3672d8e297dcabd1d2f9e77",
+                "returncode": 0,
+                "stderr_bytes": 116,
+                "truncated": false
+              },
+              "started_at_utc": "2026-12-07T19:28:11.053634+00:00",
+              "system_pressure": {
+                "cpu": {
+                  "unavailable": "FileNotFoundError"
+                },
+                "io": {
+                  "unavailable": "FileNotFoundError"
+                },
+                "memory": {
+                  "unavailable": "FileNotFoundError"
+                }
+              }
+            }
+          ]
+        },
+        "transport_ended_at_utc": "2026-12-07T19:28:11.511204+00:00",
+        "transport_started_at_utc": "2026-12-07T19:28:01.858467+00:00",
+        "transport_stderr_bytes": 0,
+        "unavailable": null
+      },
+      {
+        "label": "ms-mw-01.tail42abc9.ts.net",
+        "returncode": 0,
+        "sample_result": {
+          "label": "ms-mw-01.tail42abc9.ts.net",
+          "process_deltas": [
+            {
+              "cpu_seconds_delta": 0.5899999999999999,
+              "identity_stable": true,
+              "interval_seconds": 6.000146556,
+              "mean_cpu_cores": 0.09833093150200045,
+              "name": "server-network-c0d12e8171ad42ff",
+              "pid": 132627,
+              "rss_bytes_delta": 0,
+              "threads_delta": 0
+            }
+          ],
+          "sample_count": 2,
+          "samples": [
+            {
+              "ended_at_utc": "2026-12-07T19:28:04.881594+00:00",
+              "hostname": "studio-meowghost-web-terminal-281284-36f6-5fb8c7c89c-nd4j6",
+              "index": 1,
+              "loadavg": "0.09 0.44 0.54 6/1625 135590",
+              "monotonic_ns": 355154058576263,
+              "proc_stat_cpu": "cpu  4855667 65 2672993 62288225 57339 572787 94050 0 0 0",
+              "processes": [
+                {
+                  "cgroup_membership": "13:ioasids:/\n12:pids:/kubepods/burstable/pod9e9022e3-b4c9-4251-81db-4fc600f2f026/6eb5dfaf9f9cfe060d50d77b4636d87749486957de485d50dd179b9a047cab63\n11:devices:/kubepods/burstable/pod9e9022e3-b4c9-4251-81db-4fc600f2f026/6eb5dfaf9f9cfe060d50d77b4636d87749486957de485d50dd179b9a047cab63\n10:freezer:/kubepods/burstable/pod9e9022e3-b4c9-4251-81db-4fc600f2f026/6eb5dfaf9f9cfe060d50d77b4636d87749486957de485d50dd179b9a047cab63\n9:memory:/kubepods/burstable/pod9e9022e3-b4c9-4251-81db-4fc600f2f026/6eb5dfaf9f9cfe060d50d77b4636d87749486957de485d50dd179b9a047cab63\n8:cpu,cpuacct:/kubepods/burstable/pod9e9022e3-b4c9-4251-81db-4fc600f2f026/6eb5dfaf9f9cfe060d50d77b4636d87749486957de485d50dd179b9a047cab63\n7:rdma:/kubepods/burstable/pod9e9022e3-b4c9-4251-81db-4fc600f2f026/6eb5dfaf9f9cfe060d50d77b4636d87749486957de485d50dd179b9a047cab63\n6:cpuset:/kubepods/burstable/pod9e9022e3-b4c9-4251-81db-4fc600f2f026/6eb5dfaf9f9cfe060d50d77b4636d87749486957de485d50dd179b9a047cab63\n5:blkio:/kubepods/burstable/pod9e9022e3-b4c9-4251-81db-4fc600f2f026/6eb5dfaf9f9cfe060d50d77b4636d87749486957de485d50dd179b9a047cab63\n4:net_cls,net_prio:/kubepods/burstable/pod9e9022e3-b4c9-4251-81db-4fc600f2f026/6eb5dfaf9f9cfe060d50d77b4636d87749486957de485d50dd179b9a047cab63\n3:hugetlb:/kubepods/burstable/pod9e9022e3-b4c9-4251-81db-4fc600f2f026/6eb5dfaf9f9cfe060d50d77b4636d87749486957de485d50dd179b9a047cab63\n2:perf_event:/kubepods/burstable/pod9e9022e3-b4c9-4251-81db-4fc600f2f026/6eb5dfaf9f9cfe060d50d77b4636d87749486957de485d50dd179b9a047cab63\n1:name=systemd:/kubepods/burstable/pod9e9022e3-b4c9-4251-81db-4fc600f2f026/6eb5dfaf9f9cfe060d50d77b4636d87749486957de485d50dd179b9a047cab63",
+                  "cgroups": [
+                    {
+                      "metadata": {},
+                      "path": "/sys/fs/cgroup/systemd"
+                    },
+                    {
+                      "metadata": {},
+                      "path": "/sys/fs/cgroup/perf_event"
+                    },
+                    {
+                      "metadata": {},
+                      "path": "/sys/fs/cgroup/hugetlb"
+                    },
+                    {
+                      "metadata": {},
+                      "path": "/sys/fs/cgroup/net_cls,net_prio"
+                    },
+                    {
+                      "metadata": {},
+                      "path": "/sys/fs/cgroup/blkio"
+                    },
+                    {
+                      "metadata": {},
+                      "path": "/sys/fs/cgroup/cpuset"
+                    },
+                    {
+                      "metadata": {},
+                      "path": "/sys/fs/cgroup/rdma"
+                    },
+                    {
+                      "metadata": {
+                        "cpu.cfs_period_us": "100000",
+                        "cpu.cfs_quota_us": "200000",
+                        "cpu.stat": "nr_periods 3551265\nnr_throttled 0\nthrottled_time 0\ncurrent_bw 142064287\nnr_burst 0\nburst_time 0"
+                      },
+                      "path": "/sys/fs/cgroup/cpu,cpuacct"
+                    },
+                    {
+                      "metadata": {
+                        "memory.failcnt": "0"
+                      },
+                      "path": "/sys/fs/cgroup/memory"
+                    },
+                    {
+                      "metadata": {},
+                      "path": "/sys/fs/cgroup/freezer"
+                    },
+                    {
+                      "metadata": {},
+                      "path": "/sys/fs/cgroup/devices"
+                    },
+                    {
+                      "metadata": {
+                        "pids.current": "1178",
+                        "pids.events": "max 0",
+                        "pids.max": "max"
+                      },
+                      "path": "/sys/fs/cgroup/pids"
+                    },
+                    {
+                      "metadata": {},
+                      "path": "/sys/fs/cgroup/ioasids"
+                    }
+                  ],
+                  "clock_ticks_per_second": 100,
+                  "cohort_forward_binding_match": false,
+                  "cohort_path_name_match": false,
+                  "cohort_pin_validated": false,
+                  "cpu_seconds": 2.94,
+                  "executable_basename": "fabric-lab",
+                  "observed_at_utc": "2026-12-07T19:28:04.799098+00:00",
+                  "pid_identity_matches_report": true,
+                  "pin": {
+                    "boot_id": "aac0d4d2-2d5f-4d67-8a7b-dbd4327f81bc",
+                    "name": "server-network-c0d12e8171ad42ff",
+                    "pid": 132627,
+                    "role": "fabric_lab_origin",
+                    "start_ticks": 35353402
+                  },
+                  "ppid": 132626,
+                  "present": true,
+                  "rss_bytes": 14700544,
+                  "start_ticks": 35353402,
+                  "state": "S",
+                  "status": {
+                    "Name": "fabric-lab",
+                    "State": "S (sleeping)",
+                    "Threads": "8",
+                    "VmHWM": "14752 kB",
+                    "VmRSS": "14356 kB",
+                    "VmSize": "1785352 kB",
+                    "nonvoluntary_ctxt_switches": "3",
+                    "voluntary_ctxt_switches": "3"
+                  },
+                  "stime_ticks": 32,
+                  "threads": 8,
+                  "utime_ticks": 262
+                }
+              ],
+              "resource_probe": {
+                "affinity": [
+                  0,
+                  1
+                ],
+                "cgroup_count": 13,
+                "cpu": 2,
+                "cpu_pressure": 0,
+                "identity": "5ddbe2a0016817b7716cfabd0431752d99c34285ecf82cc5c7c4a98c452ef435",
+                "memory_bytes": 11529015296,
+                "memory_pressure": 0,
+                "pids_available": null,
+                "sampled_at": 1796671684.799055
+              },
+              "ss": {
+                "available": true,
+                "captured_bytes": 1304,
+                "metadata": "LISTEN    0      9000   127.0.0.1:24054   0.0.0.0:*     users:((\"fabric-lab\",pid=132627,fd=8)) uid:1000 ino:25162827 sk:1 cgroup:unreachable:1 <->\n\t cubic cwnd:10\nTIME-WAIT 0      0      127.0.0.1:55446 127.0.0.1:24054 timer:(timewait,59sec,0) ino:0 sk:2\n\t                                                                     \nTIME-WAIT 0      0      127.0.0.1:42964 127.0.0.1:24054 timer:(timewait,11sec,0) ino:0 sk:3\n\t                                                                     \nTIME-WAIT 0      0      127.0.0.1:55440 127.0.0.1:24054 timer:(timewait,59sec,0) ino:0 sk:4\n\t                                                                     \nTIME-WAIT 0      0      127.0.0.1:57716 127.0.0.1:24054 timer:(timewait,23sec,0) ino:0 sk:5\n\t                                                                     \nTIME-WAIT 0      0      127.0.0.1:57704 127.0.0.1:24054 timer:(timewait,15sec,0) ino:0 sk:6\n\t                                                                     \nTIME-WAIT 0      0      127.0.0.1:57690 127.0.0.1:24054 timer:(timewait,59sec,0) ino:0 sk:7\n\t                                                                     \nTIME-WAIT 0      0      127.0.0.1:34456 127.0.0.1:24054 timer:(timewait,59sec,0) ino:0 sk:8\n\t                                                                     \n",
+                "metadata_sha256": "0e0cf5163fb4695b0c9b75cd59538fb0a15aeca517d711fe1cffb1874747c887",
+                "returncode": 0,
+                "stderr_bytes": 58,
+                "truncated": false
+              },
+              "started_at_utc": "2026-12-07T19:28:04.793448+00:00",
+              "system_pressure": {
+                "cpu": {
+                  "unavailable": "FileNotFoundError"
+                },
+                "io": {
+                  "unavailable": "FileNotFoundError"
+                },
+                "memory": {
+                  "unavailable": "FileNotFoundError"
+                }
+              }
+            },
+            {
+              "ended_at_utc": "2026-12-07T19:28:10.910192+00:00",
+              "hostname": "studio-meowghost-web-terminal-281284-36f6-5fb8c7c89c-nd4j6",
+              "index": 2,
+              "loadavg": "0.08 0.43 0.54 3/1628 135595",
+              "monotonic_ns": 355160058722819,
+              "proc_stat_cpu": "cpu  4855849 65 2673053 62289167 57340 572798 94053 0 0 0",
+              "processes": [
+                {
+                  "cgroup_membership": "13:ioasids:/\n12:pids:/kubepods/burstable/pod9e9022e3-b4c9-4251-81db-4fc600f2f026/6eb5dfaf9f9cfe060d50d77b4636d87749486957de485d50dd179b9a047cab63\n11:devices:/kubepods/burstable/pod9e9022e3-b4c9-4251-81db-4fc600f2f026/6eb5dfaf9f9cfe060d50d77b4636d87749486957de485d50dd179b9a047cab63\n10:freezer:/kubepods/burstable/pod9e9022e3-b4c9-4251-81db-4fc600f2f026/6eb5dfaf9f9cfe060d50d77b4636d87749486957de485d50dd179b9a047cab63\n9:memory:/kubepods/burstable/pod9e9022e3-b4c9-4251-81db-4fc600f2f026/6eb5dfaf9f9cfe060d50d77b4636d87749486957de485d50dd179b9a047cab63\n8:cpu,cpuacct:/kubepods/burstable/pod9e9022e3-b4c9-4251-81db-4fc600f2f026/6eb5dfaf9f9cfe060d50d77b4636d87749486957de485d50dd179b9a047cab63\n7:rdma:/kubepods/burstable/pod9e9022e3-b4c9-4251-81db-4fc600f2f026/6eb5dfaf9f9cfe060d50d77b4636d87749486957de485d50dd179b9a047cab63\n6:cpuset:/kubepods/burstable/pod9e9022e3-b4c9-4251-81db-4fc600f2f026/6eb5dfaf9f9cfe060d50d77b4636d87749486957de485d50dd179b9a047cab63\n5:blkio:/kubepods/burstable/pod9e9022e3-b4c9-4251-81db-4fc600f2f026/6eb5dfaf9f9cfe060d50d77b4636d87749486957de485d50dd179b9a047cab63\n4:net_cls,net_prio:/kubepods/burstable/pod9e9022e3-b4c9-4251-81db-4fc600f2f026/6eb5dfaf9f9cfe060d50d77b4636d87749486957de485d50dd179b9a047cab63\n3:hugetlb:/kubepods/burstable/pod9e9022e3-b4c9-4251-81db-4fc600f2f026/6eb5dfaf9f9cfe060d50d77b4636d87749486957de485d50dd179b9a047cab63\n2:perf_event:/kubepods/burstable/pod9e9022e3-b4c9-4251-81db-4fc600f2f026/6eb5dfaf9f9cfe060d50d77b4636d87749486957de485d50dd179b9a047cab63\n1:name=systemd:/kubepods/burstable/pod9e9022e3-b4c9-4251-81db-4fc600f2f026/6eb5dfaf9f9cfe060d50d77b4636d87749486957de485d50dd179b9a047cab63",
+                  "cgroups": [
+                    {
+                      "metadata": {},
+                      "path": "/sys/fs/cgroup/systemd"
+                    },
+                    {
+                      "metadata": {},
+                      "path": "/sys/fs/cgroup/perf_event"
+                    },
+                    {
+                      "metadata": {},
+                      "path": "/sys/fs/cgroup/hugetlb"
+                    },
+                    {
+                      "metadata": {},
+                      "path": "/sys/fs/cgroup/net_cls,net_prio"
+                    },
+                    {
+                      "metadata": {},
+                      "path": "/sys/fs/cgroup/blkio"
+                    },
+                    {
+                      "metadata": {},
+                      "path": "/sys/fs/cgroup/cpuset"
+                    },
+                    {
+                      "metadata": {},
+                      "path": "/sys/fs/cgroup/rdma"
+                    },
+                    {
+                      "metadata": {
+                        "cpu.cfs_period_us": "100000",
+                        "cpu.cfs_quota_us": "200000",
+                        "cpu.stat": "nr_periods 3551325\nnr_throttled 0\nthrottled_time 0\ncurrent_bw 98710722\nnr_burst 0\nburst_time 0"
+                      },
+                      "path": "/sys/fs/cgroup/cpu,cpuacct"
+                    },
+                    {
+                      "metadata": {
+                        "memory.failcnt": "0"
+                      },
+                      "path": "/sys/fs/cgroup/memory"
+                    },
+                    {
+                      "metadata": {},
+                      "path": "/sys/fs/cgroup/freezer"
+                    },
+                    {
+                      "metadata": {},
+                      "path": "/sys/fs/cgroup/devices"
+                    },
+                    {
+                      "metadata": {
+                        "pids.current": "1180",
+                        "pids.events": "max 0",
+                        "pids.max": "max"
+                      },
+                      "path": "/sys/fs/cgroup/pids"
+                    },
+                    {
+                      "metadata": {},
+                      "path": "/sys/fs/cgroup/ioasids"
+                    }
+                  ],
+                  "clock_ticks_per_second": 100,
+                  "cohort_forward_binding_match": false,
+                  "cohort_path_name_match": false,
+                  "cohort_pin_validated": false,
+                  "cpu_seconds": 3.53,
+                  "executable_basename": "fabric-lab",
+                  "observed_at_utc": "2026-12-07T19:28:10.803234+00:00",
+                  "pid_identity_matches_report": true,
+                  "pin": {
+                    "boot_id": "aac0d4d2-2d5f-4d67-8a7b-dbd4327f81bc",
+                    "name": "server-network-c0d12e8171ad42ff",
+                    "pid": 132627,
+                    "role": "fabric_lab_origin",
+                    "start_ticks": 35353402
+                  },
+                  "ppid": 132626,
+                  "present": true,
+                  "rss_bytes": 14700544,
+                  "start_ticks": 35353402,
+                  "state": "S",
+                  "status": {
+                    "Name": "fabric-lab",
+                    "State": "S (sleeping)",
+                    "Threads": "8",
+                    "VmHWM": "14752 kB",
+                    "VmRSS": "14356 kB",
+                    "VmSize": "1785352 kB",
+                    "nonvoluntary_ctxt_switches": "3",
+                    "voluntary_ctxt_switches": "3"
+                  },
+                  "stime_ticks": 33,
+                  "threads": 8,
+                  "utime_ticks": 320
+                }
+              ],
+              "resource_probe": {
+                "affinity": [
+                  0,
+                  1
+                ],
+                "cgroup_count": 13,
+                "cpu": 2,
+                "cpu_pressure": 0,
+                "identity": "5ddbe2a0016817b7716cfabd0431752d99c34285ecf82cc5c7c4a98c452ef435",
+                "memory_bytes": 11504926720,
+                "memory_pressure": 0,
+                "pids_available": null,
+                "sampled_at": 1796671690.8031852
+              },
+              "ss": {
+                "available": true,
+                "captured_bytes": 6523,
+                "metadata": "LISTEN    0      9000   127.0.0.1:24054   0.0.0.0:*     users:((\"fabric-lab\",pid=132627,fd=8)) uid:1000 ino:25162827 sk:1 cgroup:unreachable:1 <->\n\t cubic cwnd:10                                                                                                                                                                                                                                                                                                                                                                                                                                              \nTIME-WAIT 0      0      127.0.0.1:55446 127.0.0.1:24054 timer:(timewait,53sec,0) ino:0 sk:2\n\t                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   \nESTAB     0      0      127.0.0.1:24054 127.0.0.1:59790 users:((\"fabric-lab\",pid=132627,fd=9)) timer:(keepalive,14sec,0) uid:1000 ino:25289459 sk:1001 cgroup:unreachable:1 <->\n\t ts sack cubic wscale:7,7 rto:201 rtt:0.014/0.01 ato:40 mss:32768 pmtu:65535 rcvmss:1470 advmss:65483 cwnd:10 bytes_sent:11373 bytes_acked:11373 bytes_received:1755 segs_out:8 segs_in:10 data_segs_out:6 data_segs_in:2 send 187245714286bps lastsnd:157 lastrcv:159 lastack:157 pacing_rate 352462521008bps delivery_rate 43690666664bps delivered:7 app_limited rcv_rtt:213 rcv_space:65483 rcv_ssthresh:65483 minrtt:0.006\nTIME-WAIT 0      0      127.0.0.1:42964 127.0.0.1:24054 timer:(timewait,5.115ms,0) ino:0 sk:3\n\t                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 \nTIME-WAIT 0      0      127.0.0.1:55440 127.0.0.1:24054 timer:(timewait,53sec,0) ino:0 sk:4\n\t                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   \nTIME-WAIT 0      0      127.0.0.1:57716 127.0.0.1:24054 timer:(timewait,17sec,0) ino:0 sk:5\n\t                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   \nTIME-WAIT 0      0      127.0.0.1:57704 127.0.0.1:24054 timer:(timewait,9.579ms,0) ino:0 sk:6\n\t                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 \nESTAB     0      0      127.0.0.1:59790 127.0.0.1:24054 users:((\"sshd\",pid=132635,fd=5)) uid:1000 ino:25292143 sk:1002 cgroup:unreachable:1 <->\n\t ts sack cubic wscale:7,7 rto:201 rtt:0.027/0.011 ato:40 mss:32768 pmtu:65535 rcvmss:4766 advmss:65483 cwnd:10 bytes_sent:1755 bytes_acked:1756 bytes_received:11373 segs_out:10 segs_in:9 data_segs_out:2 data_segs_in:6 send 97090370370bps lastsnd:160 lastrcv:158 lastack:158 pacing_rate 192399266048bps delivery_rate 8192000000bps delivered:3 app_limited rcv_rtt:1 rcv_space:65495 rcv_ssthresh:65495 minrtt:0.025                                    \nTIME-WAIT 0      0      127.0.0.1:57690 127.0.0.1:24054 timer:(timewait,53sec,0) ino:0 sk:7\n\t                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   \nTIME-WAIT 0      0      127.0.0.1:34456 127.0.0.1:24054 timer:(timewait,53sec,0) ino:0 sk:8\n\t                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   \nTIME-WAIT 0      0      127.0.0.1:59782 127.0.0.1:24054 timer:(timewait,57sec,0) ino:0 sk:1003\n\t                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                \n",
+                "metadata_sha256": "eb8a6f2cf3b7356768465c7b2655ae9ece958365334c6a795931517bb08705c9",
+                "returncode": 0,
+                "stderr_bytes": 116,
+                "truncated": false
+              },
+              "started_at_utc": "2026-12-07T19:28:10.793567+00:00",
+              "system_pressure": {
+                "cpu": {
+                  "unavailable": "FileNotFoundError"
+                },
+                "io": {
+                  "unavailable": "FileNotFoundError"
+                },
+                "memory": {
+                  "unavailable": "FileNotFoundError"
+                }
+              }
+            }
+          ]
+        },
+        "transport_ended_at_utc": "2026-12-07T19:28:11.237976+00:00",
+        "transport_started_at_utc": "2026-12-07T19:28:01.861919+00:00",
+        "transport_stderr_bytes": 0,
+        "unavailable": null
+      }
+    ],
+    "sampler_sha256": "dd96248d9a538dc9cf800f58d455bbb427f0842f8d8c6d1da6e7502d3a191fb4",
+    "sampling_contract": {
+      "endpoint_requests": 0,
+      "metadata_only": true,
+      "normal_ssh_metadata_connections_per_origin": 1,
+      "packet_capture": false,
+      "remote_files_written": false,
+      "samples_per_target": 2,
+      "scheduled_sample_start_separation_seconds": 6,
+      "targets": 3
+    },
+    "schema": "fabric.live-path-resource-samples.v1",
+    "topology_id": "62ff939e9c2a2459e8d9eab1"
+  },
+  "conclusion": {
+    "localization": "Processes and listeners remained present during the observed running interval. These records do not localize the task failure beyond the forwarded path; the outer SSH transport and exact failing request were not observed completely.",
+    "software_timeout_bug_established": false,
+    "external_path_root_cause_established": false,
+    "long_lived_verbose_log_budget_kill_established": false,
+    "root_cause": "unknown",
+    "regression_property": "No new production counterexample or precise minimal regression property established by these metadata-only observations.",
+    "further_execution_started": false
+  }
+}

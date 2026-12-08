@@ -1,0 +1,40 @@
+{
+  "capacity": 40,
+  "task_count": 7,
+  "task_ids": [
+    "config-root-race",
+    "scheduler-race",
+    "api-race",
+    "control-race",
+    "python-check",
+    "contracts",
+    "runtime-deadline-before-fix"
+  ],
+  "head_sample": {
+    "cpu": 12.0,
+    "memory_bytes": 4387729408,
+    "pids_available": 76753,
+    "identity": "806ae765110b690b10df4108346f22633a9bb60c00d6083a4e5d878f5ad215ff",
+    "hostname": "vps-5a8c6940",
+    "affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "cpu_pressure": 2.45,
+    "memory_pressure": 0.0,
+    "sampled_at": 1796675358.2259336,
+    "accounting": "affinity+cgroup_ancestors+MemAvailable",
+    "cgroup_count": 4
+  },
+  "source_digest": "9e704dc04ea5ec26f0d0ed924cc5d1a0654adc11aee9f42de00cd04c3b758d25"
+}

@@ -1,0 +1,42 @@
+{
+  "results": [
+    {
+      "args": [
+        "self-test"
+      ],
+      "code": 0,
+      "stdout": "",
+      "stderr": "....................\n----------------------------------------------------------------------\nRan 20 tests in 0.071s\n\nOK\n"
+    },
+    {
+      "args": [
+        "register",
+        "--state",
+        "/root/projects/network-tunnel-latest/artifacts/reality/ablation-cli-03",
+        "--catalog",
+        "reality/evidence/cli-model-catalog.json",
+        "--worker-model",
+        "gpt-5.6-luna",
+        "--judge-model",
+        "gpt-6-luna",
+        "--effort",
+        "medium"
+      ],
+      "code": 0,
+      "stdout": "{\"actual_model_calls\": 0, \"adapter_sha256\": \"aba63ecdcefeb99bd2e8e4203c4133092be8ca4ce9534010d4a0b048e0b9685b\", \"amendment_sha256\": \"1e7094d4a04aa10e3a7e0da4c8ab13865be1a48bafe71229f3c5e866b6012430\", \"runs\": [{\"condition\": \"C\", \"id\": \"aed218eb8cfccef9e3447993\", \"replicate\": 1}, {\"condition\": \"A\", \"id\": \"e4b13312b33897f910cc2eff\", \"replicate\": 1}, {\"condition\": \"B\", \"id\": \"6fa2668de079bdd6e8728ca2\", \"replicate\": 3}, {\"condition\": \"A\", \"id\": \"d6eb1b68e1c5d452d81a9c9d\", \"replicate\": 3}, {\"condition\": \"A\", \"id\": \"073712cc0208d603ec17db38\", \"replicate\": 2}, {\"condition\": \"C\", \"id\": \"06fc0c27884dd875a25c8f8f\", \"replicate\": 3}, {\"condition\": \"B\", \"id\": \"fde0110d3f25b5d6c11e9a31\", \"replicate\": 2}, {\"condition\": \"C\", \"id\": \"67c91c552158ee80a0eeea1a\", \"replicate\": 2}, {\"condition\": \"B\", \"id\": \"369d7156528a597dcb007a85\", \"replicate\": 1}], \"status\": \"registered_before_inference\", \"worker_evaluations\": 0}\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "check",
+        "--state",
+        "/root/projects/network-tunnel-latest/artifacts/reality/ablation-cli-03",
+        "--amendment-sha",
+        "1e7094d4a04aa10e3a7e0da4c8ab13865be1a48bafe71229f3c5e866b6012430"
+      ],
+      "code": 2,
+      "stdout": "{\"blocker\": \"offline prompt assembly failed: optional skills or plugin inventory was injected\", \"scores_invented\": false, \"status\": \"blocked\", \"worker_evaluations_claimed\": 0}\n",
+      "stderr": ""
+    }
+  ]
+}

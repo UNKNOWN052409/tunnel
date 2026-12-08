@@ -1,6 +1,8 @@
 package distributed
 
 import (
+	"errors"
+	"fmt"
 	"sync"
 	"sync/atomic"
 	"time"
@@ -95,6 +97,12 @@ func (ist *InProcessSyncTransport) SendSyncBatch(peerID NodeID, batch *SyncBatch
 // Sync Engine
 // ──────────────────────────────────────────────
 
+var (
+	errSyncBatchTooLarge           = errors.New("distributed: sync batch exceeds configured entry limit")
+	errSyncBatchIncomplete         = fmt.Errorf("distributed: incomplete sync batch; pagination is not implemented: %w", errors.ErrUnsupported)
+	errSyncClusterDeltaUnsupported = fmt.Errorf("distributed: cluster-state delta sync is not implemented: %w", errors.ErrUnsupported)
+)
+
 // SyncEngine manages synchronization of cluster data between nodes.
 type SyncEngine struct {
 	registry       *NodeRegistry
@@ -140,8 +148,22 @@ func (se *SyncEngine) Stop() {
 	close(se.stopCh)
 }
 
-// GenerateFullSync creates a full sync batch for the given scope.
+// validateBatchSize enforces the existing entry-count limit, not an encoded-byte budget.
+func (se *SyncEngine) validateBatchSize(entries int) error {
+	if se.cfg.MaxSyncBatchSize <= 0 {
+		return NewError(ErrInvalidConfig, "max sync batch size must be positive")
+	}
+	if entries > se.cfg.MaxSyncBatchSize {
+		return fmt.Errorf("%w: %d entries, limit %d", errSyncBatchTooLarge, entries, se.cfg.MaxSyncBatchSize)
+	}
+	return nil
+}
+
+// GenerateFullSync returns all eligible entries or an explicit overflow error.
 func (se *SyncEngine) GenerateFullSync(scope SyncScope) (*SyncBatch, error) {
+	if err := se.validateBatchSize(0); err != nil {
+		return nil, err
+	}
 	entries := make([]SyncEntry, 0)
 
 	if scope&SyncCapabilities != 0 {
@@ -187,9 +209,8 @@ func (se *SyncEngine) GenerateFullSync(scope SyncScope) (*SyncBatch, error) {
 		})
 	}
 
-	batchSize := minInt(len(entries), se.cfg.MaxSyncBatchSize)
-	if batchSize < len(entries) {
-		entries = entries[:batchSize]
+	if err := se.validateBatchSize(len(entries)); err != nil {
+		return nil, err
 	}
 
 	return &SyncBatch{
@@ -197,12 +218,21 @@ func (se *SyncEngine) GenerateFullSync(scope SyncScope) (*SyncBatch, error) {
 		Scope:    scope,
 		BatchID:  generateBatchID(),
 		NodeID:   se.registry.SelfID(),
-		Complete: batchSize >= len(entries),
+		Complete: true,
 	}, nil
 }
 
 // GenerateDeltaSync creates a delta sync batch based on version vectors.
 func (se *SyncEngine) GenerateDeltaSync(scope SyncScope, remoteVersions *VersionVector) (*SyncBatch, error) {
+	if err := se.validateBatchSize(0); err != nil {
+		return nil, err
+	}
+	if remoteVersions == nil {
+		return nil, NewError(ErrInvalidState, "nil remote version vector")
+	}
+	if scope&SyncClusterState != 0 {
+		return nil, errSyncClusterDeltaUnsupported
+	}
 	entries := make([]SyncEntry, 0)
 	localVersions := se.registry.Version()
 
@@ -240,9 +270,8 @@ func (se *SyncEngine) GenerateDeltaSync(scope SyncScope, remoteVersions *Version
 		}
 	}
 
-	batchSize := minInt(len(entries), se.cfg.MaxSyncBatchSize)
-	if batchSize < len(entries) {
-		entries = entries[:batchSize]
+	if err := se.validateBatchSize(len(entries)); err != nil {
+		return nil, err
 	}
 
 	return &SyncBatch{
@@ -250,7 +279,7 @@ func (se *SyncEngine) GenerateDeltaSync(scope SyncScope, remoteVersions *Version
 		Scope:    scope,
 		BatchID:  generateBatchID(),
 		NodeID:   se.registry.SelfID(),
-		Complete: batchSize >= len(entries),
+		Complete: true,
 	}, nil
 }
 
@@ -258,6 +287,13 @@ func (se *SyncEngine) GenerateDeltaSync(scope SyncScope, remoteVersions *Version
 func (se *SyncEngine) ReceiveSyncBatch(batch *SyncBatch) error {
 	if batch == nil {
 		return NewError(ErrInvalidState, "nil sync batch")
+	}
+	// No continuation protocol exists: reject prefixes before changing any state.
+	if !batch.Complete {
+		return errSyncBatchIncomplete
+	}
+	if err := se.validateBatchSize(len(batch.Entries)); err != nil {
+		return err
 	}
 
 	se.mu.Lock()
@@ -311,12 +347,14 @@ func (se *SyncEngine) SyncWithPeer(peerID NodeID, scope SyncScope, delta bool) e
 		batch, err = se.transport.RequestFullSync(peerID, scope)
 	}
 
+	if err == nil {
+		err = se.ReceiveSyncBatch(batch)
+	}
 	if err != nil {
 		se.syncErrors.Add(1)
 		return err
 	}
-
-	return se.ReceiveSyncBatch(batch)
+	return nil
 }
 
 // SyncCount returns the total number of completed syncs.

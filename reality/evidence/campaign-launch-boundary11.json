@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "status": "first_local_launcher_failed_before_remote_task",
+  "original_remote_command_characters": 26528,
+  "wrapper_expands_command_to_base64": true,
+  "observed_error": "ssh.exe failed to run: StandardOutputEncoding is only supported when standard output is redirected",
+  "causal_attribution": "Suspected Windows process argument limit after wrapper base64 expansion; no remote task completion claimed.",
+  "correction": "stage compressed launch script in exclusive parts each at most16000 characters; source hash checked before exec",
+  "new_script": ".audit-work/launch-campaign-selftest11-v2.ps1",
+  "prior_attempted_model_calls": 0
+}

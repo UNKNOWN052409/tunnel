@@ -1,0 +1,446 @@
+{
+  "schema_version": 1,
+  "kind": "fabric_project_reality_validation_status",
+  "date": "2026-12-08",
+  "source_digest": "6655c9e258b0156166afa4d8071838c1b5bc24dfe711c3c8363b0a8cb5091935",
+  "source_manifest_sha256": "652f1469dd279c2e7fc59a81b7aa8e2f212870b14cf8e75188869a7aaf120a86",
+  "protected_user_file": {
+    "path": "pkg/runtime/hotspot/hotspot_test.go",
+    "sha256": "5a5ec066bc78874a4c539e34ecb070b2a24b879e9311f9cf53d18ba356fb8f14",
+    "status": "preserved"
+  },
+  "cluster": {
+    "registry_command": "ms-offload \"msc rs status\"",
+    "registered_workers": 20,
+    "probed_workers": 20,
+    "eligible_workers": 20,
+    "observed_node_inventory": "vps-head 12 CPU; 19 workers at 2 CPU each",
+    "wave08": {
+      "peak_task_overlap": 12,
+      "peak_node_overlap": 12,
+      "samples": 120,
+      "observed_task_seconds": 276.4879503250122,
+      "states": {
+        "done": 12,
+        "failed": 6
+      }
+    },
+    "wave09": {
+      "peak_task_overlap": 7,
+      "peak_node_overlap": 4,
+      "samples": 80,
+      "states": {
+        "done": 7,
+        "failed": 1
+      }
+    },
+    "qualification": "Measured scheduler intervals and node overlap; no total CPU utilization claim.",
+    "latest_probe": {
+      "path": "reality/evidence/cluster-live-probe-wave11.json",
+      "registered_workers": 20,
+      "samples": 20,
+      "effective_cpu_sum": 50,
+      "available_memory_gib_sum": 179.9065818786621,
+      "scope": "Quota/affinity and sampled available memory; not a fixed ceiling or utilization measurement."
+    },
+    "wave10": {
+      "source_digest": "1692f892204dbb774e3090a9cccab232e9e364c6e19c09aab88e51b842d994a9",
+      "registered_for_staging": 20,
+      "staged_successfully": 14,
+      "native_total": 6,
+      "native_ok": 5,
+      "native_failed": 1,
+      "containers_used": 6,
+      "native_batch_seconds": 52.65786361694336,
+      "corrected_ablation_selftest_exit": 0,
+      "qualification": "Three failed native node attempts retried by native scheduler. One retained task argument error corrected separately. No cross-node synchronized CPU-utilization or concurrency inference."
+    },
+    "wave11": {
+      "source_digest": "4066c1be7bbfc503940ee393dfe4e78a4aa7a8aab7e337c9bd1083558a949255",
+      "registered_for_staging": 20,
+      "staged_successfully": 20,
+      "native_total": 4,
+      "native_ok": 4,
+      "native_failed": 0,
+      "containers_used": 4,
+      "peak_receipt_interval_task_overlap": 4,
+      "native_batch_seconds": 52.091471672058105,
+      "receipt": "reality/evidence/validation-wave11/summary.json",
+      "qualification": "HEAD receipt overlap includes transport delay; not CPU utilization or a count of model agents"
+    },
+    "latest_validation_wave": {
+      "wave": "validation-wave14",
+      "registered_workers": 20,
+      "staged_workers": 22,
+      "native_tasks": 3,
+      "native_ok": 3,
+      "native_failed": 0,
+      "containers_used": 3,
+      "batch_seconds": 52.033,
+      "source_digest": "6655c9e258b0156166afa4d8071838c1b5bc24dfe711c3c8363b0a8cb5091935",
+      "receipt": "reality/evidence/validation-wave14/summary.json"
+    }
+  },
+  "checks": {
+    "format_sync": {
+      "status": "passed",
+      "receipt": "reality/evidence/format-wave14.json",
+      "source": "pkg/runtime/distributed/sync.go"
+    },
+    "distributed_sync": {
+      "status": "passed",
+      "command": "ms-offload \"msc rs status >/dev/null && python3 tools/reality/task.py packages ./pkg/runtime/distributed\"",
+      "observed": "github.com/fabric/fabric-runtime/pkg/runtime/distributed race tests passed"
+    },
+    "launcher": {
+      "status": "passed",
+      "command": "ms-offload \"msc rs status >/dev/null && python3 tools/reality/task.py launcher-check\"",
+      "observed": "2 launcher regression tests passed; injected example failure remained exit 1"
+    },
+    "reproduce_self_test": {
+      "status": "passed",
+      "tests": 18,
+      "source_sha256": "53966ed90db9f48ce92856d396081afb1d93b81a1f6eac893d8f8ab3a42bf90d",
+      "receipt": "reality/evidence/validation-wave10/reproduce-properties/report.json"
+    },
+    "elastic_scheduler": {
+      "status": "passed",
+      "observed": "43 tests passed, 0 failures, 0 errors, 0 skips; unreadable cgroup usage blocks admission"
+    },
+    "telemetry_properties": {
+      "status": "passed",
+      "observed": "15 targeted hotspot observation tests passed"
+    },
+    "historical_rollback": {
+      "status": "passed_and_killed",
+      "observed": "fixed property passed; restored historical implementation failed exact named assertion; 9 harness self-tests passed"
+    },
+    "wave09_races": {
+      "status": "partial",
+      "passed": [
+        "race-0",
+        "race-1",
+        "race-2",
+        "race-3",
+        "race-4"
+      ],
+      "failed": [
+        "race-8"
+      ],
+      "failure": "four preserved hotspot legacy tests assume unobserved synthetic sensor health; one panics after the expected selection error"
+    },
+    "architecture_hypotheses": {
+      "status": "blocked",
+      "cohort": "wave11 independent setup budget",
+      "attempts": 64,
+      "passed": 52,
+      "failed": 12,
+      "unattempted": 0,
+      "baseline_passed": 30,
+      "baseline_total": 30,
+      "natural_network_passed": 18,
+      "natural_network_total": 30,
+      "recovery_passed": 4,
+      "recovery_total": 4,
+      "selected": {
+        "full": "H1",
+        "query": "H1"
+      },
+      "H1_verified": false,
+      "winners": [],
+      "receipt": "reality/evidence/architecture-wave11-final/decision.json",
+      "analysis": "reality/evidence/network-wave11-final-analysis.json",
+      "cleanup_complete": true,
+      "previous_cohort": {
+        "name": "wave09 timing amendment",
+        "attempts": 64,
+        "passed": 57,
+        "failed": 7,
+        "receipt": "reality/evidence/architecture-wave09-final/decision.json",
+        "pooled_with_current": false
+      },
+      "qualification": "All registered attempts recorded. Ten nonzero client exits and two correct-result runs losing a required origin failed the natural-network gate. Successful-only medians are descriptive, with no winner promotion. Downstream comparison gates not independently evaluated after report failure."
+    },
+    "ablation": {
+      "status": "external_authentication_blocked",
+      "latest_completed_diagnostic": "11",
+      "adapter_sha256": "6e3907e295696680439d577c3d30421476a635914534d79611d9a2b167ba2c19",
+      "adapter_self_tests": 44,
+      "offline_roles_passed": [
+        "worker",
+        "judge"
+      ],
+      "capability_receipt": "reality/evidence/ablation-cli-11/runtime/capability.json",
+      "capability_sha256": "743e02ca9283acb9ed2fa3ceed265ead7329bdd1287d60a21591ae3f6f281bb7",
+      "provider_dispatch_attempts": 2,
+      "http_status_by_role": {
+        "worker": 401,
+        "judge": 401
+      },
+      "completed_model_responses": 0,
+      "worker_evaluations": 0,
+      "valid_scores": 0,
+      "additional_text_pruned_after_eval": 0,
+      "opened_vs_injected_file_audit": "Unavailable: no valid task-model replicate ran.",
+      "campaign_fixture_tests": 31,
+      "campaign_fixture_receipt": "reality/evidence/campaign-selftest12/summary.json",
+      "campaign_model_calls": 0,
+      "next": "Requires changed usable authorized authentication; no automatic same-state retry, fallback route, or score fabrication."
+    },
+    "dead_code_and_pruning": {
+      "status": "scoped_prior_work",
+      "observed": "initial inventory/enforcement/pruning completed in preserved evidence; no claim of deleting half the codebase"
+    },
+    "invariants": {
+      "status": "bounded",
+      "observed": "bounded properties and counterexamples recorded; no whole-program proof claimed"
+    },
+    "experiment_self_tests": {
+      "status": "passed",
+      "command": "ms-offload \"msc rs status >/dev/null 2>&1 && python3 tools/reality/cohort.py self-test && python3 tools/reality/ablation_cli.py self-test\"",
+      "observed": "17 network + 25 comparator + 28 ablation adapter tests passed; exit 0",
+      "scope": "Harness tests only; synthetic fixtures are not performance or ablation measurements."
+    },
+    "source_integrity": {
+      "status": "passed_quiet_freeze",
+      "source_digest": "6655c9e258b0156166afa4d8071838c1b5bc24dfe711c3c8363b0a8cb5091935",
+      "source_files": 392,
+      "source_manifest_sha256": "652f1469dd279c2e7fc59a81b7aa8e2f212870b14cf8e75188869a7aaf120a86",
+      "receipt": "reality/evidence/validation-wave14/source-freeze.json",
+      "protected_file_sha256": "5a5ec066bc78874a4c539e34ecb070b2a24b879e9311f9cf53d18ba356fb8f14"
+    },
+    "scheduler_security_properties": {
+      "status": "passed",
+      "race": true,
+      "uncached": true,
+      "unfiltered": true,
+      "receipts": {
+        "scheduler": {
+          "status": "passed",
+          "receipt": "reality/evidence/validation-wave10/scheduler-properties/artifacts/reality/task-packages.json",
+          "unfiltered": true,
+          "race": true,
+          "uncached": true,
+          "sha256": "4421a3c4e96324061dea3dcaebd96559ab1455e4b9adec85da29c84f4b94088b",
+          "bytes": 37625
+        },
+        "security": {
+          "status": "passed",
+          "receipt": "reality/evidence/validation-wave10/security-properties/artifacts/reality/task-packages.json",
+          "unfiltered": true,
+          "race": true,
+          "uncached": true,
+          "sha256": "3d514891b8270721efabb5b09259cfbbe877cb2868de164779db649e81b87f11",
+          "bytes": 37660
+        }
+      }
+    },
+    "finalizer_self_test": {
+      "status": "passed",
+      "tests": 6,
+      "source_sha256": "fa8339b94dbef9dfe55023084bc20542d0908104f745921cc1343853750a39ae",
+      "receipt": "reality/evidence/validation-wave10/finalizer-properties/report.json"
+    },
+    "python_discovery": {
+      "status": "passed",
+      "audit_tests": 10,
+      "reality_tests": 194,
+      "receipt": "reality/evidence/validation-wave14/python-check/artifacts/reality/task-python-check.json",
+      "source_digest": "6655c9e258b0156166afa4d8071838c1b5bc24dfe711c3c8363b0a8cb5091935"
+    },
+    "lab_setup_timeout": {
+      "status": "passed",
+      "receipt": "reality/evidence/validation-wave11/lab-race/artifacts/reality/task-lab.json",
+      "sha256": "5dfb0ba004567e126f24439925f167b707c7e097ee199a0ad3395fd724984ee3",
+      "command": [
+        "/tmp/fabric-audit-tools/go/bin/go",
+        "test",
+        "-race",
+        "-p",
+        "2",
+        "-count=1",
+        "-timeout=180s",
+        "./internal/realitylab",
+        "./cmd/fabric-lab"
+      ],
+      "output": "ok  \tgithub.com/fabric/fabric-runtime/internal/realitylab\t26.297s\n?   \tgithub.com/fabric/fabric-runtime/cmd/fabric-lab\t[no test files]\n",
+      "scope": "unfiltered uncached race: internal/realitylab and fabric-lab CLI",
+      "compiled_defaults_preserved": true,
+      "description": "Independent manifest discovery deadline from data request/body deadlines; explicit setup timeout used by timeout recovery."
+    },
+    "build_lab": {
+      "status": "pass",
+      "receipt": "reality/evidence/validation-wave11/build-lab/artifacts/reality/task-build-lab.json",
+      "sha256": "ac422d6206d5493fbedcece00b9bbe5d3c4d82b8981cb080560516391596d4a5",
+      "lab_sha256": "83081aef51bb37a39392cd3d482fc6b6168aa309f4626ab1c6925ca9a1da5de8",
+      "pki_sha256": "72ed26a7e1e145811ce4975b0c75537bfaddf0b4fe6b8389afeb87cc9e98eaaa"
+    },
+    "historical_hmac": {
+      "status": "killed",
+      "receipt": "reality/evidence/validation-wave11/hmac-historical-mutation/artifacts/reality/task-mutation-plugin-hmac-discarded-result.json",
+      "sha256": "202720a09f84cf2d5e04176cfac71caa29b501da6174c4c34323d93e12567a24",
+      "fixed": "pass",
+      "mutant": "targeted_failure",
+      "assertion_test": "TestHistoricalPluginSignatureAuthenticatesFileBytes/key=0/bytes=0",
+      "matching_assertions": [
+        "    pluginsec_test.go:247: modified plugin tag byte 0 bit 0 accepted\n"
+      ],
+      "parent_source_unchanged": true
+    },
+    "doc_claim_coverage": {
+      "status": "static_crosswalk_plus_executable_overlay",
+      "original_doc_files": 49,
+      "original_triage_units": 8803,
+      "reviewed_enforcement_mappings": 6,
+      "manual_review_records": 103,
+      "manual_document_records": 17,
+      "quantitative_lexical_candidates": 992,
+      "quantitative_unknown_candidates": 992,
+      "qualification": "The immutable crosswalk remains static; six scoped executable bindings are recorded in the wave14 overlay.",
+      "current_inventory": "reality/evidence/doc-inventory-current-wave13.json",
+      "semantic_crosswalk": "reality/evidence/doc-source-crosswalk-wave11.json",
+      "semantic_records": 22,
+      "semantic_test_verified_records": 6,
+      "overlay": "reality/evidence/doc-source-crosswalk-wave14-overlay.json"
+    },
+    "config_real_counterexamples": {
+      "status": "repaired_and_verified_scoped",
+      "before_fix_receipt": "reality/evidence/regression-red12/summary.json",
+      "verification_wave": "validation-wave14",
+      "verification_receipt": "reality/evidence/validation-wave14/summary.json",
+      "properties": [
+        "section qualification and malformed section rejection",
+        "loaded worker/deadline propagation before scheduler Start",
+        "validated rollback snapshot and concurrent manager access"
+      ],
+      "compiler_failure": false
+    },
+    "campaign_controller": {
+      "status": "passed_fixture_validation_only",
+      "tests": 31,
+      "receipt": "reality/evidence/campaign-selftest12/summary.json",
+      "actual_model_evaluations": 0
+    },
+    "api_race": {
+      "status": "passed",
+      "receipt": "reality/evidence/validation-wave14/api-race/artifacts/reality/task-packages.json",
+      "source_digest": "6655c9e258b0156166afa4d8071838c1b5bc24dfe711c3c8363b0a8cb5091935",
+      "command": [
+        "/tmp/fabric-audit-tools/go/bin/go",
+        "test",
+        "-race",
+        "-p",
+        "2",
+        "-count=1",
+        "-timeout=180s",
+        "./pkg/runtime/api"
+      ],
+      "output": "ok github.com/fabric/fabric-runtime/pkg/runtime/api 4.100s"
+    },
+    "contracts": {
+      "status": "passed",
+      "receipt": "reality/evidence/validation-wave14/contracts/artifacts/reality/task-contracts.json",
+      "source_digest": "6655c9e258b0156166afa4d8071838c1b5bc24dfe711c3c8363b0a8cb5091935",
+      "output": "contracts passed: 4686 baseline declarations checked"
+    },
+    "anchored_reproducer": {
+      "status": "passed",
+      "receipt": "reality/evidence/reproduction-wave14.json",
+      "index_sha256": "84490b190dad01c2c55dc7fa1bdc770ac439aa577a23e241d30f805cf588f98d",
+      "source_manifest_sha256": "652f1469dd279c2e7fc59a81b7aa8e2f212870b14cf8e75188869a7aaf120a86",
+      "source_digest": "6655c9e258b0156166afa4d8071838c1b5bc24dfe711c3c8363b0a8cb5091935",
+      "verified_source_files": 392,
+      "tasks": 8,
+      "receipt_count": 33,
+      "mode_pinning": {
+        "explicit_rows": 392,
+        "byte_only_rows": 0,
+        "frozen_tar_modes_verified": true
+      },
+      "qualification": "Integrity and source binding verified in a fresh remote mirror; semantic receipt statuses remain scoped as listed."
+    }
+  },
+  "limitations": [
+    "The preserved hotspot legacy test file was not edited or skipped.",
+    "The full hotspot package remains red under its historical synthetic assumptions.",
+    "No 100x application speedup or 50 percent code deletion is claimed.",
+    "Historical overlays retain bounded and partial coverage; the original malformed JSON overlay is preserved and a valid new overlay records its parsed value and race references.",
+    "The latest 64-attempt architecture cohort completed all attempts; 12 natural-network gate failures block promotion despite 30/30 baseline and 4/4 recovery passes.",
+    "Both model roles returned HTTP401 in diagnostic11; two provider dispatches yielded zero validated responses, task replicates, or scores. No additional retention/deletion can be justified by the preregistered prune rule.",
+    "Wave13 API and contracts failures were toolchain portability and formatting failures; wave14 isolated validation passed after those repairs.",
+    "The final source freeze contains 392 files and covers the repaired checks plus the preserved historical red hotspot test.",
+    "No whole-repository package suite claim is made; the protected hotspot legacy tests remain red under their prior synthetic-health assumptions.",
+    "The ablation scorecard remains blocked by two HTTP401 capability probes and therefore no text set was pruned by the preregistered rule."
+  ],
+  "updated_at": "2026-12-08T00:30:00.000Z",
+  "post_wave15": {
+    "date": "2026-12-08",
+    "source_overlay": {
+      "files": [
+        "internal/realitylab/measure.go",
+        "internal/realitylab/measure_properties_test.go",
+        "internal/realitylab/deadline_retry_regression_test.go"
+      ],
+      "status": "changed_after_wave14_freeze"
+    },
+    "telemetry_measurement_lifecycle": {
+      "status": "repair_added_unverified",
+      "change": "measuredBody synchronizes close/read lifecycle and waits for in-flight reads before finalizing request measurement",
+      "test": "internal/realitylab/measure_properties_test.go"
+    },
+    "h2_retry_regression": {
+      "status": "test_added_unverified",
+      "test": "internal/realitylab/deadline_retry_regression_test.go",
+      "invariant": "request-level EOF on one authenticated origin retries on another eligible origin and never publishes partial output"
+    },
+    "validation_dispatch": {
+      "status": "blocked",
+      "attempts": [
+        {
+          "path": "direct-go-batch",
+          "result": "workers lacked go on PATH",
+          "exit_code": 127
+        },
+        {
+          "path": "receipt-producing-task-batch",
+          "result": "primary VPS and fallback container unreachable"
+        }
+      ]
+    },
+    "architecture_decision": "unchanged; no hypothesis promoted",
+    "source_integrity": "wave14 freeze remains immutable historical evidence; wave15 overlay is separately hashed in reality/evidence/validation-wave15/summary.json"
+  },
+  "post_wave16": {
+    "date": "2026-12-08",
+    "source_overlay": {
+      "files": [
+        "internal/realitylab/cache.go",
+        "internal/realitylab/replace_other.go",
+        "internal/realitylab/replace_windows.go"
+      ],
+      "status": "changed_after_wave14_freeze"
+    },
+    "windows_cache_publication": {
+      "status": "repair_verified_local",
+      "failure": "Windows os.Rename refused replacement of an existing resume manifest; the open validated manifest also prevented replacement.",
+      "fix": "MoveFileExW replacement/write-through helper plus explicit close before manifest republish",
+      "tests": [
+        "TestResumeRevalidatesCacheAndFencesWrongObject",
+        "complete internal/realitylab package"
+      ],
+      "receipt": "reality/evidence/validation-wave16/summary.json"
+    },
+    "focused_networking_validation": {
+      "status": "passed_local",
+      "tests": [
+        "TestMeasuredBodyConcurrentReadCloseIsRaceFree",
+        "TestStripedRetriesRequestEOFOnAlternateEndpoint"
+      ],
+      "race": "passed_local",
+      "receipt": "reality/evidence/validation-wave16/summary.json",
+      "full_package_race": "passed_local"
+    },
+    "architecture_decision": "unchanged; no hypothesis promoted",
+    "cluster_validation": "not claimed; latest ms-offload dispatch remained unavailable"
+  }
+}

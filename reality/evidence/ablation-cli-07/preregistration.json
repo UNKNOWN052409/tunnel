@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "status": "preregistered_offline_only",
+  "created_utc": "2026-12-07T17:49:38.450Z",
+  "source_sha256_before": "d32839eab0a9bd31196f4f2659ee0b52f4ff806c8f6aeaf8fa86bb31b0f68792",
+  "immutable06": {
+    "amendment.json": "b8a9bf45fb82a323ad37a5028782b5513f026ea41bdf00f9c59e7cfed7655713",
+    "payload-diagnostic.json": "efab6aae9fc0f170c59085170551b02c53b2bac3d11b800763d4ee73795ce763",
+    "validation.json": "b643a7c4cee52922bcdf90c11e11c93c597c86dc35ec3447ffafc394904d5178"
+  },
+  "immutable05_amendment_sha256": "6d244672adda1683e5a23c445e3bb151b086bce18bf105c8097e92dda944056d",
+  "scope": [
+    "tools/reality/ablation_cli.py",
+    "tools/reality/test_ablation_cli*.py",
+    "reality/evidence/ablation-cli-07/*"
+  ],
+  "authorization": "Offline only. No capability, worker, judge, evaluation, provider inference, rubric changes, auth mounts, credential reads or CLI config guesses.",
+  "capture_plan": "On a verified non-HEAD worker, capture complete raw HTTP request bodies from the unchanged exact06 CLI in its existing offline no-network namespace. Preserve request gate rejection; never forward. Pin only the observed CLI-injected additional_tools fragment after excluding its validated transport UUID. Require same fragment in worker and judge captures and same distribution hashes as frozen06. Unknown or unavailable bytes block sanitizer activation.",
+  "implementation_plan": "Exclude exactly the hash-pinned leading additional_tools item at the local forwarding boundary; leave strict request_surface and response gates intact. Record accepted raw and forwarded bytes separately, preserve all other JSON values, reject duplicate JSON keys/non-finite JSON/invalid identifiers/unknown shapes. Compare offline and online raw semantics as well as forwarded semantics. No fuzzy matching or automatically learned allowlists.",
+  "verification_plan": [
+    "Preregister a final source/test/fragment hash-bound offline07 amendment before focused tests, full adapter selftests and fresh offline assemblies.",
+    "Use ms-offload only for shell; enforce non-HEAD worker identity before execution.",
+    "Adversarial tests must reject mutated fragment hashes, schemas, placement, duplicate fragments, tool additions, malformed JSON, invalid/duplicate transport UUIDs, changed model/effort/skills/requests and unsafe responses.",
+    "Audit exact raw and proposed forwarded bytes offline, demonstrate original strict gate rejects raw and accepts forwarded, and retain no provider/auth headers.",
+    "Check frozen05/06 receipt hashes before and after; report zero model calls and no scores."
+  ]
+}

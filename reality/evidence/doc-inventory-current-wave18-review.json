@@ -1,0 +1,4677 @@
+{
+  "schema_version": 1,
+  "kind": "read-only-document-inventory-review",
+  "wave": "wave18-review",
+  "local_date": "2026-12-08",
+  "generated_at": "2026-12-08T01:49:15.946Z",
+  "repository_root": "D:\\all project\\network tunnel-latest",
+  "output_path": "reality/evidence/doc-inventory-current-wave18-review.json",
+  "authorization": {
+    "local_filesystem_reads_only": true,
+    "only_authorized_write": "one new JSON report created exclusively; existing files never overwritten",
+    "source_semantic_review_requested": false
+  },
+  "scope": {
+    "included": "All discovered repository-local markdown/markdown-like rule text, preserved audit copies, frozen AGENTS snapshots, historical document backups, related instruction-bearing JSON/YAML and prior inventory/semantic evidence metadata.",
+    "document_extensions": [
+      ".md",
+      ".markdown",
+      ".mdc",
+      ".rst",
+      ".rules"
+    ],
+    "special_rule_filenames": [
+      ".clinerules",
+      ".cursorrules",
+      ".windsurfrules",
+      ".roomodes"
+    ],
+    "excluded_directory_names": [
+      ".git",
+      "node_modules",
+      ".venv",
+      "venv",
+      "__pycache__"
+    ],
+    "private_agent_session_state": "Read and individually hashed as auxiliary metadata; not counted as document claims.",
+    "source_semantic_review": "Not repeated; earlier crosswalk findings are attributed to existing artifacts.",
+    "self_inventory": "The new report is not counted in its own inputs or Markdown totals."
+  },
+  "classification_method": {
+    "origin": "tools/audit/inventory.py",
+    "origin_identity": {
+      "path": "tools/audit/inventory.py",
+      "bytes": 5999,
+      "sha256": "a602e2e0b1208192a487c16d07873854bf35629d67ef4d551fa8c99145cb0523"
+    },
+    "execution": "JavaScript in-memory port of units/classify; inventory.py was read, not imported or executed.",
+    "baseline_compatibility": {
+      "compared_original_files": 49,
+      "category_mismatches": []
+    },
+    "segmentation": "paragraph, list item, table row, or fenced block; not every atomic semantic assertion",
+    "category_definitions": {
+      "restates_code_or_types": "Lexical code/type/path or fenced-block candidate requiring source review.",
+      "mechanically_enforceable": "Lexical gate or obligation/constraint candidate; enforcement is not established by this label.",
+      "irreducible_judgment": "Fallback judgment/context/measurement candidate, including required environment routing; not a semantic proof of irreducibility."
+    },
+    "path_sensitivity": "The existing classifier uses the full supplied relative path for routing exceptions; copied instructions can receive different lexical categories from root instructions despite identical bytes.",
+    "semantic_verification": false
+  },
+  "totals": {
+    "files": 158,
+    "bytes": 2975028,
+    "segmented_units": 26292,
+    "categories": {
+      "restates_code_or_types": 3474,
+      "mechanically_enforceable": 1504,
+      "irreducible_judgment": 21314
+    }
+  },
+  "totals_by_scope": {
+    "preserved_audit_copy": {
+      "files": 98,
+      "bytes": 1964408,
+      "segmented_units": 17606,
+      "categories": {
+        "restates_code_or_types": 2320,
+        "mechanically_enforceable": 1018,
+        "irreducible_judgment": 14268
+      }
+    },
+    "historical_report_backup": {
+      "files": 1,
+      "bytes": 21920,
+      "segmented_units": 134,
+      "categories": {
+        "restates_code_or_types": 2,
+        "mechanically_enforceable": 10,
+        "irreducible_judgment": 122
+      }
+    },
+    "prior_instruction_backup": {
+      "files": 2,
+      "bytes": 2224,
+      "segmented_units": 20,
+      "categories": {
+        "restates_code_or_types": 0,
+        "mechanically_enforceable": 10,
+        "irreducible_judgment": 10
+      }
+    },
+    "frozen_instruction_snapshot": {
+      "files": 10,
+      "bytes": 2930,
+      "segmented_units": 19,
+      "categories": {
+        "restates_code_or_types": 0,
+        "mechanically_enforceable": 5,
+        "irreducible_judgment": 14
+      }
+    },
+    "active_document": {
+      "files": 47,
+      "bytes": 983546,
+      "segmented_units": 8513,
+      "categories": {
+        "restates_code_or_types": 1152,
+        "mechanically_enforceable": 461,
+        "irreducible_judgment": 6900
+      }
+    }
+  },
+  "discovery": {
+    "document_files": 158,
+    "skill_directories": [],
+    "skill_files": [],
+    "cursor_directories": [],
+    "cursor_rule_files": [],
+    "filesystem_snapshot": "Bounded sequential local reads, not an atomic filesystem snapshot."
+  },
+  "files": [
+    {
+      "path": ".audit-input/baseline/.clinerules",
+      "bytes": 407,
+      "sha256": "4413e583e47303482c7575ff2ad22ce2d94bcb08d1cc89440f606233fb129aeb",
+      "scope": "preserved_audit_copy",
+      "triage": {
+        "segmented_units": 5,
+        "categories": {
+          "restates_code_or_types": 0,
+          "mechanically_enforceable": 0,
+          "irreducible_judgment": 5
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": ".audit-input/baseline/AGENTS.md",
+      "bytes": 407,
+      "sha256": "4413e583e47303482c7575ff2ad22ce2d94bcb08d1cc89440f606233fb129aeb",
+      "scope": "preserved_audit_copy",
+      "triage": {
+        "segmented_units": 5,
+        "categories": {
+          "restates_code_or_types": 0,
+          "mechanically_enforceable": 0,
+          "irreducible_judgment": 5
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": ".audit-input/baseline/AUDIT_RESULTS.md",
+      "bytes": 19900,
+      "sha256": "a71d77b85c387da9dac587d00088a80fc2e6a7e6f3bf9005d5ea7fc5b07d136b",
+      "scope": "preserved_audit_copy",
+      "triage": {
+        "segmented_units": 101,
+        "categories": {
+          "restates_code_or_types": 57,
+          "mechanically_enforceable": 5,
+          "irreducible_judgment": 39
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": ".audit-input/baseline/AUDIT_RESULTS_DEEP.md",
+      "bytes": 33664,
+      "sha256": "a0c034ad2174d8bb01d64d30cfb7e3fb33cfebc45017653d210e95f87282c219",
+      "scope": "preserved_audit_copy",
+      "triage": {
+        "segmented_units": 378,
+        "categories": {
+          "restates_code_or_types": 226,
+          "mechanically_enforceable": 9,
+          "irreducible_judgment": 143
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": ".audit-input/baseline/CLAUDE.md",
+      "bytes": 407,
+      "sha256": "4413e583e47303482c7575ff2ad22ce2d94bcb08d1cc89440f606233fb129aeb",
+      "scope": "preserved_audit_copy",
+      "triage": {
+        "segmented_units": 5,
+        "categories": {
+          "restates_code_or_types": 0,
+          "mechanically_enforceable": 0,
+          "irreducible_judgment": 5
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": ".audit-input/baseline/GEMINI.md",
+      "bytes": 407,
+      "sha256": "4413e583e47303482c7575ff2ad22ce2d94bcb08d1cc89440f606233fb129aeb",
+      "scope": "preserved_audit_copy",
+      "triage": {
+        "segmented_units": 5,
+        "categories": {
+          "restates_code_or_types": 0,
+          "mechanically_enforceable": 0,
+          "irreducible_judgment": 5
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": ".audit-input/baseline/README.md",
+      "bytes": 6028,
+      "sha256": "2305d3b166cfd4ca8240fafea41801e0205f8b045bb0944bb185f8b8158a19bd",
+      "scope": "preserved_audit_copy",
+      "triage": {
+        "segmented_units": 51,
+        "categories": {
+          "restates_code_or_types": 2,
+          "mechanically_enforceable": 3,
+          "irreducible_judgment": 46
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": ".audit-input/baseline/docs/ARCHITECTURE.md",
+      "bytes": 166707,
+      "sha256": "7a7d9ad2a0e8661dc6ab0dcc8239e04eac9ca10f285b2eb8636d18e024debe90",
+      "scope": "preserved_audit_copy",
+      "triage": {
+        "segmented_units": 1314,
+        "categories": {
+          "restates_code_or_types": 150,
+          "mechanically_enforceable": 76,
+          "irreducible_judgment": 1088
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": ".audit-input/baseline/docs/AUDIT_REPORT_HINDI.md",
+      "bytes": 20940,
+      "sha256": "9238f6b2229cf19658ed5a624b9fd840bc2332086908681602dc09aa95f299c2",
+      "scope": "preserved_audit_copy",
+      "triage": {
+        "segmented_units": 260,
+        "categories": {
+          "restates_code_or_types": 53,
+          "mechanically_enforceable": 5,
+          "irreducible_judgment": 202
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": ".audit-input/baseline/docs/Architecture_Debt.md",
+      "bytes": 62318,
+      "sha256": "c80e1424f21a4205ecdd80924c22fd40ee349165cad02da83543b30b1d725ff2",
+      "scope": "preserved_audit_copy",
+      "triage": {
+        "segmented_units": 333,
+        "categories": {
+          "restates_code_or_types": 24,
+          "mechanically_enforceable": 47,
+          "irreducible_judgment": 262
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": ".audit-input/baseline/docs/BENCHMARK_PLAN.md",
+      "bytes": 7943,
+      "sha256": "4ee90c4ecaed9f04d96c11a15699399342a94b02f1079b0a636cf20e03f31d87",
+      "scope": "preserved_audit_copy",
+      "triage": {
+        "segmented_units": 138,
+        "categories": {
+          "restates_code_or_types": 2,
+          "mechanically_enforceable": 1,
+          "irreducible_judgment": 135
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": ".audit-input/baseline/docs/CHANGELOG.md",
+      "bytes": 22883,
+      "sha256": "51dc53ac1fd611ff7b074e71c901bf7e87fb61b0322bbdbbc6dd0ddb47e8755a",
+      "scope": "preserved_audit_copy",
+      "triage": {
+        "segmented_units": 241,
+        "categories": {
+          "restates_code_or_types": 38,
+          "mechanically_enforceable": 9,
+          "irreducible_judgment": 194
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": ".audit-input/baseline/docs/COGNITIVE_REVIEW.md",
+      "bytes": 15329,
+      "sha256": "9c4be45086a8749d6aa16d3ddddc8172a53628e9b24c23f8c5a9c04b721a2488",
+      "scope": "preserved_audit_copy",
+      "triage": {
+        "segmented_units": 152,
+        "categories": {
+          "restates_code_or_types": 24,
+          "mechanically_enforceable": 9,
+          "irreducible_judgment": 119
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": ".audit-input/baseline/docs/COMPLIANCE_REVIEW.md",
+      "bytes": 8181,
+      "sha256": "0297777cb323cf18d084ecd0fc0731d37a471826dcc27a53d9a8c9fa31507341",
+      "scope": "preserved_audit_copy",
+      "triage": {
+        "segmented_units": 101,
+        "categories": {
+          "restates_code_or_types": 14,
+          "mechanically_enforceable": 6,
+          "irreducible_judgment": 81
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": ".audit-input/baseline/docs/CONFIGURATION_GUIDE.md",
+      "bytes": 6716,
+      "sha256": "7d355bacb039e7a01a8e0e2ba034a121da8963e0deaceac06eae61d9aff8d37b",
+      "scope": "preserved_audit_copy",
+      "triage": {
+        "segmented_units": 63,
+        "categories": {
+          "restates_code_or_types": 13,
+          "mechanically_enforceable": 3,
+          "irreducible_judgment": 47
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": ".audit-input/baseline/docs/CONTRIBUTING.md",
+      "bytes": 5264,
+      "sha256": "2d5fb3222c0bd67f6d938daa202893d9fda5bc62aa8e9c3721736d86cf020500",
+      "scope": "preserved_audit_copy",
+      "triage": {
+        "segmented_units": 78,
+        "categories": {
+          "restates_code_or_types": 8,
+          "mechanically_enforceable": 6,
+          "irreducible_judgment": 64
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": ".audit-input/baseline/docs/DEEP_RESEARCH_HOTSPOT_TUNNEL_2026-07-26.md",
+      "bytes": 29663,
+      "sha256": "305bc7b43cfcbce34a9ae3b1073788c0c533c77672893f34959d1b5d3ee8f260",
+      "scope": "preserved_audit_copy",
+      "triage": {
+        "segmented_units": 268,
+        "categories": {
+          "restates_code_or_types": 8,
+          "mechanically_enforceable": 8,
+          "irreducible_judgment": 252
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": ".audit-input/baseline/docs/DIGITAL_TWIN_REVIEW.md",
+      "bytes": 12845,
+      "sha256": "410a6beebf0269351403b186e3e5f9c87284cc78b0ec38ea6b548b43285c0bdd",
+      "scope": "preserved_audit_copy",
+      "triage": {
+        "segmented_units": 124,
+        "categories": {
+          "restates_code_or_types": 13,
+          "mechanically_enforceable": 5,
+          "irreducible_judgment": 106
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": ".audit-input/baseline/docs/DOWNGRADE_GUIDE.md",
+      "bytes": 2929,
+      "sha256": "7240aab1c107b4e8b80f7037ce06bf9fb88c66d4aaee7dc77f18459781f3bed3",
+      "scope": "preserved_audit_copy",
+      "triage": {
+        "segmented_units": 23,
+        "categories": {
+          "restates_code_or_types": 3,
+          "mechanically_enforceable": 3,
+          "irreducible_judgment": 17
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": ".audit-input/baseline/docs/FGTGE_REVIEW.md",
+      "bytes": 12517,
+      "sha256": "034798abbea0357855190b016c136cbbfc4ce8671c0e4cbc46320bcd702d8c5b",
+      "scope": "preserved_audit_copy",
+      "triage": {
+        "segmented_units": 116,
+        "categories": {
+          "restates_code_or_types": 0,
+          "mechanically_enforceable": 7,
+          "irreducible_judgment": 109
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": ".audit-input/baseline/docs/FINAL_EVALUATION.md",
+      "bytes": 13989,
+      "sha256": "dd28c8d7692230ee3f607ee2205c9c7b8fd5f3ee0f8a59171812de258694e7cb",
+      "scope": "preserved_audit_copy",
+      "triage": {
+        "segmented_units": 179,
+        "categories": {
+          "restates_code_or_types": 4,
+          "mechanically_enforceable": 14,
+          "irreducible_judgment": 161
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": ".audit-input/baseline/docs/HOTSPOT_REVIEW.md",
+      "bytes": 13814,
+      "sha256": "a3765457afe699f1dc52495a6e499ffdd8061b61a8ce5f0481d3e13ee57f3bf3",
+      "scope": "preserved_audit_copy",
+      "triage": {
+        "segmented_units": 123,
+        "categories": {
+          "restates_code_or_types": 11,
+          "mechanically_enforceable": 6,
+          "irreducible_judgment": 106
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": ".audit-input/baseline/docs/ICEE_REVIEW.md",
+      "bytes": 12134,
+      "sha256": "7b97b5531350ddb3b13ca6817d3a4252f911b0a2cb51d678514c25997f1e209e",
+      "scope": "preserved_audit_copy",
+      "triage": {
+        "segmented_units": 97,
+        "categories": {
+          "restates_code_or_types": 5,
+          "mechanically_enforceable": 8,
+          "irreducible_judgment": 84
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": ".audit-input/baseline/docs/INCIDENT_RESPONSE_DISASTER_RECOVERY.md",
+      "bytes": 6384,
+      "sha256": "05ac6cb17cef93d658b7485182162c22e5aabbf286103bce206d7428d362c235",
+      "scope": "preserved_audit_copy",
+      "triage": {
+        "segmented_units": 82,
+        "categories": {
+          "restates_code_or_types": 8,
+          "mechanically_enforceable": 0,
+          "irreducible_judgment": 74
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": ".audit-input/baseline/docs/MIGRATION_GUIDE.md",
+      "bytes": 2069,
+      "sha256": "c86eae8a09b52664a0b6bb1bea68e3fb08e236071882e8538d19060aec51c60b",
+      "scope": "preserved_audit_copy",
+      "triage": {
+        "segmented_units": 20,
+        "categories": {
+          "restates_code_or_types": 4,
+          "mechanically_enforceable": 1,
+          "irreducible_judgment": 15
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": ".audit-input/baseline/docs/MONITORING_SETUP.md",
+      "bytes": 6590,
+      "sha256": "646677318e902105fefa747fabf13c91327c2228d4a07ae3294cd5bb5e3f8748",
+      "scope": "preserved_audit_copy",
+      "triage": {
+        "segmented_units": 61,
+        "categories": {
+          "restates_code_or_types": 6,
+          "mechanically_enforceable": 0,
+          "irreducible_judgment": 55
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": ".audit-input/baseline/docs/OPERATIONAL_READINESS_REVIEW.md",
+      "bytes": 6306,
+      "sha256": "222bd4de0a5d311d9fff97e0684c02401b37ad8b5b408c88189553ac91521c03",
+      "scope": "preserved_audit_copy",
+      "triage": {
+        "segmented_units": 77,
+        "categories": {
+          "restates_code_or_types": 1,
+          "mechanically_enforceable": 0,
+          "irreducible_judgment": 76
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": ".audit-input/baseline/docs/OPERATIONS_RUNBOOK.md",
+      "bytes": 6577,
+      "sha256": "d6a065582b2b4d7b4503559a7c4bb7424db0bc9cc68eaeb1061088d93858223d",
+      "scope": "preserved_audit_copy",
+      "triage": {
+        "segmented_units": 88,
+        "categories": {
+          "restates_code_or_types": 13,
+          "mechanically_enforceable": 8,
+          "irreducible_judgment": 67
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": ".audit-input/baseline/docs/PRODUCTION_RISK_REGISTER.md",
+      "bytes": 14983,
+      "sha256": "99a0960a3f0a8f312889bfb63ee7249841d66cb595bc57519e5caa3d75cd9426",
+      "scope": "preserved_audit_copy",
+      "triage": {
+        "segmented_units": 53,
+        "categories": {
+          "restates_code_or_types": 7,
+          "mechanically_enforceable": 6,
+          "irreducible_judgment": 40
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": ".audit-input/baseline/docs/RELEASE_DECISION.md",
+      "bytes": 4348,
+      "sha256": "c72f1cd2d6714febf1b0a44803f0c84caae7e4ee9f0a64670251fcc8bbe63fdf",
+      "scope": "preserved_audit_copy",
+      "triage": {
+        "segmented_units": 46,
+        "categories": {
+          "restates_code_or_types": 1,
+          "mechanically_enforceable": 3,
+          "irreducible_judgment": 42
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": ".audit-input/baseline/docs/RELEASE_GATES.md",
+      "bytes": 23064,
+      "sha256": "5917fa362970b68dd9bc0f4d28b68989eb8dcc31b7af9ac7832c03c6c8785894",
+      "scope": "preserved_audit_copy",
+      "triage": {
+        "segmented_units": 222,
+        "categories": {
+          "restates_code_or_types": 39,
+          "mechanically_enforceable": 9,
+          "irreducible_judgment": 174
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": ".audit-input/baseline/docs/RELEASE_GOVERNANCE.md",
+      "bytes": 6812,
+      "sha256": "8df6cd6680d11cc00e5aa45d26ee8fa678096362310c76bd704280eb67f6424b",
+      "scope": "preserved_audit_copy",
+      "triage": {
+        "segmented_units": 125,
+        "categories": {
+          "restates_code_or_types": 3,
+          "mechanically_enforceable": 3,
+          "irreducible_judgment": 119
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": ".audit-input/baseline/docs/RELEASE_NOTES.md",
+      "bytes": 6089,
+      "sha256": "e2bb40c4570e5080971a154fa464511671668004abfe687b926c01f2ab81093c",
+      "scope": "preserved_audit_copy",
+      "triage": {
+        "segmented_units": 78,
+        "categories": {
+          "restates_code_or_types": 0,
+          "mechanically_enforceable": 3,
+          "irreducible_judgment": 75
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": ".audit-input/baseline/docs/RELEASE_PROCESS.md",
+      "bytes": 3098,
+      "sha256": "4c484c3fad734f548c45b63e8fecca6949090baac79cd3056c0a562720c1d867",
+      "scope": "preserved_audit_copy",
+      "triage": {
+        "segmented_units": 47,
+        "categories": {
+          "restates_code_or_types": 1,
+          "mechanically_enforceable": 4,
+          "irreducible_judgment": 42
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": ".audit-input/baseline/docs/RESEARCH_FINDINGS.md",
+      "bytes": 4443,
+      "sha256": "a4bfaadae35bcf76afe8fa79624b71a2cfc23de48eb40a9cd78d90599f21256a",
+      "scope": "preserved_audit_copy",
+      "triage": {
+        "segmented_units": 39,
+        "categories": {
+          "restates_code_or_types": 0,
+          "mechanically_enforceable": 3,
+          "irreducible_judgment": 36
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": ".audit-input/baseline/docs/RESEARCH_FINDINGS_18_2.md",
+      "bytes": 5792,
+      "sha256": "c705f18d63c4c66287e1b7aed89e855ecb1cb7b634f93f4e2aec7b11d121bcb5",
+      "scope": "preserved_audit_copy",
+      "triage": {
+        "segmented_units": 35,
+        "categories": {
+          "restates_code_or_types": 0,
+          "mechanically_enforceable": 1,
+          "irreducible_judgment": 34
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": ".audit-input/baseline/docs/RESEARCH_FINDINGS_18_3.md",
+      "bytes": 5275,
+      "sha256": "ec1ec175af74442f96f90b9377e199716225833914e4cffb3bd17ae21d08a07c",
+      "scope": "preserved_audit_copy",
+      "triage": {
+        "segmented_units": 53,
+        "categories": {
+          "restates_code_or_types": 0,
+          "mechanically_enforceable": 4,
+          "irreducible_judgment": 49
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": ".audit-input/baseline/docs/RESEARCH_FINDINGS_18_4.md",
+      "bytes": 7685,
+      "sha256": "8cf5b6d338b3e22f5546318af633e0a6a935ec20f249471e8e13a70aa4cdb7ab",
+      "scope": "preserved_audit_copy",
+      "triage": {
+        "segmented_units": 62,
+        "categories": {
+          "restates_code_or_types": 0,
+          "mechanically_enforceable": 2,
+          "irreducible_judgment": 60
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": ".audit-input/baseline/docs/RESEARCH_FINDINGS_18_5.md",
+      "bytes": 3447,
+      "sha256": "4c9a8509d55e3a29bf753e1241f981b8f44f25df3124a05646710b854d00b4b1",
+      "scope": "preserved_audit_copy",
+      "triage": {
+        "segmented_units": 17,
+        "categories": {
+          "restates_code_or_types": 0,
+          "mechanically_enforceable": 0,
+          "irreducible_judgment": 17
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": ".audit-input/baseline/docs/ROADMAP.md",
+      "bytes": 4231,
+      "sha256": "039d2d397f39eb85fce4396359f52c7f8ea73496e00a023d09c1799e44aa4c7b",
+      "scope": "preserved_audit_copy",
+      "triage": {
+        "segmented_units": 60,
+        "categories": {
+          "restates_code_or_types": 0,
+          "mechanically_enforceable": 0,
+          "irreducible_judgment": 60
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": ".audit-input/baseline/docs/ROADMAP_DUAL_TRACK.md",
+      "bytes": 23660,
+      "sha256": "f7747bef1c768a633ce206addd916e29415f6b62175c0102ca36bb5f1fa195c8",
+      "scope": "preserved_audit_copy",
+      "triage": {
+        "segmented_units": 243,
+        "categories": {
+          "restates_code_or_types": 6,
+          "mechanically_enforceable": 12,
+          "irreducible_judgment": 225
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": ".audit-input/baseline/docs/RTM.md",
+      "bytes": 22658,
+      "sha256": "124578a9e9925b4bb0cebc1955747fe3918e8e968c0b83ed681fa2442e219d04",
+      "scope": "preserved_audit_copy",
+      "triage": {
+        "segmented_units": 188,
+        "categories": {
+          "restates_code_or_types": 126,
+          "mechanically_enforceable": 1,
+          "irreducible_judgment": 61
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": ".audit-input/baseline/docs/SECURITY.md",
+      "bytes": 3258,
+      "sha256": "d2507650a276676df43c8aacb69ad6b5b60c94cfe18579c6458d0b1f17b8ead7",
+      "scope": "preserved_audit_copy",
+      "triage": {
+        "segmented_units": 41,
+        "categories": {
+          "restates_code_or_types": 9,
+          "mechanically_enforceable": 0,
+          "irreducible_judgment": 32
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": ".audit-input/baseline/docs/SUPPORT.md",
+      "bytes": 3124,
+      "sha256": "d4d0be0f5ee8daff2e4551166d4b0a14bd5e8c3003c0db35d03cebba983c9f80",
+      "scope": "preserved_audit_copy",
+      "triage": {
+        "segmented_units": 52,
+        "categories": {
+          "restates_code_or_types": 0,
+          "mechanically_enforceable": 0,
+          "irreducible_judgment": 52
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": ".audit-input/baseline/docs/TROUBLESHOOTING_GUIDE.md",
+      "bytes": 6068,
+      "sha256": "085ee11d4afea448bf13f8106e609a53bfb0146ccba6a0ad77503ca2328a417f",
+      "scope": "preserved_audit_copy",
+      "triage": {
+        "segmented_units": 91,
+        "categories": {
+          "restates_code_or_types": 11,
+          "mechanically_enforceable": 4,
+          "irreducible_judgment": 76
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": ".audit-input/baseline/docs/UPGRADE_GUIDE.md",
+      "bytes": 2995,
+      "sha256": "a4f47a2c5630fa18d240c1226bab8b88705c933b0a5c649c9812087d8e53428d",
+      "scope": "preserved_audit_copy",
+      "triage": {
+        "segmented_units": 27,
+        "categories": {
+          "restates_code_or_types": 5,
+          "mechanically_enforceable": 1,
+          "irreducible_judgment": 21
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": ".audit-input/baseline/docs/report.md",
+      "bytes": 277664,
+      "sha256": "386c6f8c408ea3aefcffa7b7a66400999a0b0e98e40e684bfe68ba97bf11e0ce",
+      "scope": "preserved_audit_copy",
+      "triage": {
+        "segmented_units": 2179,
+        "categories": {
+          "restates_code_or_types": 248,
+          "mechanically_enforceable": 173,
+          "irreducible_judgment": 1758
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": ".audit-input/baseline/docs/rule.md",
+      "bytes": 7475,
+      "sha256": "fa831988a309fe8bf27fc24ba55f81952cb89a7737797f8109e612f2a35eb5fe",
+      "scope": "preserved_audit_copy",
+      "triage": {
+        "segmented_units": 216,
+        "categories": {
+          "restates_code_or_types": 0,
+          "mechanically_enforceable": 22,
+          "irreducible_judgment": 194
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": ".audit-input/baseline/mockup.md",
+      "bytes": 42717,
+      "sha256": "321382b4ff0561c98d04fe33175a441355664658679833e84bcaa09b970f3939",
+      "scope": "preserved_audit_copy",
+      "triage": {
+        "segmented_units": 441,
+        "categories": {
+          "restates_code_or_types": 17,
+          "mechanically_enforceable": 19,
+          "irreducible_judgment": 405
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": ".audit-input/original/.clinerules",
+      "bytes": 407,
+      "sha256": "4413e583e47303482c7575ff2ad22ce2d94bcb08d1cc89440f606233fb129aeb",
+      "scope": "preserved_audit_copy",
+      "triage": {
+        "segmented_units": 5,
+        "categories": {
+          "restates_code_or_types": 0,
+          "mechanically_enforceable": 0,
+          "irreducible_judgment": 5
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": ".audit-input/original/AGENTS.md",
+      "bytes": 407,
+      "sha256": "4413e583e47303482c7575ff2ad22ce2d94bcb08d1cc89440f606233fb129aeb",
+      "scope": "preserved_audit_copy",
+      "triage": {
+        "segmented_units": 5,
+        "categories": {
+          "restates_code_or_types": 0,
+          "mechanically_enforceable": 0,
+          "irreducible_judgment": 5
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": ".audit-input/original/AUDIT_RESULTS.md",
+      "bytes": 19900,
+      "sha256": "a71d77b85c387da9dac587d00088a80fc2e6a7e6f3bf9005d5ea7fc5b07d136b",
+      "scope": "preserved_audit_copy",
+      "triage": {
+        "segmented_units": 101,
+        "categories": {
+          "restates_code_or_types": 57,
+          "mechanically_enforceable": 5,
+          "irreducible_judgment": 39
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": ".audit-input/original/AUDIT_RESULTS_DEEP.md",
+      "bytes": 33664,
+      "sha256": "a0c034ad2174d8bb01d64d30cfb7e3fb33cfebc45017653d210e95f87282c219",
+      "scope": "preserved_audit_copy",
+      "triage": {
+        "segmented_units": 378,
+        "categories": {
+          "restates_code_or_types": 226,
+          "mechanically_enforceable": 9,
+          "irreducible_judgment": 143
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": ".audit-input/original/CLAUDE.md",
+      "bytes": 407,
+      "sha256": "4413e583e47303482c7575ff2ad22ce2d94bcb08d1cc89440f606233fb129aeb",
+      "scope": "preserved_audit_copy",
+      "triage": {
+        "segmented_units": 5,
+        "categories": {
+          "restates_code_or_types": 0,
+          "mechanically_enforceable": 0,
+          "irreducible_judgment": 5
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": ".audit-input/original/GEMINI.md",
+      "bytes": 407,
+      "sha256": "4413e583e47303482c7575ff2ad22ce2d94bcb08d1cc89440f606233fb129aeb",
+      "scope": "preserved_audit_copy",
+      "triage": {
+        "segmented_units": 5,
+        "categories": {
+          "restates_code_or_types": 0,
+          "mechanically_enforceable": 0,
+          "irreducible_judgment": 5
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": ".audit-input/original/README.md",
+      "bytes": 6028,
+      "sha256": "2305d3b166cfd4ca8240fafea41801e0205f8b045bb0944bb185f8b8158a19bd",
+      "scope": "preserved_audit_copy",
+      "triage": {
+        "segmented_units": 51,
+        "categories": {
+          "restates_code_or_types": 2,
+          "mechanically_enforceable": 3,
+          "irreducible_judgment": 46
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": ".audit-input/original/docs/ARCHITECTURE.md",
+      "bytes": 166707,
+      "sha256": "7a7d9ad2a0e8661dc6ab0dcc8239e04eac9ca10f285b2eb8636d18e024debe90",
+      "scope": "preserved_audit_copy",
+      "triage": {
+        "segmented_units": 1314,
+        "categories": {
+          "restates_code_or_types": 150,
+          "mechanically_enforceable": 76,
+          "irreducible_judgment": 1088
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": ".audit-input/original/docs/AUDIT_REPORT_HINDI.md",
+      "bytes": 20940,
+      "sha256": "9238f6b2229cf19658ed5a624b9fd840bc2332086908681602dc09aa95f299c2",
+      "scope": "preserved_audit_copy",
+      "triage": {
+        "segmented_units": 260,
+        "categories": {
+          "restates_code_or_types": 53,
+          "mechanically_enforceable": 5,
+          "irreducible_judgment": 202
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": ".audit-input/original/docs/Architecture_Debt.md",
+      "bytes": 62318,
+      "sha256": "c80e1424f21a4205ecdd80924c22fd40ee349165cad02da83543b30b1d725ff2",
+      "scope": "preserved_audit_copy",
+      "triage": {
+        "segmented_units": 333,
+        "categories": {
+          "restates_code_or_types": 24,
+          "mechanically_enforceable": 47,
+          "irreducible_judgment": 262
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": ".audit-input/original/docs/BENCHMARK_PLAN.md",
+      "bytes": 7943,
+      "sha256": "4ee90c4ecaed9f04d96c11a15699399342a94b02f1079b0a636cf20e03f31d87",
+      "scope": "preserved_audit_copy",
+      "triage": {
+        "segmented_units": 138,
+        "categories": {
+          "restates_code_or_types": 2,
+          "mechanically_enforceable": 1,
+          "irreducible_judgment": 135
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": ".audit-input/original/docs/CHANGELOG.md",
+      "bytes": 22883,
+      "sha256": "51dc53ac1fd611ff7b074e71c901bf7e87fb61b0322bbdbbc6dd0ddb47e8755a",
+      "scope": "preserved_audit_copy",
+      "triage": {
+        "segmented_units": 241,
+        "categories": {
+          "restates_code_or_types": 38,
+          "mechanically_enforceable": 9,
+          "irreducible_judgment": 194
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": ".audit-input/original/docs/COGNITIVE_REVIEW.md",
+      "bytes": 15329,
+      "sha256": "9c4be45086a8749d6aa16d3ddddc8172a53628e9b24c23f8c5a9c04b721a2488",
+      "scope": "preserved_audit_copy",
+      "triage": {
+        "segmented_units": 152,
+        "categories": {
+          "restates_code_or_types": 24,
+          "mechanically_enforceable": 9,
+          "irreducible_judgment": 119
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": ".audit-input/original/docs/COMPLIANCE_REVIEW.md",
+      "bytes": 8181,
+      "sha256": "0297777cb323cf18d084ecd0fc0731d37a471826dcc27a53d9a8c9fa31507341",
+      "scope": "preserved_audit_copy",
+      "triage": {
+        "segmented_units": 101,
+        "categories": {
+          "restates_code_or_types": 14,
+          "mechanically_enforceable": 6,
+          "irreducible_judgment": 81
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": ".audit-input/original/docs/CONFIGURATION_GUIDE.md",
+      "bytes": 6716,
+      "sha256": "7d355bacb039e7a01a8e0e2ba034a121da8963e0deaceac06eae61d9aff8d37b",
+      "scope": "preserved_audit_copy",
+      "triage": {
+        "segmented_units": 63,
+        "categories": {
+          "restates_code_or_types": 13,
+          "mechanically_enforceable": 3,
+          "irreducible_judgment": 47
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": ".audit-input/original/docs/CONTRIBUTING.md",
+      "bytes": 5264,
+      "sha256": "2d5fb3222c0bd67f6d938daa202893d9fda5bc62aa8e9c3721736d86cf020500",
+      "scope": "preserved_audit_copy",
+      "triage": {
+        "segmented_units": 78,
+        "categories": {
+          "restates_code_or_types": 8,
+          "mechanically_enforceable": 6,
+          "irreducible_judgment": 64
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": ".audit-input/original/docs/DEEP_RESEARCH_HOTSPOT_TUNNEL_2026-07-26.md",
+      "bytes": 29663,
+      "sha256": "305bc7b43cfcbce34a9ae3b1073788c0c533c77672893f34959d1b5d3ee8f260",
+      "scope": "preserved_audit_copy",
+      "triage": {
+        "segmented_units": 268,
+        "categories": {
+          "restates_code_or_types": 8,
+          "mechanically_enforceable": 8,
+          "irreducible_judgment": 252
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": ".audit-input/original/docs/DIGITAL_TWIN_REVIEW.md",
+      "bytes": 12845,
+      "sha256": "410a6beebf0269351403b186e3e5f9c87284cc78b0ec38ea6b548b43285c0bdd",
+      "scope": "preserved_audit_copy",
+      "triage": {
+        "segmented_units": 124,
+        "categories": {
+          "restates_code_or_types": 13,
+          "mechanically_enforceable": 5,
+          "irreducible_judgment": 106
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": ".audit-input/original/docs/DOWNGRADE_GUIDE.md",
+      "bytes": 2929,
+      "sha256": "7240aab1c107b4e8b80f7037ce06bf9fb88c66d4aaee7dc77f18459781f3bed3",
+      "scope": "preserved_audit_copy",
+      "triage": {
+        "segmented_units": 23,
+        "categories": {
+          "restates_code_or_types": 3,
+          "mechanically_enforceable": 3,
+          "irreducible_judgment": 17
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": ".audit-input/original/docs/FGTGE_REVIEW.md",
+      "bytes": 12517,
+      "sha256": "034798abbea0357855190b016c136cbbfc4ce8671c0e4cbc46320bcd702d8c5b",
+      "scope": "preserved_audit_copy",
+      "triage": {
+        "segmented_units": 116,
+        "categories": {
+          "restates_code_or_types": 0,
+          "mechanically_enforceable": 7,
+          "irreducible_judgment": 109
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": ".audit-input/original/docs/FINAL_EVALUATION.md",
+      "bytes": 13989,
+      "sha256": "dd28c8d7692230ee3f607ee2205c9c7b8fd5f3ee0f8a59171812de258694e7cb",
+      "scope": "preserved_audit_copy",
+      "triage": {
+        "segmented_units": 179,
+        "categories": {
+          "restates_code_or_types": 4,
+          "mechanically_enforceable": 14,
+          "irreducible_judgment": 161
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": ".audit-input/original/docs/HOTSPOT_REVIEW.md",
+      "bytes": 13814,
+      "sha256": "a3765457afe699f1dc52495a6e499ffdd8061b61a8ce5f0481d3e13ee57f3bf3",
+      "scope": "preserved_audit_copy",
+      "triage": {
+        "segmented_units": 123,
+        "categories": {
+          "restates_code_or_types": 11,
+          "mechanically_enforceable": 6,
+          "irreducible_judgment": 106
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": ".audit-input/original/docs/ICEE_REVIEW.md",
+      "bytes": 12134,
+      "sha256": "7b97b5531350ddb3b13ca6817d3a4252f911b0a2cb51d678514c25997f1e209e",
+      "scope": "preserved_audit_copy",
+      "triage": {
+        "segmented_units": 97,
+        "categories": {
+          "restates_code_or_types": 5,
+          "mechanically_enforceable": 8,
+          "irreducible_judgment": 84
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": ".audit-input/original/docs/INCIDENT_RESPONSE_DISASTER_RECOVERY.md",
+      "bytes": 6384,
+      "sha256": "05ac6cb17cef93d658b7485182162c22e5aabbf286103bce206d7428d362c235",
+      "scope": "preserved_audit_copy",
+      "triage": {
+        "segmented_units": 82,
+        "categories": {
+          "restates_code_or_types": 8,
+          "mechanically_enforceable": 0,
+          "irreducible_judgment": 74
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": ".audit-input/original/docs/MIGRATION_GUIDE.md",
+      "bytes": 2069,
+      "sha256": "c86eae8a09b52664a0b6bb1bea68e3fb08e236071882e8538d19060aec51c60b",
+      "scope": "preserved_audit_copy",
+      "triage": {
+        "segmented_units": 20,
+        "categories": {
+          "restates_code_or_types": 4,
+          "mechanically_enforceable": 1,
+          "irreducible_judgment": 15
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": ".audit-input/original/docs/MONITORING_SETUP.md",
+      "bytes": 6590,
+      "sha256": "646677318e902105fefa747fabf13c91327c2228d4a07ae3294cd5bb5e3f8748",
+      "scope": "preserved_audit_copy",
+      "triage": {
+        "segmented_units": 61,
+        "categories": {
+          "restates_code_or_types": 6,
+          "mechanically_enforceable": 0,
+          "irreducible_judgment": 55
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": ".audit-input/original/docs/OPERATIONAL_READINESS_REVIEW.md",
+      "bytes": 6306,
+      "sha256": "222bd4de0a5d311d9fff97e0684c02401b37ad8b5b408c88189553ac91521c03",
+      "scope": "preserved_audit_copy",
+      "triage": {
+        "segmented_units": 77,
+        "categories": {
+          "restates_code_or_types": 1,
+          "mechanically_enforceable": 0,
+          "irreducible_judgment": 76
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": ".audit-input/original/docs/OPERATIONS_RUNBOOK.md",
+      "bytes": 6577,
+      "sha256": "d6a065582b2b4d7b4503559a7c4bb7424db0bc9cc68eaeb1061088d93858223d",
+      "scope": "preserved_audit_copy",
+      "triage": {
+        "segmented_units": 88,
+        "categories": {
+          "restates_code_or_types": 13,
+          "mechanically_enforceable": 8,
+          "irreducible_judgment": 67
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": ".audit-input/original/docs/PRODUCTION_RISK_REGISTER.md",
+      "bytes": 14983,
+      "sha256": "99a0960a3f0a8f312889bfb63ee7249841d66cb595bc57519e5caa3d75cd9426",
+      "scope": "preserved_audit_copy",
+      "triage": {
+        "segmented_units": 53,
+        "categories": {
+          "restates_code_or_types": 7,
+          "mechanically_enforceable": 6,
+          "irreducible_judgment": 40
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": ".audit-input/original/docs/RELEASE_DECISION.md",
+      "bytes": 4348,
+      "sha256": "c72f1cd2d6714febf1b0a44803f0c84caae7e4ee9f0a64670251fcc8bbe63fdf",
+      "scope": "preserved_audit_copy",
+      "triage": {
+        "segmented_units": 46,
+        "categories": {
+          "restates_code_or_types": 1,
+          "mechanically_enforceable": 3,
+          "irreducible_judgment": 42
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": ".audit-input/original/docs/RELEASE_GATES.md",
+      "bytes": 23064,
+      "sha256": "5917fa362970b68dd9bc0f4d28b68989eb8dcc31b7af9ac7832c03c6c8785894",
+      "scope": "preserved_audit_copy",
+      "triage": {
+        "segmented_units": 222,
+        "categories": {
+          "restates_code_or_types": 39,
+          "mechanically_enforceable": 9,
+          "irreducible_judgment": 174
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": ".audit-input/original/docs/RELEASE_GOVERNANCE.md",
+      "bytes": 6812,
+      "sha256": "8df6cd6680d11cc00e5aa45d26ee8fa678096362310c76bd704280eb67f6424b",
+      "scope": "preserved_audit_copy",
+      "triage": {
+        "segmented_units": 125,
+        "categories": {
+          "restates_code_or_types": 3,
+          "mechanically_enforceable": 3,
+          "irreducible_judgment": 119
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": ".audit-input/original/docs/RELEASE_NOTES.md",
+      "bytes": 6089,
+      "sha256": "e2bb40c4570e5080971a154fa464511671668004abfe687b926c01f2ab81093c",
+      "scope": "preserved_audit_copy",
+      "triage": {
+        "segmented_units": 78,
+        "categories": {
+          "restates_code_or_types": 0,
+          "mechanically_enforceable": 3,
+          "irreducible_judgment": 75
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": ".audit-input/original/docs/RELEASE_PROCESS.md",
+      "bytes": 3098,
+      "sha256": "4c484c3fad734f548c45b63e8fecca6949090baac79cd3056c0a562720c1d867",
+      "scope": "preserved_audit_copy",
+      "triage": {
+        "segmented_units": 47,
+        "categories": {
+          "restates_code_or_types": 1,
+          "mechanically_enforceable": 4,
+          "irreducible_judgment": 42
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": ".audit-input/original/docs/RESEARCH_FINDINGS.md",
+      "bytes": 4443,
+      "sha256": "a4bfaadae35bcf76afe8fa79624b71a2cfc23de48eb40a9cd78d90599f21256a",
+      "scope": "preserved_audit_copy",
+      "triage": {
+        "segmented_units": 39,
+        "categories": {
+          "restates_code_or_types": 0,
+          "mechanically_enforceable": 3,
+          "irreducible_judgment": 36
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": ".audit-input/original/docs/RESEARCH_FINDINGS_18_2.md",
+      "bytes": 5792,
+      "sha256": "c705f18d63c4c66287e1b7aed89e855ecb1cb7b634f93f4e2aec7b11d121bcb5",
+      "scope": "preserved_audit_copy",
+      "triage": {
+        "segmented_units": 35,
+        "categories": {
+          "restates_code_or_types": 0,
+          "mechanically_enforceable": 1,
+          "irreducible_judgment": 34
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": ".audit-input/original/docs/RESEARCH_FINDINGS_18_3.md",
+      "bytes": 5275,
+      "sha256": "ec1ec175af74442f96f90b9377e199716225833914e4cffb3bd17ae21d08a07c",
+      "scope": "preserved_audit_copy",
+      "triage": {
+        "segmented_units": 53,
+        "categories": {
+          "restates_code_or_types": 0,
+          "mechanically_enforceable": 4,
+          "irreducible_judgment": 49
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": ".audit-input/original/docs/RESEARCH_FINDINGS_18_4.md",
+      "bytes": 7685,
+      "sha256": "8cf5b6d338b3e22f5546318af633e0a6a935ec20f249471e8e13a70aa4cdb7ab",
+      "scope": "preserved_audit_copy",
+      "triage": {
+        "segmented_units": 62,
+        "categories": {
+          "restates_code_or_types": 0,
+          "mechanically_enforceable": 2,
+          "irreducible_judgment": 60
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": ".audit-input/original/docs/RESEARCH_FINDINGS_18_5.md",
+      "bytes": 3447,
+      "sha256": "4c9a8509d55e3a29bf753e1241f981b8f44f25df3124a05646710b854d00b4b1",
+      "scope": "preserved_audit_copy",
+      "triage": {
+        "segmented_units": 17,
+        "categories": {
+          "restates_code_or_types": 0,
+          "mechanically_enforceable": 0,
+          "irreducible_judgment": 17
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": ".audit-input/original/docs/ROADMAP.md",
+      "bytes": 4231,
+      "sha256": "039d2d397f39eb85fce4396359f52c7f8ea73496e00a023d09c1799e44aa4c7b",
+      "scope": "preserved_audit_copy",
+      "triage": {
+        "segmented_units": 60,
+        "categories": {
+          "restates_code_or_types": 0,
+          "mechanically_enforceable": 0,
+          "irreducible_judgment": 60
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": ".audit-input/original/docs/ROADMAP_DUAL_TRACK.md",
+      "bytes": 23660,
+      "sha256": "f7747bef1c768a633ce206addd916e29415f6b62175c0102ca36bb5f1fa195c8",
+      "scope": "preserved_audit_copy",
+      "triage": {
+        "segmented_units": 243,
+        "categories": {
+          "restates_code_or_types": 6,
+          "mechanically_enforceable": 12,
+          "irreducible_judgment": 225
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": ".audit-input/original/docs/RTM.md",
+      "bytes": 22658,
+      "sha256": "124578a9e9925b4bb0cebc1955747fe3918e8e968c0b83ed681fa2442e219d04",
+      "scope": "preserved_audit_copy",
+      "triage": {
+        "segmented_units": 188,
+        "categories": {
+          "restates_code_or_types": 126,
+          "mechanically_enforceable": 1,
+          "irreducible_judgment": 61
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": ".audit-input/original/docs/SECURITY.md",
+      "bytes": 3258,
+      "sha256": "d2507650a276676df43c8aacb69ad6b5b60c94cfe18579c6458d0b1f17b8ead7",
+      "scope": "preserved_audit_copy",
+      "triage": {
+        "segmented_units": 41,
+        "categories": {
+          "restates_code_or_types": 9,
+          "mechanically_enforceable": 0,
+          "irreducible_judgment": 32
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": ".audit-input/original/docs/SUPPORT.md",
+      "bytes": 3124,
+      "sha256": "d4d0be0f5ee8daff2e4551166d4b0a14bd5e8c3003c0db35d03cebba983c9f80",
+      "scope": "preserved_audit_copy",
+      "triage": {
+        "segmented_units": 52,
+        "categories": {
+          "restates_code_or_types": 0,
+          "mechanically_enforceable": 0,
+          "irreducible_judgment": 52
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": ".audit-input/original/docs/TROUBLESHOOTING_GUIDE.md",
+      "bytes": 6068,
+      "sha256": "085ee11d4afea448bf13f8106e609a53bfb0146ccba6a0ad77503ca2328a417f",
+      "scope": "preserved_audit_copy",
+      "triage": {
+        "segmented_units": 91,
+        "categories": {
+          "restates_code_or_types": 11,
+          "mechanically_enforceable": 4,
+          "irreducible_judgment": 76
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": ".audit-input/original/docs/UPGRADE_GUIDE.md",
+      "bytes": 2995,
+      "sha256": "a4f47a2c5630fa18d240c1226bab8b88705c933b0a5c649c9812087d8e53428d",
+      "scope": "preserved_audit_copy",
+      "triage": {
+        "segmented_units": 27,
+        "categories": {
+          "restates_code_or_types": 5,
+          "mechanically_enforceable": 1,
+          "irreducible_judgment": 21
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": ".audit-input/original/docs/report.md",
+      "bytes": 277664,
+      "sha256": "386c6f8c408ea3aefcffa7b7a66400999a0b0e98e40e684bfe68ba97bf11e0ce",
+      "scope": "preserved_audit_copy",
+      "triage": {
+        "segmented_units": 2179,
+        "categories": {
+          "restates_code_or_types": 248,
+          "mechanically_enforceable": 173,
+          "irreducible_judgment": 1758
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": ".audit-input/original/docs/rule.md",
+      "bytes": 7475,
+      "sha256": "fa831988a309fe8bf27fc24ba55f81952cb89a7737797f8109e612f2a35eb5fe",
+      "scope": "preserved_audit_copy",
+      "triage": {
+        "segmented_units": 216,
+        "categories": {
+          "restates_code_or_types": 0,
+          "mechanically_enforceable": 22,
+          "irreducible_judgment": 194
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": ".audit-input/original/mockup.md",
+      "bytes": 42717,
+      "sha256": "321382b4ff0561c98d04fe33175a441355664658679833e84bcaa09b970f3939",
+      "scope": "preserved_audit_copy",
+      "triage": {
+        "segmented_units": 441,
+        "categories": {
+          "restates_code_or_types": 17,
+          "mechanically_enforceable": 19,
+          "irreducible_judgment": 405
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": ".audit-work/audit-report-before-wave13.md",
+      "bytes": 21920,
+      "sha256": "ee1cb9379a3c57ada17b2e5860971d7611dc000f8a98ea2259f657a3f603e8ac",
+      "scope": "historical_report_backup",
+      "triage": {
+        "segmented_units": 134,
+        "categories": {
+          "restates_code_or_types": 2,
+          "mechanically_enforceable": 10,
+          "irreducible_judgment": 122
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": ".audit-work/root-instructions-before-wave18/AGENTS.md",
+      "bytes": 1112,
+      "sha256": "c7a910be1e7194e490529efbb3059b3002c73010297147e5b86dab29b66a41b5",
+      "scope": "prior_instruction_backup",
+      "triage": {
+        "segmented_units": 10,
+        "categories": {
+          "restates_code_or_types": 0,
+          "mechanically_enforceable": 5,
+          "irreducible_judgment": 5
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": ".audit-work/root-instructions-before-wave18/CLAUDE.md",
+      "bytes": 1112,
+      "sha256": "c7a910be1e7194e490529efbb3059b3002c73010297147e5b86dab29b66a41b5",
+      "scope": "prior_instruction_backup",
+      "triage": {
+        "segmented_units": 10,
+        "categories": {
+          "restates_code_or_types": 0,
+          "mechanically_enforceable": 5,
+          "irreducible_judgment": 5
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": ".reality-input/snapshots/final/AGENTS.md",
+      "bytes": 202,
+      "sha256": "f7cb0dfcaf29a7b5c1cb845d374624d132375179036718ecc2b7f4d2955d6552",
+      "scope": "frozen_instruction_snapshot",
+      "triage": {
+        "segmented_units": 1,
+        "categories": {
+          "restates_code_or_types": 0,
+          "mechanically_enforceable": 0,
+          "irreducible_judgment": 1
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": ".reality-input/snapshots/final10/AGENTS.md",
+      "bytes": 202,
+      "sha256": "f7cb0dfcaf29a7b5c1cb845d374624d132375179036718ecc2b7f4d2955d6552",
+      "scope": "frozen_instruction_snapshot",
+      "triage": {
+        "segmented_units": 1,
+        "categories": {
+          "restates_code_or_types": 0,
+          "mechanically_enforceable": 0,
+          "irreducible_judgment": 1
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": ".reality-input/snapshots/final11/AGENTS.md",
+      "bytes": 202,
+      "sha256": "f7cb0dfcaf29a7b5c1cb845d374624d132375179036718ecc2b7f4d2955d6552",
+      "scope": "frozen_instruction_snapshot",
+      "triage": {
+        "segmented_units": 1,
+        "categories": {
+          "restates_code_or_types": 0,
+          "mechanically_enforceable": 0,
+          "irreducible_judgment": 1
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": ".reality-input/snapshots/final13/AGENTS.md",
+      "bytes": 202,
+      "sha256": "f7cb0dfcaf29a7b5c1cb845d374624d132375179036718ecc2b7f4d2955d6552",
+      "scope": "frozen_instruction_snapshot",
+      "triage": {
+        "segmented_units": 1,
+        "categories": {
+          "restates_code_or_types": 0,
+          "mechanically_enforceable": 0,
+          "irreducible_judgment": 1
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": ".reality-input/snapshots/final14/AGENTS.md",
+      "bytes": 202,
+      "sha256": "f7cb0dfcaf29a7b5c1cb845d374624d132375179036718ecc2b7f4d2955d6552",
+      "scope": "frozen_instruction_snapshot",
+      "triage": {
+        "segmented_units": 1,
+        "categories": {
+          "restates_code_or_types": 0,
+          "mechanically_enforceable": 0,
+          "irreducible_judgment": 1
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": ".reality-input/snapshots/wave06/AGENTS.md",
+      "bytes": 202,
+      "sha256": "f7cb0dfcaf29a7b5c1cb845d374624d132375179036718ecc2b7f4d2955d6552",
+      "scope": "frozen_instruction_snapshot",
+      "triage": {
+        "segmented_units": 1,
+        "categories": {
+          "restates_code_or_types": 0,
+          "mechanically_enforceable": 0,
+          "irreducible_judgment": 1
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": ".reality-input/snapshots/wave07/AGENTS.md",
+      "bytes": 202,
+      "sha256": "f7cb0dfcaf29a7b5c1cb845d374624d132375179036718ecc2b7f4d2955d6552",
+      "scope": "frozen_instruction_snapshot",
+      "triage": {
+        "segmented_units": 1,
+        "categories": {
+          "restates_code_or_types": 0,
+          "mechanically_enforceable": 0,
+          "irreducible_judgment": 1
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": ".reality-input/snapshots/wave08/AGENTS.md",
+      "bytes": 202,
+      "sha256": "f7cb0dfcaf29a7b5c1cb845d374624d132375179036718ecc2b7f4d2955d6552",
+      "scope": "frozen_instruction_snapshot",
+      "triage": {
+        "segmented_units": 1,
+        "categories": {
+          "restates_code_or_types": 0,
+          "mechanically_enforceable": 0,
+          "irreducible_judgment": 1
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": ".reality-input/snapshots/wave09/AGENTS.md",
+      "bytes": 202,
+      "sha256": "f7cb0dfcaf29a7b5c1cb845d374624d132375179036718ecc2b7f4d2955d6552",
+      "scope": "frozen_instruction_snapshot",
+      "triage": {
+        "segmented_units": 1,
+        "categories": {
+          "restates_code_or_types": 0,
+          "mechanically_enforceable": 0,
+          "irreducible_judgment": 1
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": ".reality-input/snapshots/wave18-current/AGENTS.md",
+      "bytes": 1112,
+      "sha256": "c7a910be1e7194e490529efbb3059b3002c73010297147e5b86dab29b66a41b5",
+      "scope": "frozen_instruction_snapshot",
+      "triage": {
+        "segmented_units": 10,
+        "categories": {
+          "restates_code_or_types": 0,
+          "mechanically_enforceable": 5,
+          "irreducible_judgment": 5
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": "AGENTS.md",
+      "bytes": 732,
+      "sha256": "dae26eb3d47dbdcb0697b327fcc5fdc00d10e26f4ce29fba65875c3cf201f3a5",
+      "scope": "active_document",
+      "triage": {
+        "segmented_units": 1,
+        "categories": {
+          "restates_code_or_types": 0,
+          "mechanically_enforceable": 0,
+          "irreducible_judgment": 1
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": "AUDIT_RESULTS.md",
+      "bytes": 19900,
+      "sha256": "a71d77b85c387da9dac587d00088a80fc2e6a7e6f3bf9005d5ea7fc5b07d136b",
+      "scope": "active_document",
+      "triage": {
+        "segmented_units": 101,
+        "categories": {
+          "restates_code_or_types": 57,
+          "mechanically_enforceable": 5,
+          "irreducible_judgment": 39
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": "AUDIT_RESULTS_DEEP.md",
+      "bytes": 33664,
+      "sha256": "a0c034ad2174d8bb01d64d30cfb7e3fb33cfebc45017653d210e95f87282c219",
+      "scope": "active_document",
+      "triage": {
+        "segmented_units": 378,
+        "categories": {
+          "restates_code_or_types": 226,
+          "mechanically_enforceable": 9,
+          "irreducible_judgment": 143
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": "CLAUDE.md",
+      "bytes": 732,
+      "sha256": "dae26eb3d47dbdcb0697b327fcc5fdc00d10e26f4ce29fba65875c3cf201f3a5",
+      "scope": "active_document",
+      "triage": {
+        "segmented_units": 1,
+        "categories": {
+          "restates_code_or_types": 0,
+          "mechanically_enforceable": 0,
+          "irreducible_judgment": 1
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": "README.md",
+      "bytes": 962,
+      "sha256": "608d2d5599376faddbf04edb81e6b9bb3befff5525ffb7c031a9f28c20d2e8b7",
+      "scope": "active_document",
+      "triage": {
+        "segmented_units": 5,
+        "categories": {
+          "restates_code_or_types": 1,
+          "mechanically_enforceable": 1,
+          "irreducible_judgment": 3
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": "audit/REPORT.md",
+      "bytes": 22130,
+      "sha256": "bffb719a3fc435ca01f1c623fe555c32ace30a512ac327addbe43f0b66c57b21",
+      "scope": "active_document",
+      "triage": {
+        "segmented_units": 135,
+        "categories": {
+          "restates_code_or_types": 2,
+          "mechanically_enforceable": 10,
+          "irreducible_judgment": 123
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "bytes": 164993,
+      "sha256": "249242a7240a94ed134d9b1e3580126a946842308c133b9bbdaf73a897f44185",
+      "scope": "active_document",
+      "triage": {
+        "segmented_units": 1271,
+        "categories": {
+          "restates_code_or_types": 150,
+          "mechanically_enforceable": 64,
+          "irreducible_judgment": 1057
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": "docs/AUDIT_REPORT_HINDI.md",
+      "bytes": 20940,
+      "sha256": "9238f6b2229cf19658ed5a624b9fd840bc2332086908681602dc09aa95f299c2",
+      "scope": "active_document",
+      "triage": {
+        "segmented_units": 260,
+        "categories": {
+          "restates_code_or_types": 53,
+          "mechanically_enforceable": 5,
+          "irreducible_judgment": 202
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": "docs/Architecture_Debt.md",
+      "bytes": 62318,
+      "sha256": "c80e1424f21a4205ecdd80924c22fd40ee349165cad02da83543b30b1d725ff2",
+      "scope": "active_document",
+      "triage": {
+        "segmented_units": 333,
+        "categories": {
+          "restates_code_or_types": 24,
+          "mechanically_enforceable": 47,
+          "irreducible_judgment": 262
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": "docs/BENCHMARK_PLAN.md",
+      "bytes": 7943,
+      "sha256": "4ee90c4ecaed9f04d96c11a15699399342a94b02f1079b0a636cf20e03f31d87",
+      "scope": "active_document",
+      "triage": {
+        "segmented_units": 138,
+        "categories": {
+          "restates_code_or_types": 2,
+          "mechanically_enforceable": 1,
+          "irreducible_judgment": 135
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": "docs/CHANGELOG.md",
+      "bytes": 22883,
+      "sha256": "51dc53ac1fd611ff7b074e71c901bf7e87fb61b0322bbdbbc6dd0ddb47e8755a",
+      "scope": "active_document",
+      "triage": {
+        "segmented_units": 241,
+        "categories": {
+          "restates_code_or_types": 38,
+          "mechanically_enforceable": 9,
+          "irreducible_judgment": 194
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": "docs/COGNITIVE_REVIEW.md",
+      "bytes": 15329,
+      "sha256": "9c4be45086a8749d6aa16d3ddddc8172a53628e9b24c23f8c5a9c04b721a2488",
+      "scope": "active_document",
+      "triage": {
+        "segmented_units": 152,
+        "categories": {
+          "restates_code_or_types": 24,
+          "mechanically_enforceable": 9,
+          "irreducible_judgment": 119
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": "docs/COMPLIANCE_REVIEW.md",
+      "bytes": 8181,
+      "sha256": "0297777cb323cf18d084ecd0fc0731d37a471826dcc27a53d9a8c9fa31507341",
+      "scope": "active_document",
+      "triage": {
+        "segmented_units": 101,
+        "categories": {
+          "restates_code_or_types": 14,
+          "mechanically_enforceable": 6,
+          "irreducible_judgment": 81
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": "docs/CONFIGURATION_GUIDE.md",
+      "bytes": 6716,
+      "sha256": "7d355bacb039e7a01a8e0e2ba034a121da8963e0deaceac06eae61d9aff8d37b",
+      "scope": "active_document",
+      "triage": {
+        "segmented_units": 63,
+        "categories": {
+          "restates_code_or_types": 13,
+          "mechanically_enforceable": 3,
+          "irreducible_judgment": 47
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": "docs/CONTRIBUTING.md",
+      "bytes": 611,
+      "sha256": "b9fe93f04914943e6feec9e43fe2e2b669a244eb9b5968d6333ca96f18689762",
+      "scope": "active_document",
+      "triage": {
+        "segmented_units": 4,
+        "categories": {
+          "restates_code_or_types": 0,
+          "mechanically_enforceable": 0,
+          "irreducible_judgment": 4
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": "docs/DEEP_RESEARCH_HOTSPOT_TUNNEL_2026-07-26.md",
+      "bytes": 29663,
+      "sha256": "305bc7b43cfcbce34a9ae3b1073788c0c533c77672893f34959d1b5d3ee8f260",
+      "scope": "active_document",
+      "triage": {
+        "segmented_units": 268,
+        "categories": {
+          "restates_code_or_types": 8,
+          "mechanically_enforceable": 8,
+          "irreducible_judgment": 252
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": "docs/DIGITAL_TWIN_REVIEW.md",
+      "bytes": 12845,
+      "sha256": "410a6beebf0269351403b186e3e5f9c87284cc78b0ec38ea6b548b43285c0bdd",
+      "scope": "active_document",
+      "triage": {
+        "segmented_units": 124,
+        "categories": {
+          "restates_code_or_types": 13,
+          "mechanically_enforceable": 5,
+          "irreducible_judgment": 106
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": "docs/DOWNGRADE_GUIDE.md",
+      "bytes": 2929,
+      "sha256": "7240aab1c107b4e8b80f7037ce06bf9fb88c66d4aaee7dc77f18459781f3bed3",
+      "scope": "active_document",
+      "triage": {
+        "segmented_units": 23,
+        "categories": {
+          "restates_code_or_types": 3,
+          "mechanically_enforceable": 3,
+          "irreducible_judgment": 17
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": "docs/FGTGE_REVIEW.md",
+      "bytes": 12517,
+      "sha256": "034798abbea0357855190b016c136cbbfc4ce8671c0e4cbc46320bcd702d8c5b",
+      "scope": "active_document",
+      "triage": {
+        "segmented_units": 116,
+        "categories": {
+          "restates_code_or_types": 0,
+          "mechanically_enforceable": 7,
+          "irreducible_judgment": 109
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": "docs/FINAL_EVALUATION.md",
+      "bytes": 13989,
+      "sha256": "dd28c8d7692230ee3f607ee2205c9c7b8fd5f3ee0f8a59171812de258694e7cb",
+      "scope": "active_document",
+      "triage": {
+        "segmented_units": 179,
+        "categories": {
+          "restates_code_or_types": 4,
+          "mechanically_enforceable": 14,
+          "irreducible_judgment": 161
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": "docs/HOTSPOT_REVIEW.md",
+      "bytes": 13814,
+      "sha256": "a3765457afe699f1dc52495a6e499ffdd8061b61a8ce5f0481d3e13ee57f3bf3",
+      "scope": "active_document",
+      "triage": {
+        "segmented_units": 123,
+        "categories": {
+          "restates_code_or_types": 11,
+          "mechanically_enforceable": 6,
+          "irreducible_judgment": 106
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": "docs/ICEE_REVIEW.md",
+      "bytes": 12134,
+      "sha256": "7b97b5531350ddb3b13ca6817d3a4252f911b0a2cb51d678514c25997f1e209e",
+      "scope": "active_document",
+      "triage": {
+        "segmented_units": 97,
+        "categories": {
+          "restates_code_or_types": 5,
+          "mechanically_enforceable": 8,
+          "irreducible_judgment": 84
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": "docs/INCIDENT_RESPONSE_DISASTER_RECOVERY.md",
+      "bytes": 6384,
+      "sha256": "05ac6cb17cef93d658b7485182162c22e5aabbf286103bce206d7428d362c235",
+      "scope": "active_document",
+      "triage": {
+        "segmented_units": 82,
+        "categories": {
+          "restates_code_or_types": 8,
+          "mechanically_enforceable": 0,
+          "irreducible_judgment": 74
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": "docs/MIGRATION_GUIDE.md",
+      "bytes": 2069,
+      "sha256": "c86eae8a09b52664a0b6bb1bea68e3fb08e236071882e8538d19060aec51c60b",
+      "scope": "active_document",
+      "triage": {
+        "segmented_units": 20,
+        "categories": {
+          "restates_code_or_types": 4,
+          "mechanically_enforceable": 1,
+          "irreducible_judgment": 15
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": "docs/MONITORING_SETUP.md",
+      "bytes": 6590,
+      "sha256": "646677318e902105fefa747fabf13c91327c2228d4a07ae3294cd5bb5e3f8748",
+      "scope": "active_document",
+      "triage": {
+        "segmented_units": 61,
+        "categories": {
+          "restates_code_or_types": 6,
+          "mechanically_enforceable": 0,
+          "irreducible_judgment": 55
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": "docs/OPERATIONAL_READINESS_REVIEW.md",
+      "bytes": 6306,
+      "sha256": "222bd4de0a5d311d9fff97e0684c02401b37ad8b5b408c88189553ac91521c03",
+      "scope": "active_document",
+      "triage": {
+        "segmented_units": 77,
+        "categories": {
+          "restates_code_or_types": 1,
+          "mechanically_enforceable": 0,
+          "irreducible_judgment": 76
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": "docs/OPERATIONS_RUNBOOK.md",
+      "bytes": 6577,
+      "sha256": "d6a065582b2b4d7b4503559a7c4bb7424db0bc9cc68eaeb1061088d93858223d",
+      "scope": "active_document",
+      "triage": {
+        "segmented_units": 88,
+        "categories": {
+          "restates_code_or_types": 13,
+          "mechanically_enforceable": 8,
+          "irreducible_judgment": 67
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": "docs/PRODUCTION_RISK_REGISTER.md",
+      "bytes": 14983,
+      "sha256": "99a0960a3f0a8f312889bfb63ee7249841d66cb595bc57519e5caa3d75cd9426",
+      "scope": "active_document",
+      "triage": {
+        "segmented_units": 53,
+        "categories": {
+          "restates_code_or_types": 7,
+          "mechanically_enforceable": 6,
+          "irreducible_judgment": 40
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": "docs/RELEASE_DECISION.md",
+      "bytes": 4348,
+      "sha256": "c72f1cd2d6714febf1b0a44803f0c84caae7e4ee9f0a64670251fcc8bbe63fdf",
+      "scope": "active_document",
+      "triage": {
+        "segmented_units": 46,
+        "categories": {
+          "restates_code_or_types": 1,
+          "mechanically_enforceable": 3,
+          "irreducible_judgment": 42
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": "docs/RELEASE_GATES.md",
+      "bytes": 23064,
+      "sha256": "5917fa362970b68dd9bc0f4d28b68989eb8dcc31b7af9ac7832c03c6c8785894",
+      "scope": "active_document",
+      "triage": {
+        "segmented_units": 222,
+        "categories": {
+          "restates_code_or_types": 39,
+          "mechanically_enforceable": 9,
+          "irreducible_judgment": 174
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": "docs/RELEASE_GOVERNANCE.md",
+      "bytes": 6812,
+      "sha256": "8df6cd6680d11cc00e5aa45d26ee8fa678096362310c76bd704280eb67f6424b",
+      "scope": "active_document",
+      "triage": {
+        "segmented_units": 125,
+        "categories": {
+          "restates_code_or_types": 3,
+          "mechanically_enforceable": 3,
+          "irreducible_judgment": 119
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": "docs/RELEASE_NOTES.md",
+      "bytes": 6089,
+      "sha256": "e2bb40c4570e5080971a154fa464511671668004abfe687b926c01f2ab81093c",
+      "scope": "active_document",
+      "triage": {
+        "segmented_units": 78,
+        "categories": {
+          "restates_code_or_types": 0,
+          "mechanically_enforceable": 3,
+          "irreducible_judgment": 75
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": "docs/RELEASE_PROCESS.md",
+      "bytes": 3098,
+      "sha256": "4c484c3fad734f548c45b63e8fecca6949090baac79cd3056c0a562720c1d867",
+      "scope": "active_document",
+      "triage": {
+        "segmented_units": 47,
+        "categories": {
+          "restates_code_or_types": 1,
+          "mechanically_enforceable": 4,
+          "irreducible_judgment": 42
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": "docs/RESEARCH_FINDINGS.md",
+      "bytes": 4443,
+      "sha256": "a4bfaadae35bcf76afe8fa79624b71a2cfc23de48eb40a9cd78d90599f21256a",
+      "scope": "active_document",
+      "triage": {
+        "segmented_units": 39,
+        "categories": {
+          "restates_code_or_types": 0,
+          "mechanically_enforceable": 3,
+          "irreducible_judgment": 36
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": "docs/RESEARCH_FINDINGS_18_2.md",
+      "bytes": 5792,
+      "sha256": "c705f18d63c4c66287e1b7aed89e855ecb1cb7b634f93f4e2aec7b11d121bcb5",
+      "scope": "active_document",
+      "triage": {
+        "segmented_units": 35,
+        "categories": {
+          "restates_code_or_types": 0,
+          "mechanically_enforceable": 1,
+          "irreducible_judgment": 34
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": "docs/RESEARCH_FINDINGS_18_3.md",
+      "bytes": 5275,
+      "sha256": "ec1ec175af74442f96f90b9377e199716225833914e4cffb3bd17ae21d08a07c",
+      "scope": "active_document",
+      "triage": {
+        "segmented_units": 53,
+        "categories": {
+          "restates_code_or_types": 0,
+          "mechanically_enforceable": 4,
+          "irreducible_judgment": 49
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": "docs/RESEARCH_FINDINGS_18_4.md",
+      "bytes": 7685,
+      "sha256": "8cf5b6d338b3e22f5546318af633e0a6a935ec20f249471e8e13a70aa4cdb7ab",
+      "scope": "active_document",
+      "triage": {
+        "segmented_units": 62,
+        "categories": {
+          "restates_code_or_types": 0,
+          "mechanically_enforceable": 2,
+          "irreducible_judgment": 60
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": "docs/RESEARCH_FINDINGS_18_5.md",
+      "bytes": 3447,
+      "sha256": "4c9a8509d55e3a29bf753e1241f981b8f44f25df3124a05646710b854d00b4b1",
+      "scope": "active_document",
+      "triage": {
+        "segmented_units": 17,
+        "categories": {
+          "restates_code_or_types": 0,
+          "mechanically_enforceable": 0,
+          "irreducible_judgment": 17
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": "docs/ROADMAP.md",
+      "bytes": 4231,
+      "sha256": "039d2d397f39eb85fce4396359f52c7f8ea73496e00a023d09c1799e44aa4c7b",
+      "scope": "active_document",
+      "triage": {
+        "segmented_units": 60,
+        "categories": {
+          "restates_code_or_types": 0,
+          "mechanically_enforceable": 0,
+          "irreducible_judgment": 60
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": "docs/ROADMAP_DUAL_TRACK.md",
+      "bytes": 23660,
+      "sha256": "f7747bef1c768a633ce206addd916e29415f6b62175c0102ca36bb5f1fa195c8",
+      "scope": "active_document",
+      "triage": {
+        "segmented_units": 243,
+        "categories": {
+          "restates_code_or_types": 6,
+          "mechanically_enforceable": 12,
+          "irreducible_judgment": 225
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": "docs/RTM.md",
+      "bytes": 22658,
+      "sha256": "124578a9e9925b4bb0cebc1955747fe3918e8e968c0b83ed681fa2442e219d04",
+      "scope": "active_document",
+      "triage": {
+        "segmented_units": 188,
+        "categories": {
+          "restates_code_or_types": 126,
+          "mechanically_enforceable": 1,
+          "irreducible_judgment": 61
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": "docs/SECURITY.md",
+      "bytes": 3258,
+      "sha256": "d2507650a276676df43c8aacb69ad6b5b60c94cfe18579c6458d0b1f17b8ead7",
+      "scope": "active_document",
+      "triage": {
+        "segmented_units": 41,
+        "categories": {
+          "restates_code_or_types": 9,
+          "mechanically_enforceable": 0,
+          "irreducible_judgment": 32
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": "docs/SUPPORT.md",
+      "bytes": 3124,
+      "sha256": "d4d0be0f5ee8daff2e4551166d4b0a14bd5e8c3003c0db35d03cebba983c9f80",
+      "scope": "active_document",
+      "triage": {
+        "segmented_units": 52,
+        "categories": {
+          "restates_code_or_types": 0,
+          "mechanically_enforceable": 0,
+          "irreducible_judgment": 52
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": "docs/TROUBLESHOOTING_GUIDE.md",
+      "bytes": 6068,
+      "sha256": "085ee11d4afea448bf13f8106e609a53bfb0146ccba6a0ad77503ca2328a417f",
+      "scope": "active_document",
+      "triage": {
+        "segmented_units": 91,
+        "categories": {
+          "restates_code_or_types": 11,
+          "mechanically_enforceable": 4,
+          "irreducible_judgment": 76
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": "docs/UPGRADE_GUIDE.md",
+      "bytes": 2995,
+      "sha256": "a4f47a2c5630fa18d240c1226bab8b88705c933b0a5c649c9812087d8e53428d",
+      "scope": "active_document",
+      "triage": {
+        "segmented_units": 27,
+        "categories": {
+          "restates_code_or_types": 5,
+          "mechanically_enforceable": 1,
+          "irreducible_judgment": 21
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": "docs/report.md",
+      "bytes": 276324,
+      "sha256": "2df59bc5b7abc9e4907d50be3a2229b221833aa38ac289b329cde25c3e82bfd4",
+      "scope": "active_document",
+      "triage": {
+        "segmented_units": 2153,
+        "categories": {
+          "restates_code_or_types": 248,
+          "mechanically_enforceable": 158,
+          "irreducible_judgment": 1747
+        },
+        "semantic_verification": false
+      }
+    },
+    {
+      "path": "mockup.md",
+      "bytes": 42341,
+      "sha256": "cb87b789ff659f92cd54726e82ca096145bc9d0248b0860d6d0b12da05cf4682",
+      "scope": "active_document",
+      "triage": {
+        "segmented_units": 439,
+        "categories": {
+          "restates_code_or_types": 16,
+          "mechanically_enforceable": 18,
+          "irreducible_judgment": 405
+        },
+        "semantic_verification": false
+      }
+    }
+  ],
+  "original49_comparison": {
+    "file_count": 49,
+    "original_bytes": 982204,
+    "live_present_files": 46,
+    "live_bytes": 961416,
+    "net_bytes_removed": 20788,
+    "recorded_existing_inventory": {
+      "original_bytes": 982204,
+      "live_bytes": 960154,
+      "net_bytes_removed": 22050
+    },
+    "previous_chat_review": {
+      "original_bytes": 982204,
+      "live_bytes": 962176,
+      "net_bytes_removed": 20028,
+      "provenance": "Prior assistant read-only inventory; live values have changed since that review."
+    },
+    "files": [
+      {
+        "path": ".clinerules",
+        "original": {
+          "bytes": 407,
+          "sha256": "4413e583e47303482c7575ff2ad22ce2d94bcb08d1cc89440f606233fb129aeb",
+          "matches_inventory": true,
+          "triage": {
+            "irreducible_judgment": 5
+          }
+        },
+        "live": {
+          "exists": false,
+          "bytes": 0,
+          "sha256": null
+        },
+        "delta_bytes": -407
+      },
+      {
+        "path": "AGENTS.md",
+        "original": {
+          "bytes": 407,
+          "sha256": "4413e583e47303482c7575ff2ad22ce2d94bcb08d1cc89440f606233fb129aeb",
+          "matches_inventory": true,
+          "triage": {
+            "irreducible_judgment": 5
+          }
+        },
+        "live": {
+          "exists": true,
+          "bytes": 732,
+          "sha256": "dae26eb3d47dbdcb0697b327fcc5fdc00d10e26f4ce29fba65875c3cf201f3a5",
+          "triage": {
+            "segmented_units": 1,
+            "categories": {
+              "restates_code_or_types": 0,
+              "mechanically_enforceable": 0,
+              "irreducible_judgment": 1
+            },
+            "semantic_verification": false
+          }
+        },
+        "delta_bytes": 325
+      },
+      {
+        "path": "AUDIT_RESULTS.md",
+        "original": {
+          "bytes": 19900,
+          "sha256": "a71d77b85c387da9dac587d00088a80fc2e6a7e6f3bf9005d5ea7fc5b07d136b",
+          "matches_inventory": true,
+          "triage": {
+            "mechanically_enforceable": 5,
+            "irreducible_judgment": 39,
+            "restates_code_or_types": 57
+          }
+        },
+        "live": {
+          "exists": true,
+          "bytes": 19900,
+          "sha256": "a71d77b85c387da9dac587d00088a80fc2e6a7e6f3bf9005d5ea7fc5b07d136b",
+          "triage": {
+            "segmented_units": 101,
+            "categories": {
+              "restates_code_or_types": 57,
+              "mechanically_enforceable": 5,
+              "irreducible_judgment": 39
+            },
+            "semantic_verification": false
+          }
+        },
+        "delta_bytes": 0
+      },
+      {
+        "path": "AUDIT_RESULTS_DEEP.md",
+        "original": {
+          "bytes": 33664,
+          "sha256": "a0c034ad2174d8bb01d64d30cfb7e3fb33cfebc45017653d210e95f87282c219",
+          "matches_inventory": true,
+          "triage": {
+            "restates_code_or_types": 226,
+            "irreducible_judgment": 143,
+            "mechanically_enforceable": 9
+          }
+        },
+        "live": {
+          "exists": true,
+          "bytes": 33664,
+          "sha256": "a0c034ad2174d8bb01d64d30cfb7e3fb33cfebc45017653d210e95f87282c219",
+          "triage": {
+            "segmented_units": 378,
+            "categories": {
+              "restates_code_or_types": 226,
+              "mechanically_enforceable": 9,
+              "irreducible_judgment": 143
+            },
+            "semantic_verification": false
+          }
+        },
+        "delta_bytes": 0
+      },
+      {
+        "path": "CLAUDE.md",
+        "original": {
+          "bytes": 407,
+          "sha256": "4413e583e47303482c7575ff2ad22ce2d94bcb08d1cc89440f606233fb129aeb",
+          "matches_inventory": true,
+          "triage": {
+            "irreducible_judgment": 5
+          }
+        },
+        "live": {
+          "exists": true,
+          "bytes": 732,
+          "sha256": "dae26eb3d47dbdcb0697b327fcc5fdc00d10e26f4ce29fba65875c3cf201f3a5",
+          "triage": {
+            "segmented_units": 1,
+            "categories": {
+              "restates_code_or_types": 0,
+              "mechanically_enforceable": 0,
+              "irreducible_judgment": 1
+            },
+            "semantic_verification": false
+          }
+        },
+        "delta_bytes": 325
+      },
+      {
+        "path": "GEMINI.md",
+        "original": {
+          "bytes": 407,
+          "sha256": "4413e583e47303482c7575ff2ad22ce2d94bcb08d1cc89440f606233fb129aeb",
+          "matches_inventory": true,
+          "triage": {
+            "irreducible_judgment": 5
+          }
+        },
+        "live": {
+          "exists": false,
+          "bytes": 0,
+          "sha256": null
+        },
+        "delta_bytes": -407
+      },
+      {
+        "path": "README.md",
+        "original": {
+          "bytes": 6028,
+          "sha256": "2305d3b166cfd4ca8240fafea41801e0205f8b045bb0944bb185f8b8158a19bd",
+          "matches_inventory": true,
+          "triage": {
+            "irreducible_judgment": 46,
+            "restates_code_or_types": 2,
+            "mechanically_enforceable": 3
+          }
+        },
+        "live": {
+          "exists": true,
+          "bytes": 962,
+          "sha256": "608d2d5599376faddbf04edb81e6b9bb3befff5525ffb7c031a9f28c20d2e8b7",
+          "triage": {
+            "segmented_units": 5,
+            "categories": {
+              "restates_code_or_types": 1,
+              "mechanically_enforceable": 1,
+              "irreducible_judgment": 3
+            },
+            "semantic_verification": false
+          }
+        },
+        "delta_bytes": -5066
+      },
+      {
+        "path": "docs/ARCHITECTURE.md",
+        "original": {
+          "bytes": 166707,
+          "sha256": "7a7d9ad2a0e8661dc6ab0dcc8239e04eac9ca10f285b2eb8636d18e024debe90",
+          "matches_inventory": true,
+          "triage": {
+            "irreducible_judgment": 1088,
+            "mechanically_enforceable": 76,
+            "restates_code_or_types": 150
+          }
+        },
+        "live": {
+          "exists": true,
+          "bytes": 164993,
+          "sha256": "249242a7240a94ed134d9b1e3580126a946842308c133b9bbdaf73a897f44185",
+          "triage": {
+            "segmented_units": 1271,
+            "categories": {
+              "restates_code_or_types": 150,
+              "mechanically_enforceable": 64,
+              "irreducible_judgment": 1057
+            },
+            "semantic_verification": false
+          }
+        },
+        "delta_bytes": -1714
+      },
+      {
+        "path": "docs/AUDIT_REPORT_HINDI.md",
+        "original": {
+          "bytes": 20940,
+          "sha256": "9238f6b2229cf19658ed5a624b9fd840bc2332086908681602dc09aa95f299c2",
+          "matches_inventory": true,
+          "triage": {
+            "irreducible_judgment": 202,
+            "restates_code_or_types": 53,
+            "mechanically_enforceable": 5
+          }
+        },
+        "live": {
+          "exists": true,
+          "bytes": 20940,
+          "sha256": "9238f6b2229cf19658ed5a624b9fd840bc2332086908681602dc09aa95f299c2",
+          "triage": {
+            "segmented_units": 260,
+            "categories": {
+              "restates_code_or_types": 53,
+              "mechanically_enforceable": 5,
+              "irreducible_judgment": 202
+            },
+            "semantic_verification": false
+          }
+        },
+        "delta_bytes": 0
+      },
+      {
+        "path": "docs/Architecture_Debt.md",
+        "original": {
+          "bytes": 62318,
+          "sha256": "c80e1424f21a4205ecdd80924c22fd40ee349165cad02da83543b30b1d725ff2",
+          "matches_inventory": true,
+          "triage": {
+            "mechanically_enforceable": 47,
+            "irreducible_judgment": 262,
+            "restates_code_or_types": 24
+          }
+        },
+        "live": {
+          "exists": true,
+          "bytes": 62318,
+          "sha256": "c80e1424f21a4205ecdd80924c22fd40ee349165cad02da83543b30b1d725ff2",
+          "triage": {
+            "segmented_units": 333,
+            "categories": {
+              "restates_code_or_types": 24,
+              "mechanically_enforceable": 47,
+              "irreducible_judgment": 262
+            },
+            "semantic_verification": false
+          }
+        },
+        "delta_bytes": 0
+      },
+      {
+        "path": "docs/BENCHMARK_PLAN.md",
+        "original": {
+          "bytes": 7943,
+          "sha256": "4ee90c4ecaed9f04d96c11a15699399342a94b02f1079b0a636cf20e03f31d87",
+          "matches_inventory": true,
+          "triage": {
+            "irreducible_judgment": 135,
+            "restates_code_or_types": 2,
+            "mechanically_enforceable": 1
+          }
+        },
+        "live": {
+          "exists": true,
+          "bytes": 7943,
+          "sha256": "4ee90c4ecaed9f04d96c11a15699399342a94b02f1079b0a636cf20e03f31d87",
+          "triage": {
+            "segmented_units": 138,
+            "categories": {
+              "restates_code_or_types": 2,
+              "mechanically_enforceable": 1,
+              "irreducible_judgment": 135
+            },
+            "semantic_verification": false
+          }
+        },
+        "delta_bytes": 0
+      },
+      {
+        "path": "docs/CHANGELOG.md",
+        "original": {
+          "bytes": 22883,
+          "sha256": "51dc53ac1fd611ff7b074e71c901bf7e87fb61b0322bbdbbc6dd0ddb47e8755a",
+          "matches_inventory": true,
+          "triage": {
+            "irreducible_judgment": 194,
+            "restates_code_or_types": 38,
+            "mechanically_enforceable": 9
+          }
+        },
+        "live": {
+          "exists": true,
+          "bytes": 22883,
+          "sha256": "51dc53ac1fd611ff7b074e71c901bf7e87fb61b0322bbdbbc6dd0ddb47e8755a",
+          "triage": {
+            "segmented_units": 241,
+            "categories": {
+              "restates_code_or_types": 38,
+              "mechanically_enforceable": 9,
+              "irreducible_judgment": 194
+            },
+            "semantic_verification": false
+          }
+        },
+        "delta_bytes": 0
+      },
+      {
+        "path": "docs/COGNITIVE_REVIEW.md",
+        "original": {
+          "bytes": 15329,
+          "sha256": "9c4be45086a8749d6aa16d3ddddc8172a53628e9b24c23f8c5a9c04b721a2488",
+          "matches_inventory": true,
+          "triage": {
+            "irreducible_judgment": 119,
+            "restates_code_or_types": 24,
+            "mechanically_enforceable": 9
+          }
+        },
+        "live": {
+          "exists": true,
+          "bytes": 15329,
+          "sha256": "9c4be45086a8749d6aa16d3ddddc8172a53628e9b24c23f8c5a9c04b721a2488",
+          "triage": {
+            "segmented_units": 152,
+            "categories": {
+              "restates_code_or_types": 24,
+              "mechanically_enforceable": 9,
+              "irreducible_judgment": 119
+            },
+            "semantic_verification": false
+          }
+        },
+        "delta_bytes": 0
+      },
+      {
+        "path": "docs/COMPLIANCE_REVIEW.md",
+        "original": {
+          "bytes": 8181,
+          "sha256": "0297777cb323cf18d084ecd0fc0731d37a471826dcc27a53d9a8c9fa31507341",
+          "matches_inventory": true,
+          "triage": {
+            "irreducible_judgment": 81,
+            "mechanically_enforceable": 6,
+            "restates_code_or_types": 14
+          }
+        },
+        "live": {
+          "exists": true,
+          "bytes": 8181,
+          "sha256": "0297777cb323cf18d084ecd0fc0731d37a471826dcc27a53d9a8c9fa31507341",
+          "triage": {
+            "segmented_units": 101,
+            "categories": {
+              "restates_code_or_types": 14,
+              "mechanically_enforceable": 6,
+              "irreducible_judgment": 81
+            },
+            "semantic_verification": false
+          }
+        },
+        "delta_bytes": 0
+      },
+      {
+        "path": "docs/CONFIGURATION_GUIDE.md",
+        "original": {
+          "bytes": 6716,
+          "sha256": "7d355bacb039e7a01a8e0e2ba034a121da8963e0deaceac06eae61d9aff8d37b",
+          "matches_inventory": true,
+          "triage": {
+            "irreducible_judgment": 47,
+            "restates_code_or_types": 13,
+            "mechanically_enforceable": 3
+          }
+        },
+        "live": {
+          "exists": true,
+          "bytes": 6716,
+          "sha256": "7d355bacb039e7a01a8e0e2ba034a121da8963e0deaceac06eae61d9aff8d37b",
+          "triage": {
+            "segmented_units": 63,
+            "categories": {
+              "restates_code_or_types": 13,
+              "mechanically_enforceable": 3,
+              "irreducible_judgment": 47
+            },
+            "semantic_verification": false
+          }
+        },
+        "delta_bytes": 0
+      },
+      {
+        "path": "docs/CONTRIBUTING.md",
+        "original": {
+          "bytes": 5264,
+          "sha256": "2d5fb3222c0bd67f6d938daa202893d9fda5bc62aa8e9c3721736d86cf020500",
+          "matches_inventory": true,
+          "triage": {
+            "irreducible_judgment": 64,
+            "restates_code_or_types": 8,
+            "mechanically_enforceable": 6
+          }
+        },
+        "live": {
+          "exists": true,
+          "bytes": 611,
+          "sha256": "b9fe93f04914943e6feec9e43fe2e2b669a244eb9b5968d6333ca96f18689762",
+          "triage": {
+            "segmented_units": 4,
+            "categories": {
+              "restates_code_or_types": 0,
+              "mechanically_enforceable": 0,
+              "irreducible_judgment": 4
+            },
+            "semantic_verification": false
+          }
+        },
+        "delta_bytes": -4653
+      },
+      {
+        "path": "docs/DEEP_RESEARCH_HOTSPOT_TUNNEL_2026-07-26.md",
+        "original": {
+          "bytes": 29663,
+          "sha256": "305bc7b43cfcbce34a9ae3b1073788c0c533c77672893f34959d1b5d3ee8f260",
+          "matches_inventory": true,
+          "triage": {
+            "irreducible_judgment": 252,
+            "mechanically_enforceable": 8,
+            "restates_code_or_types": 8
+          }
+        },
+        "live": {
+          "exists": true,
+          "bytes": 29663,
+          "sha256": "305bc7b43cfcbce34a9ae3b1073788c0c533c77672893f34959d1b5d3ee8f260",
+          "triage": {
+            "segmented_units": 268,
+            "categories": {
+              "restates_code_or_types": 8,
+              "mechanically_enforceable": 8,
+              "irreducible_judgment": 252
+            },
+            "semantic_verification": false
+          }
+        },
+        "delta_bytes": 0
+      },
+      {
+        "path": "docs/DIGITAL_TWIN_REVIEW.md",
+        "original": {
+          "bytes": 12845,
+          "sha256": "410a6beebf0269351403b186e3e5f9c87284cc78b0ec38ea6b548b43285c0bdd",
+          "matches_inventory": true,
+          "triage": {
+            "irreducible_judgment": 106,
+            "restates_code_or_types": 13,
+            "mechanically_enforceable": 5
+          }
+        },
+        "live": {
+          "exists": true,
+          "bytes": 12845,
+          "sha256": "410a6beebf0269351403b186e3e5f9c87284cc78b0ec38ea6b548b43285c0bdd",
+          "triage": {
+            "segmented_units": 124,
+            "categories": {
+              "restates_code_or_types": 13,
+              "mechanically_enforceable": 5,
+              "irreducible_judgment": 106
+            },
+            "semantic_verification": false
+          }
+        },
+        "delta_bytes": 0
+      },
+      {
+        "path": "docs/DOWNGRADE_GUIDE.md",
+        "original": {
+          "bytes": 2929,
+          "sha256": "7240aab1c107b4e8b80f7037ce06bf9fb88c66d4aaee7dc77f18459781f3bed3",
+          "matches_inventory": true,
+          "triage": {
+            "irreducible_judgment": 17,
+            "restates_code_or_types": 3,
+            "mechanically_enforceable": 3
+          }
+        },
+        "live": {
+          "exists": true,
+          "bytes": 2929,
+          "sha256": "7240aab1c107b4e8b80f7037ce06bf9fb88c66d4aaee7dc77f18459781f3bed3",
+          "triage": {
+            "segmented_units": 23,
+            "categories": {
+              "restates_code_or_types": 3,
+              "mechanically_enforceable": 3,
+              "irreducible_judgment": 17
+            },
+            "semantic_verification": false
+          }
+        },
+        "delta_bytes": 0
+      },
+      {
+        "path": "docs/FGTGE_REVIEW.md",
+        "original": {
+          "bytes": 12517,
+          "sha256": "034798abbea0357855190b016c136cbbfc4ce8671c0e4cbc46320bcd702d8c5b",
+          "matches_inventory": true,
+          "triage": {
+            "irreducible_judgment": 109,
+            "mechanically_enforceable": 7
+          }
+        },
+        "live": {
+          "exists": true,
+          "bytes": 12517,
+          "sha256": "034798abbea0357855190b016c136cbbfc4ce8671c0e4cbc46320bcd702d8c5b",
+          "triage": {
+            "segmented_units": 116,
+            "categories": {
+              "restates_code_or_types": 0,
+              "mechanically_enforceable": 7,
+              "irreducible_judgment": 109
+            },
+            "semantic_verification": false
+          }
+        },
+        "delta_bytes": 0
+      },
+      {
+        "path": "docs/FINAL_EVALUATION.md",
+        "original": {
+          "bytes": 13989,
+          "sha256": "dd28c8d7692230ee3f607ee2205c9c7b8fd5f3ee0f8a59171812de258694e7cb",
+          "matches_inventory": true,
+          "triage": {
+            "irreducible_judgment": 161,
+            "restates_code_or_types": 4,
+            "mechanically_enforceable": 14
+          }
+        },
+        "live": {
+          "exists": true,
+          "bytes": 13989,
+          "sha256": "dd28c8d7692230ee3f607ee2205c9c7b8fd5f3ee0f8a59171812de258694e7cb",
+          "triage": {
+            "segmented_units": 179,
+            "categories": {
+              "restates_code_or_types": 4,
+              "mechanically_enforceable": 14,
+              "irreducible_judgment": 161
+            },
+            "semantic_verification": false
+          }
+        },
+        "delta_bytes": 0
+      },
+      {
+        "path": "docs/HOTSPOT_REVIEW.md",
+        "original": {
+          "bytes": 13814,
+          "sha256": "a3765457afe699f1dc52495a6e499ffdd8061b61a8ce5f0481d3e13ee57f3bf3",
+          "matches_inventory": true,
+          "triage": {
+            "irreducible_judgment": 106,
+            "mechanically_enforceable": 6,
+            "restates_code_or_types": 11
+          }
+        },
+        "live": {
+          "exists": true,
+          "bytes": 13814,
+          "sha256": "a3765457afe699f1dc52495a6e499ffdd8061b61a8ce5f0481d3e13ee57f3bf3",
+          "triage": {
+            "segmented_units": 123,
+            "categories": {
+              "restates_code_or_types": 11,
+              "mechanically_enforceable": 6,
+              "irreducible_judgment": 106
+            },
+            "semantic_verification": false
+          }
+        },
+        "delta_bytes": 0
+      },
+      {
+        "path": "docs/ICEE_REVIEW.md",
+        "original": {
+          "bytes": 12134,
+          "sha256": "7b97b5531350ddb3b13ca6817d3a4252f911b0a2cb51d678514c25997f1e209e",
+          "matches_inventory": true,
+          "triage": {
+            "irreducible_judgment": 84,
+            "mechanically_enforceable": 8,
+            "restates_code_or_types": 5
+          }
+        },
+        "live": {
+          "exists": true,
+          "bytes": 12134,
+          "sha256": "7b97b5531350ddb3b13ca6817d3a4252f911b0a2cb51d678514c25997f1e209e",
+          "triage": {
+            "segmented_units": 97,
+            "categories": {
+              "restates_code_or_types": 5,
+              "mechanically_enforceable": 8,
+              "irreducible_judgment": 84
+            },
+            "semantic_verification": false
+          }
+        },
+        "delta_bytes": 0
+      },
+      {
+        "path": "docs/INCIDENT_RESPONSE_DISASTER_RECOVERY.md",
+        "original": {
+          "bytes": 6384,
+          "sha256": "05ac6cb17cef93d658b7485182162c22e5aabbf286103bce206d7428d362c235",
+          "matches_inventory": true,
+          "triage": {
+            "irreducible_judgment": 74,
+            "restates_code_or_types": 8
+          }
+        },
+        "live": {
+          "exists": true,
+          "bytes": 6384,
+          "sha256": "05ac6cb17cef93d658b7485182162c22e5aabbf286103bce206d7428d362c235",
+          "triage": {
+            "segmented_units": 82,
+            "categories": {
+              "restates_code_or_types": 8,
+              "mechanically_enforceable": 0,
+              "irreducible_judgment": 74
+            },
+            "semantic_verification": false
+          }
+        },
+        "delta_bytes": 0
+      },
+      {
+        "path": "docs/MIGRATION_GUIDE.md",
+        "original": {
+          "bytes": 2069,
+          "sha256": "c86eae8a09b52664a0b6bb1bea68e3fb08e236071882e8538d19060aec51c60b",
+          "matches_inventory": true,
+          "triage": {
+            "irreducible_judgment": 15,
+            "restates_code_or_types": 4,
+            "mechanically_enforceable": 1
+          }
+        },
+        "live": {
+          "exists": true,
+          "bytes": 2069,
+          "sha256": "c86eae8a09b52664a0b6bb1bea68e3fb08e236071882e8538d19060aec51c60b",
+          "triage": {
+            "segmented_units": 20,
+            "categories": {
+              "restates_code_or_types": 4,
+              "mechanically_enforceable": 1,
+              "irreducible_judgment": 15
+            },
+            "semantic_verification": false
+          }
+        },
+        "delta_bytes": 0
+      },
+      {
+        "path": "docs/MONITORING_SETUP.md",
+        "original": {
+          "bytes": 6590,
+          "sha256": "646677318e902105fefa747fabf13c91327c2228d4a07ae3294cd5bb5e3f8748",
+          "matches_inventory": true,
+          "triage": {
+            "irreducible_judgment": 55,
+            "restates_code_or_types": 6
+          }
+        },
+        "live": {
+          "exists": true,
+          "bytes": 6590,
+          "sha256": "646677318e902105fefa747fabf13c91327c2228d4a07ae3294cd5bb5e3f8748",
+          "triage": {
+            "segmented_units": 61,
+            "categories": {
+              "restates_code_or_types": 6,
+              "mechanically_enforceable": 0,
+              "irreducible_judgment": 55
+            },
+            "semantic_verification": false
+          }
+        },
+        "delta_bytes": 0
+      },
+      {
+        "path": "docs/OPERATIONAL_READINESS_REVIEW.md",
+        "original": {
+          "bytes": 6306,
+          "sha256": "222bd4de0a5d311d9fff97e0684c02401b37ad8b5b408c88189553ac91521c03",
+          "matches_inventory": true,
+          "triage": {
+            "restates_code_or_types": 1,
+            "irreducible_judgment": 76
+          }
+        },
+        "live": {
+          "exists": true,
+          "bytes": 6306,
+          "sha256": "222bd4de0a5d311d9fff97e0684c02401b37ad8b5b408c88189553ac91521c03",
+          "triage": {
+            "segmented_units": 77,
+            "categories": {
+              "restates_code_or_types": 1,
+              "mechanically_enforceable": 0,
+              "irreducible_judgment": 76
+            },
+            "semantic_verification": false
+          }
+        },
+        "delta_bytes": 0
+      },
+      {
+        "path": "docs/OPERATIONS_RUNBOOK.md",
+        "original": {
+          "bytes": 6577,
+          "sha256": "d6a065582b2b4d7b4503559a7c4bb7424db0bc9cc68eaeb1061088d93858223d",
+          "matches_inventory": true,
+          "triage": {
+            "irreducible_judgment": 67,
+            "restates_code_or_types": 13,
+            "mechanically_enforceable": 8
+          }
+        },
+        "live": {
+          "exists": true,
+          "bytes": 6577,
+          "sha256": "d6a065582b2b4d7b4503559a7c4bb7424db0bc9cc68eaeb1061088d93858223d",
+          "triage": {
+            "segmented_units": 88,
+            "categories": {
+              "restates_code_or_types": 13,
+              "mechanically_enforceable": 8,
+              "irreducible_judgment": 67
+            },
+            "semantic_verification": false
+          }
+        },
+        "delta_bytes": 0
+      },
+      {
+        "path": "docs/PRODUCTION_RISK_REGISTER.md",
+        "original": {
+          "bytes": 14983,
+          "sha256": "99a0960a3f0a8f312889bfb63ee7249841d66cb595bc57519e5caa3d75cd9426",
+          "matches_inventory": true,
+          "triage": {
+            "restates_code_or_types": 7,
+            "irreducible_judgment": 40,
+            "mechanically_enforceable": 6
+          }
+        },
+        "live": {
+          "exists": true,
+          "bytes": 14983,
+          "sha256": "99a0960a3f0a8f312889bfb63ee7249841d66cb595bc57519e5caa3d75cd9426",
+          "triage": {
+            "segmented_units": 53,
+            "categories": {
+              "restates_code_or_types": 7,
+              "mechanically_enforceable": 6,
+              "irreducible_judgment": 40
+            },
+            "semantic_verification": false
+          }
+        },
+        "delta_bytes": 0
+      },
+      {
+        "path": "docs/RELEASE_DECISION.md",
+        "original": {
+          "bytes": 4348,
+          "sha256": "c72f1cd2d6714febf1b0a44803f0c84caae7e4ee9f0a64670251fcc8bbe63fdf",
+          "matches_inventory": true,
+          "triage": {
+            "irreducible_judgment": 42,
+            "restates_code_or_types": 1,
+            "mechanically_enforceable": 3
+          }
+        },
+        "live": {
+          "exists": true,
+          "bytes": 4348,
+          "sha256": "c72f1cd2d6714febf1b0a44803f0c84caae7e4ee9f0a64670251fcc8bbe63fdf",
+          "triage": {
+            "segmented_units": 46,
+            "categories": {
+              "restates_code_or_types": 1,
+              "mechanically_enforceable": 3,
+              "irreducible_judgment": 42
+            },
+            "semantic_verification": false
+          }
+        },
+        "delta_bytes": 0
+      },
+      {
+        "path": "docs/RELEASE_GATES.md",
+        "original": {
+          "bytes": 23064,
+          "sha256": "5917fa362970b68dd9bc0f4d28b68989eb8dcc31b7af9ac7832c03c6c8785894",
+          "matches_inventory": true,
+          "triage": {
+            "irreducible_judgment": 174,
+            "mechanically_enforceable": 9,
+            "restates_code_or_types": 39
+          }
+        },
+        "live": {
+          "exists": true,
+          "bytes": 23064,
+          "sha256": "5917fa362970b68dd9bc0f4d28b68989eb8dcc31b7af9ac7832c03c6c8785894",
+          "triage": {
+            "segmented_units": 222,
+            "categories": {
+              "restates_code_or_types": 39,
+              "mechanically_enforceable": 9,
+              "irreducible_judgment": 174
+            },
+            "semantic_verification": false
+          }
+        },
+        "delta_bytes": 0
+      },
+      {
+        "path": "docs/RELEASE_GOVERNANCE.md",
+        "original": {
+          "bytes": 6812,
+          "sha256": "8df6cd6680d11cc00e5aa45d26ee8fa678096362310c76bd704280eb67f6424b",
+          "matches_inventory": true,
+          "triage": {
+            "irreducible_judgment": 119,
+            "mechanically_enforceable": 3,
+            "restates_code_or_types": 3
+          }
+        },
+        "live": {
+          "exists": true,
+          "bytes": 6812,
+          "sha256": "8df6cd6680d11cc00e5aa45d26ee8fa678096362310c76bd704280eb67f6424b",
+          "triage": {
+            "segmented_units": 125,
+            "categories": {
+              "restates_code_or_types": 3,
+              "mechanically_enforceable": 3,
+              "irreducible_judgment": 119
+            },
+            "semantic_verification": false
+          }
+        },
+        "delta_bytes": 0
+      },
+      {
+        "path": "docs/RELEASE_NOTES.md",
+        "original": {
+          "bytes": 6089,
+          "sha256": "e2bb40c4570e5080971a154fa464511671668004abfe687b926c01f2ab81093c",
+          "matches_inventory": true,
+          "triage": {
+            "irreducible_judgment": 75,
+            "mechanically_enforceable": 3
+          }
+        },
+        "live": {
+          "exists": true,
+          "bytes": 6089,
+          "sha256": "e2bb40c4570e5080971a154fa464511671668004abfe687b926c01f2ab81093c",
+          "triage": {
+            "segmented_units": 78,
+            "categories": {
+              "restates_code_or_types": 0,
+              "mechanically_enforceable": 3,
+              "irreducible_judgment": 75
+            },
+            "semantic_verification": false
+          }
+        },
+        "delta_bytes": 0
+      },
+      {
+        "path": "docs/RELEASE_PROCESS.md",
+        "original": {
+          "bytes": 3098,
+          "sha256": "4c484c3fad734f548c45b63e8fecca6949090baac79cd3056c0a562720c1d867",
+          "matches_inventory": true,
+          "triage": {
+            "irreducible_judgment": 42,
+            "mechanically_enforceable": 4,
+            "restates_code_or_types": 1
+          }
+        },
+        "live": {
+          "exists": true,
+          "bytes": 3098,
+          "sha256": "4c484c3fad734f548c45b63e8fecca6949090baac79cd3056c0a562720c1d867",
+          "triage": {
+            "segmented_units": 47,
+            "categories": {
+              "restates_code_or_types": 1,
+              "mechanically_enforceable": 4,
+              "irreducible_judgment": 42
+            },
+            "semantic_verification": false
+          }
+        },
+        "delta_bytes": 0
+      },
+      {
+        "path": "docs/RESEARCH_FINDINGS.md",
+        "original": {
+          "bytes": 4443,
+          "sha256": "a4bfaadae35bcf76afe8fa79624b71a2cfc23de48eb40a9cd78d90599f21256a",
+          "matches_inventory": true,
+          "triage": {
+            "irreducible_judgment": 36,
+            "mechanically_enforceable": 3
+          }
+        },
+        "live": {
+          "exists": true,
+          "bytes": 4443,
+          "sha256": "a4bfaadae35bcf76afe8fa79624b71a2cfc23de48eb40a9cd78d90599f21256a",
+          "triage": {
+            "segmented_units": 39,
+            "categories": {
+              "restates_code_or_types": 0,
+              "mechanically_enforceable": 3,
+              "irreducible_judgment": 36
+            },
+            "semantic_verification": false
+          }
+        },
+        "delta_bytes": 0
+      },
+      {
+        "path": "docs/RESEARCH_FINDINGS_18_2.md",
+        "original": {
+          "bytes": 5792,
+          "sha256": "c705f18d63c4c66287e1b7aed89e855ecb1cb7b634f93f4e2aec7b11d121bcb5",
+          "matches_inventory": true,
+          "triage": {
+            "irreducible_judgment": 34,
+            "mechanically_enforceable": 1
+          }
+        },
+        "live": {
+          "exists": true,
+          "bytes": 5792,
+          "sha256": "c705f18d63c4c66287e1b7aed89e855ecb1cb7b634f93f4e2aec7b11d121bcb5",
+          "triage": {
+            "segmented_units": 35,
+            "categories": {
+              "restates_code_or_types": 0,
+              "mechanically_enforceable": 1,
+              "irreducible_judgment": 34
+            },
+            "semantic_verification": false
+          }
+        },
+        "delta_bytes": 0
+      },
+      {
+        "path": "docs/RESEARCH_FINDINGS_18_3.md",
+        "original": {
+          "bytes": 5275,
+          "sha256": "ec1ec175af74442f96f90b9377e199716225833914e4cffb3bd17ae21d08a07c",
+          "matches_inventory": true,
+          "triage": {
+            "irreducible_judgment": 49,
+            "mechanically_enforceable": 4
+          }
+        },
+        "live": {
+          "exists": true,
+          "bytes": 5275,
+          "sha256": "ec1ec175af74442f96f90b9377e199716225833914e4cffb3bd17ae21d08a07c",
+          "triage": {
+            "segmented_units": 53,
+            "categories": {
+              "restates_code_or_types": 0,
+              "mechanically_enforceable": 4,
+              "irreducible_judgment": 49
+            },
+            "semantic_verification": false
+          }
+        },
+        "delta_bytes": 0
+      },
+      {
+        "path": "docs/RESEARCH_FINDINGS_18_4.md",
+        "original": {
+          "bytes": 7685,
+          "sha256": "8cf5b6d338b3e22f5546318af633e0a6a935ec20f249471e8e13a70aa4cdb7ab",
+          "matches_inventory": true,
+          "triage": {
+            "irreducible_judgment": 60,
+            "mechanically_enforceable": 2
+          }
+        },
+        "live": {
+          "exists": true,
+          "bytes": 7685,
+          "sha256": "8cf5b6d338b3e22f5546318af633e0a6a935ec20f249471e8e13a70aa4cdb7ab",
+          "triage": {
+            "segmented_units": 62,
+            "categories": {
+              "restates_code_or_types": 0,
+              "mechanically_enforceable": 2,
+              "irreducible_judgment": 60
+            },
+            "semantic_verification": false
+          }
+        },
+        "delta_bytes": 0
+      },
+      {
+        "path": "docs/RESEARCH_FINDINGS_18_5.md",
+        "original": {
+          "bytes": 3447,
+          "sha256": "4c9a8509d55e3a29bf753e1241f981b8f44f25df3124a05646710b854d00b4b1",
+          "matches_inventory": true,
+          "triage": {
+            "irreducible_judgment": 17
+          }
+        },
+        "live": {
+          "exists": true,
+          "bytes": 3447,
+          "sha256": "4c9a8509d55e3a29bf753e1241f981b8f44f25df3124a05646710b854d00b4b1",
+          "triage": {
+            "segmented_units": 17,
+            "categories": {
+              "restates_code_or_types": 0,
+              "mechanically_enforceable": 0,
+              "irreducible_judgment": 17
+            },
+            "semantic_verification": false
+          }
+        },
+        "delta_bytes": 0
+      },
+      {
+        "path": "docs/ROADMAP.md",
+        "original": {
+          "bytes": 4231,
+          "sha256": "039d2d397f39eb85fce4396359f52c7f8ea73496e00a023d09c1799e44aa4c7b",
+          "matches_inventory": true,
+          "triage": {
+            "irreducible_judgment": 60
+          }
+        },
+        "live": {
+          "exists": true,
+          "bytes": 4231,
+          "sha256": "039d2d397f39eb85fce4396359f52c7f8ea73496e00a023d09c1799e44aa4c7b",
+          "triage": {
+            "segmented_units": 60,
+            "categories": {
+              "restates_code_or_types": 0,
+              "mechanically_enforceable": 0,
+              "irreducible_judgment": 60
+            },
+            "semantic_verification": false
+          }
+        },
+        "delta_bytes": 0
+      },
+      {
+        "path": "docs/ROADMAP_DUAL_TRACK.md",
+        "original": {
+          "bytes": 23660,
+          "sha256": "f7747bef1c768a633ce206addd916e29415f6b62175c0102ca36bb5f1fa195c8",
+          "matches_inventory": true,
+          "triage": {
+            "irreducible_judgment": 225,
+            "mechanically_enforceable": 12,
+            "restates_code_or_types": 6
+          }
+        },
+        "live": {
+          "exists": true,
+          "bytes": 23660,
+          "sha256": "f7747bef1c768a633ce206addd916e29415f6b62175c0102ca36bb5f1fa195c8",
+          "triage": {
+            "segmented_units": 243,
+            "categories": {
+              "restates_code_or_types": 6,
+              "mechanically_enforceable": 12,
+              "irreducible_judgment": 225
+            },
+            "semantic_verification": false
+          }
+        },
+        "delta_bytes": 0
+      },
+      {
+        "path": "docs/RTM.md",
+        "original": {
+          "bytes": 22658,
+          "sha256": "124578a9e9925b4bb0cebc1955747fe3918e8e968c0b83ed681fa2442e219d04",
+          "matches_inventory": true,
+          "triage": {
+            "irreducible_judgment": 61,
+            "restates_code_or_types": 126,
+            "mechanically_enforceable": 1
+          }
+        },
+        "live": {
+          "exists": true,
+          "bytes": 22658,
+          "sha256": "124578a9e9925b4bb0cebc1955747fe3918e8e968c0b83ed681fa2442e219d04",
+          "triage": {
+            "segmented_units": 188,
+            "categories": {
+              "restates_code_or_types": 126,
+              "mechanically_enforceable": 1,
+              "irreducible_judgment": 61
+            },
+            "semantic_verification": false
+          }
+        },
+        "delta_bytes": 0
+      },
+      {
+        "path": "docs/SECURITY.md",
+        "original": {
+          "bytes": 3258,
+          "sha256": "d2507650a276676df43c8aacb69ad6b5b60c94cfe18579c6458d0b1f17b8ead7",
+          "matches_inventory": true,
+          "triage": {
+            "irreducible_judgment": 32,
+            "restates_code_or_types": 9
+          }
+        },
+        "live": {
+          "exists": true,
+          "bytes": 3258,
+          "sha256": "d2507650a276676df43c8aacb69ad6b5b60c94cfe18579c6458d0b1f17b8ead7",
+          "triage": {
+            "segmented_units": 41,
+            "categories": {
+              "restates_code_or_types": 9,
+              "mechanically_enforceable": 0,
+              "irreducible_judgment": 32
+            },
+            "semantic_verification": false
+          }
+        },
+        "delta_bytes": 0
+      },
+      {
+        "path": "docs/SUPPORT.md",
+        "original": {
+          "bytes": 3124,
+          "sha256": "d4d0be0f5ee8daff2e4551166d4b0a14bd5e8c3003c0db35d03cebba983c9f80",
+          "matches_inventory": true,
+          "triage": {
+            "irreducible_judgment": 52
+          }
+        },
+        "live": {
+          "exists": true,
+          "bytes": 3124,
+          "sha256": "d4d0be0f5ee8daff2e4551166d4b0a14bd5e8c3003c0db35d03cebba983c9f80",
+          "triage": {
+            "segmented_units": 52,
+            "categories": {
+              "restates_code_or_types": 0,
+              "mechanically_enforceable": 0,
+              "irreducible_judgment": 52
+            },
+            "semantic_verification": false
+          }
+        },
+        "delta_bytes": 0
+      },
+      {
+        "path": "docs/TROUBLESHOOTING_GUIDE.md",
+        "original": {
+          "bytes": 6068,
+          "sha256": "085ee11d4afea448bf13f8106e609a53bfb0146ccba6a0ad77503ca2328a417f",
+          "matches_inventory": true,
+          "triage": {
+            "irreducible_judgment": 76,
+            "restates_code_or_types": 11,
+            "mechanically_enforceable": 4
+          }
+        },
+        "live": {
+          "exists": true,
+          "bytes": 6068,
+          "sha256": "085ee11d4afea448bf13f8106e609a53bfb0146ccba6a0ad77503ca2328a417f",
+          "triage": {
+            "segmented_units": 91,
+            "categories": {
+              "restates_code_or_types": 11,
+              "mechanically_enforceable": 4,
+              "irreducible_judgment": 76
+            },
+            "semantic_verification": false
+          }
+        },
+        "delta_bytes": 0
+      },
+      {
+        "path": "docs/UPGRADE_GUIDE.md",
+        "original": {
+          "bytes": 2995,
+          "sha256": "a4f47a2c5630fa18d240c1226bab8b88705c933b0a5c649c9812087d8e53428d",
+          "matches_inventory": true,
+          "triage": {
+            "irreducible_judgment": 21,
+            "restates_code_or_types": 5,
+            "mechanically_enforceable": 1
+          }
+        },
+        "live": {
+          "exists": true,
+          "bytes": 2995,
+          "sha256": "a4f47a2c5630fa18d240c1226bab8b88705c933b0a5c649c9812087d8e53428d",
+          "triage": {
+            "segmented_units": 27,
+            "categories": {
+              "restates_code_or_types": 5,
+              "mechanically_enforceable": 1,
+              "irreducible_judgment": 21
+            },
+            "semantic_verification": false
+          }
+        },
+        "delta_bytes": 0
+      },
+      {
+        "path": "docs/report.md",
+        "original": {
+          "bytes": 277664,
+          "sha256": "386c6f8c408ea3aefcffa7b7a66400999a0b0e98e40e684bfe68ba97bf11e0ce",
+          "matches_inventory": true,
+          "triage": {
+            "mechanically_enforceable": 173,
+            "irreducible_judgment": 1758,
+            "restates_code_or_types": 248
+          }
+        },
+        "live": {
+          "exists": true,
+          "bytes": 276324,
+          "sha256": "2df59bc5b7abc9e4907d50be3a2229b221833aa38ac289b329cde25c3e82bfd4",
+          "triage": {
+            "segmented_units": 2153,
+            "categories": {
+              "restates_code_or_types": 248,
+              "mechanically_enforceable": 158,
+              "irreducible_judgment": 1747
+            },
+            "semantic_verification": false
+          }
+        },
+        "delta_bytes": -1340
+      },
+      {
+        "path": "docs/rule.md",
+        "original": {
+          "bytes": 7475,
+          "sha256": "fa831988a309fe8bf27fc24ba55f81952cb89a7737797f8109e612f2a35eb5fe",
+          "matches_inventory": true,
+          "triage": {
+            "irreducible_judgment": 194,
+            "mechanically_enforceable": 22
+          }
+        },
+        "live": {
+          "exists": false,
+          "bytes": 0,
+          "sha256": null
+        },
+        "delta_bytes": -7475
+      },
+      {
+        "path": "mockup.md",
+        "original": {
+          "bytes": 42717,
+          "sha256": "321382b4ff0561c98d04fe33175a441355664658679833e84bcaa09b970f3939",
+          "matches_inventory": true,
+          "triage": {
+            "irreducible_judgment": 405,
+            "mechanically_enforceable": 19,
+            "restates_code_or_types": 17
+          }
+        },
+        "live": {
+          "exists": true,
+          "bytes": 42341,
+          "sha256": "cb87b789ff659f92cd54726e82ca096145bc9d0248b0860d6d0b12da05cf4682",
+          "triage": {
+            "segmented_units": 439,
+            "categories": {
+              "restates_code_or_types": 16,
+              "mechanically_enforceable": 18,
+              "irreducible_judgment": 405
+            },
+            "semantic_verification": false
+          }
+        },
+        "delta_bytes": -376
+      }
+    ]
+  },
+  "newuserinstructions": [
+    {
+      "path": "AGENTS.md",
+      "bytes": 732,
+      "sha256": "dae26eb3d47dbdcb0697b327fcc5fdc00d10e26f4ce29fba65875c3cf201f3a5",
+      "text": "# Execution\nKeep file reads/edits local. Run shell via ms-offload \"<command>\".\nIf no %TEMP%\\ms-hot.flag and no concurrent projects/agents, single read-only checks under 15s may run locally. At >=80C/60% CPU (flag), or with concurrency, offload all nontrivial/batched work immediately.\nKeep Windows-only Win32/GUI/.exe contracts local. Always offload builds, compiles, suites and heavy scripts. Use -NoSync only when source is unchanged.\nBatch 2+ independent checks in one call: ms-offload \"msc rs batch --tasks-file tasks.txt\". Discover eligible nodes; do not assume a fixed 20-node pool. Retrieve artifacts with ms-pull.\nFail fast; never loop-retry a failed offload. High/Max/Ultra quality; 3-5 reads before edits; no audit loops.\n",
+      "classification": "newuserinstructions",
+      "prior_observed_and_preserved": {
+        "path": ".audit-work/root-instructions-before-wave18/AGENTS.md",
+        "bytes": 1112,
+        "sha256": "c7a910be1e7194e490529efbb3059b3002c73010297147e5b86dab29b66a41b5",
+        "text": "# Thermal-Aware + Speed-First Offload Rules (ms-cluster: 20 Containers / ~300 GB RAM)\n1. Thermal-Aware Threshold (80C / 60% CPU Guard):\n   - When laptop is COOL (no %TEMP%\\ms-hot.flag): keep single tiny <15s read-only checks (git status, ls, rg, --help) LOCAL for 0.2s speed.\n   - When running multiple concurrent projects/subagents OR whenever %TEMP%\\ms-hot.flag exists (laptop >=80C or >=60% CPU): offload ALL non-trivial and batched work to ms-cluster immediately to keep the laptop cool.\n   - Keep Windows-only Win32/GUI/.exe contracts LOCAL (never send Windows-only binaries to Linux workers).\n2. Heavy & Parallel Compute (ALWAYS Offload):\n   - Full builds, compiles, test suites, heavy scripts -> ms-offload \"<command>\" (use `ms-offload -NoSync` when source files did not change).\n   - For 2+ independent checks (build + lint + typecheck + tests), ALWAYS batch in ONE parallel call across all 20 nodes:\n     ms-offload \"msc rs batch --tasks-file tasks.txt\"\n3. Fail-Fast & Ship-First:\n   - Never loop-retry a failed offload; fail fast. High/Max/Ultra quality, max 3-5 reads before editing, zero audit loops."
+      },
+      "change_from_previous_review_bytes": -380,
+      "within_previously_observed_800_byte_contract": true,
+      "contract_provenance": "Earlier read-only review of tools/contracts/main.go:428; no source semantic review or contract execution in this report task."
+    },
+    {
+      "path": "CLAUDE.md",
+      "bytes": 732,
+      "sha256": "dae26eb3d47dbdcb0697b327fcc5fdc00d10e26f4ce29fba65875c3cf201f3a5",
+      "text": "# Execution\nKeep file reads/edits local. Run shell via ms-offload \"<command>\".\nIf no %TEMP%\\ms-hot.flag and no concurrent projects/agents, single read-only checks under 15s may run locally. At >=80C/60% CPU (flag), or with concurrency, offload all nontrivial/batched work immediately.\nKeep Windows-only Win32/GUI/.exe contracts local. Always offload builds, compiles, suites and heavy scripts. Use -NoSync only when source is unchanged.\nBatch 2+ independent checks in one call: ms-offload \"msc rs batch --tasks-file tasks.txt\". Discover eligible nodes; do not assume a fixed 20-node pool. Retrieve artifacts with ms-pull.\nFail fast; never loop-retry a failed offload. High/Max/Ultra quality; 3-5 reads before edits; no audit loops.\n",
+      "classification": "newuserinstructions",
+      "prior_observed_and_preserved": {
+        "path": ".audit-work/root-instructions-before-wave18/CLAUDE.md",
+        "bytes": 1112,
+        "sha256": "c7a910be1e7194e490529efbb3059b3002c73010297147e5b86dab29b66a41b5",
+        "text": "# Thermal-Aware + Speed-First Offload Rules (ms-cluster: 20 Containers / ~300 GB RAM)\n1. Thermal-Aware Threshold (80C / 60% CPU Guard):\n   - When laptop is COOL (no %TEMP%\\ms-hot.flag): keep single tiny <15s read-only checks (git status, ls, rg, --help) LOCAL for 0.2s speed.\n   - When running multiple concurrent projects/subagents OR whenever %TEMP%\\ms-hot.flag exists (laptop >=80C or >=60% CPU): offload ALL non-trivial and batched work to ms-cluster immediately to keep the laptop cool.\n   - Keep Windows-only Win32/GUI/.exe contracts LOCAL (never send Windows-only binaries to Linux workers).\n2. Heavy & Parallel Compute (ALWAYS Offload):\n   - Full builds, compiles, test suites, heavy scripts -> ms-offload \"<command>\" (use `ms-offload -NoSync` when source files did not change).\n   - For 2+ independent checks (build + lint + typecheck + tests), ALWAYS batch in ONE parallel call across all 20 nodes:\n     ms-offload \"msc rs batch --tasks-file tasks.txt\"\n3. Fail-Fast & Ship-First:\n   - Never loop-retry a failed offload; fail fast. High/Max/Ultra quality, max 3-5 reads before editing, zero audit loops."
+      },
+      "change_from_previous_review_bytes": -380,
+      "within_previously_observed_800_byte_contract": true,
+      "contract_provenance": "Earlier read-only review of tools/contracts/main.go:428; no source semantic review or contract execution in this report task."
+    }
+  ],
+  "previous_chat_review": {
+    "document_files": 155,
+    "document_bytes": 2972452,
+    "active_document_files": 47,
+    "active_document_bytes": 984306,
+    "active_triage": {
+      "restates_code_or_types": 1152,
+      "mechanically_enforceable": 469,
+      "irreducible_judgment": 6910
+    },
+    "root_instructions": {
+      "bytes_each": 1112,
+      "sha256": "c7a910be1e7194e490529efbb3059b3002c73010297147e5b86dab29b66a41b5"
+    },
+    "limitations": "These are the earlier reported measurements, not asserted as current. Earlier prose did not separately enumerate every private state path; this JSON does.",
+    "changes_since_previous_review": {
+      "root_instruction_bytes_each_now": 732,
+      "root_instruction_byte_delta_combined": -760,
+      "newly_observed_document_paths": [
+        ".audit-work/root-instructions-before-wave18/AGENTS.md",
+        ".audit-work/root-instructions-before-wave18/CLAUDE.md",
+        ".reality-input/snapshots/wave18-current/AGENTS.md"
+      ],
+      "newly_observed_document_bytes": 3336,
+      "creation_provenance": "Observed existing files; this review did not create these backups or snapshots."
+    }
+  },
+  "comparisons": {
+    "audit_inventory": {
+      "recorded_rows": 49,
+      "matching_present": 44,
+      "correctly_absent": [
+        ".clinerules",
+        "GEMINI.md",
+        "docs/rule.md"
+      ],
+      "expected_present_but_missing": [],
+      "stale_entries": [
+        {
+          "path": "AGENTS.md",
+          "recorded": {
+            "exists": true,
+            "bytes": 202,
+            "sha256": "f7cb0dfcaf29a7b5c1cb845d374624d132375179036718ecc2b7f4d2955d6552"
+          },
+          "live": {
+            "exists": true,
+            "bytes": 732,
+            "sha256": "dae26eb3d47dbdcb0697b327fcc5fdc00d10e26f4ce29fba65875c3cf201f3a5"
+          }
+        },
+        {
+          "path": "CLAUDE.md",
+          "recorded": {
+            "exists": false,
+            "bytes": 0,
+            "sha256": null
+          },
+          "live": {
+            "exists": true,
+            "bytes": 732,
+            "sha256": "dae26eb3d47dbdcb0697b327fcc5fdc00d10e26f4ce29fba65875c3cf201f3a5"
+          }
+        }
+      ],
+      "discovered_document_paths_not_in_artifact": [
+        ".audit-input/baseline/.clinerules",
+        ".audit-input/baseline/AGENTS.md",
+        ".audit-input/baseline/AUDIT_RESULTS.md",
+        ".audit-input/baseline/AUDIT_RESULTS_DEEP.md",
+        ".audit-input/baseline/CLAUDE.md",
+        ".audit-input/baseline/GEMINI.md",
+        ".audit-input/baseline/README.md",
+        ".audit-input/baseline/docs/ARCHITECTURE.md",
+        ".audit-input/baseline/docs/AUDIT_REPORT_HINDI.md",
+        ".audit-input/baseline/docs/Architecture_Debt.md",
+        ".audit-input/baseline/docs/BENCHMARK_PLAN.md",
+        ".audit-input/baseline/docs/CHANGELOG.md",
+        ".audit-input/baseline/docs/COGNITIVE_REVIEW.md",
+        ".audit-input/baseline/docs/COMPLIANCE_REVIEW.md",
+        ".audit-input/baseline/docs/CONFIGURATION_GUIDE.md",
+        ".audit-input/baseline/docs/CONTRIBUTING.md",
+        ".audit-input/baseline/docs/DEEP_RESEARCH_HOTSPOT_TUNNEL_2026-07-26.md",
+        ".audit-input/baseline/docs/DIGITAL_TWIN_REVIEW.md",
+        ".audit-input/baseline/docs/DOWNGRADE_GUIDE.md",
+        ".audit-input/baseline/docs/FGTGE_REVIEW.md",
+        ".audit-input/baseline/docs/FINAL_EVALUATION.md",
+        ".audit-input/baseline/docs/HOTSPOT_REVIEW.md",
+        ".audit-input/baseline/docs/ICEE_REVIEW.md",
+        ".audit-input/baseline/docs/INCIDENT_RESPONSE_DISASTER_RECOVERY.md",
+        ".audit-input/baseline/docs/MIGRATION_GUIDE.md",
+        ".audit-input/baseline/docs/MONITORING_SETUP.md",
+        ".audit-input/baseline/docs/OPERATIONAL_READINESS_REVIEW.md",
+        ".audit-input/baseline/docs/OPERATIONS_RUNBOOK.md",
+        ".audit-input/baseline/docs/PRODUCTION_RISK_REGISTER.md",
+        ".audit-input/baseline/docs/RELEASE_DECISION.md",
+        ".audit-input/baseline/docs/RELEASE_GATES.md",
+        ".audit-input/baseline/docs/RELEASE_GOVERNANCE.md",
+        ".audit-input/baseline/docs/RELEASE_NOTES.md",
+        ".audit-input/baseline/docs/RELEASE_PROCESS.md",
+        ".audit-input/baseline/docs/RESEARCH_FINDINGS.md",
+        ".audit-input/baseline/docs/RESEARCH_FINDINGS_18_2.md",
+        ".audit-input/baseline/docs/RESEARCH_FINDINGS_18_3.md",
+        ".audit-input/baseline/docs/RESEARCH_FINDINGS_18_4.md",
+        ".audit-input/baseline/docs/RESEARCH_FINDINGS_18_5.md",
+        ".audit-input/baseline/docs/ROADMAP.md",
+        ".audit-input/baseline/docs/ROADMAP_DUAL_TRACK.md",
+        ".audit-input/baseline/docs/RTM.md",
+        ".audit-input/baseline/docs/SECURITY.md",
+        ".audit-input/baseline/docs/SUPPORT.md",
+        ".audit-input/baseline/docs/TROUBLESHOOTING_GUIDE.md",
+        ".audit-input/baseline/docs/UPGRADE_GUIDE.md",
+        ".audit-input/baseline/docs/report.md",
+        ".audit-input/baseline/docs/rule.md",
+        ".audit-input/baseline/mockup.md",
+        ".audit-input/original/.clinerules",
+        ".audit-input/original/AGENTS.md",
+        ".audit-input/original/AUDIT_RESULTS.md",
+        ".audit-input/original/AUDIT_RESULTS_DEEP.md",
+        ".audit-input/original/CLAUDE.md",
+        ".audit-input/original/GEMINI.md",
+        ".audit-input/original/README.md",
+        ".audit-input/original/docs/ARCHITECTURE.md",
+        ".audit-input/original/docs/AUDIT_REPORT_HINDI.md",
+        ".audit-input/original/docs/Architecture_Debt.md",
+        ".audit-input/original/docs/BENCHMARK_PLAN.md",
+        ".audit-input/original/docs/CHANGELOG.md",
+        ".audit-input/original/docs/COGNITIVE_REVIEW.md",
+        ".audit-input/original/docs/COMPLIANCE_REVIEW.md",
+        ".audit-input/original/docs/CONFIGURATION_GUIDE.md",
+        ".audit-input/original/docs/CONTRIBUTING.md",
+        ".audit-input/original/docs/DEEP_RESEARCH_HOTSPOT_TUNNEL_2026-07-26.md",
+        ".audit-input/original/docs/DIGITAL_TWIN_REVIEW.md",
+        ".audit-input/original/docs/DOWNGRADE_GUIDE.md",
+        ".audit-input/original/docs/FGTGE_REVIEW.md",
+        ".audit-input/original/docs/FINAL_EVALUATION.md",
+        ".audit-input/original/docs/HOTSPOT_REVIEW.md",
+        ".audit-input/original/docs/ICEE_REVIEW.md",
+        ".audit-input/original/docs/INCIDENT_RESPONSE_DISASTER_RECOVERY.md",
+        ".audit-input/original/docs/MIGRATION_GUIDE.md",
+        ".audit-input/original/docs/MONITORING_SETUP.md",
+        ".audit-input/original/docs/OPERATIONAL_READINESS_REVIEW.md",
+        ".audit-input/original/docs/OPERATIONS_RUNBOOK.md",
+        ".audit-input/original/docs/PRODUCTION_RISK_REGISTER.md",
+        ".audit-input/original/docs/RELEASE_DECISION.md",
+        ".audit-input/original/docs/RELEASE_GATES.md",
+        ".audit-input/original/docs/RELEASE_GOVERNANCE.md",
+        ".audit-input/original/docs/RELEASE_NOTES.md",
+        ".audit-input/original/docs/RELEASE_PROCESS.md",
+        ".audit-input/original/docs/RESEARCH_FINDINGS.md",
+        ".audit-input/original/docs/RESEARCH_FINDINGS_18_2.md",
+        ".audit-input/original/docs/RESEARCH_FINDINGS_18_3.md",
+        ".audit-input/original/docs/RESEARCH_FINDINGS_18_4.md",
+        ".audit-input/original/docs/RESEARCH_FINDINGS_18_5.md",
+        ".audit-input/original/docs/ROADMAP.md",
+        ".audit-input/original/docs/ROADMAP_DUAL_TRACK.md",
+        ".audit-input/original/docs/RTM.md",
+        ".audit-input/original/docs/SECURITY.md",
+        ".audit-input/original/docs/SUPPORT.md",
+        ".audit-input/original/docs/TROUBLESHOOTING_GUIDE.md",
+        ".audit-input/original/docs/UPGRADE_GUIDE.md",
+        ".audit-input/original/docs/report.md",
+        ".audit-input/original/docs/rule.md",
+        ".audit-input/original/mockup.md",
+        ".audit-work/audit-report-before-wave13.md",
+        ".audit-work/root-instructions-before-wave18/AGENTS.md",
+        ".audit-work/root-instructions-before-wave18/CLAUDE.md",
+        ".reality-input/snapshots/final/AGENTS.md",
+        ".reality-input/snapshots/final10/AGENTS.md",
+        ".reality-input/snapshots/final11/AGENTS.md",
+        ".reality-input/snapshots/final13/AGENTS.md",
+        ".reality-input/snapshots/final14/AGENTS.md",
+        ".reality-input/snapshots/wave06/AGENTS.md",
+        ".reality-input/snapshots/wave07/AGENTS.md",
+        ".reality-input/snapshots/wave08/AGENTS.md",
+        ".reality-input/snapshots/wave09/AGENTS.md",
+        ".reality-input/snapshots/wave18-current/AGENTS.md",
+        "audit/REPORT.md"
+      ],
+      "qualification": "Absence from an artifact is compared with that artifact's stated exclusions, not automatically treated as a discovery error."
+    },
+    "wave11": {
+      "recorded_rows": 50,
+      "matching_present": 44,
+      "correctly_absent": [
+        ".clinerules",
+        "GEMINI.md",
+        "docs/rule.md"
+      ],
+      "expected_present_but_missing": [],
+      "stale_entries": [
+        {
+          "path": "AGENTS.md",
+          "recorded": {
+            "exists": true,
+            "bytes": 202,
+            "sha256": "f7cb0dfcaf29a7b5c1cb845d374624d132375179036718ecc2b7f4d2955d6552"
+          },
+          "live": {
+            "exists": true,
+            "bytes": 732,
+            "sha256": "dae26eb3d47dbdcb0697b327fcc5fdc00d10e26f4ce29fba65875c3cf201f3a5"
+          }
+        },
+        {
+          "path": "CLAUDE.md",
+          "recorded": {
+            "exists": false,
+            "bytes": 0,
+            "sha256": null
+          },
+          "live": {
+            "exists": true,
+            "bytes": 732,
+            "sha256": "dae26eb3d47dbdcb0697b327fcc5fdc00d10e26f4ce29fba65875c3cf201f3a5"
+          }
+        },
+        {
+          "path": "audit/REPORT.md",
+          "recorded": {
+            "exists": true,
+            "bytes": 21920,
+            "sha256": "ee1cb9379a3c57ada17b2e5860971d7611dc000f8a98ea2259f657a3f603e8ac"
+          },
+          "live": {
+            "exists": true,
+            "bytes": 22130,
+            "sha256": "bffb719a3fc435ca01f1c623fe555c32ace30a512ac327addbe43f0b66c57b21"
+          }
+        }
+      ],
+      "discovered_document_paths_not_in_artifact": [
+        ".audit-input/baseline/.clinerules",
+        ".audit-input/baseline/AGENTS.md",
+        ".audit-input/baseline/AUDIT_RESULTS.md",
+        ".audit-input/baseline/AUDIT_RESULTS_DEEP.md",
+        ".audit-input/baseline/CLAUDE.md",
+        ".audit-input/baseline/GEMINI.md",
+        ".audit-input/baseline/README.md",
+        ".audit-input/baseline/docs/ARCHITECTURE.md",
+        ".audit-input/baseline/docs/AUDIT_REPORT_HINDI.md",
+        ".audit-input/baseline/docs/Architecture_Debt.md",
+        ".audit-input/baseline/docs/BENCHMARK_PLAN.md",
+        ".audit-input/baseline/docs/CHANGELOG.md",
+        ".audit-input/baseline/docs/COGNITIVE_REVIEW.md",
+        ".audit-input/baseline/docs/COMPLIANCE_REVIEW.md",
+        ".audit-input/baseline/docs/CONFIGURATION_GUIDE.md",
+        ".audit-input/baseline/docs/CONTRIBUTING.md",
+        ".audit-input/baseline/docs/DEEP_RESEARCH_HOTSPOT_TUNNEL_2026-07-26.md",
+        ".audit-input/baseline/docs/DIGITAL_TWIN_REVIEW.md",
+        ".audit-input/baseline/docs/DOWNGRADE_GUIDE.md",
+        ".audit-input/baseline/docs/FGTGE_REVIEW.md",
+        ".audit-input/baseline/docs/FINAL_EVALUATION.md",
+        ".audit-input/baseline/docs/HOTSPOT_REVIEW.md",
+        ".audit-input/baseline/docs/ICEE_REVIEW.md",
+        ".audit-input/baseline/docs/INCIDENT_RESPONSE_DISASTER_RECOVERY.md",
+        ".audit-input/baseline/docs/MIGRATION_GUIDE.md",
+        ".audit-input/baseline/docs/MONITORING_SETUP.md",
+        ".audit-input/baseline/docs/OPERATIONAL_READINESS_REVIEW.md",
+        ".audit-input/baseline/docs/OPERATIONS_RUNBOOK.md",
+        ".audit-input/baseline/docs/PRODUCTION_RISK_REGISTER.md",
+        ".audit-input/baseline/docs/RELEASE_DECISION.md",
+        ".audit-input/baseline/docs/RELEASE_GATES.md",
+        ".audit-input/baseline/docs/RELEASE_GOVERNANCE.md",
+        ".audit-input/baseline/docs/RELEASE_NOTES.md",
+        ".audit-input/baseline/docs/RELEASE_PROCESS.md",
+        ".audit-input/baseline/docs/RESEARCH_FINDINGS.md",
+        ".audit-input/baseline/docs/RESEARCH_FINDINGS_18_2.md",
+        ".audit-input/baseline/docs/RESEARCH_FINDINGS_18_3.md",
+        ".audit-input/baseline/docs/RESEARCH_FINDINGS_18_4.md",
+        ".audit-input/baseline/docs/RESEARCH_FINDINGS_18_5.md",
+        ".audit-input/baseline/docs/ROADMAP.md",
+        ".audit-input/baseline/docs/ROADMAP_DUAL_TRACK.md",
+        ".audit-input/baseline/docs/RTM.md",
+        ".audit-input/baseline/docs/SECURITY.md",
+        ".audit-input/baseline/docs/SUPPORT.md",
+        ".audit-input/baseline/docs/TROUBLESHOOTING_GUIDE.md",
+        ".audit-input/baseline/docs/UPGRADE_GUIDE.md",
+        ".audit-input/baseline/docs/report.md",
+        ".audit-input/baseline/docs/rule.md",
+        ".audit-input/baseline/mockup.md",
+        ".audit-input/original/.clinerules",
+        ".audit-input/original/AGENTS.md",
+        ".audit-input/original/AUDIT_RESULTS.md",
+        ".audit-input/original/AUDIT_RESULTS_DEEP.md",
+        ".audit-input/original/CLAUDE.md",
+        ".audit-input/original/GEMINI.md",
+        ".audit-input/original/README.md",
+        ".audit-input/original/docs/ARCHITECTURE.md",
+        ".audit-input/original/docs/AUDIT_REPORT_HINDI.md",
+        ".audit-input/original/docs/Architecture_Debt.md",
+        ".audit-input/original/docs/BENCHMARK_PLAN.md",
+        ".audit-input/original/docs/CHANGELOG.md",
+        ".audit-input/original/docs/COGNITIVE_REVIEW.md",
+        ".audit-input/original/docs/COMPLIANCE_REVIEW.md",
+        ".audit-input/original/docs/CONFIGURATION_GUIDE.md",
+        ".audit-input/original/docs/CONTRIBUTING.md",
+        ".audit-input/original/docs/DEEP_RESEARCH_HOTSPOT_TUNNEL_2026-07-26.md",
+        ".audit-input/original/docs/DIGITAL_TWIN_REVIEW.md",
+        ".audit-input/original/docs/DOWNGRADE_GUIDE.md",
+        ".audit-input/original/docs/FGTGE_REVIEW.md",
+        ".audit-input/original/docs/FINAL_EVALUATION.md",
+        ".audit-input/original/docs/HOTSPOT_REVIEW.md",
+        ".audit-input/original/docs/ICEE_REVIEW.md",
+        ".audit-input/original/docs/INCIDENT_RESPONSE_DISASTER_RECOVERY.md",
+        ".audit-input/original/docs/MIGRATION_GUIDE.md",
+        ".audit-input/original/docs/MONITORING_SETUP.md",
+        ".audit-input/original/docs/OPERATIONAL_READINESS_REVIEW.md",
+        ".audit-input/original/docs/OPERATIONS_RUNBOOK.md",
+        ".audit-input/original/docs/PRODUCTION_RISK_REGISTER.md",
+        ".audit-input/original/docs/RELEASE_DECISION.md",
+        ".audit-input/original/docs/RELEASE_GATES.md",
+        ".audit-input/original/docs/RELEASE_GOVERNANCE.md",
+        ".audit-input/original/docs/RELEASE_NOTES.md",
+        ".audit-input/original/docs/RELEASE_PROCESS.md",
+        ".audit-input/original/docs/RESEARCH_FINDINGS.md",
+        ".audit-input/original/docs/RESEARCH_FINDINGS_18_2.md",
+        ".audit-input/original/docs/RESEARCH_FINDINGS_18_3.md",
+        ".audit-input/original/docs/RESEARCH_FINDINGS_18_4.md",
+        ".audit-input/original/docs/RESEARCH_FINDINGS_18_5.md",
+        ".audit-input/original/docs/ROADMAP.md",
+        ".audit-input/original/docs/ROADMAP_DUAL_TRACK.md",
+        ".audit-input/original/docs/RTM.md",
+        ".audit-input/original/docs/SECURITY.md",
+        ".audit-input/original/docs/SUPPORT.md",
+        ".audit-input/original/docs/TROUBLESHOOTING_GUIDE.md",
+        ".audit-input/original/docs/UPGRADE_GUIDE.md",
+        ".audit-input/original/docs/report.md",
+        ".audit-input/original/docs/rule.md",
+        ".audit-input/original/mockup.md",
+        ".audit-work/audit-report-before-wave13.md",
+        ".audit-work/root-instructions-before-wave18/AGENTS.md",
+        ".audit-work/root-instructions-before-wave18/CLAUDE.md",
+        ".reality-input/snapshots/final/AGENTS.md",
+        ".reality-input/snapshots/final10/AGENTS.md",
+        ".reality-input/snapshots/final11/AGENTS.md",
+        ".reality-input/snapshots/final13/AGENTS.md",
+        ".reality-input/snapshots/final14/AGENTS.md",
+        ".reality-input/snapshots/wave06/AGENTS.md",
+        ".reality-input/snapshots/wave07/AGENTS.md",
+        ".reality-input/snapshots/wave08/AGENTS.md",
+        ".reality-input/snapshots/wave09/AGENTS.md",
+        ".reality-input/snapshots/wave18-current/AGENTS.md"
+      ],
+      "qualification": "Absence from an artifact is compared with that artifact's stated exclusions, not automatically treated as a discovery error."
+    },
+    "wave13": {
+      "recorded_rows": 148,
+      "matching_present": 143,
+      "correctly_absent": [
+        ".clinerules",
+        "GEMINI.md",
+        "docs/rule.md"
+      ],
+      "expected_present_but_missing": [],
+      "stale_entries": [
+        {
+          "path": "AGENTS.md",
+          "recorded": {
+            "exists": true,
+            "bytes": 202,
+            "sha256": "f7cb0dfcaf29a7b5c1cb845d374624d132375179036718ecc2b7f4d2955d6552"
+          },
+          "live": {
+            "exists": true,
+            "bytes": 732,
+            "sha256": "dae26eb3d47dbdcb0697b327fcc5fdc00d10e26f4ce29fba65875c3cf201f3a5"
+          }
+        },
+        {
+          "path": "CLAUDE.md",
+          "recorded": {
+            "exists": false,
+            "bytes": 0,
+            "sha256": null
+          },
+          "live": {
+            "exists": true,
+            "bytes": 732,
+            "sha256": "dae26eb3d47dbdcb0697b327fcc5fdc00d10e26f4ce29fba65875c3cf201f3a5"
+          }
+        }
+      ],
+      "discovered_document_paths_not_in_artifact": [
+        ".audit-work/audit-report-before-wave13.md",
+        ".audit-work/root-instructions-before-wave18/AGENTS.md",
+        ".audit-work/root-instructions-before-wave18/CLAUDE.md",
+        ".reality-input/snapshots/final/AGENTS.md",
+        ".reality-input/snapshots/final10/AGENTS.md",
+        ".reality-input/snapshots/final11/AGENTS.md",
+        ".reality-input/snapshots/final13/AGENTS.md",
+        ".reality-input/snapshots/final14/AGENTS.md",
+        ".reality-input/snapshots/wave06/AGENTS.md",
+        ".reality-input/snapshots/wave07/AGENTS.md",
+        ".reality-input/snapshots/wave08/AGENTS.md",
+        ".reality-input/snapshots/wave09/AGENTS.md",
+        ".reality-input/snapshots/wave18-current/AGENTS.md"
+      ],
+      "qualification": "Absence from an artifact is compared with that artifact's stated exclusions, not automatically treated as a discovery error."
+    }
+  },
+  "related_instruction_and_evidence_files": [
+    {
+      "path": "audit/inventory.json",
+      "bytes": 30055,
+      "sha256": "12b8351ce74961d1968f8bf2fc6b47e10176817cd2da437cf3db284b9d166cfe"
+    },
+    {
+      "path": "audit/claims.jsonl",
+      "bytes": 3252421,
+      "sha256": "168a61222af41f634068deef488c9f799ca5ebd1c8840c8284f5feda88c4cb74"
+    },
+    {
+      "path": "audit/rule-map.json",
+      "bytes": 2053,
+      "sha256": "94feaef753ce11c35733446865ec15b15ae47ada9776c9007192b39b5b565af2"
+    },
+    {
+      "path": "audit/plan.json",
+      "bytes": 1693,
+      "sha256": "be69f04e9657a132d829c33d02b62d2fcfd493d2002bc79d722d93ba8637f0a2"
+    },
+    {
+      "path": "audit/preregistered.json",
+      "bytes": 3265,
+      "sha256": "31d24ff4419ea3c3c45ae5f6a4a07ebc2070877f1b2b4eff8d9c6a8c9522d5f1"
+    },
+    {
+      "path": "audit/conditions.json",
+      "bytes": 9844,
+      "sha256": "db38a7f0d8d4626d478ea23e534fd3487decf9cb8ea681d3ac9ae25cfe87c310"
+    },
+    {
+      "path": "audit/prose-pruning.json",
+      "bytes": 4408,
+      "sha256": "13e22e9104650c9040fbff5dc28093d1558e9fa7b2e11b8153eae8a25faeb5dc"
+    },
+    {
+      "path": "reality/evidence/doc-inventory-current-wave11.json",
+      "bytes": 31450,
+      "sha256": "9430314a2952ed99bc08e72138c71b81b5779fc70cee1c5bdb1129200c9bdf37"
+    },
+    {
+      "path": "reality/evidence/doc-inventory-current-wave13.json",
+      "bytes": 123626,
+      "sha256": "b05821ffd7a8ddfc8b3f47d168cc0943e97e328ec5849e0dd162162dc8eb9a88"
+    },
+    {
+      "path": "reality/evidence/doc-source-crosswalk-wave11.json",
+      "bytes": 259016,
+      "sha256": "3c90c7486fc56f0b85d566be179361256532c1c23d3e7105566b0dc848fe3517"
+    },
+    {
+      "path": "reality/evidence/doc-source-crosswalk-wave14-overlay.json",
+      "bytes": 4920,
+      "sha256": "686e63276e5e598d53c829710921ec338ce728da8e7ba4b677540990025f49d1"
+    },
+    {
+      "path": ".github/workflows/contracts.yml",
+      "bytes": 923,
+      "sha256": "38b93cfa3d43d0c7455a6b02a373ad2cf426b159bcbc2025276c2fe6afa75d5d"
+    },
+    {
+      "path": ".omc/project-memory.json",
+      "bytes": 9079,
+      "sha256": "77ca2c27d658a3b16c9e59db8031c8d69f68dc762cdc729f6a8fe37cc9cba40f"
+    },
+    {
+      "path": "tools/audit/inventory.py",
+      "bytes": 5999,
+      "sha256": "a602e2e0b1208192a487c16d07873854bf35629d67ef4d551fa8c99145cb0523"
+    }
+  ],
+  "auxiliary_agent_metadata": {
+    "files": [
+      {
+        "path": ".omc/project-memory.json",
+        "bytes": 9079,
+        "sha256": "77ca2c27d658a3b16c9e59db8031c8d69f68dc762cdc729f6a8fe37cc9cba40f",
+        "scope": "generated_agent_memory",
+        "classification": "stale source/command cache; no userDirectives"
+      },
+      {
+        "path": ".omc/sessions/11ddbed4-dc2e-47e5-bae0-07e967ab9410.json",
+        "bytes": 189,
+        "sha256": "adcee9bf15a6cb2bf9482898c71a58d0bd724f1d251cf8c483e672013d317319",
+        "scope": "private_agent_session_state",
+        "classification": "telemetry; excluded from document claim totals"
+      },
+      {
+        "path": ".omc/sessions/1a46c108-aa49-4ff1-a091-2b5db446a020.json",
+        "bytes": 189,
+        "sha256": "5f5694d5b53777d7567b92622c9d8b78e565de597e395ec724ba2a2996242fd7",
+        "scope": "private_agent_session_state",
+        "classification": "telemetry; excluded from document claim totals"
+      },
+      {
+        "path": ".omc/sessions/251180fc-0437-43fc-93c9-1cbfa28df17d.json",
+        "bytes": 189,
+        "sha256": "c8ddeb3ee9143bce2754df1c9c367ad5435519232863bfd371298707d132d9fe",
+        "scope": "private_agent_session_state",
+        "classification": "telemetry; excluded from document claim totals"
+      },
+      {
+        "path": ".omc/sessions/4a43a01e-17f3-4163-bc94-f634c503a780.json",
+        "bytes": 189,
+        "sha256": "7ae7da7833f0e5430cd0f4073433d36ebcea72bf08a0ea087492e5709d8dd096",
+        "scope": "private_agent_session_state",
+        "classification": "telemetry; excluded from document claim totals"
+      },
+      {
+        "path": ".omc/sessions/4a5f2d00-8afc-4534-993a-f550bf170a26.json",
+        "bytes": 189,
+        "sha256": "0183b051ad5e5a7a4f76cedd25a6e635d97c6f48228e885cb9798e0b9d9b442b",
+        "scope": "private_agent_session_state",
+        "classification": "telemetry; excluded from document claim totals"
+      },
+      {
+        "path": ".omc/sessions/641aaec2-e84c-4d46-b16c-05445f97350d.json",
+        "bytes": 189,
+        "sha256": "d7b7d234afdcab623ff21325d2d46867e4a60fb5ea7d26d92ca079ede0883605",
+        "scope": "private_agent_session_state",
+        "classification": "telemetry; excluded from document claim totals"
+      },
+      {
+        "path": ".omc/sessions/7ddb876a-e798-4422-a836-bd75eb49eddf.json",
+        "bytes": 189,
+        "sha256": "44f34f84f7c3dcb20571a8fe5c437a0fc3ec3c21c5544bf1965c5f74c26864cd",
+        "scope": "private_agent_session_state",
+        "classification": "telemetry; excluded from document claim totals"
+      },
+      {
+        "path": ".omc/sessions/81479228-cf40-4c4b-af7b-25a781c62110.json",
+        "bytes": 189,
+        "sha256": "0fb21af6ae35e3a9baa02aa1492d0ac9ef8c4a29eca6eaaff44ebeb782ea7145",
+        "scope": "private_agent_session_state",
+        "classification": "telemetry; excluded from document claim totals"
+      },
+      {
+        "path": ".omc/sessions/9979481a-507f-418b-9166-e30b68578f51.json",
+        "bytes": 189,
+        "sha256": "e08dfc741e3e0dab10710955810f8272f4278c5dc14f97420b57adda66c5c227",
+        "scope": "private_agent_session_state",
+        "classification": "telemetry; excluded from document claim totals"
+      },
+      {
+        "path": ".omc/sessions/9d8d0d82-0af3-4331-8e1e-1dbed4e92be6.json",
+        "bytes": 189,
+        "sha256": "707f7171563ac9062d7b310ba51015e4dc605dab3c872957becd877421bbbce9",
+        "scope": "private_agent_session_state",
+        "classification": "telemetry; excluded from document claim totals"
+      },
+      {
+        "path": ".omc/sessions/a2a8eed0-fcab-4ec0-9662-5e79fa7ceb22.json",
+        "bytes": 189,
+        "sha256": "b61338a0e402faf12086c76666bda8e5d693c137e8421833abf82d971515c93c",
+        "scope": "private_agent_session_state",
+        "classification": "telemetry; excluded from document claim totals"
+      },
+      {
+        "path": ".omc/sessions/a9c36600-6a7b-498b-bfaf-879b983440c6.json",
+        "bytes": 189,
+        "sha256": "4c1fdb5efe7ff1602625cdcafafe628eb5e6a5294de67aa41d5563f634bfee8b",
+        "scope": "private_agent_session_state",
+        "classification": "telemetry; excluded from document claim totals"
+      },
+      {
+        "path": ".omc/sessions/d5d96a1c-00ce-4281-a519-aa7d118aa440.json",
+        "bytes": 189,
+        "sha256": "534f5ffe03d15d8503760ae6fe3177ef3dc5497fccccc8586f46523d177560c2",
+        "scope": "private_agent_session_state",
+        "classification": "telemetry; excluded from document claim totals"
+      },
+      {
+        "path": ".omc/sessions/dc8b6613-428a-4829-a0b0-b4d7049d5586.json",
+        "bytes": 189,
+        "sha256": "4caf00c32b34fbcf55b6ae8d23fa3394f8d57c81d833051c85f437ff6cb80f1b",
+        "scope": "private_agent_session_state",
+        "classification": "telemetry; excluded from document claim totals"
+      },
+      {
+        "path": ".omc/sessions/ded0fedf-df4a-4169-9443-8324a2f98500.json",
+        "bytes": 189,
+        "sha256": "5ec937b729fff8b4eca8b4a2936876da41a6bd3d9a24af49818f07051c799712",
+        "scope": "private_agent_session_state",
+        "classification": "telemetry; excluded from document claim totals"
+      },
+      {
+        "path": ".omc/sessions/e6bf7446-b87c-4189-bade-c8de8a6f30ba.json",
+        "bytes": 189,
+        "sha256": "a08fe10f1908a7b29525841af00a1c421b4dfee02f35e04592fe33f3a11ff8f0",
+        "scope": "private_agent_session_state",
+        "classification": "telemetry; excluded from document claim totals"
+      },
+      {
+        "path": ".omc/sessions/f67046ec-1537-4091-8713-8bcdb5c6c5cc.json",
+        "bytes": 189,
+        "sha256": "db769b9a01e772fd5550a0717f23350b4ac727eeee24726677959b17e8554c4e",
+        "scope": "private_agent_session_state",
+        "classification": "telemetry; excluded from document claim totals"
+      },
+      {
+        "path": ".omc/state/checkpoints/checkpoint-2026-07-26T08-38-56-293Z.json",
+        "bytes": 285,
+        "sha256": "f0effb899d7ecbcbee09564dbca9e0e4dc15b769129a5b641dcd98e1f9ae5379",
+        "scope": "private_agent_session_state",
+        "classification": "telemetry; excluded from document claim totals"
+      },
+      {
+        "path": ".omc/state/sessions/11ddbed4-dc2e-47e5-bae0-07e967ab9410/pre-tool-advisory-throttle.json",
+        "bytes": 552,
+        "sha256": "5675ce1e847c799805305c5cf246792cb577fa8b573696fbb06fead7e33597b9",
+        "scope": "private_agent_session_state",
+        "classification": "telemetry; excluded from document claim totals"
+      },
+      {
+        "path": ".omc/state/sessions/641aaec2-e84c-4d46-b16c-05445f97350d/last-tool-error-state.json",
+        "bytes": 643,
+        "sha256": "8e8f0a9abea726dc2dbd17a0c3b900adfaf92cf706c1518f2d144a872d7d2632",
+        "scope": "private_agent_session_state",
+        "classification": "telemetry; excluded from document claim totals"
+      },
+      {
+        "path": ".omc/state/sessions/641aaec2-e84c-4d46-b16c-05445f97350d/mission-state.json",
+        "bytes": 6230,
+        "sha256": "945ac22c45d660e1def4d8c1f3d3485c2dbfaba6cf4060e0a0b6bd86268269c8",
+        "scope": "private_agent_session_state",
+        "classification": "telemetry; excluded from document claim totals"
+      },
+      {
+        "path": ".omc/state/sessions/641aaec2-e84c-4d46-b16c-05445f97350d/pre-tool-advisory-throttle.json",
+        "bytes": 2543,
+        "sha256": "fa7bb96a34f3638f2ba5bd83ef99f2531f882912f2b2974d8220bba5e0870e6f",
+        "scope": "private_agent_session_state",
+        "classification": "telemetry; excluded from document claim totals"
+      },
+      {
+        "path": ".omc/state/sessions/641aaec2-e84c-4d46-b16c-05445f97350d/subagent-tracking-state.json",
+        "bytes": 3768,
+        "sha256": "591458c63a09551858dc022c07dbd9ea9c8cb8fc04877730415bf8d258fa1163",
+        "scope": "private_agent_session_state",
+        "classification": "telemetry; excluded from document claim totals"
+      },
+      {
+        "path": ".omc/state/sessions/81479228-cf40-4c4b-af7b-25a781c62110/last-tool-error-state.json",
+        "bytes": 407,
+        "sha256": "5520f8218924f11618f7f77804e07183d7b15d34014f859ff4fd28badf45a3a7",
+        "scope": "private_agent_session_state",
+        "classification": "telemetry; excluded from document claim totals"
+      },
+      {
+        "path": ".omc/state/sessions/81479228-cf40-4c4b-af7b-25a781c62110/mission-state.json",
+        "bytes": 1880,
+        "sha256": "b1a9ec3955644b993eb54ac00df014220bb6779c7c7f488b95d837101dfe7553",
+        "scope": "private_agent_session_state",
+        "classification": "telemetry; excluded from document claim totals"
+      },
+      {
+        "path": ".omc/state/sessions/81479228-cf40-4c4b-af7b-25a781c62110/pre-tool-advisory-throttle.json",
+        "bytes": 1210,
+        "sha256": "331186203b00c28ffffa8d3a1faa691f49cf8d328ca64cde7b1868476226f4f2",
+        "scope": "private_agent_session_state",
+        "classification": "telemetry; excluded from document claim totals"
+      },
+      {
+        "path": ".omc/state/sessions/81479228-cf40-4c4b-af7b-25a781c62110/subagent-tracking-state.json",
+        "bytes": 327,
+        "sha256": "306970dba6c4ed2b681a3982c4a8dbb875e441fe59d6558b9c5ce0cccf3a71b7",
+        "scope": "private_agent_session_state",
+        "classification": "telemetry; excluded from document claim totals"
+      }
+    ],
+    "total_files": 28,
+    "total_bytes": 30137,
+    "project_memory": {
+      "path": ".omc/project-memory.json",
+      "recorded_project_root": "C:\\Users\\Unkno\\Videos\\New folder\\network tunnel",
+      "build": {
+        "buildCommand": "cd \"C:/Users/Unkno/Videos/New folder/network tunnel\" && go build ./pkg/runtime/distributed/ 2>&1",
+        "testCommand": "cd \"C:/Users/Unkno/Videos/New folder/network tunnel\" && go test ./pkg/runtime/distributed/ -timeout 60s -v 2>&1 | tail -40",
+        "lintCommand": null,
+        "devCommand": null,
+        "scripts": {}
+      },
+      "userDirectives": [],
+      "already_acknowledged_by": "audit/inventory.json auxiliary_metadata",
+      "status": "stale old workspace paths; not newly discovered policy"
+    }
+  },
+  "existing_semantic_evidence": {
+    "source_semantic_review_repeated": false,
+    "wave11": {
+      "path": "reality/evidence/doc-source-crosswalk-wave11.json",
+      "counts": {
+        "documents": 2,
+        "semantic_review_records": 22,
+        "configuration_semantic_records": 15,
+        "rtm_semantic_records": 7,
+        "semantic_status_counts": {
+          "IMPLEMENTED_UNVERIFIED": 10,
+          "CONTRADICTED_BY_SOURCE": 7,
+          "UNKNOWN": 5
+        },
+        "semantic_test_verified_records": 0,
+        "rtm_requirement_rows_in_document": 149,
+        "rtm_implementation_reference_rows_crosswalked": 125,
+        "rtm_reference_occurrences": 126,
+        "rtm_exact_file_reference_occurrences": 111,
+        "rtm_shorthand_reference_occurrences": 2,
+        "rtm_directory_reference_occurrences": 8,
+        "rtm_unbound_literal_reference_occurrences": 5,
+        "rtm_non_source_reference_rows_outside_scope": 24,
+        "rtm_summary_rows_not_evaluated": 20,
+        "existing_receipt_files_read": 2,
+        "existing_focused_tests_identified": 2,
+        "tests_run_in_this_task": 0,
+        "shell_commands_run": 0,
+        "online_requests": 0
+      },
+      "qualification": "Recorded historical counts and source judgments are carried forward without reverification against current source."
+    },
+    "wave14": {
+      "path": "reality/evidence/doc-source-crosswalk-wave14-overlay.json",
+      "counts": {
+        "test_verified": 6,
+        "original_crosswalk_static_test_verified": 0,
+        "original_crosswalk_preserved": true
+      },
+      "qualification": "This overlay records positive executable evidence without rewriting the immutable static crosswalk or converting its original literal claims into broader claims.",
+      "receipt_references": [
+        {
+          "path": "reality/evidence/validation-wave14/contracts/artifacts/reality/task-contracts.json",
+          "exists": true,
+          "bytes": 38576,
+          "sha256": "4c8bfe93d643ca43a0b10709f4d3357317d829022abc5ee3ada2e7070948d28f",
+          "recorded_exit_code": 0,
+          "executed_in_this_review": false
+        },
+        {
+          "path": "reality/evidence/validation-wave14/api-race/artifacts/reality/task-packages.json",
+          "exists": true,
+          "bytes": 38477,
+          "sha256": "de3c4f1029822b00a8b04c0a479a5c9a4ef8395778b35a6d4d5594454c0c5da5",
+          "recorded_exit_code": 0,
+          "executed_in_this_review": false
+        },
+        {
+          "path": "reality/evidence/validation-wave13/control-race/artifacts/reality/task-control.json",
+          "exists": false,
+          "bytes": 0,
+          "sha256": null,
+          "executed_in_this_review": false
+        },
+        {
+          "path": "reality/evidence/validation-wave14/python-check/artifacts/reality/task-python-check.json",
+          "exists": true,
+          "bytes": 72464,
+          "sha256": "6441f4fcbb76ea4de777a2044e2997db06f81367caf8845ab3fee3a84d9f591d",
+          "recorded_exit_code": 0,
+          "executed_in_this_review": false
+        }
+      ]
+    },
+    "missing_CFG_history_receipt": {
+      "assertion_id": "CFG-history",
+      "path": "reality/evidence/validation-wave13/control-race/artifacts/reality/task-control.json",
+      "exists": false,
+      "bytes": 0,
+      "sha256": null,
+      "status": "missing_local_receipt",
+      "qualification": "Overlay records a test_verified assertion, but this referenced receipt is absent locally. This is not a new test result and does not establish that the historical test never ran."
+    }
+  },
+  "limitations": [
+    "Inventory and category counts describe the bytes read during this review; concurrent external changes can occur after those reads.",
+    "Classification is lexical triage, not complete atomic semantic classification, verified redundancy, actual enforcement, or proof of irreducible judgment.",
+    "Source semantic review, builds, test suites, shell commands, cluster commands, network calls and destructive operations were not performed.",
+    "Existing receipt exit codes are historical metadata only; tests were not rerun or rebound to current source.",
+    "Original49 byte reduction is a structural size comparison, not evidence of improved agent performance or successful ablation.",
+    "The previous 1112-byte AGENTS budget finding is historical: current AGENTS and CLAUDE are 732 bytes each; the 800-byte threshold is attributed to the earlier source read, not revalidated here.",
+    "Private agent telemetry is recorded separately; arbitrary runtime JSON, logs, binaries, proofs and source code are outside the document claim inventory unless used as specifically listed evidence.",
+    "Host-installed skills are outside repository-local scope. No repository skills or cursor rules were found.",
+    "No previous inventory, receipt, source, snapshot, or prose file is modified by this report."
+  ],
+  "activity": {
+    "shell_commands": 0,
+    "builds": 0,
+    "tests": 0,
+    "network_requests": 0,
+    "source_semantic_reviews": 0,
+    "existing_file_writes": 0,
+    "new_file_writes": 1,
+    "write_mode": "wx",
+    "receipt_files_preserved": true,
+    "input_stability_check": {
+      "files_rechecked": 202,
+      "changed_files": [],
+      "method": "Reread already-inventoried bytes and compare hashes before the single write; not a source semantic review."
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "phase": "self-test",
+  "argv": [
+    "/usr/bin/python3",
+    "/root/projects/network-tunnel-latest/tools/reality/ablation_cli.py",
+    "self-test"
+  ],
+  "exit_code": 0,
+  "started_at": 1796670233.9364896,
+  "ended_at": 1796670239.1249442,
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "aae2d201d4293549469d34ca16d04bd0b980336f67c8a70cf75f35063079eb25"
+}

@@ -1,0 +1,16 @@
+{
+  "archive_digest": "52ef1cec66d863c9ef21cfbe43f535f0c6449a60dbbdd426d92a6812b79edd25",
+  "enforcement": "admission+affinity+file_size+timeout+lease_process_group+sampled_descendant_RSS; no delegated cgroup hard limits",
+  "exit_code": 0,
+  "kind": "finished",
+  "log_bytes": [
+    920,
+    26672
+  ],
+  "logs_truncated": false,
+  "process_elapsed_seconds": 49.1116669990588,
+  "reason": "",
+  "remote_ended": 1796669612.8202477,
+  "remote_started": 1796669563.7085803,
+  "result_digest": "52ef1cec66d863c9ef21cfbe43f535f0c6449a60dbbdd426d92a6812b79edd25"
+}

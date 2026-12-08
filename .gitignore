@@ -21,3 +21,14 @@ Desktop.ini
 *.dylib
 *.test
 *.out
+
+# Reproducible audit inputs and generated evidence
+.audit-input/
+.audit-work/
+artifacts/agent-audit/
+
+# Python tooling cache
+__pycache__/
+
+.reality-input/
+artifacts/reality/

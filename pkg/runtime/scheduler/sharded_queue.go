@@ -27,23 +27,32 @@ type ShardedQueue struct {
 	shardBits uint32 // number of bits for shard index
 }
 
-// NewShardedQueue creates a sharded queue with the given shard count.
-// If count <= 0, runtime.NumCPU is used. The actual count is rounded up
-// to the next power of 2 (for fast modulo via masking).
+// Each shard initially reserves space for 64 tasks; cap constructor allocations.
+const maxShardedQueueShards = 256
+
+// NewShardedQueue creates a queue with a dedicated high-priority shard and
+// at least one regular shard. Nonpositive counts use runtime.NumCPU. The total
+// count is clamped to [2, 256], then rounded up to a power of two.
 func NewShardedQueue(shardCount int) *ShardedQueue {
 	if shardCount <= 0 {
 		shardCount = runtime.NumCPU()
 	}
-	// Round up to power of 2
-	p := uint32(1)
-	for p < uint32(shardCount) {
+	if shardCount < 2 {
+		shardCount = 2
+	}
+	if shardCount > maxShardedQueueShards {
+		shardCount = maxShardedQueueShards
+	}
+	// Bound before rounding so shifts and allocations cannot overflow.
+	p := 2
+	for p < shardCount {
 		p <<= 1
 	}
-	shardCount = int(p)
+	shardCount = p
 
 	sq := &ShardedQueue{
 		shards:    make([]*shard, shardCount-1), // one shard reserved for high-priority
-		mask:      p - 1,
+		mask:      uint32(p - 1),
 		shardBits: 0,
 	}
 
@@ -104,10 +113,17 @@ func (sq *ShardedQueue) TryPop(hint int) *Task {
 
 	// Iterate regular shards starting from hint
 	n := len(sq.shards)
+	idx := hint % n
+	if idx < 0 {
+		idx += n
+	}
 	for i := 0; i < n; i++ {
-		idx := (hint + i) % n
 		if task := sq.tryPopShard(sq.shards[idx]); task != nil {
 			return task
+		}
+		idx++
+		if idx == n {
+			idx = 0
 		}
 	}
 	return nil

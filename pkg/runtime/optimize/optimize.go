@@ -315,16 +315,6 @@ func (af *AdaptiveFramework) Config() Config {
 	return af.cfg
 }
 
-func (af *AdaptiveFramework) notifyOptimizationApplied(opt Optimization, before, after float64) {
-	af.mu.RLock()
-	observers := make([]Observer, len(af.observers))
-	copy(observers, af.observers)
-	af.mu.RUnlock()
-	for _, o := range observers {
-		o.OnOptimizationApplied(opt, before, after)
-	}
-}
-
 func (af *AdaptiveFramework) notifyOptimizationRolledBack(opt Optimization, reason string) {
 	af.mu.RLock()
 	observers := make([]Observer, len(af.observers))

@@ -36,8 +36,8 @@ func TestZTEngineDisabled(t *testing.T) {
 	if err != nil {
 		t.Fatalf("VerifyRequest: %v", err)
 	}
-	if result.Decision != "allow" {
-		t.Errorf("expected allow when disabled, got %s", result.Decision)
+	if result.Decision != "deny" || result.Reason == "" {
+		t.Errorf("disabled verification must explicitly deny, got %#v", result)
 	}
 }
 

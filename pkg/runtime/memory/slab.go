@@ -20,13 +20,17 @@ type slabClass struct {
 
 	mu       sync.Mutex
 	pages    []*slabPage
-	freeList []int // indices of free elements in the current slab
+	freeList []slabSlot
+}
+
+type slabSlot struct {
+	page  *slabPage
+	index int
 }
 
 type slabPage struct {
-	data  []byte
-	base  unsafe.Pointer // pointer to data[0] for page-lookup in Free()
-	arena []byte         // mmap'd backing (simulated with Go slice for portability)
+	data []byte
+	base unsafe.Pointer // pointer to data[0] for page-lookup in Free()
 }
 
 // SlabAllocator provides lock-free-ish fixed-size allocation.
@@ -34,7 +38,6 @@ type slabPage struct {
 // from a free-list. When a slab is exhausted, a new slab is appended.
 type SlabAllocator struct {
 	classes []slabClass
-	pageSz  int
 }
 
 // NewSlabAllocator creates a slab allocator with the given page size.
@@ -43,16 +46,12 @@ func NewSlabAllocator(pageSize int) *SlabAllocator {
 	if pageSize <= 0 {
 		pageSize = 4096
 	}
-	sa := &SlabAllocator{pageSz: pageSize}
+	sa := &SlabAllocator{}
 	for _, sz := range slabSizes {
-		count := pageSize / sz
-		if count < 2 {
-			count = 2
-		}
 		sa.classes = append(sa.classes, slabClass{
 			size:      sz,
-			pageSize:  pageSize,
-			elemCount: count,
+			pageSize:  max(pageSize, sz),
+			elemCount: max(1, pageSize/sz),
 		})
 	}
 	return sa
@@ -89,11 +88,9 @@ func (sc *slabClass) allocate() (unsafe.Pointer, error) {
 
 	// If we have free indices, reuse
 	if len(sc.freeList) > 0 {
-		idx := sc.freeList[len(sc.freeList)-1]
+		slot := sc.freeList[len(sc.freeList)-1]
 		sc.freeList = sc.freeList[:len(sc.freeList)-1]
-		page := sc.pages[len(sc.pages)-1]
-		offset := idx * sc.size
-		return unsafe.Pointer(&page.data[offset]), nil
+		return unsafe.Pointer(&slot.page.data[slot.index*sc.size]), nil
 	}
 
 	// Need a new slab page
@@ -103,7 +100,7 @@ func (sc *slabClass) allocate() (unsafe.Pointer, error) {
 
 	// Populate free list for the new page (all but first element)
 	for i := 1; i < sc.elemCount; i++ {
-		sc.freeList = append(sc.freeList, i)
+		sc.freeList = append(sc.freeList, slabSlot{page: page, index: i})
 	}
 	return page.base, nil
 }
@@ -125,7 +122,7 @@ func (sc *slabClass) free(ptr unsafe.Pointer) {
 			offset := int(ptrAddr - pageAddr)
 			idx := offset / sc.size
 			if idx < sc.elemCount && offset%sc.size == 0 {
-				sc.freeList = append(sc.freeList, idx)
+				sc.freeList = append(sc.freeList, slabSlot{page: page, index: idx})
 			}
 			return
 		}

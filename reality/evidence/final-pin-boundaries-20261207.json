@@ -1,0 +1,148 @@
+{
+  "schema_version": 1,
+  "review_date": "2026-12-07",
+  "review_kind": "independent static review",
+  "scope": {
+    "source": "tools/reality/reproduce.py",
+    "delta": "final10 shared elastic.validate_manifest admission check, fixture resource declaration, and three new regression methods",
+    "artifact": "reality/final-manifest.json rerun shape",
+    "source_edits": false,
+    "manifest_edits": false,
+    "existing_receipt_edits": false,
+    "shell_commands_run": 0,
+    "project_code_executions": 0
+  },
+  "reviewed_source": {
+    "path": "tools/reality/reproduce.py",
+    "bytes": 28787,
+    "sha256": "53966ed90db9f48ce92856d396081afb1d93b81a1f6eac893d8f8ab3a42bf90d",
+    "expected_sha256": "53966ed90db9f48ce92856d396081afb1d93b81a1f6eac893d8f8ab3a42bf90d",
+    "expected_hash_matches": true
+  },
+  "reviewed_inputs": [
+    {
+      "path": "tools/reality/elastic.py",
+      "bytes": 62909,
+      "sha256": "727d6063ec0a361f1697434126947e35a7ecd89a7ab1c24c6df013dc7ea315ca"
+    },
+    {
+      "path": "reality/final-manifest.json",
+      "bytes": 19477,
+      "sha256": "255650a08279880385964732cac8cf2d403858e9f859417c80d347fd1e348d81"
+    },
+    {
+      "path": "reality/result-index.json",
+      "bytes": 2185,
+      "sha256": "0ec18c35b2005816bc2142e77293292af765123cc66c7f934c2aa5e68e2dd083"
+    }
+  ],
+  "source_delta_review": {
+    "outcome": "no_findings",
+    "findings": [],
+    "observations": [
+      "The shared scheduler validator runs after strict task ID, argv, bounded timeout, retry, and per-task source-digest checks and before any rerun argv is returned.",
+      "ValueError, KeyError, TypeError and OverflowError from scheduler admission become ValueError, which the CLI reports as integrity=rejected with empty rerun_argv.",
+      "The primary validator covers required resources, dependency existence/cycles, relative cwd and outputs, reserved outputs, environment names/values, and matching task source digests.",
+      "The primary validator copies each task before setting defaults, so admission does not rewrite the decoded manifest.",
+      "The new fixtures pin the modified task manifest before verifying, so admission regressions do not stop at a stale reference hash.",
+      "The rerun uses a string-array outer argv and shlex.join for the cluster command; the run mode, manifest positional argument, state path, and max-seconds option match the primary CLI."
+    ]
+  },
+  "manifest_review": {
+    "observed_manifest_sha256": "255650a08279880385964732cac8cf2d403858e9f859417c80d347fd1e348d81",
+    "result_index_manifest_reference_matches": true,
+    "tasks": 8,
+    "source_root": "../.reality-input/snapshots/final",
+    "source_digest": "2d01b03e5d4066eb9de245c805bb6071f72eeca16992d4bbb2abd0885ad2456f",
+    "task_ids": [
+      "race-0",
+      "race-1",
+      "race-2",
+      "race-3",
+      "race-4",
+      "race-8",
+      "launcher-check",
+      "build-lab"
+    ],
+    "missing_resources_task_count": 8,
+    "mismatched_task_source_digest_count": 8,
+    "admission_assessment": "Observed manifest is not executable. Existing strict source-digest validation should reject it before shared admission; independently, the shared validator requires each missing resources object. This is a static assessment, not an executed result.",
+    "rerun_shape_after_successful_admission": {
+      "argv": [
+        "ms-offload",
+        "python3 tools/reality/elastic.py run reality/final-manifest.json --state artifacts/reality/reproduce-0ec18c35b2005816 --max-seconds 3600"
+      ],
+      "derived_statically": true,
+      "actually_printed_or_executed": false
+    },
+    "findings": [
+      {
+        "id": "manifest-task-resources-missing",
+        "priority": "P2",
+        "path": "reality/final-manifest.json",
+        "line": 387,
+        "title": "All eight task definitions lack required resources",
+        "affected_tasks": [
+          "race-0",
+          "race-1",
+          "race-2",
+          "race-3",
+          "race-4",
+          "race-8",
+          "launcher-check",
+          "build-lab"
+        ],
+        "impact": "elastic.validate_manifest indexes task[\"resources\"], so these observed definitions cannot be admitted to run or prepare-batch. The new reproduce check correctly fails closed.",
+        "owner_action": "Main must supply valid cpu and memory_mb resource declarations when producing the finalized executable manifest."
+      },
+      {
+        "id": "manifest-task-source-pin-stale",
+        "priority": "P2",
+        "path": "reality/final-manifest.json",
+        "line": 398,
+        "title": "All eight task source digests differ from source.digest",
+        "affected_tasks": [
+          "race-0",
+          "race-1",
+          "race-2",
+          "race-3",
+          "race-4",
+          "race-8",
+          "launcher-check",
+          "build-lab"
+        ],
+        "task_source_digest": "4bd0048b6fa69dd37a4e0400b76920584d31e5fbfdc349e2081a9750189791b8",
+        "manifest_source_digest": "2d01b03e5d4066eb9de245c805bb6071f72eeca16992d4bbb2abd0885ad2456f",
+        "impact": "The existing strict reproduce task check and the primary scheduler admission contract both reject this mismatch.",
+        "owner_action": "Main must bind each task to the intended final frozen source digest and refresh index pins through its finalization process."
+      }
+    ],
+    "observations_apply_only_to_read_hash": true
+  },
+  "verification": {
+    "status": "pending",
+    "native_verification_owner": "main",
+    "native_verification_reported_in_flight": true,
+    "tests_run_by_this_review": 0,
+    "test_commands_run_by_this_review": 0,
+    "exit_codes": [],
+    "static_selftest_method_count": 18,
+    "new_regression_method_count": 3,
+    "new_regression_cases": {
+      "resources": 6,
+      "scheduler": 5,
+      "source_digest_mismatch": 1
+    },
+    "new_regression_methods": [
+      "test_missing_or_invalid_resources_reject_rerun",
+      "test_scheduler_admission_contract_rejects_unexecutable_rerun",
+      "test_task_source_digest_mismatch_rejected"
+    ],
+    "note": "No final10 runtime pass is asserted. Native selftests and the final manifest rerun verification remain pending main results."
+  },
+  "limits": [
+    "This review covers only the admission delta and the observed manifest/index rerun shape.",
+    "Frozen source tar contents, live worker capacity, command availability and native execution were not verified.",
+    "Manifest findings describe the exact recorded artifact hash, which main may subsequently replace through authorized finalization."
+  ]
+}

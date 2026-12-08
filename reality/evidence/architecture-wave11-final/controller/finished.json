@@ -1,0 +1,24 @@
+{
+  "started_at": 1796670010.217823,
+  "ended_at": 1796672000.1665866,
+  "exit_code": 1,
+  "argv": [
+    "/usr/bin/python3",
+    "tools/reality/cohort_current.py",
+    "run",
+    "--build-receipt",
+    ".reality-input/cohort11/build-receipt.json",
+    "--race-receipt",
+    ".reality-input/cohort11/race-receipt.json",
+    "--binary",
+    ".reality-input/cohort11/fabric-lab",
+    "--pki",
+    ".reality-input/cohort11/fabric-pki",
+    "--snapshot",
+    ".reality-input/snapshots/final11",
+    "--out",
+    "artifacts/reality/architecture-wave11-independent-setup",
+    "--amendment",
+    "reality/architecture-wave11-independent-setup.json"
+  ]
+}

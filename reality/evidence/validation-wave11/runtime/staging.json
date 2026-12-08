@@ -1,0 +1,384 @@
+{
+  "wave": "wave-b0ff7cedf0c4478191ad8a6e94b847a5",
+  "source_digest": "4066c1be7bbfc503940ee393dfe4e78a4aa7a8aab7e337c9bd1083558a949255",
+  "runner_digest": "727d6063ec0a361f1697434126947e35a7ecd89a7ab1c24c6df013dc7ea315ca",
+  "staged": {
+    "head": {
+      "source_digest": "4066c1be7bbfc503940ee393dfe4e78a4aa7a8aab7e337c9bd1083558a949255",
+      "runner_digest": "727d6063ec0a361f1697434126947e35a7ecd89a7ab1c24c6df013dc7ea315ca",
+      "cpu": 12.0,
+      "memory_bytes": 4784545792,
+      "pids_available": 76725,
+      "identity": "be211dbc0ee57736cc1e3990874426e9ddb8380aee5f0d2f0a399d32554bffcf",
+      "hostname": "vps-5a8c6940",
+      "affinity": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "cpu_pressure": 1.39,
+      "memory_pressure": 0.0,
+      "sampled_at": 1796669551.5397727,
+      "accounting": "affinity+cgroup_ancestors+MemAvailable",
+      "cgroup_count": 4
+    },
+    "ms-terminal@ms-mw-01.tail42abc9.ts.net:2222": {
+      "source_digest": "4066c1be7bbfc503940ee393dfe4e78a4aa7a8aab7e337c9bd1083558a949255",
+      "runner_digest": "727d6063ec0a361f1697434126947e35a7ecd89a7ab1c24c6df013dc7ea315ca",
+      "cpu": 2.0,
+      "memory_bytes": 11895390208,
+      "pids_available": null,
+      "identity": "5ddbe2a0016817b7716cfabd0431752d99c34285ecf82cc5c7c4a98c452ef435",
+      "hostname": "studio-meowghost-web-terminal-281284-36f6-5fb8c7c89c-nd4j6",
+      "affinity": [
+        0,
+        1
+      ],
+      "cpu_pressure": 0.0,
+      "memory_pressure": 0.0,
+      "sampled_at": 1796669557.0946105,
+      "accounting": "affinity+cgroup_ancestors+MemAvailable",
+      "cgroup_count": 13
+    },
+    "ms-terminal@ms-mw-2.tail42abc9.ts.net:2222": {
+      "source_digest": "4066c1be7bbfc503940ee393dfe4e78a4aa7a8aab7e337c9bd1083558a949255",
+      "runner_digest": "727d6063ec0a361f1697434126947e35a7ecd89a7ab1c24c6df013dc7ea315ca",
+      "cpu": 2.0,
+      "memory_bytes": 12980981760,
+      "pids_available": null,
+      "identity": "840ff0612cf7f25f93496349cb7c111e0711f7d57d64e798bffdbe435568eb05",
+      "hostname": "studio-meowghost-web-terminal-2-281308-9fb1-7659886c66-bwdgq",
+      "affinity": [
+        0,
+        1
+      ],
+      "cpu_pressure": 0.0,
+      "memory_pressure": 0.0,
+      "sampled_at": 1796669558.2011783,
+      "accounting": "affinity+cgroup_ancestors+MemAvailable",
+      "cgroup_count": 13
+    },
+    "ms-terminal@ms-mw-3.tail42abc9.ts.net:2222": {
+      "source_digest": "4066c1be7bbfc503940ee393dfe4e78a4aa7a8aab7e337c9bd1083558a949255",
+      "runner_digest": "727d6063ec0a361f1697434126947e35a7ecd89a7ab1c24c6df013dc7ea315ca",
+      "cpu": 2.0,
+      "memory_bytes": 8147091456,
+      "pids_available": null,
+      "identity": "2456ef51c39603ac9d91907e0fe487f295d0ac2bf3e79c2f21d32f15a0d4efa3",
+      "hostname": "studio-meowghost-web-terminal-3-281315-7743-6467cc7bb8-bfvcg",
+      "affinity": [
+        0,
+        1
+      ],
+      "cpu_pressure": 0.0,
+      "memory_pressure": 0.0,
+      "sampled_at": 1796669559.1213775,
+      "accounting": "affinity+cgroup_ancestors+MemAvailable",
+      "cgroup_count": 13
+    },
+    "ms-terminal@ms-mw-4.tail42abc9.ts.net:2222": {
+      "source_digest": "4066c1be7bbfc503940ee393dfe4e78a4aa7a8aab7e337c9bd1083558a949255",
+      "runner_digest": "727d6063ec0a361f1697434126947e35a7ecd89a7ab1c24c6df013dc7ea315ca",
+      "cpu": 2.0,
+      "memory_bytes": 5868081152,
+      "pids_available": null,
+      "identity": "b0b58423c2fd5bcfa71655f488ad58c297d852c0f42dc878bad5f6defc18d5a9",
+      "hostname": "studio-meowghost-web-terminal-4-281384-3d1e-594bb55b45-m86xz",
+      "affinity": [
+        0,
+        1
+      ],
+      "cpu_pressure": 0.0,
+      "memory_pressure": 0.0,
+      "sampled_at": 1796669560.4079502,
+      "accounting": "affinity+cgroup_ancestors+MemAvailable",
+      "cgroup_count": 13
+    },
+    "ms-terminal@ms-dm-01.tail42abc9.ts.net:2222": {
+      "source_digest": "4066c1be7bbfc503940ee393dfe4e78a4aa7a8aab7e337c9bd1083558a949255",
+      "runner_digest": "727d6063ec0a361f1697434126947e35a7ecd89a7ab1c24c6df013dc7ea315ca",
+      "cpu": 2.0,
+      "memory_bytes": 5578174464,
+      "pids_available": null,
+      "identity": "b784ed661cc7adc6667ed04a0877da94560df560954033b662715f77be9c825d",
+      "hostname": "studio-dracmac-d-01-281385-42be-694c85cf56-57lsm",
+      "affinity": [
+        0,
+        1
+      ],
+      "cpu_pressure": 0.0,
+      "memory_pressure": 0.0,
+      "sampled_at": 1796669559.228479,
+      "accounting": "affinity+cgroup_ancestors+MemAvailable",
+      "cgroup_count": 13
+    },
+    "ms-terminal@ms-dm-02.tail42abc9.ts.net:2222": {
+      "source_digest": "4066c1be7bbfc503940ee393dfe4e78a4aa7a8aab7e337c9bd1083558a949255",
+      "runner_digest": "727d6063ec0a361f1697434126947e35a7ecd89a7ab1c24c6df013dc7ea315ca",
+      "cpu": 2.0,
+      "memory_bytes": 10881888256,
+      "pids_available": null,
+      "identity": "b8ce9af3acc080d958014a56b2be0a34fb8b76ba64c19c2b836d12fc2f7f5117",
+      "hostname": "studio-dracmac-d-02-281386-29af-9bd545bf9-p9zr6",
+      "affinity": [
+        0,
+        1
+      ],
+      "cpu_pressure": 0.0,
+      "memory_pressure": 0.0,
+      "sampled_at": 1796669557.9421577,
+      "accounting": "affinity+cgroup_ancestors+MemAvailable",
+      "cgroup_count": 13
+    },
+    "ms-terminal@ms-dm-03.tail42abc9.ts.net:2222": {
+      "source_digest": "4066c1be7bbfc503940ee393dfe4e78a4aa7a8aab7e337c9bd1083558a949255",
+      "runner_digest": "727d6063ec0a361f1697434126947e35a7ecd89a7ab1c24c6df013dc7ea315ca",
+      "cpu": 2.0,
+      "memory_bytes": 10083647488,
+      "pids_available": null,
+      "identity": "cc5bbf1c17606d559e55f567b339475c8c2680691174c99ecd722c043e475a88",
+      "hostname": "studio-dracmac-d-03-281387-f44e-845f9ccfdd-pc4zj",
+      "affinity": [
+        0,
+        1
+      ],
+      "cpu_pressure": 0.0,
+      "memory_pressure": 0.0,
+      "sampled_at": 1796669559.632818,
+      "accounting": "affinity+cgroup_ancestors+MemAvailable",
+      "cgroup_count": 13
+    },
+    "ms-terminal@ms-dm-04.tail42abc9.ts.net:2222": {
+      "source_digest": "4066c1be7bbfc503940ee393dfe4e78a4aa7a8aab7e337c9bd1083558a949255",
+      "runner_digest": "727d6063ec0a361f1697434126947e35a7ecd89a7ab1c24c6df013dc7ea315ca",
+      "cpu": 2.0,
+      "memory_bytes": 11108155392,
+      "pids_available": null,
+      "identity": "3fdf770e1d67abb4c4c01ae0d80dc19e9de8b7267e0ae92bf59e80c7f7d93e3d",
+      "hostname": "studio-dracmac-d-04-281388-2934-6c49cb7cb4-ttwwc",
+      "affinity": [
+        0,
+        1
+      ],
+      "cpu_pressure": 0.0,
+      "memory_pressure": 0.0,
+      "sampled_at": 1796669561.1586773,
+      "accounting": "affinity+cgroup_ancestors+MemAvailable",
+      "cgroup_count": 13
+    },
+    "ms-terminal@ms-dm-05.tail42abc9.ts.net:2222": {
+      "source_digest": "4066c1be7bbfc503940ee393dfe4e78a4aa7a8aab7e337c9bd1083558a949255",
+      "runner_digest": "727d6063ec0a361f1697434126947e35a7ecd89a7ab1c24c6df013dc7ea315ca",
+      "cpu": 2.0,
+      "memory_bytes": 11579559936,
+      "pids_available": null,
+      "identity": "77a7174962d64fc72536499cc71b2d1aac8d1263b5b30559f0ab78a894fb4d28",
+      "hostname": "studio-dracmac-d-05-281389-a5ad-5b58494f5d-rp8sp",
+      "affinity": [
+        0,
+        1
+      ],
+      "cpu_pressure": 0.0,
+      "memory_pressure": 0.0,
+      "sampled_at": 1796669558.7457032,
+      "accounting": "affinity+cgroup_ancestors+MemAvailable",
+      "cgroup_count": 13
+    },
+    "ms-terminal@ms-yo-node-01.tail42abc9.ts.net:2222": {
+      "source_digest": "4066c1be7bbfc503940ee393dfe4e78a4aa7a8aab7e337c9bd1083558a949255",
+      "runner_digest": "727d6063ec0a361f1697434126947e35a7ecd89a7ab1c24c6df013dc7ea315ca",
+      "cpu": 2.0,
+      "memory_bytes": 6385164288,
+      "pids_available": null,
+      "identity": "3c5e47258c1b315bdb3014ba8ce87ee5b35de3913f8494a0af65d025e2c65053",
+      "hostname": "studio-yooounknown-node-01-281372-4c7a-6665548455-bttlx",
+      "affinity": [
+        0,
+        1
+      ],
+      "cpu_pressure": 0.0,
+      "memory_pressure": 0.0,
+      "sampled_at": 1796669557.2445934,
+      "accounting": "affinity+cgroup_ancestors+MemAvailable",
+      "cgroup_count": 13
+    },
+    "ms-terminal@ms-yo-node-02.tail42abc9.ts.net:2222": {
+      "source_digest": "4066c1be7bbfc503940ee393dfe4e78a4aa7a8aab7e337c9bd1083558a949255",
+      "runner_digest": "727d6063ec0a361f1697434126947e35a7ecd89a7ab1c24c6df013dc7ea315ca",
+      "cpu": 2.0,
+      "memory_bytes": 8192438272,
+      "pids_available": null,
+      "identity": "23686a2441c643b97d28276771d176eaa2f62e417987fbe27a9378e89488ec3d",
+      "hostname": "studio-yooounknown-node-02-281379-1e86-5d89bcb6bc-7xjbw",
+      "affinity": [
+        0,
+        1
+      ],
+      "cpu_pressure": 0.0,
+      "memory_pressure": 0.0,
+      "sampled_at": 1796669558.3263803,
+      "accounting": "affinity+cgroup_ancestors+MemAvailable",
+      "cgroup_count": 13
+    },
+    "ms-terminal@ms-node-03.tail42abc9.ts.net:2222": {
+      "source_digest": "4066c1be7bbfc503940ee393dfe4e78a4aa7a8aab7e337c9bd1083558a949255",
+      "runner_digest": "727d6063ec0a361f1697434126947e35a7ecd89a7ab1c24c6df013dc7ea315ca",
+      "cpu": 2.0,
+      "memory_bytes": 10671800320,
+      "pids_available": null,
+      "identity": "f2414f465a35c9f8d6b2d8bed8497a96d1d13b3ad1cb45edba75256a73389779",
+      "hostname": "studio-yooounknown-node-03-281380-460d-69dd7cb69d-j56dv",
+      "affinity": [
+        0,
+        1
+      ],
+      "cpu_pressure": 0.0,
+      "memory_pressure": 0.0,
+      "sampled_at": 1796669558.1129956,
+      "accounting": "affinity+cgroup_ancestors+MemAvailable",
+      "cgroup_count": 13
+    },
+    "ms-terminal@ms-node-04.tail42abc9.ts.net:2222": {
+      "source_digest": "4066c1be7bbfc503940ee393dfe4e78a4aa7a8aab7e337c9bd1083558a949255",
+      "runner_digest": "727d6063ec0a361f1697434126947e35a7ecd89a7ab1c24c6df013dc7ea315ca",
+      "cpu": 2.0,
+      "memory_bytes": 9592590336,
+      "pids_available": null,
+      "identity": "e137bafc30ff8e9aa5df547a0e718f764106b362611d9de30cce6c6750351d64",
+      "hostname": "studio-yooounknown-node-04-281381-ecc8-64c8fbf49f-9f2m2",
+      "affinity": [
+        0,
+        1
+      ],
+      "cpu_pressure": 0.0,
+      "memory_pressure": 0.0,
+      "sampled_at": 1796669559.6951773,
+      "accounting": "affinity+cgroup_ancestors+MemAvailable",
+      "cgroup_count": 13
+    },
+    "ms-terminal@ms-mw-fastghost.tail42abc9.ts.net:2222": {
+      "source_digest": "4066c1be7bbfc503940ee393dfe4e78a4aa7a8aab7e337c9bd1083558a949255",
+      "runner_digest": "727d6063ec0a361f1697434126947e35a7ecd89a7ab1c24c6df013dc7ea315ca",
+      "cpu": 2.0,
+      "memory_bytes": 10599845888,
+      "pids_available": null,
+      "identity": "168f0186a0ff0d156096f5ec9aab3ac3e1884b7fb37555ef7e4cfcd68444bc6a",
+      "hostname": "studio-meowghost-fastghost-281276-a297-99848dc9b-2r9l2",
+      "affinity": [
+        0,
+        1
+      ],
+      "cpu_pressure": 0.0,
+      "memory_pressure": 0.0,
+      "sampled_at": 1796669559.218416,
+      "accounting": "affinity+cgroup_ancestors+MemAvailable",
+      "cgroup_count": 13
+    },
+    "ms-terminal@ms-unkn-node.tail42abc9.ts.net:2222": {
+      "source_digest": "4066c1be7bbfc503940ee393dfe4e78a4aa7a8aab7e337c9bd1083558a949255",
+      "runner_digest": "727d6063ec0a361f1697434126947e35a7ecd89a7ab1c24c6df013dc7ea315ca",
+      "cpu": 2.0,
+      "memory_bytes": 10169724928,
+      "pids_available": null,
+      "identity": "9fa8005b2ecd3fabf1ce1722601c5fae08cce76531f5b1098f5555d33c9915a0",
+      "hostname": "studio-unknown1927-unkn-node-281628-4f99-8665f66856-wzdf6",
+      "affinity": [
+        0,
+        1
+      ],
+      "cpu_pressure": 0.0,
+      "memory_pressure": 0.0,
+      "sampled_at": 1796669560.1249704,
+      "accounting": "affinity+cgroup_ancestors+MemAvailable",
+      "cgroup_count": 13
+    },
+    "ms-terminal@ms-unkn-node-2.tail42abc9.ts.net:2222": {
+      "source_digest": "4066c1be7bbfc503940ee393dfe4e78a4aa7a8aab7e337c9bd1083558a949255",
+      "runner_digest": "727d6063ec0a361f1697434126947e35a7ecd89a7ab1c24c6df013dc7ea315ca",
+      "cpu": 2.0,
+      "memory_bytes": 8990121984,
+      "pids_available": null,
+      "identity": "f429c6df03ec42972d567c24fdd75b4613a0b429a70ce8ddb10e5f88efed680c",
+      "hostname": "studio-unknown1927-unkn-node-2-281629-885a-79d5c6f559-28h2d",
+      "affinity": [
+        0,
+        1
+      ],
+      "cpu_pressure": 0.0,
+      "memory_pressure": 0.0,
+      "sampled_at": 1796669560.7554927,
+      "accounting": "affinity+cgroup_ancestors+MemAvailable",
+      "cgroup_count": 13
+    },
+    "ms-terminal@ms-unkn-node-3.tail42abc9.ts.net:2222": {
+      "source_digest": "4066c1be7bbfc503940ee393dfe4e78a4aa7a8aab7e337c9bd1083558a949255",
+      "runner_digest": "727d6063ec0a361f1697434126947e35a7ecd89a7ab1c24c6df013dc7ea315ca",
+      "cpu": 2.0,
+      "memory_bytes": 11327975424,
+      "pids_available": null,
+      "identity": "55f6f144cc53f72c920bbca2120c4dcf1288393e825b47c4c8a2f0174206cbd8",
+      "hostname": "studio-unknown1927-unkn-node-3-281630-c129-7768d8d98c-f2b6z",
+      "affinity": [
+        0,
+        1
+      ],
+      "cpu_pressure": 0.0,
+      "memory_pressure": 0.0,
+      "sampled_at": 1796669557.8504004,
+      "accounting": "affinity+cgroup_ancestors+MemAvailable",
+      "cgroup_count": 13
+    },
+    "ms-terminal@ms-unkn-node-4.tail42abc9.ts.net:2222": {
+      "source_digest": "4066c1be7bbfc503940ee393dfe4e78a4aa7a8aab7e337c9bd1083558a949255",
+      "runner_digest": "727d6063ec0a361f1697434126947e35a7ecd89a7ab1c24c6df013dc7ea315ca",
+      "cpu": 2.0,
+      "memory_bytes": 10765533184,
+      "pids_available": null,
+      "identity": "f576038704987f327491d82bee1834d39dee7f4d1c352108dc896c84494fe85d",
+      "hostname": "studio-unknown1927-unkn-node-4-281631-2399-6dc7dcd567-2hd5n",
+      "affinity": [
+        0,
+        1
+      ],
+      "cpu_pressure": 0.0,
+      "memory_pressure": 0.0,
+      "sampled_at": 1796669559.9912043,
+      "accounting": "affinity+cgroup_ancestors+MemAvailable",
+      "cgroup_count": 13
+    },
+    "ms-terminal@ms-unkn-node-5.tail42abc9.ts.net:2222": {
+      "source_digest": "4066c1be7bbfc503940ee393dfe4e78a4aa7a8aab7e337c9bd1083558a949255",
+      "runner_digest": "727d6063ec0a361f1697434126947e35a7ecd89a7ab1c24c6df013dc7ea315ca",
+      "cpu": 2.0,
+      "memory_bytes": 10501484544,
+      "pids_available": null,
+      "identity": "05b274b4a581c676d04854f3880c894305b817b9676bd116026c21cfe19934ca",
+      "hostname": "studio-unknown1927-unkn-node-5-281632-4059-54fff6597b-6v25x",
+      "affinity": [
+        0,
+        1
+      ],
+      "cpu_pressure": 0.0,
+      "memory_pressure": 0.0,
+      "sampled_at": 1796669558.9366539,
+      "accounting": "affinity+cgroup_ancestors+MemAvailable",
+      "cgroup_count": 13
+    }
+  },
+  "registry_diagnostics": [],
+  "tasks_file": "/root/projects/network-tunnel-latest/artifacts/reality/validation-wave11/wave-b0ff7cedf0c4478191ad8a6e94b847a5/tasks.txt",
+  "scheduler_state": "/root/projects/network-tunnel-latest/artifacts/reality/validation-wave11/wave-b0ff7cedf0c4478191ad8a6e94b847a5/scheduler-state",
+  "native_retries": 2,
+  "per_node": 1,
+  "head_command": "msc rs status --json >/dev/null && env MSCOMPUTE_STATE_DIR=/root/projects/network-tunnel-latest/artifacts/reality/validation-wave11/wave-b0ff7cedf0c4478191ad8a6e94b847a5/scheduler-state msc rs batch --tasks-file /root/projects/network-tunnel-latest/artifacts/reality/validation-wave11/wave-b0ff7cedf0c4478191ad8a6e94b847a5/tasks.txt --per-node 1 --retries 2 --timeout 780 --transport ssh --json",
+  "limits": "native pool is a snapshot; unstaged/new nodes fail closed; run prepare-batch again for the next wave"
+}

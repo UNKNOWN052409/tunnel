@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "claim_id": "HC-01",
+  "status": "test_source_written_execution_pending",
+  "writer_stopped": true,
+  "date": "2026-12-08",
+  "write_scope": [
+    "pkg/runtime/control/config_historical_properties_test.go",
+    "reality/evidence/hc01-control-properties-20261208.json"
+  ],
+  "test_source": {
+    "path": "pkg/runtime/control/config_historical_properties_test.go",
+    "sha256": "ebcac00259c53f82507c7b015d624640a3a7fbd607a25846afc9e541b83198b3",
+    "bytes": 16094
+  },
+  "provenance": {
+    "ledger": {
+      "path": "reality/history-properties.json",
+      "sha256": "c3bc184331342af610465bdce4ff5a540766e38ad112ff1bb6fa23786a428dbe",
+      "entry": "additional_commit_repairs[id=HC-01]"
+    },
+    "fix_commit": "1badc40a05221ba1b1c1a116c5bd74594a576e06",
+    "previous_commit": "4c0d825006615273d4c44ac52f37c853fabafa12",
+    "path": "pkg/runtime/control/control.go",
+    "verified_git_objects": [
+      {
+        "git_blob_sha1": "9300b0517339a863e1a72e054680ea102c980e85",
+        "git_object_sha1_verified": true
+      },
+      {
+        "git_blob_sha1": "399405c33e41e1eac39a7e481f68ceaf9af75364",
+        "git_object_sha1_verified": true
+      }
+    ],
+    "clarification": "Both preserved control.go blobs put version/key metadata in handleConfigExport. handleConfigValidate returns the valid flag; the ledger mislabels the metadata handler."
+  },
+  "assertions": {
+    "fixture_cases": [
+      "dotted",
+      "case-sensitive mixed hyphenated keys",
+      "Unicode keys"
+    ],
+    "sequence": "Init and history checkpoint -> changed file Reload -> exact added/removed/changed handler diff -> no-op and repeated valid preview -> apply same proposal and compare snapshots -> rollback checkpoint and assert restored values/export metadata/old snapshot immutability.",
+    "metadata": "Explicit expected versions 1,2,3,4; existing public known-key counts 9,8,8,9. No new validation metadata fields or arbitrary-key export contract.",
+    "rejection_sequence": "Real in-process authenticated API with real built-in handlers and same runtime manager: reader denies set and rollback, admin rejects malformed/missing/null/string/boolean/nonpositive/fractional/inexact/unknown rollback versions, invalid JSON preview rejected, reader receives invalid schema preview without mutation, cancelled rollback and failed source reload preserve state, then authorized rollback must actually restore values.",
+    "state_oracle": "Independent input/proposal maps and explicit field-level expected diffs; captured selected snapshot values, version, history version/timestamp/reason/value projection and count. No production Diff/Preview as expected-state oracle.",
+    "historical_counterexamples": {
+      "fabricated_empty_diff": "Six explicit changed/added/removed field deltas are required.",
+      "placeholder_preview": "Typed result, valid flag, exact proposed snapshot/deltas, repeatability and no mutation are required.",
+      "fake_rollback_success": "Restoration of changed, added, removed and nil-valued fields plus advancing metadata required after successful handler/API return.",
+      "constant_export_version": "Known independent successful transitions require export versions above one and nonmissing key counts."
+    }
+  },
+  "remaining": {
+    "execution": "Main must compile, format/check as appropriate, and run targeted plus complete control race tests. No execution or mutation detection is claimed.",
+    "implementation_dependency": {
+      "path": "pkg/runtime/config/history.go",
+      "inspected_sha256": "9273bf13623fe0e5d0d4055aa18dde0907adc0f453e154469d8c858de2539d03",
+      "observation": "Inspected source RollbackToVersion returned not fully implemented. Production config/runtime work is owned by A2 and was not edited here."
+    },
+    "scope": "Preserves existing API and known-key export semantics. Does not add arbitrary-key export enumeration, fuzzing or concurrent history schedule coverage."
+  },
+  "verification": {
+    "local_fs_only": true,
+    "shell_commands_run": false,
+    "tests_run": false,
+    "formatters_run": false,
+    "inference_or_model_calls": false,
+    "external_network_calls": false,
+    "source_readback_bytes_matched": true
+  },
+  "suggested_test_argv": [
+    [
+      "go",
+      "test",
+      "-race",
+      "./pkg/runtime/control",
+      "-run",
+      "^TestConfigHistoricalPropertiesHC01",
+      "-count=1"
+    ],
+    [
+      "go",
+      "test",
+      "-race",
+      "./pkg/runtime/control",
+      "-count=1"
+    ]
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "status": "blocked_before_sanitizer_activation",
+  "recorded_utc": "2026-12-07T18:01:17.315Z",
+  "adapter_sha256": "d32839eab0a9bd31196f4f2659ee0b52f4ff806c8f6aeaf8fa86bb31b0f68792",
+  "production_source_changed": false,
+  "source_edits_pending": false,
+  "freeze_ready": true,
+  "blocker": "The exact06 diagnostic retains only input position, tool/key shapes and tool-name hashes. It does not retain the full additional_tools fragment or raw HTTP request bytes. A complete deterministic fragment hash cannot be derived from those summaries. No exclusion can be safely enabled from the available evidence.",
+  "required_next_evidence": "One successful unchanged exact06 offline, no-auth, no-network raw request capture for worker and judge on a verified non-HEAD worker, including complete leading additional_tools fragment bytes and exact CLI binary/distribution hashes. Unknown bytes remain rejected by the original request gate.",
+  "strict_request_gate_unchanged": true,
+  "cli_config_unchanged": true,
+  "amendment07_registered_for_inference": false,
+  "offline_preregistration": "preregistration.json",
+  "unrun_capture_helper": "capture_exact06.py",
+  "helper_executed": false,
+  "checks": {
+    "focused": {
+      "executed": false,
+      "reason": "Non-HEAD execution not reached."
+    },
+    "selftests": {
+      "executed": false,
+      "reason": "Non-HEAD execution not reached."
+    },
+    "frozen06": {
+      "before": {
+        "amendment.json": "b8a9bf45fb82a323ad37a5028782b5513f026ea41bdf00f9c59e7cfed7655713",
+        "payload-diagnostic.json": "efab6aae9fc0f170c59085170551b02c53b2bac3d11b800763d4ee73795ce763",
+        "validation.json": "b643a7c4cee52922bcdf90c11e11c93c597c86dc35ec3447ffafc394904d5178"
+      },
+      "after": {
+        "amendment.json": "b8a9bf45fb82a323ad37a5028782b5513f026ea41bdf00f9c59e7cfed7655713",
+        "payload-diagnostic.json": "efab6aae9fc0f170c59085170551b02c53b2bac3d11b800763d4ee73795ce763",
+        "validation.json": "b643a7c4cee52922bcdf90c11e11c93c597c86dc35ec3447ffafc394904d5178"
+      },
+      "unchanged": true
+    },
+    "frozen05": {
+      "written": false,
+      "hash_reverified": false
+    }
+  },
+  "offload_attempts": [
+    {
+      "command": "ms-offload \"msc rs --help\"",
+      "outcome": "Exited 1: unsupported rs subcommand; no test/model execution."
+    },
+    {
+      "command": "ms-offload \"msc rs run --help\"",
+      "handle": 57157,
+      "outcome": "Stopped via Ctrl-C; no test result or raw capture produced."
+    },
+    {
+      "command": "ms-offload \"msc rs status\"",
+      "outcome": "Completed; 20/20 nodes listed eligible; not an execution receipt."
+    },
+    {
+      "command": "ms-offload \"rg -n tasks-file /usr/local/bin/msc\"",
+      "outcome": "Offload selected node-01; staging tar failed with child status 141 before command execution."
+    },
+    {
+      "handle": 6512,
+      "outcome": "Final infrastructure discovery command stopped via Ctrl-C; no outstanding local execution handle."
+    }
+  ],
+  "independent_checks_batch_required": true,
+  "batch_tests_executed": false,
+  "active_command_handles": [],
+  "controller_credential_reads": 0,
+  "auth_mounted_by_this_task": false,
+  "actual_model_calls_by_this_task": 0,
+  "worker_evaluations_by_this_task": 0,
+  "scores_claimed": false,
+  "retention_benefits_claimed": false
+}

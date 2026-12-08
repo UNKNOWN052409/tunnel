@@ -1,0 +1,80 @@
+{
+  "total": 9,
+  "ok": 0,
+  "failed": 9,
+  "containers_used": 9,
+  "results": [
+    {
+      "id": "job-000",
+      "node": "vps-head",
+      "exit": 1,
+      "attempts": 1,
+      "resumed_from_step": "0",
+      "output": "{\"kind\": \"native_receipt\", \"task\": \"transport\", \"wave\": \"wave-24c5665b0d58416e9af6302db5832f18\", \"source_digest\": \"15f1acc5817c6a54fe0d23cf9057456a329a4338133270d96c25ffd7c8386674\", \"runner_digest\": \"85650f295ccb9e0169dea59477756ae84f304d65d54f79f099db0a7914f799d7\", \"hostname\": \"vps-5a8c6940\", \"exit_code\": 1, \"state_dir\": \"/tmp/fabric-elastic/wave-24c5665b0d58416e9af6302db5832f18/transport-97ac267c005d47dca6a63a319dc32f52\", \"report_digest\": \"f7a6d95486251cb16bb5bbbd4d952769c0f49bde8555faf9e83f5e98869bd99c\", \"bundle_digest\": \"06747c70a942e3fec3688fde93f935a44f96b60ff08a6f8fb4262e0c5c7cbcb3\", \"bundle_bytes\": 17221}\n[artifact bundle separately stored]\n"
+    },
+    {
+      "id": "job-001",
+      "node": "node-15",
+      "exit": 1,
+      "attempts": 1,
+      "resumed_from_step": "0",
+      "output": "{\"kind\": \"native_receipt\", \"task\": \"forward\", \"wave\": \"wave-24c5665b0d58416e9af6302db5832f18\", \"source_digest\": \"15f1acc5817c6a54fe0d23cf9057456a329a4338133270d96c25ffd7c8386674\", \"runner_digest\": \"85650f295ccb9e0169dea59477756ae84f304d65d54f79f099db0a7914f799d7\", \"hostname\": \"studio-unknown1927-unkn-node-281628-4f99-8665f66856-wzdf6\", \"exit_code\": 1, \"state_dir\": \"/tmp/fabric-elastic/wave-24c5665b0d58416e9af6302db5832f18/forward-2c4c1c02daf34d00817db1f245bffaea\", \"report_digest\": \"6c0c1c9a2fe5d94587cb6ac0e0ce4ecdd2eac27ad83e2f1579a0fba7a3134f54\", \"bundle_digest\": \"de7f5b689d34bb84f360124ecdddacef69f57df95e697a8fe4176ce90cf5e3ed\", \"bundle_bytes\": 17287}\n[artifact bundle separately stored]\n"
+    },
+    {
+      "id": "job-002",
+      "node": "node-07",
+      "exit": 1,
+      "attempts": 1,
+      "resumed_from_step": "0",
+      "output": "{\"kind\": \"native_receipt\", \"task\": \"build-forward\", \"wave\": \"wave-24c5665b0d58416e9af6302db5832f18\", \"source_digest\": \"15f1acc5817c6a54fe0d23cf9057456a329a4338133270d96c25ffd7c8386674\", \"runner_digest\": \"85650f295ccb9e0169dea59477756ae84f304d65d54f79f099db0a7914f799d7\", \"hostname\": \"studio-dracmac-d-03-281387-f44e-845f9ccfdd-pc4zj\", \"exit_code\": 1, \"state_dir\": \"/tmp/fabric-elastic/wave-24c5665b0d58416e9af6302db5832f18/build-forward-c41f7815dc304f9fb10b05cefa752746\", \"report_digest\": \"de9760af35fc6b03c3be63565d1b3345a46b2d56d89daa47cd16c36f31f5b40c\", \"bundle_digest\": \"3e0d2cd9a5219c368ddb91035a59c35bc0c4c0809bbe7056cbf1a4b01d16256c\", \"bundle_bytes\": 17305}\n[artifact bundle separately stored]\n"
+    },
+    {
+      "id": "job-003",
+      "node": "node-12",
+      "exit": 1,
+      "attempts": 1,
+      "resumed_from_step": "0",
+      "output": "{\"kind\": \"native_receipt\", \"task\": \"regression-0\", \"wave\": \"wave-24c5665b0d58416e9af6302db5832f18\", \"source_digest\": \"15f1acc5817c6a54fe0d23cf9057456a329a4338133270d96c25ffd7c8386674\", \"runner_digest\": \"85650f295ccb9e0169dea59477756ae84f304d65d54f79f099db0a7914f799d7\", \"hostname\": \"studio-yooounknown-node-03-281380-460d-69dd7cb69d-j56dv\", \"exit_code\": 1, \"state_dir\": \"/tmp/fabric-elastic/wave-24c5665b0d58416e9af6302db5832f18/regression-0-98ea10f19488480f97e496c063bde201\", \"report_digest\": \"9e952f45de04dde56ed471a1936e6b114fbe6721a80a8d87a1b0131ece47b5b7\", \"bundle_digest\": \"ade51342fae2ed938faadaa853e24e9372c0e76e097b75a1536011d9e7cab56f\", \"bundle_bytes\": 17318}\n[artifact bundle separately stored]\n"
+    },
+    {
+      "id": "job-004",
+      "node": "node-10",
+      "exit": 1,
+      "attempts": 1,
+      "resumed_from_step": "0",
+      "output": "{\"kind\": \"native_receipt\", \"task\": \"regression-2\", \"wave\": \"wave-24c5665b0d58416e9af6302db5832f18\", \"source_digest\": \"15f1acc5817c6a54fe0d23cf9057456a329a4338133270d96c25ffd7c8386674\", \"runner_digest\": \"85650f295ccb9e0169dea59477756ae84f304d65d54f79f099db0a7914f799d7\", \"hostname\": \"studio-yooounknown-node-01-281372-4c7a-6665548455-bttlx\", \"exit_code\": 1, \"state_dir\": \"/tmp/fabric-elastic/wave-24c5665b0d58416e9af6302db5832f18/regression-2-1bafc30442d64ed28d31c3eeb082dd62\", \"report_digest\": \"cd0dd2f1994838d5f8288c74cba8a4f335ec911129deda852457c1729afa78b2\", \"bundle_digest\": \"705b1e7bfc3402f22c6db8bdc727439927d634399922827a0951006edb6774c5\", \"bundle_bytes\": 17322}\n[artifact bundle separately stored]\n"
+    },
+    {
+      "id": "job-005",
+      "node": "node-03",
+      "exit": 1,
+      "attempts": 1,
+      "resumed_from_step": "0",
+      "output": "{\"kind\": \"native_receipt\", \"task\": \"security\", \"wave\": \"wave-24c5665b0d58416e9af6302db5832f18\", \"source_digest\": \"15f1acc5817c6a54fe0d23cf9057456a329a4338133270d96c25ffd7c8386674\", \"runner_digest\": \"85650f295ccb9e0169dea59477756ae84f304d65d54f79f099db0a7914f799d7\", \"hostname\": \"studio-meowghost-web-terminal-3-281315-7743-6467cc7bb8-bfvcg\", \"exit_code\": 1, \"state_dir\": \"/tmp/fabric-elastic/wave-24c5665b0d58416e9af6302db5832f18/security-9657ad26ca0a465696a14538a8709072\", \"report_digest\": \"bf5896f5f788a2025a0a17faf8a88e85e3806cdf483e1525f3ed2c078671b3b3\", \"bundle_digest\": \"335134f41512e27b467917f0b81c4c134566884a0229ad1711410b9965828d9e\", \"bundle_bytes\": 17306}\n[artifact bundle separately stored]\n"
+    },
+    {
+      "id": "job-006",
+      "node": "node-09",
+      "exit": 1,
+      "attempts": 1,
+      "resumed_from_step": "0",
+      "output": "{\"kind\": \"native_receipt\", \"task\": \"invariants\", \"wave\": \"wave-24c5665b0d58416e9af6302db5832f18\", \"source_digest\": \"15f1acc5817c6a54fe0d23cf9057456a329a4338133270d96c25ffd7c8386674\", \"runner_digest\": \"85650f295ccb9e0169dea59477756ae84f304d65d54f79f099db0a7914f799d7\", \"hostname\": \"studio-dracmac-d-05-281389-a5ad-5b58494f5d-rp8sp\", \"exit_code\": 1, \"state_dir\": \"/tmp/fabric-elastic/wave-24c5665b0d58416e9af6302db5832f18/invariants-e627f56d79154550bbad56aa7981d244\", \"report_digest\": \"d6b72229d5391148fed026cfe8386b8226b3cee71fa20cba684ca867c4c0b38a\", \"bundle_digest\": \"84ca6a90d0d73e62c01a9277f1e2782055776700432ae5eb7a4c862e4aa23561\", \"bundle_bytes\": 17292}\n[artifact bundle separately stored]\n"
+    },
+    {
+      "id": "job-007",
+      "node": "node-11",
+      "exit": 1,
+      "attempts": 1,
+      "resumed_from_step": "0",
+      "output": "{\"kind\": \"native_receipt\", \"task\": \"tunnel-stress\", \"wave\": \"wave-24c5665b0d58416e9af6302db5832f18\", \"source_digest\": \"15f1acc5817c6a54fe0d23cf9057456a329a4338133270d96c25ffd7c8386674\", \"runner_digest\": \"85650f295ccb9e0169dea59477756ae84f304d65d54f79f099db0a7914f799d7\", \"hostname\": \"studio-yooounknown-node-02-281379-1e86-5d89bcb6bc-7xjbw\", \"exit_code\": 1, \"state_dir\": \"/tmp/fabric-elastic/wave-24c5665b0d58416e9af6302db5832f18/tunnel-stress-217f394af2c44495b8ee86c90093dfa5\", \"report_digest\": \"957f7b60193733eaa5cf2c477d4a255ea658305d9706e80ededab0842017e9ea\", \"bundle_digest\": \"09cb351088f97a92f6b076010b670f7af14648aaa97a5cdc9e63ebb3da00f180\", \"bundle_bytes\": 17329}\n[artifact bundle separately stored]\n"
+    },
+    {
+      "id": "job-008",
+      "node": "node-01",
+      "exit": 1,
+      "attempts": 1,
+      "resumed_from_step": "0",
+      "output": "{\"kind\": \"native_receipt\", \"task\": \"security-fuzz\", \"wave\": \"wave-24c5665b0d58416e9af6302db5832f18\", \"source_digest\": \"15f1acc5817c6a54fe0d23cf9057456a329a4338133270d96c25ffd7c8386674\", \"runner_digest\": \"85650f295ccb9e0169dea59477756ae84f304d65d54f79f099db0a7914f799d7\", \"hostname\": \"studio-meowghost-web-terminal-281284-36f6-5fb8c7c89c-nd4j6\", \"exit_code\": 1, \"state_dir\": \"/tmp/fabric-elastic/wave-24c5665b0d58416e9af6302db5832f18/security-fuzz-c608014092ef4928813ad83319924782\", \"report_digest\": \"14eea035e3fa8c8f8f92f825993f76ec2941e1e9dc25bcbb9c0239d0cbdd800d\", \"bundle_digest\": \"9460083dc2ea9207e9f3daeeb92f44383ea7043a09fd918bac45f91c2fe4169d\", \"bundle_bytes\": 17337}\n[artifact bundle separately stored]\n"
+    }
+  ]
+}

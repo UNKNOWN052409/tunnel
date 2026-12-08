@@ -1,0 +1,29 @@
+{
+  "toolchain": "go version go1.26.3 linux/amd64\n",
+  "source_sha256": {
+    "pkg/runtime/memory/buffer.go": "16c6eee373f9fc1ccffeb50024e338562f5bc88cae462ef9a5b4a4cfa38570a2",
+    "pkg/runtime/config/config.go": "5c80b9d80286a8310384a4630c828cc8a4e5c8cdaf9ae30f2fd818b177932099",
+    "pkg/runtime/config/history.go": "9273bf13623fe0e5d0d4055aa18dde0907adc0f453e154469d8c858de2539d03",
+    "pkg/runtime/security/token.go": "5b90fd0c109fa7a564ee0f27efb4c524ea15b64d7a864ccf70ece6d1e09d8261"
+  },
+  "results": {
+    "config": {
+      "code": 0,
+      "seconds": 20.80973860307131,
+      "stdout": "goos: linux\ngoarch: amd64\npkg: github.com/fabric/fabric-runtime/pkg/runtime/config\ncpu: Intel(R) Xeon(R) Platinum\nBenchmarkConfigIntegerParsing/legacy_scan-2         \t 1904548\t       793.6 ns/op\t      80 B/op\t       4 allocs/op\nBenchmarkConfigIntegerParsing/legacy_scan-2         \t 1828310\t       695.1 ns/op\t      80 B/op\t       4 allocs/op\nBenchmarkConfigIntegerParsing/legacy_scan-2         \t 1902535\t       626.2 ns/op\t      80 B/op\t       4 allocs/op\nBenchmarkConfigIntegerParsing/legacy_scan-2         \t 1683130\t       790.5 ns/op\t      80 B/op\t       4 allocs/op\nBenchmarkConfigIntegerParsing/legacy_scan-2         \t 1930196\t       638.0 ns/op\t      80 B/op\t       4 allocs/op\nBenchmarkConfigIntegerParsing/snapshot-2            \t36378067\t        32.81 ns/op\t       0 B/op\t       0 allocs/op\nBenchmarkConfigIntegerParsing/snapshot-2            \t24519412\t        41.91 ns/op\t       0 B/op\t       0 allocs/op\nBenchmarkConfigIntegerParsing/snapshot-2            \t35359150\t        33.20 ns/op\t       0 B/op\t       0 allocs/op\nBenchmarkConfigIntegerParsing/snapshot-2            \t38103319\t        32.50 ns/op\t       0 B/op\t       0 allocs/op\nBenchmarkConfigIntegerParsing/snapshot-2            \t35458245\t        44.72 ns/op\t       0 B/op\t       0 allocs/op\nPASS\nok  \tgithub.com/fabric/fabric-runtime/pkg/runtime/config\t17.307s\n",
+      "stderr": ""
+    },
+    "memory": {
+      "code": 0,
+      "seconds": 7.055697336094454,
+      "stdout": "goos: linux\ngoarch: amd64\npkg: github.com/fabric/fabric-runtime/pkg/runtime/memory\ncpu: Intel(R) Xeon(R) Platinum\nBenchmarkBufferPoolMixedCapacities-2   \t20217189\t        59.08 ns/op\t       0 B/op\t       0 allocs/op\nBenchmarkBufferPoolMixedCapacities-2   \t20704417\t        58.34 ns/op\t       0 B/op\t       0 allocs/op\nBenchmarkBufferPoolMixedCapacities-2   \t20790104\t        61.15 ns/op\t       0 B/op\t       0 allocs/op\nBenchmarkBufferPoolMixedCapacities-2   \t20560118\t        63.21 ns/op\t       0 B/op\t       0 allocs/op\nBenchmarkBufferPoolMixedCapacities-2   \t20327180\t        59.26 ns/op\t       0 B/op\t       0 allocs/op\nPASS\nok  \tgithub.com/fabric/fabric-runtime/pkg/runtime/memory\t6.511s\n",
+      "stderr": ""
+    },
+    "memory-baseline": {
+      "code": 0,
+      "seconds": 6.942427264992148,
+      "stdout": "goos: linux\ngoarch: amd64\npkg: github.com/fabric/fabric-runtime/pkg/runtime/memory\ncpu: Intel(R) Xeon(R) Platinum\nBenchmarkBufferPoolMixedCapacities-2   \t  540327\t      2185 ns/op\t       0 B/op\t       0 allocs/op\nBenchmarkBufferPoolMixedCapacities-2   \t  557173\t      2550 ns/op\t       0 B/op\t       0 allocs/op\nBenchmarkBufferPoolMixedCapacities-2   \t  534472\t      2202 ns/op\t       0 B/op\t       0 allocs/op\nBenchmarkBufferPoolMixedCapacities-2   \t  542004\t      2237 ns/op\t       0 B/op\t       0 allocs/op\nBenchmarkBufferPoolMixedCapacities-2   \t  556552\t      2278 ns/op\t       0 B/op\t       0 allocs/op\nPASS\nok  \tgithub.com/fabric/fabric-runtime/pkg/runtime/memory\t6.419s\n",
+      "stderr": ""
+    }
+  }
+}

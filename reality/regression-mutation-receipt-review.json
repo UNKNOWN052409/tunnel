@@ -1,0 +1,402 @@
+{
+  "schema_version": 1,
+  "kind": "preserved_mutation_receipt_review",
+  "reviewed_at_utc": "2026-12-07T17:32:35.095Z",
+  "scope": [
+    "flush-priority",
+    "registry-encryption",
+    "api-telemetry"
+  ],
+  "counts": {
+    "requested_cases": 3,
+    "existing_usable_pairs": 3,
+    "missing_cases": 0,
+    "new_runs": 0,
+    "skipped_verified_cases": 3,
+    "historical_fixed_passes": 3,
+    "historical_targeted_mutant_failures": 3,
+    "historical_go_test_processes": 6
+  },
+  "review_execution": {
+    "shell_commands": 0,
+    "cluster_tasks": 0,
+    "tests_rerun": 0,
+    "source_edits": 0,
+    "cohort_actions": 0
+  },
+  "cases": [
+    {
+      "case": "flush-priority",
+      "action": "skip_existing_verified_receipt",
+      "status": "fixed_pass_mutant_targeted_failure",
+      "semantic_classification": "Transport ordering/completion regression: routing the flush barrier to the priority queue lets it overtake unread payload.",
+      "evidence": {
+        "path": "reality/evidence/native-wave-03-summary.json",
+        "sha256": "e9b018cad8a9fc644e8138d0db86ba442d225de0ba2b9b97e96f70a42cee0412",
+        "json_pointer": "/results/11/output",
+        "bundle_sha256": "15ad2c2394b867d9b8abf89f373e2935b34d807dd029b7a8719becb4ff183126",
+        "archive_member": "artifacts/reality/native/wave-ebccf68745d040d796e58fd9c2858322/mutation-flush-priority/objects/a9ec3e5cad2eabc7a16785d18d7bfd469659af1af67374b859f76c4a371d6895",
+        "archive_sha256": "a9ec3e5cad2eabc7a16785d18d7bfd469659af1af67374b859f76c4a371d6895",
+        "receipt_member": "artifacts/reality/task-mutation-flush-priority.json",
+        "receipt_sha256": "a17051830fc4fee992997eb24b0a732d424e85bb60302853a4114a5e24db52d5"
+      },
+      "historical_source_digest": "4f1f3027cfa6b5cb1688377a237575de11858e7e1b1435fcb00b767e17281959",
+      "historical_mutation_tool_sha256": "db853dab7e1b1f3a5fb642d9a416a4759a1fbeec14a971be6ddfaeb24c90ca19",
+      "test": "TestFlushBarrierCannotOvertakeQueuedPayload",
+      "assertion_test": "TestFlushBarrierCannotOvertakeQueuedPayload",
+      "expected_assertion_regex": "Flush overtook unread payload:",
+      "mutation": {
+        "path": "pkg/runtime/tunnel/channel.go",
+        "changed_files": [
+          "pkg/runtime/tunnel/channel.go"
+        ],
+        "before_sha256": "d9709450f7fe7cae4bc1b129caaca24b0bcc57b48e6da39fae57d9508bf843a4",
+        "after_sha256": "d38e590645f8a589586f5e3299c37b9e909b1520245a20ddd807592141558a9b"
+      },
+      "parent_source_unchanged": true,
+      "parent_digest_after": "4f1f3027cfa6b5cb1688377a237575de11858e7e1b1435fcb00b767e17281959",
+      "distinct_fixed_mutant_directories": true,
+      "recorded_parent_files": [
+        {
+          "bytes": 23595,
+          "path": "pkg/runtime/tunnel/channel.go",
+          "sha256": "d9709450f7fe7cae4bc1b129caaca24b0bcc57b48e6da39fae57d9508bf843a4"
+        },
+        {
+          "bytes": 8955,
+          "path": "pkg/runtime/tunnel/stream_properties_test.go",
+          "sha256": "5c1ca34a8d0a1f454ec2d2f23b955004a743a8bfd6d8582fc8be2180b766d54d"
+        }
+      ],
+      "fixed": {
+        "classification": "pass",
+        "reason": "named_test_and_package_passed",
+        "returncode": 0,
+        "argv": [
+          "/tmp/fabric-audit-tools/go/bin/go",
+          "test",
+          "-json",
+          "-count=1",
+          "-p",
+          "1",
+          "-parallel",
+          "1",
+          "-mod=readonly",
+          "-run",
+          "^TestFlushBarrierCannotOvertakeQueuedPayload$",
+          "-timeout",
+          "30s",
+          "-race",
+          "./pkg/runtime/tunnel"
+        ],
+        "cwd": "/tmp/fabric-regressions-kwmfnlu5/flush-priority/fixed",
+        "source_digest": "4f1f3027cfa6b5cb1688377a237575de11858e7e1b1435fcb00b767e17281959",
+        "log_sha256": "d6a13cf061feda51c2307b8872a956fe824fa9d52ef26655cc3853b1f8dc1867",
+        "log_bytes": 1504,
+        "first_event": "2026-12-07T18:50:49.543067675+08:00",
+        "last_event": "2026-12-07T18:50:50.583053128+08:00",
+        "checks": {
+          "race": true,
+          "uncached": true,
+          "log_hash": true,
+          "log_bytes": true,
+          "source_unchanged": true,
+          "named_run": true,
+          "named_outcome": true,
+          "package_outcome": true,
+          "no_stop": true
+        },
+        "matching_assertions": []
+      },
+      "mutant": {
+        "classification": "targeted_failure",
+        "reason": "expected_named_assertion_failed",
+        "returncode": 1,
+        "argv": [
+          "/tmp/fabric-audit-tools/go/bin/go",
+          "test",
+          "-json",
+          "-count=1",
+          "-p",
+          "1",
+          "-parallel",
+          "1",
+          "-mod=readonly",
+          "-run",
+          "^TestFlushBarrierCannotOvertakeQueuedPayload$",
+          "-timeout",
+          "30s",
+          "-race",
+          "./pkg/runtime/tunnel"
+        ],
+        "cwd": "/tmp/fabric-regressions-kwmfnlu5/flush-priority/mutant",
+        "source_digest": "c97bfb9a5477dbc4312550752b16340fd7267169d69db9a2fa7346a9992caf55",
+        "log_sha256": "914425a87c8452f1b5b78fa60db8cd716975c679a125a99712d971f33ebb7401",
+        "log_bytes": 1780,
+        "first_event": "2026-12-07T18:50:53.585704297+08:00",
+        "last_event": "2026-12-07T18:50:53.604635111+08:00",
+        "checks": {
+          "race": true,
+          "uncached": true,
+          "log_hash": true,
+          "log_bytes": true,
+          "source_unchanged": true,
+          "named_run": true,
+          "named_outcome": true,
+          "package_outcome": true,
+          "no_stop": true
+        },
+        "matching_assertions": [
+          "    stream_properties_test.go:302: Flush overtook unread payload: <nil>"
+        ]
+      }
+    },
+    {
+      "case": "registry-encryption",
+      "action": "skip_existing_verified_receipt",
+      "status": "fixed_pass_mutant_targeted_failure",
+      "semantic_classification": "Security policy regression: transport selection priority must not override a required encryption capability.",
+      "evidence": {
+        "path": "reality/evidence/wave04/task-mutation-registry-encryption.json",
+        "sha256": "b68cfcc523789921e5ae8b65b525120cca47ac5dadba1229554f2cc7d2d8a3dd",
+        "runner_json_string_pointer": "/results/1/stdout"
+      },
+      "historical_source_digest": "f0f2e3ceecda8e91f6693651cf63ac16816b42a091a4cd91d106b09be5d58c01",
+      "historical_mutation_tool_sha256": "db853dab7e1b1f3a5fb642d9a416a4759a1fbeec14a971be6ddfaeb24c90ca19",
+      "test": "TestSelectionPriorityCannotOverrideEncryption",
+      "assertion_test": "TestSelectionPriorityCannotOverrideEncryption",
+      "expected_assertion_regex": "encryption requirement lost:",
+      "mutation": {
+        "path": "pkg/runtime/transport/registry.go",
+        "changed_files": [
+          "pkg/runtime/transport/registry.go"
+        ],
+        "before_sha256": "5f2601e1f1f7e0bd9899570282ee1371d287feafc7d8f090b4e6f4bfe6f454ee",
+        "after_sha256": "e2a2a2642114416efacba25a1c16b6124aafd1f74d05628dcda41a230e75439f"
+      },
+      "parent_source_unchanged": true,
+      "parent_digest_after": "f0f2e3ceecda8e91f6693651cf63ac16816b42a091a4cd91d106b09be5d58c01",
+      "distinct_fixed_mutant_directories": true,
+      "recorded_parent_files": [
+        {
+          "bytes": 6195,
+          "path": "pkg/runtime/transport/registry.go",
+          "sha256": "5f2601e1f1f7e0bd9899570282ee1371d287feafc7d8f090b4e6f4bfe6f454ee"
+        },
+        {
+          "bytes": 2273,
+          "path": "pkg/runtime/transport/registry_properties_test.go",
+          "sha256": "97b3bd019db7fae32040c1ee919b65a46fbf5a85b1879bb48ec3d045f5bc106a"
+        }
+      ],
+      "fixed": {
+        "classification": "pass",
+        "reason": "named_test_and_package_passed",
+        "returncode": 0,
+        "argv": [
+          "/tmp/fabric-audit-tools/go/bin/go",
+          "test",
+          "-json",
+          "-count=1",
+          "-p",
+          "1",
+          "-parallel",
+          "1",
+          "-mod=readonly",
+          "-run",
+          "^TestSelectionPriorityCannotOverrideEncryption$",
+          "-timeout",
+          "30s",
+          "-race",
+          "./pkg/runtime/transport"
+        ],
+        "cwd": "/tmp/fabric-regressions-mri352ch/registry-encryption/fixed",
+        "source_digest": "f0f2e3ceecda8e91f6693651cf63ac16816b42a091a4cd91d106b09be5d58c01",
+        "log_sha256": "2fccbe89f8650227894907a7553655b1d2b2e61e979493abb3fc5f07c104783e",
+        "log_bytes": 1542,
+        "first_event": "2026-12-07T19:02:11.028363339+08:00",
+        "last_event": "2026-12-07T19:02:12.045566416+08:00",
+        "checks": {
+          "race": true,
+          "uncached": true,
+          "log_hash": true,
+          "log_bytes": true,
+          "source_unchanged": true,
+          "named_run": true,
+          "named_outcome": true,
+          "package_outcome": true,
+          "no_stop": true
+        },
+        "matching_assertions": []
+      },
+      "mutant": {
+        "classification": "targeted_failure",
+        "reason": "expected_named_assertion_failed",
+        "returncode": 1,
+        "argv": [
+          "/tmp/fabric-audit-tools/go/bin/go",
+          "test",
+          "-json",
+          "-count=1",
+          "-p",
+          "1",
+          "-parallel",
+          "1",
+          "-mod=readonly",
+          "-run",
+          "^TestSelectionPriorityCannotOverrideEncryption$",
+          "-timeout",
+          "30s",
+          "-race",
+          "./pkg/runtime/transport"
+        ],
+        "cwd": "/tmp/fabric-regressions-mri352ch/registry-encryption/mutant",
+        "source_digest": "be54e93b83993f428f02674d22ac602ed33005b429df2d7352ec6a43d41ce45a",
+        "log_sha256": "d697384040a3c3640972c66dcdb8cf23b7c5c2649fd17195d4ab5eb766a1134d",
+        "log_bytes": 1823,
+        "first_event": "2026-12-07T19:02:14.786515887+08:00",
+        "last_event": "2026-12-07T19:02:14.802512422+08:00",
+        "checks": {
+          "race": true,
+          "uncached": true,
+          "log_hash": true,
+          "log_bytes": true,
+          "source_unchanged": true,
+          "named_run": true,
+          "named_outcome": true,
+          "package_outcome": true,
+          "no_stop": true
+        },
+        "matching_assertions": [
+          "    registry_properties_test.go:58: encryption requirement lost: <nil>"
+        ]
+      }
+    },
+    {
+      "case": "api-telemetry",
+      "action": "skip_existing_verified_receipt",
+      "status": "fixed_pass_mutant_targeted_failure",
+      "semantic_classification": "Telemetry integrity regression: exporting a repeated cumulative snapshot must add only the delta, avoiding counter double counting.",
+      "evidence": {
+        "path": "reality/evidence/wave04/task-mutation-api-telemetry.json",
+        "sha256": "56b01f1331db6914210b0edc25b5cd5ba022971cef546baf91604c6f2713be13",
+        "runner_json_string_pointer": "/results/1/stdout"
+      },
+      "historical_source_digest": "f0f2e3ceecda8e91f6693651cf63ac16816b42a091a4cd91d106b09be5d58c01",
+      "historical_mutation_tool_sha256": "db853dab7e1b1f3a5fb642d9a416a4759a1fbeec14a971be6ddfaeb24c90ca19",
+      "test": "TestRealitySchedMetricsCumulativeCountersAndGauge",
+      "assertion_test": "TestRealitySchedMetricsCumulativeCountersAndGauge/repeat_and_gauge_rise",
+      "expected_assertion_regex": "fabric_tasks_started_total = \\d+, want \\d+",
+      "mutation": {
+        "path": "pkg/runtime/api/runtime.go",
+        "changed_files": [
+          "pkg/runtime/api/runtime.go"
+        ],
+        "before_sha256": "2f1224fd8d3ad5efa8e4a25c12d80d1d2ec6e8ea64b5318ae864137301e02f41",
+        "after_sha256": "a65ace4e4d321e6c79491b5921704b6b0bdd74e636ff298423bd7e558b1b99a4"
+      },
+      "parent_source_unchanged": true,
+      "parent_digest_after": "f0f2e3ceecda8e91f6693651cf63ac16816b42a091a4cd91d106b09be5d58c01",
+      "distinct_fixed_mutant_directories": true,
+      "recorded_parent_files": [
+        {
+          "bytes": 16855,
+          "path": "pkg/runtime/api/reality_test.go",
+          "sha256": "3eafe218b5af59908db80e55f1a1227d16196d356fb00f2bf7694ea9dc352b7e"
+        },
+        {
+          "bytes": 50989,
+          "path": "pkg/runtime/api/runtime.go",
+          "sha256": "2f1224fd8d3ad5efa8e4a25c12d80d1d2ec6e8ea64b5318ae864137301e02f41"
+        }
+      ],
+      "fixed": {
+        "classification": "pass",
+        "reason": "named_test_and_package_passed",
+        "returncode": 0,
+        "argv": [
+          "/tmp/fabric-audit-tools/go/bin/go",
+          "test",
+          "-json",
+          "-count=1",
+          "-p",
+          "1",
+          "-parallel",
+          "1",
+          "-mod=readonly",
+          "-run",
+          "^TestRealitySchedMetricsCumulativeCountersAndGauge$",
+          "-timeout",
+          "30s",
+          "-race",
+          "./pkg/runtime/api"
+        ],
+        "cwd": "/tmp/fabric-regressions-lft8o1uc/api-telemetry/fixed",
+        "source_digest": "f0f2e3ceecda8e91f6693651cf63ac16816b42a091a4cd91d106b09be5d58c01",
+        "log_sha256": "fe1e7ecedc479651d206337294b7d020234e7837d4d2425dbee21985a7c9c742",
+        "log_bytes": 14773,
+        "first_event": "2026-12-07T19:02:42.048752128+08:00",
+        "last_event": "2026-12-07T19:02:43.068789175+08:00",
+        "checks": {
+          "race": true,
+          "uncached": true,
+          "log_hash": true,
+          "log_bytes": true,
+          "source_unchanged": true,
+          "named_run": true,
+          "named_outcome": true,
+          "package_outcome": true,
+          "no_stop": true
+        },
+        "matching_assertions": []
+      },
+      "mutant": {
+        "classification": "targeted_failure",
+        "reason": "expected_named_assertion_failed",
+        "returncode": 1,
+        "argv": [
+          "/tmp/fabric-audit-tools/go/bin/go",
+          "test",
+          "-json",
+          "-count=1",
+          "-p",
+          "1",
+          "-parallel",
+          "1",
+          "-mod=readonly",
+          "-run",
+          "^TestRealitySchedMetricsCumulativeCountersAndGauge$",
+          "-timeout",
+          "30s",
+          "-race",
+          "./pkg/runtime/api"
+        ],
+        "cwd": "/tmp/fabric-regressions-lft8o1uc/api-telemetry/mutant",
+        "source_digest": "bc7a58de0125e988b7facaa8e83dbbbf91f8ad24984e295bdd6e654dca92c470",
+        "log_sha256": "5e79bc4af9c688ad054478472bdb2248c56b5126a20ebdee6d93bee368f7d5bf",
+        "log_bytes": 33745,
+        "first_event": "2026-12-07T19:02:56.858655499+08:00",
+        "last_event": "2026-12-07T19:02:56.881821282+08:00",
+        "checks": {
+          "race": true,
+          "uncached": true,
+          "log_hash": true,
+          "log_bytes": true,
+          "source_unchanged": true,
+          "named_run": true,
+          "named_outcome": true,
+          "package_outcome": true,
+          "no_stop": true
+        },
+        "matching_assertions": [
+          "    reality_test.go:404: fabric_tasks_started_total = 121, want 111"
+        ]
+      }
+    }
+  ],
+  "limits": [
+    "Historical receipts establish these named regression tests detect the specified narrow mutations on the recorded source snapshots.",
+    "This review does not assert current HEAD was retested, that all bugs have properties, or that an architecture cohort passed.",
+    "Earlier nonzero task exits are not counted as semantic mutant kills; the selected registry/API evidence is from wave04."
+  ]
+}

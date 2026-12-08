@@ -1,0 +1,16 @@
+{
+  "index": 0,
+  "exit_code": 1,
+  "started_at": 1796675370.0599666,
+  "ended_at": 1796675423.5798552,
+  "tasks": [
+    "config-root-race",
+    "scheduler-race",
+    "api-race",
+    "control-race",
+    "python-check",
+    "contracts",
+    "runtime-deadline-before-fix"
+  ],
+  "source_digest": "9e704dc04ea5ec26f0d0ed924cc5d1a0654adc11aee9f42de00cd04c3b758d25"
+}

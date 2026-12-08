@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "kind": "historical_properties_latest_overlay",
+  "scope": {
+    "historical_test_files": 3,
+    "claim": "Scoped evidence only; no broad historical coverage claim."
+  },
+  "tests": [
+    {
+      "id": "FCTR-005",
+      "file": "pkg/runtime/memory/slab_historical_properties_test.go",
+      "sha256": "333c0abd101e1780d99938804f7d46520e01c3419d7314f6c54d5d6c04328fc3",
+      "names": [
+        "TestHistoricalSlabFreeRecyclesExhaustedCapacity",
+        "FuzzHistoricalSlabFreeRecyclesExhaustedCapacity"
+      ],
+      "evidence": "Source definitions read; no execution result in this mutation receipt."
+    },
+    {
+      "id": "FCTR-067",
+      "file": "pkg/runtime/orchestration/security_historical_properties_test.go",
+      "sha256": "be37177d19f372cff6cb75833799b70724f5e992d131ac1aa841937c3088bcba",
+      "names": [
+        "TestHistoricalRollbackCallerBudgetAcrossWorkflows",
+        "TestHistoricalRollbackRejectedCallerCannotConsumeWorkflowBudget",
+        "TestHistoricalRollbackConcurrentCallerBudget",
+        "TestHistoricalRollbackDeniedAdmissionPreservesState",
+        "TestHistoricalRollbackWindowExpiryIsIndependent",
+        "TestHistoricalRollbackConcurrentSharedWorkflowBudget"
+      ],
+      "evidence": "Selected property executed by the mutation receipt below; remaining names are source definitions."
+    },
+    {
+      "id": "FCTR-068",
+      "file": "pkg/runtime/orchestration/workflow_historical_properties_test.go",
+      "sha256": "1208c6ddad69a95115bd612dee4e20a41976989a4787fa763722b33d3f71bdda",
+      "names": [
+        "TestHistoricalWorkflowPolicyAdmissionMatrix",
+        "TestHistoricalWorkflowPolicyDenialPrecedesSchedulerSubmission"
+      ],
+      "evidence": "Source definitions read; no execution result in this mutation receipt."
+    }
+  ],
+  "rollback_mutation": {
+    "receipt_path": "reality/evidence/wave08/rollback-mutation-1/artifacts/reality/task-mutation-rollback-admission.json",
+    "receipt_sha256": "e78e14b5176e440a1c59559ab8b0187b9392d8db0be69d96c94ecc2ae0f80c76",
+    "case": "rollback-admission",
+    "source": "pkg/runtime/orchestration/security.go",
+    "property_test": "TestHistoricalRollbackRejectedCallerCannotConsumeWorkflowBudget",
+    "exact_named_property": "TestHistoricalRollbackRejectedCallerCannotConsumeWorkflowBudget/caller=1/workflow=1",
+    "fixed": {
+      "source_sha256": "097c0c8496e0b2307bc1c4f21ae3559b6f02a5a516932d334aa6baafd5afde6d",
+      "classification": "pass",
+      "returncode": 0,
+      "witness": [
+        "run",
+        "pass"
+      ]
+    },
+    "restored_historical_implementation": {
+      "source_sha256": "237997823eb71b5de71693c728aef7177c205074d961b616e2fb5ee7e1497b41",
+      "classification": "targeted_failure",
+      "returncode": 1,
+      "witness": [
+        "run",
+        "fail"
+      ],
+      "matching_assertion": "security_historical_properties_test.go:76: rejected caller consumed independent admission 1/1: orchestration: execution not permitted: workflow untouched exceeded rollback limit (1 per 1h0m0s)"
+    },
+    "harness_selftests": {
+      "count": 9,
+      "result": "PASS",
+      "processes": 2
+    },
+    "source_unchanged": {
+      "parent": true,
+      "fixed": true,
+      "restored": true
+    }
+  },
+  "execution_scope": "The receipt proves the fixed-versus-restored rollback mutation only; slab and workflow entries identify the exact new test sources without adding unrecorded pass claims."
+}\n

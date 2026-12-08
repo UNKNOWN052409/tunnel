@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "kind": "validation_wave_summary",
+  "wave": "validation-wave14",
+  "date": "2026-12-08",
+  "source_digest": "6655c9e258b0156166afa4d8071838c1b5bc24dfe711c3c8363b0a8cb5091935",
+  "source_files": 392,
+  "source_manifest_sha256": "652f1469dd279c2e7fc59a81b7aa8e2f212870b14cf8e75188869a7aaf120a86",
+  "registered_workers": 20,
+  "staged_workers": 22,
+  "native_tasks": 3,
+  "native_ok": 3,
+  "native_failed": 0,
+  "containers_used": 3,
+  "batch_seconds": 52.032,
+  "task_results": [
+    {
+      "task": "api-race",
+      "node": "vps-head",
+      "native_exit": 0,
+      "report_digest": "817779f65c29a8c26ffeffa313df18e73b2dfa5788ed4d7359c238be31314e33",
+      "bundle_digest": "84a55cd3384e61ad2ef9c8f11446014ade50b3d41760fc779b6c07f4d51de469",
+      "bundle_bytes": 71814,
+      "package_exit": 0,
+      "package_results": [
+        {
+          "code": 0,
+          "seconds": 20.52331434295047,
+          "stdout": "ok  \tgithub.com/fabric/fabric-runtime/pkg/runtime/api\t4.100s\n",
+          "stderr": ""
+        }
+      ]
+    },
+    {
+      "task": "python-check",
+      "node": "node-13",
+      "native_exit": 0,
+      "report_digest": "b91de7d069cfd4b9622b02a7f3c81c813bfeed1f49f9fbe31f3b915bf05c4987",
+      "bundle_digest": "cc7dba4c1bb769b252bcc9168f15489c5bdfe45e57c1a52e09f12d1a94602766",
+      "bundle_bytes": 153846
+    },
+    {
+      "task": "contracts",
+      "node": "node-11",
+      "native_exit": 0,
+      "report_digest": "4b1505c8c168f0c72813d375ea6c1ec5e6de669c4bc04d1a7c152f817bfaa475",
+      "bundle_digest": "d28b68f68c8395ed0da78107c405b4f4af81b14d7b1098c7ca9f4f43ecc99a26",
+      "bundle_bytes": 71909
+    }
+  ],
+  "python_counts": {
+    "audit_tests": 10,
+    "reality_tests": 194
+  },
+  "previous_wave13_failures": {
+    "api_race": {
+      "exception": "TypeError: TarFile.extractall() got an unexpected keyword argument filter",
+      "tests_executed": false
+    },
+    "contracts": {
+      "stderr": "gofmt: pkg/runtime/distributed/sync.go",
+      "tests_executed": false
+    }
+  },
+  "reproducible_commands": [
+    "ms-offload \"msc rs status >/dev/null 2>&1 && python3 tools/reality/task.py packages ./pkg/runtime/api\"",
+    "ms-offload \"msc rs status >/dev/null 2>&1 && python3 tools/reality/task.py contracts\"",
+    "ms-offload \"msc rs status >/dev/null 2>&1 && python3 -m unittest discover -s tools/reality -p test_*.py -v\""
+  ],
+  "qualification": "Affected checks passed on the isolated final14 source freeze; this is scoped validation, not a whole-repository green claim."
+}

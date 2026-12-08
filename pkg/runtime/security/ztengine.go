@@ -23,15 +23,24 @@ const (
 	ContextKeyCaller contextKey = "security_caller"
 )
 
-// WithIdentity returns a new context with the identity attached.
+// WithIdentity attaches a private identity snapshot to a new context.
 func WithIdentity(ctx context.Context, identity *Identity) context.Context {
+	if identity != nil {
+		identity = identity.Clone()
+	}
 	return context.WithValue(ctx, ContextKeyIdentity, identity)
 }
 
-// IdentityFromContext extracts the identity from context.
+// IdentityFromContext returns a caller-owned identity snapshot.
 func IdentityFromContext(ctx context.Context) (*Identity, bool) {
+	if ctx == nil {
+		return nil, false
+	}
 	identity, ok := ctx.Value(ContextKeyIdentity).(*Identity)
-	return identity, ok
+	if !ok || identity == nil {
+		return nil, false
+	}
+	return identity.Clone(), true
 }
 
 // WithCaller returns a new context with the caller identity attached.
@@ -65,10 +74,10 @@ type RequestVerification struct {
 // ZTEngineConfig configures the zero trust engine.
 type ZTEngineConfig struct {
 	Enabled         bool          `json:"enabled"`
-	RequireAuth     bool          `json:"require_auth"`      // Reject unauthenticated requests
-	RequireIdentity bool          `json:"require_identity"`  // Reject requests without identity
-	CacheTTL        time.Duration `json:"cache_ttl"`         // Verification cache TTL
-	CacheMaxEntries int           `json:"cache_max_entries"` // Max cached verifications
+	RequireAuth     bool          `json:"require_auth"`      // Retained for compatibility; verification always requires credentials
+	RequireIdentity bool          `json:"require_identity"`  // Retained for compatibility; an allow always has a verified identity
+	CacheTTL        time.Duration `json:"cache_ttl"`         // Deprecated: authorization decisions are never cached
+	CacheMaxEntries int           `json:"cache_max_entries"` // Deprecated: authorization decisions are never cached
 }
 
 // MetricsCollector is an interface for recording security metrics.
@@ -102,13 +111,7 @@ type ZTEngine struct {
 	audit      *AuditLog
 	metrics    MetricsCollector
 
-	mu    sync.RWMutex
-	cache map[string]*cachedVerification // token string -> cached result
-}
-
-type cachedVerification struct {
-	result *RequestVerification
-	expiry time.Time
+	mu sync.RWMutex // guards metrics collector replacement
 }
 
 // NewZTEngine creates a zero trust engine with the required dependencies.
@@ -121,13 +124,14 @@ func NewZTEngine(config ZTEngineConfig, identities *IdentityProvider, tokens *To
 		apiKeys:    apiKeys,
 		access:     access,
 		audit:      audit,
-		cache:      make(map[string]*cachedVerification),
 	}
 }
 
 // SetMetricsCollector attaches an optional metrics collector for security telemetry.
 // Nil-safe — no metrics are recorded if this is not called.
 func (zt *ZTEngine) SetMetricsCollector(mc MetricsCollector) {
+	zt.mu.Lock()
+	defer zt.mu.Unlock()
 	zt.metrics = mc
 }
 
@@ -138,133 +142,47 @@ func (zt *ZTEngine) SetMetricsCollector(mc MetricsCollector) {
 // 4. Check authorization (RBAC/ABAC via AccessController)
 // 5. Record audit
 func (zt *ZTEngine) VerifyRequest(tokenStr string, action Action, resource Resource, attrs map[string]string) (*RequestVerification, error) {
-	if !zt.config.Enabled {
-		return &RequestVerification{Decision: "allow", Reason: "ZT disabled"}, nil
-	}
-
 	start := time.Now()
-
-	// Check cache
-	if zt.config.CacheTTL > 0 {
-		zt.mu.RLock()
-		cached, exists := zt.cache[tokenStr]
-		zt.mu.RUnlock()
-		if exists && time.Now().Before(cached.expiry) {
-			return cached.result, nil
-		}
+	if !zt.config.Enabled {
+		return zt.verificationResult(nil, nil, action, resource, "deny", "zero-trust verification is disabled", false, start)
 	}
 
-	var identityID IdentityID
-	var identity *Identity
-	var token *Token
-
-	// 1. Try as token first
-	tok, err := zt.tokens.Verify(tokenStr)
-	if err == nil && tok != nil {
-		token = tok
-		identityID = tok.IdentityID
-		identity = zt.identities.Get(identityID)
-		if identity == nil {
-			// Auto-create identity for token-bearing entities
-			created, err := zt.identities.Generate(IdentityNode, string(identityID), nil, 24*time.Hour, "")
-			if err == nil {
-				identity = created
+	// Decisions depend on live credential, identity and policy state, not just the token string.
+	if zt.tokens != nil {
+		if token, err := zt.tokens.Verify(tokenStr); err == nil && token != nil {
+			var identity *Identity
+			if zt.identities != nil {
+				identity = zt.identities.Get(token.IdentityID)
 			}
+			if !identity.IsValid() {
+				return zt.verificationResult(identity, token, action, resource, "deny", "identity is missing, inactive or expired", false, start)
+			}
+			if zt.access == nil {
+				return zt.verificationResult(identity, token, action, resource, "deny", "access controller is unavailable", true, start)
+			}
+			if err := zt.access.CheckAccess(identity.ID, action, resource, attrs); err != nil {
+				return zt.verificationResult(identity, token, action, resource, "deny", err.Error(), true, start)
+			}
+			return zt.verificationResult(identity, token, action, resource, "allow", "", false, start)
 		}
-	} else if zt.config.RequireAuth {
-		// 2. Try as API key
+	}
+	if zt.apiKeys != nil {
 		if apiKey, ok := zt.apiKeys.Verify(tokenStr); ok {
-			identityID = IdentityID(apiKey.ID)
-			// API keys don't get full identity
-			return zt.allowAPIKey(apiKey, tokenStr, action, resource, start)
+			return zt.allowAPIKey(apiKey, action, resource, attrs, start)
 		}
-
-		// Authentication failure — record metrics
-		if zt.metrics != nil {
-			zt.metrics.SecurityAuthInc()
-			zt.metrics.SecurityAuthDeniedInc()
-		}
-
-		result := &RequestVerification{
-			Decision: "deny",
-			Reason:   fmt.Sprintf("authentication failed: %v", err),
-			Duration: time.Since(start),
-		}
-
-		// Record audit
-		zt.recordAudit("", action, resource, "deny", result.Reason)
-
-		// Cache denial briefly to prevent hammering
-		zt.cacheResult(tokenStr, result)
-		return result, nil
 	}
 
-	// 3. Verify identity
-	if identity == nil || !identity.IsValid() {
-		// Authentication failure — record metrics
-		if zt.metrics != nil {
-			zt.metrics.SecurityAuthInc()
-			zt.metrics.SecurityAuthDeniedInc()
-		}
-
-		result := &RequestVerification{
-			Decision: "deny",
-			Reason:   "identity is invalid or expired",
-			Duration: time.Since(start),
-		}
-		zt.recordAudit(identityID, action, resource, "deny", result.Reason)
-		zt.cacheResult(tokenStr, result)
-		return result, nil
-	}
-
-	// 4. Check authorization
-	if err := zt.access.CheckAccess(identityID, action, resource, attrs); err != nil {
-		// Authorization failure — record metrics
-		if zt.metrics != nil {
-			zt.metrics.SecurityAuthInc()
-			zt.metrics.SecurityAuthzDeniedInc()
-		}
-
-		result := &RequestVerification{
-			Decision: "deny",
-			Reason:   err.Error(),
-			Duration: time.Since(start),
-		}
-		zt.recordAudit(identityID, action, resource, "deny", result.Reason)
-		zt.cacheResult(tokenStr, result)
-		return result, nil
-	}
-
-	// 5. Allowed — record successful auth metric
-	if zt.metrics != nil {
-		zt.metrics.SecurityAuthInc()
-	}
-	result := &RequestVerification{
-		Identity: identity,
-		Token:    token,
-		Decision: "allow",
-		Duration: time.Since(start),
-	}
-	zt.recordAudit(identityID, action, resource, "allow", "")
-	zt.cacheResult(tokenStr, result)
-	return result, nil
+	// Do not put raw credentials or parser errors containing attacker input in audit records.
+	return zt.verificationResult(nil, nil, action, resource, "deny", "authentication failed", false, start)
 }
 
 // VerifyRequestWithContext is like VerifyRequest but accepts a context for identity propagation.
 func (zt *ZTEngine) VerifyRequestWithContext(ctx context.Context, action Action, resource Resource, attrs map[string]string) (*RequestVerification, error) {
-	// Extract token from context
-	if tokenStr, ok := ctx.Value(ContextKeyToken).(string); ok {
-		return zt.VerifyRequest(tokenStr, action, resource, attrs)
+	var tokenStr string
+	if ctx != nil {
+		tokenStr, _ = ctx.Value(ContextKeyToken).(string)
 	}
-
-	if !zt.config.RequireAuth {
-		return &RequestVerification{Decision: "allow", Reason: "no auth required"}, nil
-	}
-
-	return &RequestVerification{
-		Decision: "deny",
-		Reason:   "no authentication token in context",
-	}, nil
+	return zt.VerifyRequest(tokenStr, action, resource, attrs)
 }
 
 // CheckAccess is a shortcut that returns nil if allowed, error if denied.
@@ -281,74 +199,89 @@ func (zt *ZTEngine) CheckAccess(tokenStr string, action Action, resource Resourc
 
 // VerifyContextRequest verifies based on identity in context (already-authenticated path).
 func (zt *ZTEngine) VerifyContextRequest(ctx context.Context, action Action, resource Resource, attrs map[string]string) error {
-	identity, ok := IdentityFromContext(ctx)
-	if !ok || identity == nil {
-		if zt.config.RequireIdentity {
-			return fmt.Errorf("no identity in context")
-		}
-		return nil
+	if !zt.config.Enabled {
+		return fmt.Errorf("zero-trust verification is disabled")
 	}
-
-	if !identity.IsValid() {
+	if ctx != nil {
+		if tokenStr, ok := ctx.Value(ContextKeyToken).(string); ok {
+			return zt.CheckAccess(tokenStr, action, resource, attrs)
+		}
+	}
+	identity, ok := IdentityFromContext(ctx)
+	if !ok || identity.ID == "" {
+		return fmt.Errorf("no identity in context")
+	}
+	if zt.identities == nil {
+		return fmt.Errorf("identity provider is unavailable")
+	}
+	// The context contains a caller-owned snapshot, not revocation authority.
+	current := zt.identities.Get(identity.ID)
+	if !current.IsValid() {
 		return fmt.Errorf("identity %s is not valid", identity.ID)
 	}
-
-	return zt.access.CheckAccess(identity.ID, action, resource, attrs)
+	if zt.tokens != nil && zt.tokens.isRevoked(identity.ID) {
+		return fmt.Errorf("identity %s is revoked", identity.ID)
+	}
+	if zt.access == nil {
+		return fmt.Errorf("access controller is unavailable")
+	}
+	return zt.access.CheckAccess(current.ID, action, resource, attrs)
 }
 
-// InvalidateCache removes a cached verification result.
-func (zt *ZTEngine) InvalidateCache(tokenStr string) {
-	zt.mu.Lock()
-	defer zt.mu.Unlock()
-	delete(zt.cache, tokenStr)
-}
+// InvalidateCache is retained for compatibility. Authorization decisions are never cached.
+func (zt *ZTEngine) InvalidateCache(tokenStr string) {}
 
 // ──────────────────────────────────────────────
 // Internal methods
 // ──────────────────────────────────────────────
 
-func (zt *ZTEngine) allowAPIKey(apiKey *APIKey, tokenStr string, action Action, resource Resource, start time.Time) (*RequestVerification, error) {
-	// API key permissions are checked directly
-	identityID := IdentityID(apiKey.ID)
-
-	// Check each permission
-	allowed := false
+func (zt *ZTEngine) allowAPIKey(apiKey *APIKey, action Action, resource Resource, attrs map[string]string, start time.Time) (*RequestVerification, error) {
+	identity := &Identity{
+		ID:      IdentityID(apiKey.ID),
+		Type:    IdentityAPIClient,
+		Name:    apiKey.Name,
+		Status:  IdentityActive,
+		Created: apiKey.Created,
+		Expires: apiKey.Expires,
+	}
+	abac := NewABACEngine()
+	ctx := ABACContext{Subject: identity.ID, Action: action, Resource: resource, Attrs: attrs}
 	for _, perm := range apiKey.Permissions {
-		if perm.Action == action && perm.Resource == resource {
-			allowed = true
-			break
+		if perm.Action == action && perm.Resource == resource && abac.Eval(perm, ctx) {
+			return zt.verificationResult(identity, nil, action, resource, "allow", "", false, start)
 		}
 	}
+	return zt.verificationResult(identity, nil, action, resource, "deny", "API key does not grant the requested permission and conditions", true, start)
+}
 
-	if !allowed && len(apiKey.Permissions) > 0 {
-		// Authorization denied — record metrics
-		if zt.metrics != nil {
-			zt.metrics.SecurityAuthInc()
-			zt.metrics.SecurityAuthzDeniedInc()
+func (zt *ZTEngine) verificationResult(identity *Identity, token *Token, action Action, resource Resource, decision, reason string, authzDenied bool, start time.Time) (*RequestVerification, error) {
+	zt.mu.RLock()
+	metrics := zt.metrics
+	zt.mu.RUnlock()
+	if metrics != nil {
+		metrics.SecurityAuthInc()
+		if decision != "allow" {
+			if authzDenied {
+				metrics.SecurityAuthzDeniedInc()
+			} else {
+				metrics.SecurityAuthDeniedInc()
+			}
 		}
-
-		result := &RequestVerification{
-			Decision: "deny",
-			Reason:   fmt.Sprintf("API key %s does not have %s on %s", apiKey.ID, action, resource),
-			Duration: time.Since(start),
-		}
-		zt.recordAudit(identityID, action, resource, "deny", result.Reason)
-		zt.cacheResult(tokenStr, result)
-		return result, nil
 	}
-
-	// Allowed — record successful auth metric
-	if zt.metrics != nil {
-		zt.metrics.SecurityAuthInc()
+	var identityID IdentityID
+	if identity != nil {
+		identityID = identity.ID
+	} else if token != nil {
+		identityID = token.IdentityID
 	}
-
-	result := &RequestVerification{
-		Decision: "allow",
+	zt.recordAudit(identityID, action, resource, decision, reason)
+	return &RequestVerification{
+		Identity: identity,
+		Token:    token,
+		Decision: decision,
+		Reason:   reason,
 		Duration: time.Since(start),
-	}
-	zt.recordAudit(identityID, action, resource, "allow", "")
-	zt.cacheResult(tokenStr, result)
-	return result, nil
+	}, nil
 }
 
 func (zt *ZTEngine) recordAudit(identity IdentityID, action Action, resource Resource, result string, reason string) {
@@ -363,31 +296,4 @@ func (zt *ZTEngine) recordAudit(identity IdentityID, action Action, resource Res
 		Result:   result,
 		Detail:   reason,
 	})
-}
-
-func (zt *ZTEngine) cacheResult(tokenStr string, result *RequestVerification) {
-	if zt.config.CacheTTL <= 0 {
-		return
-	}
-
-	zt.mu.Lock()
-	defer zt.mu.Unlock()
-
-	// Evict oldest if at capacity
-	if len(zt.cache) >= zt.config.CacheMaxEntries {
-		var oldestKey string
-		var oldestTime time.Time
-		for k, v := range zt.cache {
-			if oldestKey == "" || v.expiry.Before(oldestTime) {
-				oldestKey = k
-				oldestTime = v.expiry
-			}
-		}
-		delete(zt.cache, oldestKey)
-	}
-
-	zt.cache[tokenStr] = &cachedVerification{
-		result: result,
-		expiry: time.Now().Add(zt.config.CacheTTL),
-	}
 }

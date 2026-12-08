@@ -1,0 +1,42 @@
+{
+  "results": [
+    {
+      "args": [
+        "self-test"
+      ],
+      "code": 0,
+      "stdout": "",
+      "stderr": "...................\n----------------------------------------------------------------------\nRan 19 tests in 0.075s\n\nOK\n"
+    },
+    {
+      "args": [
+        "register",
+        "--state",
+        "/root/projects/network-tunnel-latest/artifacts/reality/ablation-cli-02",
+        "--catalog",
+        "reality/evidence/cli-model-catalog.json",
+        "--worker-model",
+        "gpt-5.6-luna",
+        "--judge-model",
+        "gpt-6-luna",
+        "--effort",
+        "medium"
+      ],
+      "code": 0,
+      "stdout": "{\"actual_model_calls\": 0, \"adapter_sha256\": \"58d912faba98b04bf50e4127e5080341675f5d97cde86538df9a0a8411bee1ff\", \"amendment_sha256\": \"767df6ebf0b5c1233a330d17de2c8d5d7806967574b6e6bfab54b4602a515d29\", \"runs\": [{\"condition\": \"C\", \"id\": \"76f31773e6ac138fa4a4370e\", \"replicate\": 1}, {\"condition\": \"A\", \"id\": \"1a42f50566e79a39cf0ed2c4\", \"replicate\": 1}, {\"condition\": \"B\", \"id\": \"25b6454ffcae370a4d3d3af6\", \"replicate\": 3}, {\"condition\": \"A\", \"id\": \"b0dc0831b92e2690dbdcd937\", \"replicate\": 3}, {\"condition\": \"A\", \"id\": \"2ca7697e40284c4b8fd61182\", \"replicate\": 2}, {\"condition\": \"C\", \"id\": \"4ce263c6af8cc0569d25e783\", \"replicate\": 3}, {\"condition\": \"B\", \"id\": \"bb40f0480a55342547ffdaac\", \"replicate\": 2}, {\"condition\": \"C\", \"id\": \"04b3e8f8ad5f129fc4b8951e\", \"replicate\": 2}, {\"condition\": \"B\", \"id\": \"9698c261db768c5b04537656\", \"replicate\": 1}], \"status\": \"registered_before_inference\", \"worker_evaluations\": 0}\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "check",
+        "--state",
+        "/root/projects/network-tunnel-latest/artifacts/reality/ablation-cli-02",
+        "--amendment-sha",
+        "767df6ebf0b5c1233a330d17de2c8d5d7806967574b6e6bfab54b4602a515d29"
+      ],
+      "code": 2,
+      "stdout": "{\"blocker\": \"offline prompt assembly failed: None\", \"scores_invented\": false, \"status\": \"blocked\", \"worker_evaluations_claimed\": 0}\n",
+      "stderr": ""
+    }
+  ]
+}

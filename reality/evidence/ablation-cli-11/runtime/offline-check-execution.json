@@ -1,0 +1,25 @@
+{
+  "phase": "offline-check",
+  "argv": [
+    "/usr/bin/python3",
+    "/root/projects/network-tunnel-latest/tools/reality/ablation_cli.py",
+    "check",
+    "--root",
+    "/root/projects/network-tunnel-latest",
+    "--state",
+    "/root/projects/network-tunnel-latest/artifacts/reality/ablation-cli-11",
+    "--codex",
+    "/root/.codex/packages/standalone/releases/0.174.0-x86_64-unknown-linux-musl/bin/codex",
+    "--go",
+    "/tmp/fabric-audit-tools/go/bin/go",
+    "--native-tools-policy",
+    "exact06-goal-catalog-09",
+    "--amendment-sha",
+    "6d65cc7028a5f5459cdcdbd60533b3f07fdfcf65f489a5a779f3617cfea8f96a"
+  ],
+  "exit_code": 0,
+  "started_at": 1796671392.4910054,
+  "ended_at": 1796671442.7657378,
+  "stdout_sha256": "4496d8a6e86419f3b0a657a816762f3e48e8a97af44a9eded9541f9d7841ae58",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

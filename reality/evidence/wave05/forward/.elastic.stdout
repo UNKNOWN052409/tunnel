@@ -1,0 +1,4 @@
+{"path": "artifacts/reality/task-forward.json", "mode": "forward", "exit_code": 0, "hostname": "studio-unknown1927-unkn-node-2-281629-885a-79d5c6f559-28h2d", "started_at": 1796643303.856518, "ended_at": 1796643310.3130045}
+ok  	github.com/fabric/fabric-runtime/pkg/runtime/forward	4.365s
+?   	github.com/fabric/fabric-runtime/cmd/fabric	[no test files]
+

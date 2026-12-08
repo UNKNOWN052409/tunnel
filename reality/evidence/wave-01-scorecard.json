@@ -1,0 +1,145 @@
+{
+  "tasks": [
+    {
+      "id": "transport",
+      "node": "vps-head",
+      "code": 1,
+      "exception": "RuntimeError: Go download failed: HTTP Error 404: Not Found; HTTP Error 404: Not Found; HTTP Error 403: Forbidden",
+      "started": 1796636597.856531,
+      "ended": 1796636599.0556774,
+      "results": []
+    },
+    {
+      "id": "forward",
+      "node": "node-01",
+      "code": 1,
+      "started": 1796636598.1666412,
+      "ended": 1796636648.6087654,
+      "results": [
+        {
+          "code": 1,
+          "seconds": 50.36264168401249,
+          "stdout": "--- FAIL: TestNewStreamsReconnectAfterServerDisconnect (0.05s)\n    forward_test.go:491: new stream integrity: len=196527 err=read tcp 127.0.0.1:58288->127.0.0.1:43449: read: connection reset by peer\nFAIL\nFAIL\tgithub.com/fabric/fabric-runtime/pkg/runtime/forward\t4.176s\n?   \tgithub.com/fabric/fabric-runtime/cmd/fabric\t[no test files]\nFAIL\n",
+          "stderr": ""
+        }
+      ]
+    },
+    {
+      "id": "vet",
+      "node": "node-16",
+      "code": 0,
+      "started": 1796636597.8838918,
+      "ended": 1796636617.81398,
+      "results": [
+        {
+          "code": 0,
+          "seconds": 10.123094884998864,
+          "stdout": "",
+          "stderr": ""
+        }
+      ]
+    },
+    {
+      "id": "build-lab",
+      "node": "node-04",
+      "code": 0,
+      "started": 1796636598.0398307,
+      "ended": 1796636650.1983972,
+      "results": [
+        {
+          "code": 0,
+          "seconds": 37.901449156110175,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "code": 0,
+          "seconds": 1.2249454620759934,
+          "stdout": "",
+          "stderr": ""
+        }
+      ]
+    },
+    {
+      "id": "build-forward",
+      "node": "node-12",
+      "code": 0,
+      "started": 1796636598.0376868,
+      "ended": 1796636629.7433488,
+      "results": [
+        {
+          "code": 0,
+          "seconds": 31.6261354170274,
+          "stdout": "",
+          "stderr": ""
+        }
+      ]
+    },
+    {
+      "id": "regression-0",
+      "node": "node-18",
+      "code": 1,
+      "exception": "ValueError: unsafe package set",
+      "started": 1796636598.0842364,
+      "ended": 1796636606.7102666,
+      "results": []
+    },
+    {
+      "id": "regression-1",
+      "node": "node-15",
+      "code": 0,
+      "started": 1796636598.1315987,
+      "ended": 1796636619.368572,
+      "results": [
+        {
+          "code": 0,
+          "seconds": 21.146997880001436,
+          "stdout": "ok  \tgithub.com/fabric/fabric-runtime/pkg/runtime/acceleration\t1.023s\nok  \tgithub.com/fabric/fabric-runtime/pkg/runtime/deploy\t1.032s\nok  \tgithub.com/fabric/fabric-runtime/pkg/runtime/hotspot\t1.070s\nok  \tgithub.com/fabric/fabric-runtime/pkg/runtime/knowledge/experience\t1.016s\nok  \tgithub.com/fabric/fabric-runtime/pkg/runtime/observability\t1.032s\nok  \tgithub.com/fabric/fabric-runtime/pkg/runtime/optimize/memory\t1.021s\nok  \tgithub.com/fabric/fabric-runtime/pkg/runtime/platform\t1.049s\nok  \tgithub.com/fabric/fabric-runtime/pkg/runtime/twin\t1.024s\n",
+          "stderr": ""
+        }
+      ]
+    },
+    {
+      "id": "regression-2",
+      "node": "node-05",
+      "code": 1,
+      "exception": "ValueError: unsafe package set",
+      "started": 1796636598.034899,
+      "ended": 1796636598.0860734,
+      "results": []
+    },
+    {
+      "id": "regression-3",
+      "node": "node-06",
+      "code": 0,
+      "started": 1796636598.0401983,
+      "ended": 1796636628.8170478,
+      "results": [
+        {
+          "code": 0,
+          "seconds": 22.0663747129729,
+          "stdout": "ok  \tgithub.com/fabric/fabric-runtime/pkg/runtime/capabilities\t1.026s\nok  \tgithub.com/fabric/fabric-runtime/pkg/runtime/errors\t1.016s\nok  \tgithub.com/fabric/fabric-runtime/pkg/runtime/knowledge\t1.021s\nok  \tgithub.com/fabric/fabric-runtime/pkg/runtime/knowledge/rule\t1.020s\nok  \tgithub.com/fabric/fabric-runtime/pkg/runtime/optimize/adapt\t1.088s\nok  \tgithub.com/fabric/fabric-runtime/pkg/runtime/optimize/task\t1.039s\nok  \tgithub.com/fabric/fabric-runtime/pkg/runtime/resilience\t5.918s\n",
+          "stderr": ""
+        }
+      ]
+    },
+    {
+      "id": "regression-4",
+      "node": "node-10",
+      "code": 0,
+      "started": 1796636598.048943,
+      "ended": 1796636614.9519138,
+      "results": [
+        {
+          "code": 0,
+          "seconds": 16.818119243020192,
+          "stdout": "ok  \tgithub.com/fabric/fabric-runtime/pkg/runtime/config\t1.025s\nok  \tgithub.com/fabric/fabric-runtime/pkg/runtime/genome\t1.031s\nok  \tgithub.com/fabric/fabric-runtime/pkg/runtime/knowledge/conflict\t1.016s\nok  \tgithub.com/fabric/fabric-runtime/pkg/runtime/knowledge/store\t1.020s\nok  \tgithub.com/fabric/fabric-runtime/pkg/runtime/optimize/cpu\t1.060s\nok  \tgithub.com/fabric/fabric-runtime/pkg/runtime/orchestration\t1.132s\nok  \tgithub.com/fabric/fabric-runtime/pkg/runtime/router\t1.024s\n",
+          "stderr": ""
+        }
+      ]
+    }
+  ],
+  "peak_reported_task_overlap": 9,
+  "clock_limit": "Worker wall clocks were not independently synchronized. Observed intervals are not CPU utilization.",
+  "finished_tasks": 10
+}

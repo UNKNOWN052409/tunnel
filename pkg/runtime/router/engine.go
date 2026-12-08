@@ -68,19 +68,9 @@ func (re *RoutingEngine) Route(ctx context.Context, req RouteRequirements) (*Rou
 		return nil, nil, err
 	}
 
-	// Evaluate policy
-	pc := PolicyContext{
-		OperationType: "route",
-	}
-	denied, decision, reasons := re.policy.Evaluate(ctx, *route, pc)
-	if denied {
-		re.trace(TraceEvent{
-			Type:     "route_selected",
-			RouteID:  string(route.ID),
-			Decision: "denied",
-			Reason:   "policy rejection",
-		})
-		return nil, nil, ErrPolicyRejected
+	decision, reasons, err := re.evaluateRoutePolicy(ctx, route)
+	if err != nil {
+		return nil, nil, err
 	}
 
 	// Apply prefer/avoid adjustments to score
@@ -184,16 +174,43 @@ func (re *RoutingEngine) Policies() []RoutingPolicy {
 	return re.policy.Policies()
 }
 
-// ReportRouteFailure reports a route failure to the fallback engine.
+// evaluateRoutePolicy keeps initial selection and failover on the same policy gate.
+func (re *RoutingEngine) evaluateRoutePolicy(ctx context.Context, route *Route) (PolicyDecision, []string, error) {
+	denied, decision, reasons := re.policy.Evaluate(ctx, *route, PolicyContext{OperationType: "route"})
+	if denied {
+		re.trace(TraceEvent{
+			Type:     "route_selected",
+			RouteID:  string(route.ID),
+			Decision: "denied",
+			Reason:   "policy rejection",
+		})
+		return decision, reasons, ErrPolicyRejected
+	}
+	return decision, reasons, nil
+}
+
+// ReportRouteFailure reports a failure and activates a policy-allowed fallback.
 func (re *RoutingEngine) ReportRouteFailure(ctx context.Context, id RouteID, err error, req RouteRequirements) (*Route, error) {
+	if err2 := re.selection.ValidateRequirements(req); err2 != nil {
+		return nil, err2
+	}
+	if err2 := ctx.Err(); err2 != nil {
+		return nil, err2
+	}
 	route, err2 := re.fallback.ReportFailure(ctx, id, err, req)
 	if err2 != nil {
 		return nil, err2
 	}
 
-	// Create a new path for the fallback route
+	if _, _, policyErr := re.evaluateRoutePolicy(ctx, route); policyErr != nil {
+		return nil, policyErr
+	}
+
+	// Fail closed on a denied candidate; searching later candidates is separate.
 	path := re.pathMgr.CreatePath(route.ID, "", "router", false)
-	_ = re.pathMgr.SetActive(path.ID)
+	if err2 := re.pathMgr.SetActive(path.ID); err2 != nil {
+		return nil, err2
+	}
 
 	return route, nil
 }

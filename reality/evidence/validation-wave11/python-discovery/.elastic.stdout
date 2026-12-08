@@ -1,0 +1,15 @@
+{"path": "artifacts/reality/task-python-check.json", "mode": "python-check", "exit_code": 0, "hostname": "studio-dracmac-d-01-281385-42be-694c85cf56-57lsm", "started_at": 1796669563.8171108, "ended_at": 1796669612.7792876}
+
+{"path": "artifacts/reality/task-build-lab.json", "mode": "build-lab", "exit_code": 0, "hostname": "studio-dracmac-d-01-281385-42be-694c85cf56-57lsm", "started_at": 1796669612.7356305, "ended_at": 1796669612.7367442}
+
+
+{"path": "artifacts/reality/task-build-lab.json", "mode": "build-lab", "exit_code": 1, "hostname": "studio-dracmac-d-01-281385-42be-694c85cf56-57lsm", "started_at": 1796669612.7383919, "ended_at": 1796669612.7390068}
+
+
+{"path": "artifacts/reality/task-partition.json", "mode": "partition", "exit_code": 1, "hostname": "studio-dracmac-d-01-281385-42be-694c85cf56-57lsm", "started_at": 1796669612.7407534, "ended_at": 1796669612.7410958}
+example/p1
+example/p0
+
+FAIL example/p0
+
+

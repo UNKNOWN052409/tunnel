@@ -5,8 +5,11 @@ package api
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"os"
+	"sync"
+	"sync/atomic"
 	"time"
 
 	"github.com/fabric/fabric-runtime/pkg/runtime/acceleration"
@@ -34,6 +37,9 @@ import (
 	"github.com/fabric/fabric-runtime/pkg/runtime/router"
 	"github.com/fabric/fabric-runtime/pkg/runtime/scheduler"
 	"github.com/fabric/fabric-runtime/pkg/runtime/transport"
+	"github.com/fabric/fabric-runtime/pkg/runtime/transport/tcp"
+	"github.com/fabric/fabric-runtime/pkg/runtime/transport/tls"
+	"github.com/fabric/fabric-runtime/pkg/runtime/transport/udp"
 	"github.com/fabric/fabric-runtime/pkg/runtime/tunnel"
 	"github.com/fabric/fabric-runtime/pkg/runtime/twin"
 )
@@ -219,9 +225,10 @@ func (b *RuntimeBuilder) WithHardwareAcceleration(enabled bool) *RuntimeBuilder 
 	return b
 }
 
-// WithTransport enables the Universal Transport Layer (UTL) — a registry-driven
-// transport manager that discovers and routes across TCP, UDP, TLS, UDS, SOCKS5,
-// HTTP/1.1, and future protocol implementations.
+// WithTransport enables the Universal Transport Layer (UTL) with TCP, UDP, and
+// TLS transports. TLS clients verify peer identities by default; TLS listeners
+// require a transport configured with a server certificate. Additional protocols
+// can be registered through TransportManager after Build.
 func (b *RuntimeBuilder) WithTransport(enabled bool) *RuntimeBuilder {
 	b.withTransport = enabled
 	return b
@@ -299,17 +306,16 @@ func (b *RuntimeBuilder) buildCore() (*FabricRuntime, error) {
 	}
 	observability.SetGlobalLogger(logger)
 
-	metrics := observability.NewMetricsRegistry()
+	metrics := observability.NewMetricsRegistryWithPolicy(observability.DefaultLabelCardinalityPolicy())
 	health := observability.NewHealthRegistry(10 * time.Second)
 
+	// Loaded runtime settings are applied in place during Init, before Start.
 	schedCfg := scheduler.DefaultConfig()
-	if cfg.Snapshot() != nil {
-		schedCfg.WorkerCount = cfg.Snapshot().GetInt("runtime.scheduler.workers", 0)
-		schedCfg.TaskTimeout = cfg.Snapshot().GetDuration("runtime.task.deadline", 5*time.Minute)
-	}
 
 	var runtimePhase core.RuntimePhase = core.PhaseCreated
-	phaseFn := func() core.RuntimePhase { return runtimePhase }
+	phaseFn := func() core.RuntimePhase {
+		return core.RuntimePhase(atomic.LoadInt32((*int32)(&runtimePhase)))
+	}
 	sched := scheduler.New(schedCfg, phaseFn)
 
 	health.Register(observability.NewHealthCheckFn("scheduler",
@@ -371,9 +377,6 @@ func (b *RuntimeBuilder) buildSubsystemEngines(fr *FabricRuntime) error {
 	// Create the SHFRE resilience engine if enabled
 	if b.withResilience {
 		fr.resilience = resilience.NewResilienceManager(b.resilienceCfg)
-		if fr.recoveryInj != nil {
-			fr.resilience.SetActionInjector(fr.recoveryInj)
-		}
 		fr.logger.Info("self-healing, fault recovery & resilience engine (SHFRE) initialized")
 	}
 
@@ -400,11 +403,20 @@ func (b *RuntimeBuilder) buildSubsystemEngines(fr *FabricRuntime) error {
 		fr.logger.Info("distributed coordination & federation engine (DCFE) initialized")
 	}
 
-	// Create the UTL transport manager (always created with default registry;
-	// protocols register themselves via WithTransport or after build).
+	// Register through the manager so lifecycle and health checks see the same
+	// concrete transports as registry lookups. Proxy protocols remain opt-in.
 	if b.withTransport {
-		transportReg := transport.NewRegistry()
-		fr.transport = transport.NewManager(transportReg)
+		tlsTransport, err := tls.New()
+		if err != nil {
+			return fmt.Errorf("TLS transport init failed: %w", err)
+		}
+		manager := transport.NewManager(transport.NewRegistry())
+		for _, implementation := range []transport.Transport{tcp.New(), udp.New(), tlsTransport} {
+			if err := manager.Register(implementation, 0); err != nil {
+				return fmt.Errorf("register %s transport: %w", implementation.Info().Name, err)
+			}
+		}
+		fr.transport = manager
 		fr.logger.Info("universal transport layer (UTL) initialized")
 	}
 
@@ -422,6 +434,9 @@ func (b *RuntimeBuilder) buildSubsystemEngines(fr *FabricRuntime) error {
 	// Create the recovery action injector after all subsystem references are available.
 	// transport and tunnel may still be nil if not enabled; injector handles nil safely.
 	fr.recoveryInj = resilience.NewRecoveryActionInjector(fr.router, fr.transport, fr.tunnelMgr, fr.sched)
+	if fr.resilience != nil {
+		fr.resilience.SetActionInjector(fr.recoveryInj)
+	}
 
 	return nil
 }
@@ -701,13 +716,34 @@ func (o *schedulerObserver) Name() string { return o.name }
 // after the initial health registry setup. This ensures every active subsystem
 // has at least a basic health check.
 func (fr *FabricRuntime) wireMissingHealthChecks() {
+	if fr.transport != nil {
+		fr.health.Register(observability.NewHealthCheckFn("transport_manager", fr.transportHealth))
+	}
+
 	// Phase 18.2 — AHOE hotspot overlay engine
 	if fr.hotspot != nil {
 		fr.health.Register(observability.NewHealthCheckFn("hotspot",
 			func(ctx context.Context) core.HealthStatus {
-				h := fr.hotspot.Health()
-				if len(h) == 0 {
-					return core.HealthDegraded // no overlays
+				if ctx.Err() != nil {
+					return core.HealthDegraded
+				}
+				health := fr.hotspot.Health()
+				if len(health) == 0 {
+					return core.HealthDegraded
+				}
+				now := time.Now()
+				maxAge := hotspot.DefaultHotspotConfig().HealthTTL
+				for _, overlay := range health {
+					if overlay.Status != hotspot.SensorObserved || overlay.Error != "" ||
+						overlay.State != hotspot.OverlayActive || overlay.ActiveOn == "" ||
+						overlay.CheckedAt.IsZero() || overlay.CheckedAt.After(now) || now.Sub(overlay.CheckedAt) > maxAge {
+						return core.HealthDegraded
+					}
+					link, ok := fr.hotspot.GetInterfaceHealth(overlay.ActiveOn)
+					if !ok || link == nil || link.Status != hotspot.SensorObserved || !link.Alive || link.Error != "" ||
+						link.CheckedAt.IsZero() || link.CheckedAt.After(now) || now.Sub(link.CheckedAt) > maxAge {
+						return core.HealthDegraded
+					}
 				}
 				return core.HealthOK
 			},
@@ -754,7 +790,7 @@ func (fr *FabricRuntime) wireMissingHealthChecks() {
 	if fr.hardwareProfile != nil {
 		fr.health.Register(observability.NewHealthCheckFn("hardware",
 			func(ctx context.Context) core.HealthStatus {
-				return core.HealthOK
+				return core.HealthDegraded
 			},
 		))
 	}
@@ -765,6 +801,25 @@ func (fr *FabricRuntime) wireMissingHealthChecks() {
 			},
 		))
 	}
+}
+
+// transportHealth reports the manager's existing checks, including readiness
+// caveats. Passive readiness does not establish that a remote endpoint is healthy.
+func (fr *FabricRuntime) transportHealth(ctx context.Context) core.HealthStatus {
+	health := fr.transport.Health(ctx)
+	if len(health) == 0 {
+		return core.HealthDegraded
+	}
+	status := core.HealthOK
+	for _, h := range health {
+		if !h.Alive {
+			return core.HealthCritical
+		}
+		if h.Error != "" {
+			status = core.HealthDegraded
+		}
+	}
+	return status
 }
 
 // FabricRuntime is the top-level runtime handle exposed to users.
@@ -788,6 +843,16 @@ type FabricRuntime struct {
 	eventBus    *observability.EventBus
 	metricsCol  *observability.MetricsCollector
 	recoveryInj *resilience.RecoveryActionInjector
+
+	// Startup has a caller-owned budget; workers have a runtime-owned lifetime.
+	// initDone prevents teardown from racing any remaining subsystem starts.
+	lifecycleMu    sync.Mutex
+	lifetimeCtx    context.Context
+	lifetimeCancel context.CancelFunc
+	initDone       chan struct{}
+	initErr        error
+	shutdownDone   chan struct{}
+	shutdownErr    error
 
 	// Phase 18.7.1 — Runtime Orchestrator
 	runtimeOrch *orchestrator.Orchestrator
@@ -827,23 +892,134 @@ type FabricRuntime struct {
 	capNegotiator   *capabilities.FeatureNegotiator
 }
 
-// Init initializes the runtime.
+// Init initializes the runtime within ctx's startup budget. After success,
+// workers remain alive until Shutdown, independent of ctx's deadline or cancel.
+// A failed initialization cancels and tears down the partially started runtime.
 func (fr *FabricRuntime) Init(ctx context.Context) error {
-	if err := fr.cfg.Init(); err != nil {
-		return fmt.Errorf("runtime init failed: %w", err)
+	fr.lifecycleMu.Lock()
+	if err := ctx.Err(); err != nil && (fr.initDone != nil || fr.shutdownDone != nil) {
+		fr.lifecycleMu.Unlock()
+		return err
+	}
+	if fr.shutdownDone != nil {
+		fr.lifecycleMu.Unlock()
+		return fmt.Errorf("runtime initialization after shutdown")
+	}
+	if fr.initDone != nil {
+		done := fr.initDone
+		fr.lifecycleMu.Unlock()
+		select {
+		case <-done:
+			fr.lifecycleMu.Lock()
+			err := fr.initErr
+			shutdownDone := fr.shutdownDone
+			fr.lifecycleMu.Unlock()
+			if err != nil && shutdownDone != nil {
+				select {
+				case <-shutdownDone:
+					fr.lifecycleMu.Lock()
+					cleanupErr := fr.shutdownErr
+					fr.lifecycleMu.Unlock()
+					return errors.Join(err, cleanupErr)
+				case <-ctx.Done():
+					return errors.Join(err, ctx.Err())
+				}
+			}
+			return err
+		case <-ctx.Done():
+			return ctx.Err()
+		}
+	}
+	fr.initDone = make(chan struct{})
+	fr.lifetimeCtx, fr.lifetimeCancel = context.WithCancel(context.WithoutCancel(ctx))
+	lifetimeCtx, lifetimeCancel := fr.lifetimeCtx, fr.lifetimeCancel
+	fr.setPhase(core.PhaseInitializing)
+	fr.lifecycleMu.Unlock()
+
+	// During startup, cancellation still aborts workers that have already started.
+	// Detach this bridge before committing success so later caller cancellation
+	// cannot terminate a running daemon.
+	stopStartupCancel := context.AfterFunc(ctx, lifetimeCancel)
+	if ctx.Err() != nil {
+		lifetimeCancel()
+	}
+	err := fr.initSubsystems(lifetimeCtx)
+	stopStartupCancel()
+
+	fr.lifecycleMu.Lock()
+	if ctx.Err() != nil {
+		err = errors.Join(err, ctx.Err())
+	}
+	if err == nil {
+		err = lifetimeCtx.Err()
+	}
+	if err == nil {
+		fr.setPhase(core.PhaseRunning)
+	} else {
+		fr.beginShutdownLocked(context.WithoutCancel(ctx))
+	}
+	fr.initErr = err
+	close(fr.initDone)
+	shutdownDone := fr.shutdownDone
+	fr.lifecycleMu.Unlock()
+
+	if err != nil {
+		// Cleanup owns its own deadline, so an expired startup budget cannot skip it.
+		<-shutdownDone
+		fr.lifecycleMu.Lock()
+		cleanupErr := fr.shutdownErr
+		fr.lifecycleMu.Unlock()
+		return errors.Join(err, cleanupErr)
 	}
 	fr.logger.Info("runtime initialized")
-	*fr.phase = core.PhaseRunning
+	return nil
+}
 
-	// Start the scheduler worker pool
-	if err := fr.sched.Start(ctx); err != nil {
-		return fmt.Errorf("scheduler start failed: %w", err)
+func (fr *FabricRuntime) setPhase(phase core.RuntimePhase) {
+	atomic.StoreInt32((*int32)(fr.phase), int32(phase))
+}
+
+// startRuntimeStep checks cancellation between context-free subsystem APIs too.
+func startRuntimeStep(ctx context.Context, name string, start func() error) error {
+	if err := ctx.Err(); err != nil {
+		return err
+	}
+	if err := start(); err != nil {
+		return fmt.Errorf("%s: %w", name, err)
+	}
+	return ctx.Err()
+}
+
+func (fr *FabricRuntime) initSubsystems(ctx context.Context) error {
+	if err := startRuntimeStep(ctx, "runtime init failed", fr.cfg.Init); err != nil {
+		return err
+	}
+
+	// Keep the scheduler captured by constructed subsystems and configure it only
+	// after sources and registered schemas have been loaded successfully.
+	if err := startRuntimeStep(ctx, "scheduler start failed", func() error {
+		snapshot := fr.cfg.Snapshot()
+		if err := fr.sched.ConfigureBeforeStart(
+			snapshot.GetInt("runtime.scheduler.workers", 0),
+			snapshot.GetDuration("runtime.task.deadline", 5*time.Minute),
+		); err != nil {
+			return err
+		}
+		return fr.sched.Start(ctx)
+	}); err != nil {
+		return err
+	}
+
+	// These samplers belong to the runtime lifetime, including failed startup cleanup.
+	fr.health.Start()
+	if fr.perfRecorder != nil {
+		fr.perfRecorder.Start()
 	}
 
 	// Start the PROE optimization engine if enabled
 	if fr.optimizer != nil {
-		if err := fr.optimizer.Start(ctx); err != nil {
-			return fmt.Errorf("optimizer start failed: %w", err)
+		if err := startRuntimeStep(ctx, "optimizer start failed", func() error { return fr.optimizer.Start(ctx) }); err != nil {
+			return err
 		}
 	}
 
@@ -854,74 +1030,89 @@ func (fr *FabricRuntime) Init(ctx context.Context) error {
 	// Start the KPDE knowledge engine if enabled (before resilience — knowledge provides
 	// recovery policies)
 	if fr.knowledge != nil {
-		if err := fr.knowledge.Start(); err != nil {
-			return fmt.Errorf("knowledge start failed: %w", err)
+		if err := startRuntimeStep(ctx, "knowledge start failed", fr.knowledge.Start); err != nil {
+			return err
 		}
 		fr.logger.Info("knowledge, policy & decision engine (KPDE) started")
 	}
 
 	// Start the SHFRE resilience engine if enabled
 	if fr.resilience != nil {
-		if err := fr.resilience.Start(ctx); err != nil {
-			return fmt.Errorf("resilience start failed: %w", err)
+		if err := startRuntimeStep(ctx, "resilience start failed", func() error { return fr.resilience.Start(ctx) }); err != nil {
+			return err
 		}
 	}
 
 	// Start the EOE orchestration engine if enabled
 	if fr.orch != nil {
-		fr.orch.Start()
+		if err := startRuntimeStep(ctx, "orchestration start failed", func() error {
+			fr.orch.Start()
+			return nil
+		}); err != nil {
+			return err
+		}
 		fr.logger.Info("execution & orchestration engine (EOE) started")
 	}
 
 	// Initialize and start the DCFE distributed coordination & federation engine if enabled
 	if fr.dcfe != nil {
-		if err := fr.dcfe.Init(ctx); err != nil {
-			return fmt.Errorf("dcfe init failed: %w", err)
+		if err := startRuntimeStep(ctx, "dcfe init failed", func() error { return fr.dcfe.Init(ctx) }); err != nil {
+			return err
 		}
-		fr.dcfe.Start()
-		fr.dcfe.Join()
+		if err := startRuntimeStep(ctx, "dcfe start failed", func() error {
+			fr.dcfe.Start()
+			return nil
+		}); err != nil {
+			return err
+		}
+		if err := startRuntimeStep(ctx, "dcfe join", func() error {
+			_ = fr.dcfe.Join()
+			return nil
+		}); err != nil {
+			return err
+		}
 		fr.logger.Info("distributed coordination & federation engine (DCFE) started")
 	}
 
 	// Start the AHOE hotspot overlay engine if enabled
 	if fr.hotspot != nil {
-		if err := fr.hotspot.Start(ctx); err != nil {
-			return fmt.Errorf("hotspot start failed: %w", err)
+		if err := startRuntimeStep(ctx, "hotspot start failed", func() error { return fr.hotspot.Start(ctx) }); err != nil {
+			return err
 		}
 		fr.logger.Info("adaptive hotspot overlay engine (AHOE) started")
 	}
 
 	// Start the NDT digital twin if enabled
 	if fr.twinEngine != nil {
-		if err := fr.twinEngine.Start(); err != nil {
-			return fmt.Errorf("twin start failed: %w", err)
+		if err := startRuntimeStep(ctx, "twin start failed", fr.twinEngine.Start); err != nil {
+			return err
 		}
 		fr.logger.Info("network digital twin (NDT) started")
 	}
 
 	// Start the ICEE intent, context & experience engine if enabled
 	if fr.iceeEngine != nil {
-		if err := fr.iceeEngine.Start(); err != nil {
-			return fmt.Errorf("icee start failed: %w", err)
+		if err := startRuntimeStep(ctx, "icee start failed", fr.iceeEngine.Start); err != nil {
+			return err
 		}
 		fr.logger.Info("intent, context & experience engine (ICEE) started")
 	}
 
 	// Start the FGTGE genome engine if enabled (after ICEE — depends on ICEE outputs)
 	if fr.genomeEngine != nil {
-		if err := fr.genomeEngine.Start(); err != nil {
-			return fmt.Errorf("genome start failed: %w", err)
+		if err := startRuntimeStep(ctx, "genome start failed", fr.genomeEngine.Start); err != nil {
+			return err
 		}
 		fr.logger.Info("flow genome & transport genome engine (FGTGE) started")
 	}
 
-	return nil
+	return ctx.Err()
 }
 
 // shutdownWithTimeout runs fn with a per-subsystem deadline derived from ctx.
 // If the subsystem doesn't finish before the timeout, a warning is logged and
 // shutdown proceeds. The parent context's deadline is always respected.
-func (fr *FabricRuntime) shutdownWithTimeout(ctx context.Context, timeout time.Duration, name string, fn func(context.Context) error) {
+func (fr *FabricRuntime) shutdownWithTimeout(ctx context.Context, timeout time.Duration, name string, fn func(context.Context) error) error {
 	subCtx, subCancel := context.WithTimeout(ctx, timeout)
 	defer subCancel()
 
@@ -934,40 +1125,107 @@ func (fr *FabricRuntime) shutdownWithTimeout(ctx context.Context, timeout time.D
 	case err := <-errCh:
 		if err != nil {
 			fr.logger.Warn(fmt.Sprintf("%s stop error", name), err)
+			return fmt.Errorf("%s stop: %w", name, err)
 		}
+		return nil
 	case <-subCtx.Done():
 		if ctx.Err() != nil {
 			fr.logger.Info(fmt.Sprintf("shutdown deadline exceeded, skipping %s", name))
 		} else {
 			fr.logger.Warn(fmt.Sprintf("%s stop timed out after %v, force-continuing", name, timeout), nil)
 		}
+		return fmt.Errorf("%s stop: %w", name, subCtx.Err())
 	}
 }
 
-// Shutdown gracefully stops the runtime with per-subsystem deadline enforcement.
+// Shutdown cancels the owned worker lifetime and starts cleanup once. Concurrent
+// and repeated callers observe the same cleanup result. ctx bounds this caller's
+// wait; cleanup continues with its own 30-second budget if the caller leaves.
 func (fr *FabricRuntime) Shutdown(ctx context.Context) error {
-	*fr.phase = core.PhaseDraining
-	fr.health.Stop()
+	fr.lifecycleMu.Lock()
+	fr.beginShutdownLocked(context.WithoutCancel(ctx))
+	done := fr.shutdownDone
+	fr.lifecycleMu.Unlock()
 
-	// Stop the scheduler metrics poller first — no more metrics to collect.
-	// We close the stop channel to signal the goroutine. The goroutine reads it
-	// in a select loop so a closed channel is safe (returns immediately).
-	// We do NOT nil it because the goroutine may be mid-select and would block
-	// forever on a nil channel. Double-close is prevented by the goroutine's
-	// phase-check: once PhaseDraining is set, the next iteration exits.
+	select {
+	case <-done:
+	default:
+		select {
+		case <-done:
+		case <-ctx.Done():
+			return ctx.Err()
+		}
+	}
+	fr.lifecycleMu.Lock()
+	err := fr.shutdownErr
+	fr.lifecycleMu.Unlock()
+	return err
+}
+
+// beginShutdownLocked transfers teardown to one owner. Waiting for initDone
+// keeps every Stop sequenced after the last possible Start, including failures.
+func (fr *FabricRuntime) beginShutdownLocked(ctx context.Context) {
+	if fr.shutdownDone != nil {
+		return
+	}
+	fr.shutdownDone = make(chan struct{})
+	fr.setPhase(core.PhaseDraining)
+	if fr.lifetimeCancel != nil {
+		fr.lifetimeCancel()
+	}
+	initDone, done := fr.initDone, fr.shutdownDone
+	go func() {
+		if initDone != nil {
+			<-initDone
+		}
+		cleanupCtx, cancel := context.WithTimeout(ctx, 30*time.Second)
+		err := fr.stopSubsystems(cleanupCtx)
+		cancel()
+
+		fr.lifecycleMu.Lock()
+		fr.shutdownErr = err
+		fr.setPhase(core.PhaseStopped)
+		close(done)
+		fr.lifecycleMu.Unlock()
+	}()
+}
+
+func (fr *FabricRuntime) stopSubsystems(ctx context.Context) error {
+	var errs []error
+	stop := func(timeout time.Duration, name string, fn func(context.Context) error) {
+		if err := fr.shutdownWithTimeout(ctx, timeout, name, fn); err != nil {
+			errs = append(errs, err)
+		}
+	}
+	stop(2*time.Second, "health checks", func(context.Context) error {
+		fr.health.Stop()
+		return nil
+	})
+	if fr.perfRecorder != nil {
+		stop(2*time.Second, "performance recorder", func(context.Context) error {
+			fr.perfRecorder.Stop()
+			return nil
+		})
+	}
+
+	// Only the teardown owner closes this channel; the poller captures it once.
 	if fr.schedMetricStopCh != nil {
 		close(fr.schedMetricStopCh)
 	}
 	if fr.schedMetricDone != nil {
-		select {
-		case <-fr.schedMetricDone:
-		case <-time.After(2 * time.Second):
-		}
+		stop(2*time.Second, "scheduler metrics poller", func(subCtx context.Context) error {
+			select {
+			case <-fr.schedMetricDone:
+				return nil
+			case <-subCtx.Done():
+				return subCtx.Err()
+			}
+		})
 	}
 
 	// Shut down DCFE distributed coordination & federation engine first — max 3s
 	if fr.dcfe != nil {
-		fr.shutdownWithTimeout(ctx, 3*time.Second, "dcfe", func(subCtx context.Context) error {
+		stop(3*time.Second, "dcfe", func(subCtx context.Context) error {
 			fr.dcfe.Leave()
 			fr.dcfe.Stop()
 			return nil
@@ -976,23 +1234,24 @@ func (fr *FabricRuntime) Shutdown(ctx context.Context) error {
 
 	// Shut down SHFRE resilience engine — max 2s
 	if fr.resilience != nil {
-		fr.shutdownWithTimeout(ctx, 2*time.Second, "resilience", func(subCtx context.Context) error {
-			fr.resilience.Stop()
-			return nil
+		stop(2*time.Second, "resilience", func(subCtx context.Context) error {
+			return fr.resilience.Stop()
 		})
 	}
 
 	// Shut down EOE orchestration engine — max 2s
 	if fr.orch != nil {
-		fr.shutdownWithTimeout(ctx, 2*time.Second, "orchestration", func(subCtx context.Context) error {
+		stop(2*time.Second, "orchestration", func(subCtx context.Context) error {
 			fr.orch.Stop()
+			// The context manager starts during construction, even before Start.
+			fr.orch.GetContextManager().Stop()
 			return nil
 		})
 	}
 
 	// Shut down PROE optimization engine first (before scheduler stops) — max 3s
 	if fr.optimizer != nil {
-		fr.shutdownWithTimeout(ctx, 3*time.Second, "optimizer", func(subCtx context.Context) error {
+		stop(3*time.Second, "optimizer", func(subCtx context.Context) error {
 			fr.optimizer.Stop()
 			return nil
 		})
@@ -1000,14 +1259,14 @@ func (fr *FabricRuntime) Shutdown(ctx context.Context) error {
 
 	// Shut down KPDE knowledge engine — max 2s
 	if fr.knowledge != nil {
-		fr.shutdownWithTimeout(ctx, 2*time.Second, "knowledge", func(subCtx context.Context) error {
+		stop(2*time.Second, "knowledge", func(subCtx context.Context) error {
 			return fr.knowledge.Stop()
 		})
 	}
 
 	// Shut down NIRL router if active — max 3s
 	if fr.router != nil {
-		fr.shutdownWithTimeout(ctx, 3*time.Second, "router", func(subCtx context.Context) error {
+		stop(3*time.Second, "router", func(subCtx context.Context) error {
 			fr.router.Stop()
 			return nil
 		})
@@ -1015,7 +1274,7 @@ func (fr *FabricRuntime) Shutdown(ctx context.Context) error {
 
 	// Stop tunnel manager — max 3s (before transport)
 	if fr.tunnelMgr != nil {
-		fr.shutdownWithTimeout(ctx, 3*time.Second, "tunnel_mgr", func(subCtx context.Context) error {
+		stop(3*time.Second, "tunnel_mgr", func(subCtx context.Context) error {
 			fr.tunnelMgr.Shutdown()
 			return nil
 		})
@@ -1023,47 +1282,48 @@ func (fr *FabricRuntime) Shutdown(ctx context.Context) error {
 
 	// Stop transport manager — max 3s
 	if fr.transport != nil {
-		fr.shutdownWithTimeout(ctx, 3*time.Second, "transport_mgr", func(subCtx context.Context) error {
+		stop(3*time.Second, "transport_mgr", func(subCtx context.Context) error {
 			return fr.transport.Shutdown()
 		})
 	}
 
 	// Stop AHOE hotspot overlay engine — max 3s
 	if fr.hotspot != nil {
-		fr.shutdownWithTimeout(ctx, 3*time.Second, "hotspot", func(subCtx context.Context) error {
+		stop(3*time.Second, "hotspot", func(subCtx context.Context) error {
 			return fr.hotspot.Stop(subCtx)
 		})
 	}
 
 	// Stop FGTGE genome engine — max 3s (stop before ICEE — depends on ICEE experience)
 	if fr.genomeEngine != nil {
-		fr.shutdownWithTimeout(ctx, 3*time.Second, "fgtge", func(subCtx context.Context) error {
+		stop(3*time.Second, "fgtge", func(subCtx context.Context) error {
 			return fr.genomeEngine.Stop()
 		})
 	}
 
 	// Stop ICEE intent, context & experience engine — max 3s (stop before twin)
 	if fr.iceeEngine != nil {
-		fr.shutdownWithTimeout(ctx, 3*time.Second, "icee", func(subCtx context.Context) error {
+		stop(3*time.Second, "icee", func(subCtx context.Context) error {
 			return fr.iceeEngine.Stop()
 		})
 	}
 
 	// Stop NDT digital twin — max 3s
-	if fr.twinEngine != nil {
-		fr.shutdownWithTimeout(ctx, 3*time.Second, "twin", func(subCtx context.Context) error {
+	if fr.twinEngine != nil && fr.twinEngine.Phase() == twin.TwinPhaseRunning {
+		stop(3*time.Second, "twin", func(subCtx context.Context) error {
 			return fr.twinEngine.Stop()
 		})
 	}
 
 	// Stop scheduler — max 10s (inflight tasks need time to drain)
-	fr.shutdownWithTimeout(ctx, 10*time.Second, "scheduler", func(subCtx context.Context) error {
+	stop(10*time.Second, "scheduler", func(subCtx context.Context) error {
 		return fr.sched.Stop(subCtx)
 	})
+	// Manager.Close is not idempotent; only this teardown owner calls it.
+	fr.cfg.Close()
 
-	*fr.phase = core.PhaseStopped
 	fr.logger.Info("runtime stopped")
-	return nil
+	return errors.Join(errs...)
 }
 
 // ShardStats returns per-shard queue depths for the sharded global queue.
@@ -1216,72 +1476,95 @@ func (fr *FabricRuntime) RuntimeOrchestrator() *orchestrator.Orchestrator {
 	return fr.runtimeOrch
 }
 
+// schedMetricsPollState belongs to a single poller. The first snapshot is
+// counted from zero; a decreasing counter starts a new epoch and contributes
+// its current value. Missing or invalid samples leave that counter's baseline
+// intact. Only values are retained, so callers may reuse their snapshot map.
+type schedMetricsPollState struct {
+	counters map[string]int64
+}
+
+func (s *schedMetricsPollState) publish(mc *observability.MetricsCollector, snapshot map[string]int64) {
+	s.publishWithRecorder(mc, nil, snapshot)
+}
+
+func (s *schedMetricsPollState) publishWithRecorder(mc *observability.MetricsCollector, recorder *observability.PerformanceRecorder, snapshot map[string]int64) {
+	if mc == nil || snapshot == nil {
+		return
+	}
+	if s.counters == nil {
+		s.counters = make(map[string]int64, 6)
+	}
+	for _, counter := range []struct {
+		name string
+		add  func(int64)
+	}{
+		{"tasks_submitted", mc.SchedTasksSubmittedAdd},
+		{"tasks_started", mc.SchedTasksStartedAdd},
+		{"tasks_completed", mc.SchedTasksCompletedAdd},
+		{"tasks_failed", mc.SchedTasksFailedAdd},
+		{"tasks_cancelled", mc.SchedTasksCancelledAdd},
+		{"tasks_timedout", mc.SchedTasksTimedOutAdd},
+	} {
+		value, ok := snapshot[counter.name]
+		if !ok || value < 0 {
+			continue
+		}
+		delta := value
+		if previous := s.counters[counter.name]; value >= previous {
+			delta -= previous
+		}
+		counter.add(delta)
+		if counter.name == "tasks_completed" && recorder != nil {
+			recorder.RecordThroughputCount(delta)
+		}
+		s.counters[counter.name] = value
+	}
+	if value, ok := snapshot["inflight"]; ok {
+		mc.SchedInflight(int(value))
+	}
+}
+
 // startSchedMetricsPoller spawns a background goroutine that reads scheduler
 // metrics every 5 seconds and pushes them into the MetricsCollector.
-// Stops when the runtime phase transitions to draining or stopped.
+// Stops when the owned lifetime is canceled or teardown signals it to stop.
 // Safe to call multiple times — subsequent calls are no-ops.
 func (fr *FabricRuntime) startSchedMetricsPoller(ctx context.Context) {
-	if fr.schedMetricStopCh != nil {
+	fr.lifecycleMu.Lock()
+	defer fr.lifecycleMu.Unlock()
+	if fr.schedMetricStopCh != nil || fr.shutdownDone != nil || ctx.Err() != nil {
 		return // already running
 	}
 
 	fr.schedMetricStopCh = make(chan struct{})
 	fr.schedMetricDone = make(chan struct{})
+	stopCh, done := fr.schedMetricStopCh, fr.schedMetricDone
+	mc, sched, recorder := fr.metricsCol, fr.sched, fr.perfRecorder
 
 	go func() {
-		defer close(fr.schedMetricDone)
+		defer close(done)
 
 		ticker := time.NewTicker(5 * time.Second)
 		defer ticker.Stop()
 
-		mc := fr.metricsCol
-		sched := fr.sched
+		var state schedMetricsPollState
 
 		for {
 			select {
 			case <-ctx.Done():
 				return
-			case <-fr.schedMetricStopCh:
+			case <-stopCh:
 				return
 			case <-ticker.C:
 				if sched == nil || mc == nil {
 					continue
 				}
-				// Check runtime phase — stop polling when draining or stopped
-				phase := *fr.phase
-				if phase >= core.PhaseDraining {
-					return
-				}
-
 				m := sched.Metrics()
 				if m == nil {
 					continue
 				}
 
-				// Push scheduler counters into MetricsCollector
-				// We use Add on counters because the poller accumulates deltas.
-				// For simplicity, we match the metric names from Scheduler.Metrics().
-				if v, ok := m["tasks_submitted"]; ok {
-					mc.SchedTasksSubmittedAdd(v)
-				}
-				if v, ok := m["tasks_started"]; ok {
-					mc.SchedTasksStartedAdd(v)
-				}
-				if v, ok := m["tasks_completed"]; ok {
-					mc.SchedTasksCompletedAdd(v)
-				}
-				if v, ok := m["tasks_failed"]; ok {
-					mc.SchedTasksFailedAdd(v)
-				}
-				if v, ok := m["tasks_cancelled"]; ok {
-					mc.SchedTasksCancelledAdd(v)
-				}
-				if v, ok := m["tasks_timedout"]; ok {
-					mc.SchedTasksTimedOutAdd(v)
-				}
-				if v, ok := m["inflight"]; ok {
-					mc.SchedInflight(int(v))
-				}
+				state.publishWithRecorder(mc, recorder, m)
 			}
 		}
 	}()

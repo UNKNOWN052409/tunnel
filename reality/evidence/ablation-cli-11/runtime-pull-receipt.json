@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "objects": [
+    {
+      "path": "reality/evidence/ablation-cli-11/runtime/amendment.json",
+      "bytes": 106169,
+      "sha256": "6d65cc7028a5f5459cdcdbd60533b3f07fdfcf65f489a5a779f3617cfea8f96a"
+    },
+    {
+      "path": "reality/evidence/ablation-cli-11/runtime/capability-admission.json",
+      "bytes": 642,
+      "sha256": "a32f481b708211db4ae44a11f5f1118362372388996dedbf866c97d87474a1fe"
+    },
+    {
+      "path": "reality/evidence/ablation-cli-11/runtime/capability-driver.log",
+      "bytes": 978,
+      "sha256": "a3db14d08340a5dde6212f6096aabce7ef4dabd55bd2e6ae318a53317ca20f62"
+    },
+    {
+      "path": "reality/evidence/ablation-cli-11/runtime/capability-execution.json",
+      "bytes": 1064,
+      "sha256": "bd08edc58b56d38783daccbb96be07728cd8e9b8ad8a224141952aa734043a70"
+    },
+    {
+      "path": "reality/evidence/ablation-cli-11/runtime/capability-launch.json",
+      "bytes": 244,
+      "sha256": "af488dfc2e08bd3a39337fd92ee44d2ddf79d5c8d93ea809331caa688f9b24ea"
+    },
+    {
+      "path": "reality/evidence/ablation-cli-11/runtime/capability.attempt.json",
+      "bytes": 116,
+      "sha256": "79e522efd64725e2efd5201af5388a8b7a5110894c86f822c9f0d489461231be"
+    },
+    {
+      "path": "reality/evidence/ablation-cli-11/runtime/capability.json",
+      "bytes": 72381,
+      "sha256": "743e02ca9283acb9ed2fa3ceed265ead7329bdd1287d60a21591ae3f6f281bb7"
+    },
+    {
+      "path": "reality/evidence/ablation-cli-11/runtime/capability.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "reality/evidence/ablation-cli-11/runtime/capability.stdout",
+      "bytes": 654,
+      "sha256": "949e4a13de8cbd39c5ccb33ca830faac4bcc0daa1825fc204b5b7c1e7fdbef21"
+    },
+    {
+      "path": "reality/evidence/ablation-cli-11/runtime/offline-check-execution.json",
+      "bytes": 887,
+      "sha256": "500c178e612a3b6efa8125f6a857db90e6da822c03bf7d3d5b1097f1108c2800"
+    },
+    {
+      "path": "reality/evidence/ablation-cli-11/runtime/offline-check.json",
+      "bytes": 44122,
+      "sha256": "426e254e28c770fee8462216371290174de6e5e114e197cc5c7433957b84cdab"
+    },
+    {
+      "path": "reality/evidence/ablation-cli-11/runtime/offline-check.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "reality/evidence/ablation-cli-11/runtime/offline-check.stdout",
+      "bytes": 161,
+      "sha256": "4496d8a6e86419f3b0a657a816762f3e48e8a97af44a9eded9541f9d7841ae58"
+    },
+    {
+      "path": "reality/evidence/ablation-cli-11/runtime/pipeline-attempt.json",
+      "bytes": 197,
+      "sha256": "1cb1dd8bc79f25d99055db1311651da08ca4983012b5817577ed13ffa2c0c7ff"
+    },
+    {
+      "path": "reality/evidence/ablation-cli-11/runtime/pipeline-finished.json",
+      "bytes": 439,
+      "sha256": "32d15d62cbf7aa8c505a57eb7c54d69b192a37205df1ebe87b6390ed6357b9ba"
+    },
+    {
+      "path": "reality/evidence/ablation-cli-11/runtime/register-execution.json",
+      "bytes": 1000,
+      "sha256": "b4607a3b248e240e5b33f137f4229e7f4ce9d460c7f7471e3b0950634bca6486"
+    },
+    {
+      "path": "reality/evidence/ablation-cli-11/runtime/register.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "reality/evidence/ablation-cli-11/runtime/register.stdout",
+      "bytes": 906,
+      "sha256": "1c10e787d7e0f133fe5d85dc9534616c70131c2b402aeaf98bdf8a958ff95baa"
+    },
+    {
+      "path": "reality/evidence/ablation-cli-11/runtime/self-test-execution.json",
+      "bytes": 420,
+      "sha256": "939f34d377fd617506205891f1aa50ff5cfa546e4e43669791a89e6ea6c8ea90"
+    },
+    {
+      "path": "reality/evidence/ablation-cli-11/runtime/self-test.stderr",
+      "bytes": 143,
+      "sha256": "c823f4720ec318c81d954a191a2a3c8bce80d52bc87272022a11c824d453a678"
+    },
+    {
+      "path": "reality/evidence/ablation-cli-11/runtime/self-test.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "all_hashes_verified": true,
+  "credential_files_read": false
+}

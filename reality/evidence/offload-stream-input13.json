@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "kind": "opt_in_offload_stdin_transfer",
+  "wrapper_path": "C:/Users/Unkno/.local/bin/ms-offload.ps1",
+  "before_sha256": "a227f5d04071525b36ddba24d2e19aa17744ad5ade1105092530f138cce09957",
+  "after_sha256": "b8e266e0abc9a635d31489eaf3c32af48159fe4ea5ac1bb700df6acb3c51dc1c",
+  "default_dispatch_unchanged": true,
+  "requirements": [
+    "-NoSync",
+    "explicit HEAD msc command",
+    "regular local InputFile",
+    "primary HEAD reachable; fail closed before dispatch otherwise"
+  ],
+  "probe": {
+    "kind": "offload_stream_probe",
+    "bytes": 341352,
+    "sha256": "780c185dad5bcbf77cc319f4e491f1ce78f0f2c1aae1f3d64da4e8816ec316fd",
+    "at": 1796674920.4351957
+  },
+  "process_exit_code": 0,
+  "limits": "Single actual byte-integrity probe; no general performance ratio claim.",
+  "probe_wrapper_sha256": "1e581fd60584ab06fc81a34564a1352bc48887592fc81ac648116a02da3182e9",
+  "final_wrapper_verification": {
+    "default_command_status_query_exit": 0,
+    "input_file_verified_launch_exit": 0,
+    "driver_sha256": "467e76a6573b2bb790bfed09f259387f5eb3e87af97dbbeb175b73d817636425",
+    "implicit_parameter_binding_regression_corrected": true,
+    "limits": "An earlier status invocation printed Usage because the new optional parameter captured the positional command. Corrected with explicit Position=0 for Cmd and PositionalBinding=false; the status query and streamed launch then completed."
+  }
+}

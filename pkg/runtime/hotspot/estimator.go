@@ -1,6 +1,8 @@
 package hotspot
 
 import (
+	"errors"
+	"fmt"
 	"sync"
 	"time"
 )
@@ -122,6 +124,10 @@ func (tl ThermalLevel) String() string {
 
 // ThermalState carries thermal information.
 type ThermalState struct {
+	Status      SensorStatus `json:"status"`
+	Source      string       `json:"source,omitempty"`
+	CheckedAt   time.Time    `json:"checked_at"`
+	Error       string       `json:"error,omitempty"`
 	Level       ThermalLevel `json:"level"`
 	TempCelsius float64      `json:"temp_celsius"`
 	Throttled   bool         `json:"throttled"`
@@ -135,29 +141,19 @@ type ThermalProbe interface {
 	Name() string
 }
 
-// SoftwareThermalProbe is a pure-Go fallback that estimates thermal state
-// from CPU load metrics. This works on all platforms.
+// SoftwareThermalProbe has no OS sensor backend.
 type SoftwareThermalProbe struct {
-	highLoadThreshold float64 // fraction of CPU considered "high load"
 }
 
-// NewSoftwareThermalProbe creates a software-only thermal probe.
+// NewSoftwareThermalProbe creates an explicitly unsupported thermal probe.
 func NewSoftwareThermalProbe() *SoftwareThermalProbe {
-	return &SoftwareThermalProbe{
-		highLoadThreshold: 0.8,
-	}
+	return &SoftwareThermalProbe{}
 }
 
-// ReadThermal estimates thermal state from available runtime metrics.
+// ReadThermal never substitutes a temperature for an unavailable measurement.
 func (p *SoftwareThermalProbe) ReadThermal() (ThermalState, error) {
-	// In this phase, we use a simplified estimation based on runtime metrics.
-	// On supported platforms, this would read from /sys/class/thermal/
-	ts := ThermalState{
-		Level:       ThermalNormal,
-		TempCelsius: 35.0, // ambient default
-		Throttled:   false,
-	}
-	return ts, nil
+	err := fmt.Errorf("hotspot: %s has no thermal sensor backend: %w", p.Name(), errors.ErrUnsupported)
+	return ThermalState{Status: SensorUnsupported, Source: p.Name(), Error: err.Error()}, err
 }
 
 func (p *SoftwareThermalProbe) Name() string { return "software-thermal" }
@@ -191,6 +187,10 @@ func (ps PowerSource) String() string {
 
 // PowerState carries power information.
 type PowerState struct {
+	Status        SensorStatus  `json:"status"`
+	SourceName    string        `json:"source_name,omitempty"`
+	CheckedAt     time.Time     `json:"checked_at"`
+	Error         string        `json:"error,omitempty"`
 	Source        PowerSource   `json:"source"`
 	BatteryLevel  float64       `json:"battery_level"` // 0.0-100.0
 	Charging      bool          `json:"charging"`
@@ -205,21 +205,18 @@ type PowerProbe interface {
 	Name() string
 }
 
-// SoftwarePowerProbe is a pure-Go fallback that reports AC power by default.
+// SoftwarePowerProbe has no OS sensor backend.
 type SoftwarePowerProbe struct{}
 
-// NewSoftwarePowerProbe creates a software-only power probe.
+// NewSoftwarePowerProbe creates an explicitly unsupported power probe.
 func NewSoftwarePowerProbe() *SoftwarePowerProbe {
 	return &SoftwarePowerProbe{}
 }
 
-// ReadPower always reports AC power (safe default).
+// ReadPower never substitutes AC power or battery capacity for an unavailable reading.
 func (p *SoftwarePowerProbe) ReadPower() (PowerState, error) {
-	return PowerState{
-		Source:       PowerAC,
-		BatteryLevel: 100,
-		Charging:     true,
-	}, nil
+	err := fmt.Errorf("hotspot: %s has no power sensor backend: %w", p.Name(), errors.ErrUnsupported)
+	return PowerState{Status: SensorUnsupported, SourceName: p.Name(), Source: PowerUnknown, Error: err.Error()}, err
 }
 
 func (p *SoftwarePowerProbe) Name() string { return "software-power" }

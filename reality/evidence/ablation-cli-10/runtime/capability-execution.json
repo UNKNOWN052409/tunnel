@@ -1,0 +1,27 @@
+{
+  "argv": [
+    "/usr/bin/python3",
+    "/root/projects/network-tunnel-latest/tools/reality/ablation_cli.py",
+    "capability",
+    "--root",
+    "/root/projects/network-tunnel-latest",
+    "--state",
+    "/root/projects/network-tunnel-latest/artifacts/reality/ablation-cli-10",
+    "--codex",
+    "/root/.codex/packages/standalone/releases/0.174.0-x86_64-unknown-linux-musl/bin/codex",
+    "--go",
+    "/tmp/fabric-audit-tools/go/bin/go",
+    "--native-tools-policy",
+    "exact06-goal-catalog-09",
+    "--amendment-sha",
+    "24ff31eba34c00e7ec0e46826f43ebf01af961a6c7531e2feca224d33eb19ef4",
+    "--allow-inference"
+  ],
+  "started_at": 1796670371.8321962,
+  "ended_at": 1796670387.9932272,
+  "exit_code": 2,
+  "source_sha256": "1b911348f71104aec41545b62468168d837fbdd5cc8c6975dc326fc0593ae901",
+  "amendment_sha256": "24ff31eba34c00e7ec0e46826f43ebf01af961a6c7531e2feca224d33eb19ef4",
+  "stdout_sha256": "610da24615ebe205e16880f1c00244f98b957ded3f008f9840318001d9f947b3",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

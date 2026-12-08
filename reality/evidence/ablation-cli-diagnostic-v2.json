@@ -1,0 +1,27 @@
+{
+  "results": [
+    {
+      "args": [
+        "--self-test"
+      ],
+      "code": 0,
+      "stdout": "",
+      "stderr": "..............\n----------------------------------------------------------------------\nRan 14 tests in 0.021s\n\nOK\n"
+    },
+    {
+      "args": [
+        "--mode",
+        "v2inspect",
+        "--state",
+        "artifacts/reality/ablation-cli-02",
+        "--amendment-sha",
+        "767df6ebf0b5c1233a330d17de2c8d5d7806967574b6e6bfab54b4602a515d29",
+        "--timeout",
+        "30"
+      ],
+      "code": 0,
+      "stdout": "{\"actual_model_calls\": 0, \"adapter_sha256\": \"58d912faba98b04bf50e4127e5080341675f5d97cde86538df9a0a8411bee1ff\", \"amendment_sha256\": \"767df6ebf0b5c1233a330d17de2c8d5d7806967574b6e6bfab54b4602a515d29\", \"credential_file_reads_by_controller\": 0, \"diagnostic_sha256\": \"45fff5350c7dd96a7a10645f9d7ac8b1175664a715823717a9f784c66aa63297\", \"observations\": [\"cli_sent_no_offline_request\"], \"probes\": {\"v2inspect\": {\"diagnostic\": {\"actual_model_calls\": 0, \"boundary\": {\"host_auth_mounted\": false, \"network_namespace_distinct\": true, \"synthetic_home_initially_absent\": true, \"work_initially_empty\": true}, \"cli_exec\": {\"cli_summary\": {\"event_count\": 0, \"exit_code\": 1, \"last_message_present\": false, \"violations\": {\"bytes\": 3, \"findings\": [], \"lines\": 1, \"sha256\": \"37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570\", \"unknown_line_sha256\": [\"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945\"]}}, \"exit_code\": 1, \"remote_ended\": 1796646242.3876076, \"remote_started\": 1796646242.3182633, \"stderr\": {\"bytes\": 119, \"findings\": [{\"kind\": \"invalid_schema_type\"}, {\"kind\": \"expected_schema_type\", \"type\": \"struct\"}, {\"kind\": \"cli_configuration_error\"}, {\"field\": \"tools.update_plan\", \"kind\": \"configuration_field\"}], \"lines\": 3, \"sha256\": \"59a0722b6517b409dc2d93f00715565c55d0ad343848964171b6ff14c9e7c194\", \"total_bytes\": 119, \"truncated\": false, \"unknown_line_sha256\": []}, \"stdout\": {\"bytes\": 0, \"findings\": [], \"lines\": 0, \"sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\", \"total_bytes\": 0, \"truncated\": false, \"unknown_line_sha256\": []}}, \"credential_file_reads_by_controller\": 0, \"executable\": {\"entry_present\": true, \"executable\": true, \"symlink\": false, \"target_present\": true, \"target_within_standard_bind\": false}, \"mode\": \"_v2inspect\", \"offline_gate\": {\"forwarded\": 0, \"problem\": null, \"request_count\": 0, \"surface_present\": false}}, \"namespace\": {\"exit_code\": 0, \"failure\": null, \"remote_ended\": 1796646242.8757968, \"remote_started\": 1796646242.0395815, \"stderr\": {\"bytes\": 0, \"findings\": [], \"lines\": 0, \"sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\", \"unknown_line_sha256\": []}, \"stdout\": {\"bytes\": 1465, \"findings\": [], \"lines\": 1, \"sha256\": \"ea44b71151d10ac9da8e38315ff5d1a62b4c3b0340a38889728be93f2a720d22\", \"unknown_line_sha256\": [\"45f5e0a04cbcbf2f8ec6d17d5738a8b7ec0472e1525891e547295a541d53ca80\"]}}}}, \"role\": \"worker\", \"schema\": 1, \"state_written\": false, \"status\": \"offline_diagnostic_only\", \"worker_evaluations\": 0}\n",
+      "stderr": ""
+    }
+  ]
+}

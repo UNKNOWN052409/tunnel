@@ -1,0 +1,10 @@
+{"path": "artifacts/reality/task-fuzz.json", "mode": "fuzz", "exit_code": 0, "hostname": "studio-meowghost-web-terminal-3-281315-7743-6467cc7bb8-bfvcg", "started_at": 1796655036.8468041, "ended_at": 1796655073.3605738}
+fuzz: elapsed: 0s, gathering baseline coverage: 0/3 completed
+fuzz: elapsed: 0s, gathering baseline coverage: 3/3 completed, now fuzzing with 2 workers
+fuzz: elapsed: 3s, execs: 11979 (3988/sec), new interesting: 17 (total: 20)
+fuzz: elapsed: 6s, execs: 25300 (4441/sec), new interesting: 17 (total: 20)
+fuzz: elapsed: 9s, execs: 36407 (3703/sec), new interesting: 18 (total: 21)
+fuzz: elapsed: 10s, execs: 40594 (3913/sec), new interesting: 18 (total: 21)
+PASS
+ok  	github.com/fabric/fabric-runtime/pkg/runtime/memory	10.077s
+

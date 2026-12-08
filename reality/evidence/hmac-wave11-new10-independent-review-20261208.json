@@ -1,0 +1,363 @@
+{
+  "schema_version": 1,
+  "kind": "independent_existing_receipt_and_credential_patch_review",
+  "created_at": "2026-12-07T19:03:19.061Z",
+  "status": "accepted_bounded_hmac_evidence_and_static_new10_patch",
+  "scope": {
+    "method": "Local Node filesystem reads, SHA-256 calculation, parsing existing raw Go JSON events, and static inspection of the stopped NEW10 credential patch and its three added self-tests.",
+    "files_read": [
+      "reality/evidence/validation-wave11/hmac-historical-mutation/artifacts/reality/task-mutation-plugin-hmac-discarded-result.json",
+      "reality/evidence/history-properties-wave10-pending.json",
+      "reality/evidence/ablation-cli-10/source-freeze10.json",
+      "reality/evidence/ablation-cli-10/transcript-credential-amendment.json",
+      "tools/reality/ablation_cli.py"
+    ],
+    "files_created": [
+      "reality/evidence/hmac-wave11-new10-independent-review-20261208.json"
+    ],
+    "production_or_test_source_edits": [],
+    "prior_receipts_modified": false,
+    "shell_commands": 0,
+    "tests_executed": 0,
+    "model_inferences": 0,
+    "auth_files_opened": 0,
+    "previous_full_review_repeated": false
+  },
+  "hmac_historical_mutation": {
+    "verdict": "accepted_actual_targeted_historical_mutant_kill",
+    "claim_id": "HC-20",
+    "receipt": {
+      "path": "reality/evidence/validation-wave11/hmac-historical-mutation/artifacts/reality/task-mutation-plugin-hmac-discarded-result.json",
+      "sha256": "202720a09f84cf2d5e04176cfac71caa29b501da6174c4c34323d93e12567a24",
+      "bytes": 177341,
+      "mode": "mutation-plugin-hmac-discarded-result",
+      "outer_exit_code": 0,
+      "results_json_pointer": "/results/1",
+      "runner_argv": [
+        "/usr/local/bin/python3",
+        "tools/reality/regression_mutations.py",
+        "--case",
+        "plugin-hmac-discarded-result",
+        "--go",
+        "/tmp/fabric-audit-tools/go/bin/go",
+        "--cpus",
+        "2",
+        "--race"
+      ],
+      "runner_exit_code": 0,
+      "runner_stdout_utf8_sha256": "81ff79c8438dbb822a515bdc18d33fa96f2f74e56186886faf9d3c4537cde21a"
+    },
+    "source": {
+      "receipt_defined_input_digest": "c8a94d10a6bd65a373f36438d3cf290d28a9abdb0b8a107d4d42d6f8b1ab75c4",
+      "digest_scope": "Mutation receipt input manifest, 328 entries; not asserted to equal the full final11 staging/archive digest.",
+      "input_manifest_entries": 328,
+      "mutation_tool_sha256": "5691bf5a4486383e2201975ae6d683844e5cddee16d1ec821f876c133ce16a11",
+      "parent_files": [
+        {
+          "bytes": 11681,
+          "path": "pkg/runtime/security/pluginsec.go",
+          "sha256": "efc7d98343569b57e53d31b286325c2745f4e744c0f18d20f9c7f3b53d454ab3"
+        },
+        {
+          "bytes": 7814,
+          "path": "pkg/runtime/security/pluginsec_test.go",
+          "sha256": "03bd84ddbd4e5874f5c142173a39fb01464ce93e3474e89683737a5f3ab89df1"
+        }
+      ],
+      "parent_digest_after": "c8a94d10a6bd65a373f36438d3cf290d28a9abdb0b8a107d4d42d6f8b1ab75c4",
+      "parent_source_unchanged": true,
+      "parent_changed_files": [],
+      "mutation_file": "pkg/runtime/security/pluginsec.go",
+      "mutant_file_sha256": "38d808377512bba4db8258a83502f24ba7ba534c675cfc1b71c3359ffaaeb992",
+      "only_clone_mutation_files": [
+        "pkg/runtime/security/pluginsec.go"
+      ]
+    },
+    "history": {
+      "claim_id": "HC-20",
+      "headline": "Plugin signature verification now splits a trailing 32-byte HMAC and compares it with the expected HMAC instead of discarding the result.",
+      "ledger": {
+        "json_pointer": "/additional_commit_repairs/19",
+        "path": "reality/history-properties.json",
+        "sha256": "c3bc184331342af610465bdce4ff5a540766e38ad112ff1bb6fa23786a428dbe"
+      },
+      "previous_commit": "4c0d825006615273d4c44ac52f37c853fabafa12",
+      "repair_commit": "1badc40a05221ba1b1c1a116c5bd74594a576e06",
+      "historical_git_blob_sha1": "26dbf3b1b6b5fe30591e05a0aa20ccebfe4953e4",
+      "historical_source_sha256": "d6bd37f9d3ba9564eda25b1fe62c3a7251e35df16901a13e3e4a5c5eb680ba27",
+      "historical_function_sha256": "611b4804b5c2e3c4bfe40cf9f66e33ff5f1f022f20dc366ec7e91e0499cdded3",
+      "repair_git_blob_sha1": "40d9314c547d4b76d0e643d7b0b978d9b748af54",
+      "fixed_function_sha256": "76468d2e617d2e3a52087c3085fd49d65e4ff0c222586d13f56ad7ed76818b8b",
+      "restoration": "Exact historical VerifySignature function only; other code in the temporary clone remains current.",
+      "history_pin_origin": "Actual execution receipt, cross-checked for consistency against the immutable earlier coverage overlay; original Git blobs were not reread."
+    },
+    "criterion": {
+      "package": "./pkg/runtime/security",
+      "named_property": "TestHistoricalPluginSignatureAuthenticatesFileBytes",
+      "exact_failing_subtest": "TestHistoricalPluginSignatureAuthenticatesFileBytes/key=0/bytes=0",
+      "exact_assertion": "modified plugin tag byte 0 bit 0 accepted",
+      "required": "Same uncached race argv in both temporary clones. Fixed property, target subtest and package must pass with exit 0. Restored historical function must run and fail the exact target subtest with the exact assertion in that subtest raw output, with exit 1. Parent and both tested clone sources must remain unchanged after their tests. Build failures, panics, timeouts, race diagnostics or unrelated failures do not establish a kill.",
+      "checks": {
+        "actual_receipt_sha256_matches_user": true,
+        "outer_exit_zero": true,
+        "runner_exit_zero": true,
+        "case_killed": true,
+        "fixed_exit_zero": true,
+        "fixed_named_run": true,
+        "fixed_named_pass": true,
+        "fixed_target_pass": true,
+        "fixed_package_pass": true,
+        "mutant_exit_one": true,
+        "mutant_target_run": true,
+        "mutant_target_fail": true,
+        "mutant_named_fail": true,
+        "mutant_package_fail": true,
+        "exact_target_assertion_in_raw_event": true,
+        "fixed_raw_log_hash_matches": true,
+        "mutant_raw_log_hash_matches": true,
+        "same_fixed_mutant_argv": true,
+        "uncached_and_race": true,
+        "parent_source_unchanged": true,
+        "fixed_source_unchanged": true,
+        "mutant_source_unchanged_after_restore": true,
+        "no_test_process_stop_reason": true,
+        "no_build_panic_timeout_or_race_failure": true,
+        "claim_mapping_consistent": true,
+        "historical_blob_mapping_consistent": true,
+        "source_pins_consistent": true
+      },
+      "all_satisfied": true
+    },
+    "fixed": {
+      "argv": [
+        "/tmp/fabric-audit-tools/go/bin/go",
+        "test",
+        "-json",
+        "-count=1",
+        "-p",
+        "1",
+        "-parallel",
+        "1",
+        "-mod=readonly",
+        "-run",
+        "^TestHistoricalPluginSignatureAuthenticatesFileBytes$",
+        "-timeout",
+        "30s",
+        "-race",
+        "./pkg/runtime/security"
+      ],
+      "returncode": 0,
+      "classification": "pass",
+      "reason": "named_test_and_package_passed",
+      "stop_reason": null,
+      "raw_log_utf8_sha256": "e9c0753f2b5848862dd84c70a63bce66b78ff7ff06a78057e0e5e8449c3f08a2",
+      "raw_log_bytes": 16895,
+      "recorded_log_sha256": "e9c0753f2b5848862dd84c70a63bce66b78ff7ff06a78057e0e5e8449c3f08a2",
+      "source_digest": "c8a94d10a6bd65a373f36438d3cf290d28a9abdb0b8a107d4d42d6f8b1ab75c4",
+      "source_unchanged_after_test": true,
+      "source_changes": [],
+      "decisive_events": [
+        {
+          "Time": "2026-12-08T02:53:20.34257936+08:00",
+          "Action": "start",
+          "Package": "github.com/fabric/fabric-runtime/pkg/runtime/security"
+        },
+        {
+          "Time": "2026-12-08T02:53:20.352918834+08:00",
+          "Action": "run",
+          "Package": "github.com/fabric/fabric-runtime/pkg/runtime/security",
+          "Test": "TestHistoricalPluginSignatureAuthenticatesFileBytes"
+        },
+        {
+          "Time": "2026-12-08T02:53:20.354051607+08:00",
+          "Action": "run",
+          "Package": "github.com/fabric/fabric-runtime/pkg/runtime/security",
+          "Test": "TestHistoricalPluginSignatureAuthenticatesFileBytes/key=0/bytes=0"
+        },
+        {
+          "Time": "2026-12-08T02:53:20.420328481+08:00",
+          "Action": "pass",
+          "Package": "github.com/fabric/fabric-runtime/pkg/runtime/security",
+          "Test": "TestHistoricalPluginSignatureAuthenticatesFileBytes/key=0/bytes=0",
+          "Elapsed": 0.07
+        },
+        {
+          "Time": "2026-12-08T02:53:22.678614972+08:00",
+          "Action": "pass",
+          "Package": "github.com/fabric/fabric-runtime/pkg/runtime/security",
+          "Test": "TestHistoricalPluginSignatureAuthenticatesFileBytes",
+          "Elapsed": 2.33
+        },
+        {
+          "Time": "2026-12-08T02:53:23.682219068+08:00",
+          "Action": "pass",
+          "Package": "github.com/fabric/fabric-runtime/pkg/runtime/security",
+          "Elapsed": 3.34
+        }
+      ]
+    },
+    "historical_mutant": {
+      "argv": [
+        "/tmp/fabric-audit-tools/go/bin/go",
+        "test",
+        "-json",
+        "-count=1",
+        "-p",
+        "1",
+        "-parallel",
+        "1",
+        "-mod=readonly",
+        "-run",
+        "^TestHistoricalPluginSignatureAuthenticatesFileBytes$",
+        "-timeout",
+        "30s",
+        "-race",
+        "./pkg/runtime/security"
+      ],
+      "returncode": 1,
+      "classification": "targeted_failure",
+      "reason": "expected_named_assertion_failed",
+      "stop_reason": null,
+      "raw_log_utf8_sha256": "38690acdebe9df49372b93e10ba7b3097a0ac33517c52546431365b8b0f3416b",
+      "raw_log_bytes": 20915,
+      "recorded_log_sha256": "38690acdebe9df49372b93e10ba7b3097a0ac33517c52546431365b8b0f3416b",
+      "source_digest": "5cb231d740804ddf2ca9cc55434874c3cc3cb3645ab56c1c277df86bb80e7c3b",
+      "source_unchanged_after_test": true,
+      "source_changes": [],
+      "decisive_events": [
+        {
+          "Time": "2026-12-08T02:53:25.370209423+08:00",
+          "Action": "start",
+          "Package": "github.com/fabric/fabric-runtime/pkg/runtime/security"
+        },
+        {
+          "Time": "2026-12-08T02:53:25.380455528+08:00",
+          "Action": "run",
+          "Package": "github.com/fabric/fabric-runtime/pkg/runtime/security",
+          "Test": "TestHistoricalPluginSignatureAuthenticatesFileBytes"
+        },
+        {
+          "Time": "2026-12-08T02:53:25.381231388+08:00",
+          "Action": "run",
+          "Package": "github.com/fabric/fabric-runtime/pkg/runtime/security",
+          "Test": "TestHistoricalPluginSignatureAuthenticatesFileBytes/key=0/bytes=0"
+        },
+        {
+          "Time": "2026-12-08T02:53:25.381628274+08:00",
+          "Action": "output",
+          "Package": "github.com/fabric/fabric-runtime/pkg/runtime/security",
+          "Test": "TestHistoricalPluginSignatureAuthenticatesFileBytes/key=0/bytes=0",
+          "Output": "    pluginsec_test.go:247: modified plugin tag byte 0 bit 0 accepted\n"
+        },
+        {
+          "Time": "2026-12-08T02:53:25.381922742+08:00",
+          "Action": "fail",
+          "Package": "github.com/fabric/fabric-runtime/pkg/runtime/security",
+          "Test": "TestHistoricalPluginSignatureAuthenticatesFileBytes/key=0/bytes=0",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-08T02:53:25.39119722+08:00",
+          "Action": "fail",
+          "Package": "github.com/fabric/fabric-runtime/pkg/runtime/security",
+          "Test": "TestHistoricalPluginSignatureAuthenticatesFileBytes",
+          "Elapsed": 0.01
+        },
+        {
+          "Time": "2026-12-08T02:53:25.392817978+08:00",
+          "Action": "fail",
+          "Package": "github.com/fabric/fabric-runtime/pkg/runtime/security",
+          "Elapsed": 0.023
+        }
+      ]
+    },
+    "observed_counts": {
+      "baseline_failure": 0,
+      "infrastructure_failure": 0,
+      "killed": 1,
+      "omitted": 0,
+      "survived": 0,
+      "unexpected_test_failure": 0
+    },
+    "coverage": {
+      "kind": "bounded historical regression property demonstrated to discriminate the pinned VerifySignature function restoration",
+      "property_component": "Deterministic file authentication/tamper assertions; actual decisive counterexample is the first tag-bit mutation in key=0/bytes=0.",
+      "example_component": "RFC4231 remains a known-answer example and is not the decisive historical mutation kill.",
+      "preexisting": "Earlier signer-registration and config-protection examples receive no new historical mutation credit.",
+      "previous_mapping": {
+        "path": "reality/evidence/history-properties-wave10-pending.json",
+        "sha256": "725a3b806d8fcaa235177c27471f9b859e1197d978aeb35064cf2cf52f3a1d74",
+        "json_pointer": "/mappings/1"
+      },
+      "universal_or_all_bugs_claim": false
+    },
+    "limits": [
+      "One historical VerifySignature function is restored in a temporary current-source clone; this is not execution of the entire old commit.",
+      "Shared-key HMAC file integrity only; no asymmetric publisher verification, plugin-load boundary, or universal cryptographic/security claim.",
+      "This is independent review of main actual execution, not an independent rerun or a live workspace-wide source audit.",
+      "The earlier pending coverage overlay and prior receipts remain unchanged."
+    ]
+  },
+  "new10_credential_patch": {
+    "verdict": "accepted_static_review_no_concrete_blocker_found",
+    "writer_stopped": true,
+    "source": {
+      "path": "tools/reality/ablation_cli.py",
+      "sha256": "1b911348f71104aec41545b62468168d837fbdd5cc8c6975dc326fc0593ae901",
+      "bytes": 141849,
+      "matches_authoritative_freeze": true,
+      "parent09_source_sha256": "a81fb8bea682908d53e2d7c99913544687751dc7fc9b95876fbcf62539005908"
+    },
+    "source_freeze": {
+      "path": "reality/evidence/ablation-cli-10/source-freeze10.json",
+      "sha256": "1c0bb6049db27b24f19fe68dc1a68e3e3caf9b116f7b05ecbc67a968f60bf79f"
+    },
+    "credential_amendment": {
+      "path": "reality/evidence/ablation-cli-10/transcript-credential-amendment.json",
+      "sha256": "d30402e7e2f4834bb2d4791c578cd451fa768280fb06fa65cae26d3364297cd7",
+      "matches_freeze": true
+    },
+    "transcript_policy": {
+      "name": "full-sanitized-semantic-request-10",
+      "canonical_encoded_sha256": "cfbb76ffbb889942bc96a45e893efdc13d5185d6fa8d2accf559113a3b5cffec",
+      "matches_freeze": true,
+      "matches_amendment": true
+    },
+    "static_findings": [
+      {
+        "symbol": "audit_request_retention",
+        "line": 650,
+        "finding": "Checks incoming header candidates against each decoded dictionary key and string value; quoted, backslash and Unicode JSON escaping no longer hides the decoded complete Cookie value."
+      },
+      {
+        "line": 665,
+        "finding": "Traversal fails closed beyond depth 64, MESSAGE_LIMIT nodes or LIMIT UTF-8 string bytes; rejection diagnostics do not include candidate values."
+      },
+      {
+        "line": 776,
+        "finding": "Decoded credential audit precedes request_audit assignment, raw base64 retention, normalized base64 retention and surface assignment."
+      },
+      {
+        "symbol": "test_transcript10_decoded_cookie_escape_counterexamples_block_retention",
+        "line": 1871,
+        "finding": "Synthetic quoted, backslash and Unicode-escape Cookie fixtures cover nested values and dictionary keys; assert generic rejection, request_audit and surface remain None, zero forwarding and no credential in the problem diagnostic."
+      },
+      {
+        "symbol": "test_transcript10_no_auth_retention_still_excludes_headers",
+        "line": 1904,
+        "finding": "No-auth offline fixture asserts raw-body identity, exclusion of a header-only marker and semantic receipt hash/content consistency."
+      },
+      {
+        "symbol": "test_transcript10_decoded_traversal_budgets_fail_closed",
+        "line": 1928,
+        "finding": "Focused fixtures assert depth, node and aggregate UTF-8 byte budget rejection; lowered limits are scoped patches."
+      }
+    ],
+    "concrete_blockers": [],
+    "runtime_status": "Pending main actual self-test10, fresh registration, offline and capability gates; no NEW10 execution result reviewed or claimed here.",
+    "limits": [
+      "Acceptance covers the stopped credential-retention patch, its focused synthetic fixtures, and the source/policy/amendment pins. The previous full normalization/isolation review was not repeated.",
+      "The registered candidate scope is incoming Authorization credential/token, account header values and complete Cookie header value, compared literally in decoded JSON strings."
+    ]
+  }
+}

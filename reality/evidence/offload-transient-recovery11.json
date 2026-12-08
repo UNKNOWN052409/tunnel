@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "local_date": "2026-12-08",
+  "scope": "offload connectivity and fixture staging only",
+  "failed_launch": {
+    "script": ".audit-work/launch-campaign-selftest11-v2.ps1",
+    "phase": "first stage before any fixture launch",
+    "observed": "Neither VPS nor backup Tailscale containers reachable",
+    "first_stage_output": "[ms-offload] VPS unreachable! Auto-failing over to direct ModelScope container...",
+    "second_stage_output_exists": false,
+    "model_calls": 0
+  },
+  "read_only_recovery_probe": {
+    "argv": [
+      "ms-offload",
+      "-NoSync",
+      "msc rs status"
+    ],
+    "exit_code": 0,
+    "eligible_workers": 20,
+    "registered_workers": 20,
+    "head_ready": true,
+    "aggregate_reported_nproc": 50,
+    "meaning": "Read-only status recovered after the transient failed connection; table nproc is not measured CPU utilization."
+  },
+  "retry_policy": "Exclusive first staging file and source-hash fence prevent a second fixture dispatch; no paid retry",
+  "protected_user_file": {
+    "path": "pkg/runtime/hotspot/hotspot_test.go",
+    "sha256": "5a5ec066bc78874a4c539e34ecb070b2a24b879e9311f9cf53d18ba356fb8f14"
+  }
+}

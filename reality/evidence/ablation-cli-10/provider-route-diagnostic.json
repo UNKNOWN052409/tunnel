@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "auth_json_opened": false,
+  "inference_attempted": false,
+  "config_exists": true,
+  "config_sha256": "c06b38c67a122087ca539b92b5b86db6976fe8eed25fab55ac41696fbb45203b",
+  "model": null,
+  "model_provider": null,
+  "auth_store": null,
+  "providers": {},
+  "base_url_environment": {}
+}

@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "hostname": "vps-5a8c6940",
+  "version": "go1.26.3",
+  "started_at": 1796637131.1547015,
+  "origin": "existing authorized cluster worker cache; not a fresh vendor attestation",
+  "registry_diagnostics": [],
+  "probed": 20,
+  "matching_workers": [
+    "ms-terminal@ms-mw-01.tail42abc9.ts.net:2222",
+    "ms-terminal@ms-mw-3.tail42abc9.ts.net:2222",
+    "ms-terminal@ms-mw-4.tail42abc9.ts.net:2222",
+    "ms-terminal@ms-dm-01.tail42abc9.ts.net:2222",
+    "ms-terminal@ms-dm-02.tail42abc9.ts.net:2222",
+    "ms-terminal@ms-dm-04.tail42abc9.ts.net:2222",
+    "ms-terminal@ms-dm-05.tail42abc9.ts.net:2222",
+    "ms-terminal@ms-yo-node-01.tail42abc9.ts.net:2222",
+    "ms-terminal@ms-yo-node-02.tail42abc9.ts.net:2222",
+    "ms-terminal@ms-node-03.tail42abc9.ts.net:2222",
+    "ms-terminal@ms-node-04.tail42abc9.ts.net:2222",
+    "ms-terminal@ms-unkn-node.tail42abc9.ts.net:2222",
+    "ms-terminal@ms-unkn-node-2.tail42abc9.ts.net:2222",
+    "ms-terminal@ms-unkn-node-3.tail42abc9.ts.net:2222",
+    "ms-terminal@ms-unkn-node-4.tail42abc9.ts.net:2222",
+    "ms-terminal@ms-unkn-node-5.tail42abc9.ts.net:2222"
+  ],
+  "copied_from": "ms-terminal@ms-mw-01.tail42abc9.ts.net:2222",
+  "archive_bytes": 67693125,
+  "go_binary_sha256": "d68b7abbc40d0844f673f6cf06ae3cded225c50437c6454fa37ef178d079fe65",
+  "exit_code": 0,
+  "ended_at": 1796637171.081478
+}

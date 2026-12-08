@@ -117,6 +117,36 @@ func TestControlPlane_StartStop(t *testing.T) {
 	}
 }
 
+func TestControlPlane_StopIsIdempotent(t *testing.T) {
+	cp := &ControlPlane{
+		health: observability.NewHealthRegistry(10 * time.Second),
+		audit:  security.NewAuditLog(100),
+		done:   make(chan struct{}),
+	}
+
+	if err := cp.Stop(); err != nil {
+		t.Fatalf("first stop failed: %v", err)
+	}
+	if err := cp.Stop(); err != nil {
+		t.Fatalf("second stop failed: %v", err)
+	}
+	if got := cp.audit.Count(); got != 1 {
+		t.Fatalf("expected one stop audit event, got %d", got)
+	}
+}
+
+func TestConfigImportDoesNotClaimSuccess(t *testing.T) {
+	cp := &ControlPlane{}
+	resp, err := cp.handleConfigImport(context.Background(), &ManagementRequest{Command: "config.import"})
+	if resp != nil {
+		t.Fatalf("unimplemented import returned a response: %#v", resp)
+	}
+	managementErr, ok := err.(*ManagementError)
+	if !ok || managementErr.Code != ErrManagementNotImplemented {
+		t.Fatalf("expected not-implemented error, got %v", err)
+	}
+}
+
 func TestControlPlane_PauseResume(t *testing.T) {
 	cp := &ControlPlane{
 		config: DefaultConfig(),
@@ -162,29 +192,20 @@ func TestManagementError(t *testing.T) {
 }
 
 func TestMiddleware_WrapZTEngine(t *testing.T) {
-	// Test that middleware can be applied to a handler
-	mw := func(next HandlerFunc) HandlerFunc {
-		return func(ctx context.Context, req *ManagementRequest) (*ManagementResponse, error) {
-			// Simulate auth check
-			if req.Identity == "" {
-				return nil, NewManagementError(ErrManagementAuth, "not authenticated")
-			}
-			return next(ctx, req)
-		}
-	}
-
+	fixture := newControlAuthorizationFixture(t, security.Permission{Action: security.ActionRead, Resource: "system"})
 	handler := func(ctx context.Context, req *ManagementRequest) (*ManagementResponse, error) {
 		return &ManagementResponse{Status: "ok"}, nil
 	}
 
-	wrapped := mw(handler)
+	wrapped := WrapZTEngine(fixture.zt)(handler)
 
-	_, err := wrapped(context.Background(), &ManagementRequest{Command: "test", Identity: ""})
+	_, err := wrapped(context.Background(), &ManagementRequest{Command: "system.status", Identity: "admin"})
 	if err == nil {
 		t.Fatal("expected error for unauthenticated request")
 	}
 
-	resp, err := wrapped(context.Background(), &ManagementRequest{Command: "test", Identity: "admin"})
+	ctx := context.WithValue(context.Background(), security.ContextKeyToken, fixture.token)
+	resp, err := wrapped(ctx, &ManagementRequest{Command: "system.status"})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)
 	}
@@ -217,7 +238,7 @@ func TestMiddleware_AuditMiddleware(t *testing.T) {
 
 func TestStateTransitions(t *testing.T) {
 	tests := []struct {
-		initial State
+		initial  State
 		expected string
 	}{
 		{StateStarting, "STARTING"},

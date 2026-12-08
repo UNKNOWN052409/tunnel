@@ -1,0 +1,20 @@
+{
+  "integrity": "verified",
+  "index_sha256": "e87ece2341815f59a1012cc857bb89cb9f845d14e408bcb09f5ea9498970d858",
+  "source_manifest_sha256": "652f1469dd279c2e7fc59a81b7aa8e2f212870b14cf8e75188869a7aaf120a86",
+  "source_digest": "6655c9e258b0156166afa4d8071838c1b5bc24dfe711c3c8363b0a8cb5091935",
+  "verified_source_files": 392,
+  "tasks": 8,
+  "receipt_count": 33,
+  "mode_pinning": {
+    "explicit_rows": 392,
+    "byte_only_rows": 0,
+    "frozen_tar_modes_verified": true
+  },
+  "kind": "anchored_reproducer_result",
+  "wave": "validation-wave14b",
+  "date": "2026-12-08",
+  "command": "ms-offload -NoSync -InputFile .audit-work/final-verification14b-stream.txt <HEAD-dispatched-reproducer>",
+  "scope": "Fresh remote mirror assembled from hash-verified live source and final14 frozen source; exact current result-index hash at run time",
+  "note": "This receipt verifies the current index snapshot e87ece2341815f59a1012cc857bb89cb9f845d14e408bcb09f5ea9498970d858. The indexed final-validation receipt retains the earlier 84490b... verification as historical bookkeeping."
+}

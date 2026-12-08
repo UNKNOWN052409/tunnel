@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "date": "2026-12-07T13:12:19.532Z",
+  "immutable_receipt": "reality/evidence/forward-network-20261207T115607Z-9202568f/receipt.json",
+  "immutable_receipt_sha256": "e235c55fc5811954ab54313c46b6235c2afc2b0a730987df17d0de6b2f738d51",
+  "correction": {
+    "json_pointer": "/interpretation/ssh_and_supervisor_processes_counted_separately_from_fabric",
+    "recorded": true,
+    "interpreted": false,
+    "reason": "RUSAGE_CHILDREN combines owned FABRIC and SSH children; supervisor self CPU is separate. No final per-child or per-task FABRIC/SSH attribution."
+  },
+  "transfer_correctness_unchanged": true,
+  "future_source": "tools/reality/forward_network.py",
+  "regression_test": "test_combined_child_cpu_cannot_claim_separate_fabric_ssh_attribution",
+  "regression_execution": {
+    "status": "PASSED",
+    "tests": 25,
+    "seconds": 0.463,
+    "log": ".audit-work/reality-final-diagnostics-retry1.log",
+    "log_sha256": "d3089f60c185c9767c42efebdb231357a991e92bc8f6e033f05417ac7ebd044d",
+    "scope": "forward harness boundary unit tests only; no network experiment rerun"
+  }
+}

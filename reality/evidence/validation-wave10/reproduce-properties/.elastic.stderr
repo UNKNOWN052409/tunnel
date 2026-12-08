@@ -1,0 +1,23 @@
+test_current_frozen_receipt_and_index_drift (__main__.self_test.<locals>.Properties.test_current_frozen_receipt_and_index_drift) ... ok
+test_different_source_is_reported_as_different (__main__.self_test.<locals>.Properties.test_different_source_is_reported_as_different) ... ok
+test_explicit_mode_rows_verified (__main__.self_test.<locals>.Properties.test_explicit_mode_rows_verified) ... ok
+test_failed_semantics_are_not_a_process_pass (__main__.self_test.<locals>.Properties.test_failed_semantics_are_not_a_process_pass) ... ok
+test_file_mutation_during_read_rejected (__main__.self_test.<locals>.Properties.test_file_mutation_during_read_rejected) ... ok
+test_frozen_mode_change_rejected (__main__.self_test.<locals>.Properties.test_frozen_mode_change_rejected) ... ok
+test_invalid_explicit_modes_rejected (__main__.self_test.<locals>.Properties.test_invalid_explicit_modes_rejected) ... ok
+test_invalid_task_timeouts_rejected (__main__.self_test.<locals>.Properties.test_invalid_task_timeouts_rejected) ... ok
+test_legacy_frozen_modes_still_tar_pinned (__main__.self_test.<locals>.Properties.test_legacy_frozen_modes_still_tar_pinned) ... ok
+test_legacy_rows_keep_live_modes_unpinned (__main__.self_test.<locals>.Properties.test_legacy_rows_keep_live_modes_unpinned) ... ok
+test_live_mode_change_rejected (__main__.self_test.<locals>.Properties.test_live_mode_change_rejected) ... ok
+test_missing_or_invalid_resources_reject_rerun (__main__.self_test.<locals>.Properties.test_missing_or_invalid_resources_reject_rerun) ... ok
+test_paths_and_duplicate_json_rejected (__main__.self_test.<locals>.Properties.test_paths_and_duplicate_json_rejected) ... ok
+test_scheduler_admission_contract_rejects_unexecutable_rerun (__main__.self_test.<locals>.Properties.test_scheduler_admission_contract_rejects_unexecutable_rerun) ... ok
+test_scheduler_counts_do_not_become_semantic_pass (__main__.self_test.<locals>.Properties.test_scheduler_counts_do_not_become_semantic_pass) ... ok
+test_source_set_and_tar_mismatch_rejected (__main__.self_test.<locals>.Properties.test_source_set_and_tar_mismatch_rejected) ... ok
+test_symlink_rejected (__main__.self_test.<locals>.Properties.test_symlink_rejected) ... ok
+test_task_source_digest_mismatch_rejected (__main__.self_test.<locals>.Properties.test_task_source_digest_mismatch_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.121s
+
+OK

@@ -1,0 +1,877 @@
+{
+  "schema": 1,
+  "scope": "all original markdown, agent rules and repository skills; excludes ignored private agent session metadata",
+  "segmentation": "paragraph, list item, table row, or fenced block; not a claim of semantic completeness",
+  "classification": "conservative lexical triage; candidate labels are explicitly NOT proof that prose is redundant or enforced",
+  "files": [
+    {
+      "path": ".clinerules",
+      "bytes": 407,
+      "sha256": "4413e583e47303482c7575ff2ad22ce2d94bcb08d1cc89440f606233fb129aeb",
+      "claims": 5,
+      "categories": {
+        "irreducible_judgment": 5
+      },
+      "skill": false,
+      "current_exists": false,
+      "current_bytes": 0,
+      "current_sha256": null
+    },
+    {
+      "path": "AGENTS.md",
+      "bytes": 407,
+      "sha256": "4413e583e47303482c7575ff2ad22ce2d94bcb08d1cc89440f606233fb129aeb",
+      "claims": 5,
+      "categories": {
+        "irreducible_judgment": 5
+      },
+      "skill": false,
+      "current_exists": true,
+      "current_bytes": 202,
+      "current_sha256": "f7cb0dfcaf29a7b5c1cb845d374624d132375179036718ecc2b7f4d2955d6552"
+    },
+    {
+      "path": "AUDIT_RESULTS.md",
+      "bytes": 19900,
+      "sha256": "a71d77b85c387da9dac587d00088a80fc2e6a7e6f3bf9005d5ea7fc5b07d136b",
+      "claims": 101,
+      "categories": {
+        "mechanically_enforceable": 5,
+        "irreducible_judgment": 39,
+        "restates_code_or_types": 57
+      },
+      "skill": false,
+      "current_exists": true,
+      "current_bytes": 19900,
+      "current_sha256": "a71d77b85c387da9dac587d00088a80fc2e6a7e6f3bf9005d5ea7fc5b07d136b"
+    },
+    {
+      "path": "AUDIT_RESULTS_DEEP.md",
+      "bytes": 33664,
+      "sha256": "a0c034ad2174d8bb01d64d30cfb7e3fb33cfebc45017653d210e95f87282c219",
+      "claims": 378,
+      "categories": {
+        "restates_code_or_types": 226,
+        "irreducible_judgment": 143,
+        "mechanically_enforceable": 9
+      },
+      "skill": false,
+      "current_exists": true,
+      "current_bytes": 33664,
+      "current_sha256": "a0c034ad2174d8bb01d64d30cfb7e3fb33cfebc45017653d210e95f87282c219"
+    },
+    {
+      "path": "CLAUDE.md",
+      "bytes": 407,
+      "sha256": "4413e583e47303482c7575ff2ad22ce2d94bcb08d1cc89440f606233fb129aeb",
+      "claims": 5,
+      "categories": {
+        "irreducible_judgment": 5
+      },
+      "skill": false,
+      "current_exists": false,
+      "current_bytes": 0,
+      "current_sha256": null
+    },
+    {
+      "path": "GEMINI.md",
+      "bytes": 407,
+      "sha256": "4413e583e47303482c7575ff2ad22ce2d94bcb08d1cc89440f606233fb129aeb",
+      "claims": 5,
+      "categories": {
+        "irreducible_judgment": 5
+      },
+      "skill": false,
+      "current_exists": false,
+      "current_bytes": 0,
+      "current_sha256": null
+    },
+    {
+      "path": "README.md",
+      "bytes": 6028,
+      "sha256": "2305d3b166cfd4ca8240fafea41801e0205f8b045bb0944bb185f8b8158a19bd",
+      "claims": 51,
+      "categories": {
+        "irreducible_judgment": 46,
+        "restates_code_or_types": 2,
+        "mechanically_enforceable": 3
+      },
+      "skill": false,
+      "current_exists": true,
+      "current_bytes": 962,
+      "current_sha256": "608d2d5599376faddbf04edb81e6b9bb3befff5525ffb7c031a9f28c20d2e8b7"
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "bytes": 166707,
+      "sha256": "7a7d9ad2a0e8661dc6ab0dcc8239e04eac9ca10f285b2eb8636d18e024debe90",
+      "claims": 1314,
+      "categories": {
+        "irreducible_judgment": 1088,
+        "mechanically_enforceable": 76,
+        "restates_code_or_types": 150
+      },
+      "skill": false,
+      "current_exists": true,
+      "current_bytes": 164993,
+      "current_sha256": "249242a7240a94ed134d9b1e3580126a946842308c133b9bbdaf73a897f44185"
+    },
+    {
+      "path": "docs/AUDIT_REPORT_HINDI.md",
+      "bytes": 20940,
+      "sha256": "9238f6b2229cf19658ed5a624b9fd840bc2332086908681602dc09aa95f299c2",
+      "claims": 260,
+      "categories": {
+        "irreducible_judgment": 202,
+        "restates_code_or_types": 53,
+        "mechanically_enforceable": 5
+      },
+      "skill": false,
+      "current_exists": true,
+      "current_bytes": 20940,
+      "current_sha256": "9238f6b2229cf19658ed5a624b9fd840bc2332086908681602dc09aa95f299c2"
+    },
+    {
+      "path": "docs/Architecture_Debt.md",
+      "bytes": 62318,
+      "sha256": "c80e1424f21a4205ecdd80924c22fd40ee349165cad02da83543b30b1d725ff2",
+      "claims": 333,
+      "categories": {
+        "mechanically_enforceable": 47,
+        "irreducible_judgment": 262,
+        "restates_code_or_types": 24
+      },
+      "skill": false,
+      "current_exists": true,
+      "current_bytes": 62318,
+      "current_sha256": "c80e1424f21a4205ecdd80924c22fd40ee349165cad02da83543b30b1d725ff2"
+    },
+    {
+      "path": "docs/BENCHMARK_PLAN.md",
+      "bytes": 7943,
+      "sha256": "4ee90c4ecaed9f04d96c11a15699399342a94b02f1079b0a636cf20e03f31d87",
+      "claims": 138,
+      "categories": {
+        "irreducible_judgment": 135,
+        "restates_code_or_types": 2,
+        "mechanically_enforceable": 1
+      },
+      "skill": false,
+      "current_exists": true,
+      "current_bytes": 7943,
+      "current_sha256": "4ee90c4ecaed9f04d96c11a15699399342a94b02f1079b0a636cf20e03f31d87"
+    },
+    {
+      "path": "docs/CHANGELOG.md",
+      "bytes": 22883,
+      "sha256": "51dc53ac1fd611ff7b074e71c901bf7e87fb61b0322bbdbbc6dd0ddb47e8755a",
+      "claims": 241,
+      "categories": {
+        "irreducible_judgment": 194,
+        "restates_code_or_types": 38,
+        "mechanically_enforceable": 9
+      },
+      "skill": false,
+      "current_exists": true,
+      "current_bytes": 22883,
+      "current_sha256": "51dc53ac1fd611ff7b074e71c901bf7e87fb61b0322bbdbbc6dd0ddb47e8755a"
+    },
+    {
+      "path": "docs/COGNITIVE_REVIEW.md",
+      "bytes": 15329,
+      "sha256": "9c4be45086a8749d6aa16d3ddddc8172a53628e9b24c23f8c5a9c04b721a2488",
+      "claims": 152,
+      "categories": {
+        "irreducible_judgment": 119,
+        "restates_code_or_types": 24,
+        "mechanically_enforceable": 9
+      },
+      "skill": false,
+      "current_exists": true,
+      "current_bytes": 15329,
+      "current_sha256": "9c4be45086a8749d6aa16d3ddddc8172a53628e9b24c23f8c5a9c04b721a2488"
+    },
+    {
+      "path": "docs/COMPLIANCE_REVIEW.md",
+      "bytes": 8181,
+      "sha256": "0297777cb323cf18d084ecd0fc0731d37a471826dcc27a53d9a8c9fa31507341",
+      "claims": 101,
+      "categories": {
+        "irreducible_judgment": 81,
+        "mechanically_enforceable": 6,
+        "restates_code_or_types": 14
+      },
+      "skill": false,
+      "current_exists": true,
+      "current_bytes": 8181,
+      "current_sha256": "0297777cb323cf18d084ecd0fc0731d37a471826dcc27a53d9a8c9fa31507341"
+    },
+    {
+      "path": "docs/CONFIGURATION_GUIDE.md",
+      "bytes": 6716,
+      "sha256": "7d355bacb039e7a01a8e0e2ba034a121da8963e0deaceac06eae61d9aff8d37b",
+      "claims": 63,
+      "categories": {
+        "irreducible_judgment": 47,
+        "restates_code_or_types": 13,
+        "mechanically_enforceable": 3
+      },
+      "skill": false,
+      "current_exists": true,
+      "current_bytes": 6716,
+      "current_sha256": "7d355bacb039e7a01a8e0e2ba034a121da8963e0deaceac06eae61d9aff8d37b"
+    },
+    {
+      "path": "docs/CONTRIBUTING.md",
+      "bytes": 5264,
+      "sha256": "2d5fb3222c0bd67f6d938daa202893d9fda5bc62aa8e9c3721736d86cf020500",
+      "claims": 78,
+      "categories": {
+        "irreducible_judgment": 64,
+        "restates_code_or_types": 8,
+        "mechanically_enforceable": 6
+      },
+      "skill": false,
+      "current_exists": true,
+      "current_bytes": 611,
+      "current_sha256": "b9fe93f04914943e6feec9e43fe2e2b669a244eb9b5968d6333ca96f18689762"
+    },
+    {
+      "path": "docs/DEEP_RESEARCH_HOTSPOT_TUNNEL_2026-07-26.md",
+      "bytes": 29663,
+      "sha256": "305bc7b43cfcbce34a9ae3b1073788c0c533c77672893f34959d1b5d3ee8f260",
+      "claims": 268,
+      "categories": {
+        "irreducible_judgment": 252,
+        "mechanically_enforceable": 8,
+        "restates_code_or_types": 8
+      },
+      "skill": false,
+      "current_exists": true,
+      "current_bytes": 29663,
+      "current_sha256": "305bc7b43cfcbce34a9ae3b1073788c0c533c77672893f34959d1b5d3ee8f260"
+    },
+    {
+      "path": "docs/DIGITAL_TWIN_REVIEW.md",
+      "bytes": 12845,
+      "sha256": "410a6beebf0269351403b186e3e5f9c87284cc78b0ec38ea6b548b43285c0bdd",
+      "claims": 124,
+      "categories": {
+        "irreducible_judgment": 106,
+        "restates_code_or_types": 13,
+        "mechanically_enforceable": 5
+      },
+      "skill": false,
+      "current_exists": true,
+      "current_bytes": 12845,
+      "current_sha256": "410a6beebf0269351403b186e3e5f9c87284cc78b0ec38ea6b548b43285c0bdd"
+    },
+    {
+      "path": "docs/DOWNGRADE_GUIDE.md",
+      "bytes": 2929,
+      "sha256": "7240aab1c107b4e8b80f7037ce06bf9fb88c66d4aaee7dc77f18459781f3bed3",
+      "claims": 23,
+      "categories": {
+        "irreducible_judgment": 17,
+        "restates_code_or_types": 3,
+        "mechanically_enforceable": 3
+      },
+      "skill": false,
+      "current_exists": true,
+      "current_bytes": 2929,
+      "current_sha256": "7240aab1c107b4e8b80f7037ce06bf9fb88c66d4aaee7dc77f18459781f3bed3"
+    },
+    {
+      "path": "docs/FGTGE_REVIEW.md",
+      "bytes": 12517,
+      "sha256": "034798abbea0357855190b016c136cbbfc4ce8671c0e4cbc46320bcd702d8c5b",
+      "claims": 116,
+      "categories": {
+        "irreducible_judgment": 109,
+        "mechanically_enforceable": 7
+      },
+      "skill": false,
+      "current_exists": true,
+      "current_bytes": 12517,
+      "current_sha256": "034798abbea0357855190b016c136cbbfc4ce8671c0e4cbc46320bcd702d8c5b"
+    },
+    {
+      "path": "docs/FINAL_EVALUATION.md",
+      "bytes": 13989,
+      "sha256": "dd28c8d7692230ee3f607ee2205c9c7b8fd5f3ee0f8a59171812de258694e7cb",
+      "claims": 179,
+      "categories": {
+        "irreducible_judgment": 161,
+        "restates_code_or_types": 4,
+        "mechanically_enforceable": 14
+      },
+      "skill": false,
+      "current_exists": true,
+      "current_bytes": 13989,
+      "current_sha256": "dd28c8d7692230ee3f607ee2205c9c7b8fd5f3ee0f8a59171812de258694e7cb"
+    },
+    {
+      "path": "docs/HOTSPOT_REVIEW.md",
+      "bytes": 13814,
+      "sha256": "a3765457afe699f1dc52495a6e499ffdd8061b61a8ce5f0481d3e13ee57f3bf3",
+      "claims": 123,
+      "categories": {
+        "irreducible_judgment": 106,
+        "mechanically_enforceable": 6,
+        "restates_code_or_types": 11
+      },
+      "skill": false,
+      "current_exists": true,
+      "current_bytes": 13814,
+      "current_sha256": "a3765457afe699f1dc52495a6e499ffdd8061b61a8ce5f0481d3e13ee57f3bf3"
+    },
+    {
+      "path": "docs/ICEE_REVIEW.md",
+      "bytes": 12134,
+      "sha256": "7b97b5531350ddb3b13ca6817d3a4252f911b0a2cb51d678514c25997f1e209e",
+      "claims": 97,
+      "categories": {
+        "irreducible_judgment": 84,
+        "mechanically_enforceable": 8,
+        "restates_code_or_types": 5
+      },
+      "skill": false,
+      "current_exists": true,
+      "current_bytes": 12134,
+      "current_sha256": "7b97b5531350ddb3b13ca6817d3a4252f911b0a2cb51d678514c25997f1e209e"
+    },
+    {
+      "path": "docs/INCIDENT_RESPONSE_DISASTER_RECOVERY.md",
+      "bytes": 6384,
+      "sha256": "05ac6cb17cef93d658b7485182162c22e5aabbf286103bce206d7428d362c235",
+      "claims": 82,
+      "categories": {
+        "irreducible_judgment": 74,
+        "restates_code_or_types": 8
+      },
+      "skill": false,
+      "current_exists": true,
+      "current_bytes": 6384,
+      "current_sha256": "05ac6cb17cef93d658b7485182162c22e5aabbf286103bce206d7428d362c235"
+    },
+    {
+      "path": "docs/MIGRATION_GUIDE.md",
+      "bytes": 2069,
+      "sha256": "c86eae8a09b52664a0b6bb1bea68e3fb08e236071882e8538d19060aec51c60b",
+      "claims": 20,
+      "categories": {
+        "irreducible_judgment": 15,
+        "restates_code_or_types": 4,
+        "mechanically_enforceable": 1
+      },
+      "skill": false,
+      "current_exists": true,
+      "current_bytes": 2069,
+      "current_sha256": "c86eae8a09b52664a0b6bb1bea68e3fb08e236071882e8538d19060aec51c60b"
+    },
+    {
+      "path": "docs/MONITORING_SETUP.md",
+      "bytes": 6590,
+      "sha256": "646677318e902105fefa747fabf13c91327c2228d4a07ae3294cd5bb5e3f8748",
+      "claims": 61,
+      "categories": {
+        "irreducible_judgment": 55,
+        "restates_code_or_types": 6
+      },
+      "skill": false,
+      "current_exists": true,
+      "current_bytes": 6590,
+      "current_sha256": "646677318e902105fefa747fabf13c91327c2228d4a07ae3294cd5bb5e3f8748"
+    },
+    {
+      "path": "docs/OPERATIONAL_READINESS_REVIEW.md",
+      "bytes": 6306,
+      "sha256": "222bd4de0a5d311d9fff97e0684c02401b37ad8b5b408c88189553ac91521c03",
+      "claims": 77,
+      "categories": {
+        "restates_code_or_types": 1,
+        "irreducible_judgment": 76
+      },
+      "skill": false,
+      "current_exists": true,
+      "current_bytes": 6306,
+      "current_sha256": "222bd4de0a5d311d9fff97e0684c02401b37ad8b5b408c88189553ac91521c03"
+    },
+    {
+      "path": "docs/OPERATIONS_RUNBOOK.md",
+      "bytes": 6577,
+      "sha256": "d6a065582b2b4d7b4503559a7c4bb7424db0bc9cc68eaeb1061088d93858223d",
+      "claims": 88,
+      "categories": {
+        "irreducible_judgment": 67,
+        "restates_code_or_types": 13,
+        "mechanically_enforceable": 8
+      },
+      "skill": false,
+      "current_exists": true,
+      "current_bytes": 6577,
+      "current_sha256": "d6a065582b2b4d7b4503559a7c4bb7424db0bc9cc68eaeb1061088d93858223d"
+    },
+    {
+      "path": "docs/PRODUCTION_RISK_REGISTER.md",
+      "bytes": 14983,
+      "sha256": "99a0960a3f0a8f312889bfb63ee7249841d66cb595bc57519e5caa3d75cd9426",
+      "claims": 53,
+      "categories": {
+        "restates_code_or_types": 7,
+        "irreducible_judgment": 40,
+        "mechanically_enforceable": 6
+      },
+      "skill": false,
+      "current_exists": true,
+      "current_bytes": 14983,
+      "current_sha256": "99a0960a3f0a8f312889bfb63ee7249841d66cb595bc57519e5caa3d75cd9426"
+    },
+    {
+      "path": "docs/RELEASE_DECISION.md",
+      "bytes": 4348,
+      "sha256": "c72f1cd2d6714febf1b0a44803f0c84caae7e4ee9f0a64670251fcc8bbe63fdf",
+      "claims": 46,
+      "categories": {
+        "irreducible_judgment": 42,
+        "restates_code_or_types": 1,
+        "mechanically_enforceable": 3
+      },
+      "skill": false,
+      "current_exists": true,
+      "current_bytes": 4348,
+      "current_sha256": "c72f1cd2d6714febf1b0a44803f0c84caae7e4ee9f0a64670251fcc8bbe63fdf"
+    },
+    {
+      "path": "docs/RELEASE_GATES.md",
+      "bytes": 23064,
+      "sha256": "5917fa362970b68dd9bc0f4d28b68989eb8dcc31b7af9ac7832c03c6c8785894",
+      "claims": 222,
+      "categories": {
+        "irreducible_judgment": 174,
+        "mechanically_enforceable": 9,
+        "restates_code_or_types": 39
+      },
+      "skill": false,
+      "current_exists": true,
+      "current_bytes": 23064,
+      "current_sha256": "5917fa362970b68dd9bc0f4d28b68989eb8dcc31b7af9ac7832c03c6c8785894"
+    },
+    {
+      "path": "docs/RELEASE_GOVERNANCE.md",
+      "bytes": 6812,
+      "sha256": "8df6cd6680d11cc00e5aa45d26ee8fa678096362310c76bd704280eb67f6424b",
+      "claims": 125,
+      "categories": {
+        "irreducible_judgment": 119,
+        "mechanically_enforceable": 3,
+        "restates_code_or_types": 3
+      },
+      "skill": false,
+      "current_exists": true,
+      "current_bytes": 6812,
+      "current_sha256": "8df6cd6680d11cc00e5aa45d26ee8fa678096362310c76bd704280eb67f6424b"
+    },
+    {
+      "path": "docs/RELEASE_NOTES.md",
+      "bytes": 6089,
+      "sha256": "e2bb40c4570e5080971a154fa464511671668004abfe687b926c01f2ab81093c",
+      "claims": 78,
+      "categories": {
+        "irreducible_judgment": 75,
+        "mechanically_enforceable": 3
+      },
+      "skill": false,
+      "current_exists": true,
+      "current_bytes": 6089,
+      "current_sha256": "e2bb40c4570e5080971a154fa464511671668004abfe687b926c01f2ab81093c"
+    },
+    {
+      "path": "docs/RELEASE_PROCESS.md",
+      "bytes": 3098,
+      "sha256": "4c484c3fad734f548c45b63e8fecca6949090baac79cd3056c0a562720c1d867",
+      "claims": 47,
+      "categories": {
+        "irreducible_judgment": 42,
+        "mechanically_enforceable": 4,
+        "restates_code_or_types": 1
+      },
+      "skill": false,
+      "current_exists": true,
+      "current_bytes": 3098,
+      "current_sha256": "4c484c3fad734f548c45b63e8fecca6949090baac79cd3056c0a562720c1d867"
+    },
+    {
+      "path": "docs/RESEARCH_FINDINGS.md",
+      "bytes": 4443,
+      "sha256": "a4bfaadae35bcf76afe8fa79624b71a2cfc23de48eb40a9cd78d90599f21256a",
+      "claims": 39,
+      "categories": {
+        "irreducible_judgment": 36,
+        "mechanically_enforceable": 3
+      },
+      "skill": false,
+      "current_exists": true,
+      "current_bytes": 4443,
+      "current_sha256": "a4bfaadae35bcf76afe8fa79624b71a2cfc23de48eb40a9cd78d90599f21256a"
+    },
+    {
+      "path": "docs/RESEARCH_FINDINGS_18_2.md",
+      "bytes": 5792,
+      "sha256": "c705f18d63c4c66287e1b7aed89e855ecb1cb7b634f93f4e2aec7b11d121bcb5",
+      "claims": 35,
+      "categories": {
+        "irreducible_judgment": 34,
+        "mechanically_enforceable": 1
+      },
+      "skill": false,
+      "current_exists": true,
+      "current_bytes": 5792,
+      "current_sha256": "c705f18d63c4c66287e1b7aed89e855ecb1cb7b634f93f4e2aec7b11d121bcb5"
+    },
+    {
+      "path": "docs/RESEARCH_FINDINGS_18_3.md",
+      "bytes": 5275,
+      "sha256": "ec1ec175af74442f96f90b9377e199716225833914e4cffb3bd17ae21d08a07c",
+      "claims": 53,
+      "categories": {
+        "irreducible_judgment": 49,
+        "mechanically_enforceable": 4
+      },
+      "skill": false,
+      "current_exists": true,
+      "current_bytes": 5275,
+      "current_sha256": "ec1ec175af74442f96f90b9377e199716225833914e4cffb3bd17ae21d08a07c"
+    },
+    {
+      "path": "docs/RESEARCH_FINDINGS_18_4.md",
+      "bytes": 7685,
+      "sha256": "8cf5b6d338b3e22f5546318af633e0a6a935ec20f249471e8e13a70aa4cdb7ab",
+      "claims": 62,
+      "categories": {
+        "irreducible_judgment": 60,
+        "mechanically_enforceable": 2
+      },
+      "skill": false,
+      "current_exists": true,
+      "current_bytes": 7685,
+      "current_sha256": "8cf5b6d338b3e22f5546318af633e0a6a935ec20f249471e8e13a70aa4cdb7ab"
+    },
+    {
+      "path": "docs/RESEARCH_FINDINGS_18_5.md",
+      "bytes": 3447,
+      "sha256": "4c9a8509d55e3a29bf753e1241f981b8f44f25df3124a05646710b854d00b4b1",
+      "claims": 17,
+      "categories": {
+        "irreducible_judgment": 17
+      },
+      "skill": false,
+      "current_exists": true,
+      "current_bytes": 3447,
+      "current_sha256": "4c9a8509d55e3a29bf753e1241f981b8f44f25df3124a05646710b854d00b4b1"
+    },
+    {
+      "path": "docs/ROADMAP.md",
+      "bytes": 4231,
+      "sha256": "039d2d397f39eb85fce4396359f52c7f8ea73496e00a023d09c1799e44aa4c7b",
+      "claims": 60,
+      "categories": {
+        "irreducible_judgment": 60
+      },
+      "skill": false,
+      "current_exists": true,
+      "current_bytes": 4231,
+      "current_sha256": "039d2d397f39eb85fce4396359f52c7f8ea73496e00a023d09c1799e44aa4c7b"
+    },
+    {
+      "path": "docs/ROADMAP_DUAL_TRACK.md",
+      "bytes": 23660,
+      "sha256": "f7747bef1c768a633ce206addd916e29415f6b62175c0102ca36bb5f1fa195c8",
+      "claims": 243,
+      "categories": {
+        "irreducible_judgment": 225,
+        "mechanically_enforceable": 12,
+        "restates_code_or_types": 6
+      },
+      "skill": false,
+      "current_exists": true,
+      "current_bytes": 23660,
+      "current_sha256": "f7747bef1c768a633ce206addd916e29415f6b62175c0102ca36bb5f1fa195c8"
+    },
+    {
+      "path": "docs/RTM.md",
+      "bytes": 22658,
+      "sha256": "124578a9e9925b4bb0cebc1955747fe3918e8e968c0b83ed681fa2442e219d04",
+      "claims": 188,
+      "categories": {
+        "irreducible_judgment": 61,
+        "restates_code_or_types": 126,
+        "mechanically_enforceable": 1
+      },
+      "skill": false,
+      "current_exists": true,
+      "current_bytes": 22658,
+      "current_sha256": "124578a9e9925b4bb0cebc1955747fe3918e8e968c0b83ed681fa2442e219d04"
+    },
+    {
+      "path": "docs/SECURITY.md",
+      "bytes": 3258,
+      "sha256": "d2507650a276676df43c8aacb69ad6b5b60c94cfe18579c6458d0b1f17b8ead7",
+      "claims": 41,
+      "categories": {
+        "irreducible_judgment": 32,
+        "restates_code_or_types": 9
+      },
+      "skill": false,
+      "current_exists": true,
+      "current_bytes": 3258,
+      "current_sha256": "d2507650a276676df43c8aacb69ad6b5b60c94cfe18579c6458d0b1f17b8ead7"
+    },
+    {
+      "path": "docs/SUPPORT.md",
+      "bytes": 3124,
+      "sha256": "d4d0be0f5ee8daff2e4551166d4b0a14bd5e8c3003c0db35d03cebba983c9f80",
+      "claims": 52,
+      "categories": {
+        "irreducible_judgment": 52
+      },
+      "skill": false,
+      "current_exists": true,
+      "current_bytes": 3124,
+      "current_sha256": "d4d0be0f5ee8daff2e4551166d4b0a14bd5e8c3003c0db35d03cebba983c9f80"
+    },
+    {
+      "path": "docs/TROUBLESHOOTING_GUIDE.md",
+      "bytes": 6068,
+      "sha256": "085ee11d4afea448bf13f8106e609a53bfb0146ccba6a0ad77503ca2328a417f",
+      "claims": 91,
+      "categories": {
+        "irreducible_judgment": 76,
+        "restates_code_or_types": 11,
+        "mechanically_enforceable": 4
+      },
+      "skill": false,
+      "current_exists": true,
+      "current_bytes": 6068,
+      "current_sha256": "085ee11d4afea448bf13f8106e609a53bfb0146ccba6a0ad77503ca2328a417f"
+    },
+    {
+      "path": "docs/UPGRADE_GUIDE.md",
+      "bytes": 2995,
+      "sha256": "a4f47a2c5630fa18d240c1226bab8b88705c933b0a5c649c9812087d8e53428d",
+      "claims": 27,
+      "categories": {
+        "irreducible_judgment": 21,
+        "restates_code_or_types": 5,
+        "mechanically_enforceable": 1
+      },
+      "skill": false,
+      "current_exists": true,
+      "current_bytes": 2995,
+      "current_sha256": "a4f47a2c5630fa18d240c1226bab8b88705c933b0a5c649c9812087d8e53428d"
+    },
+    {
+      "path": "docs/report.md",
+      "bytes": 277664,
+      "sha256": "386c6f8c408ea3aefcffa7b7a66400999a0b0e98e40e684bfe68ba97bf11e0ce",
+      "claims": 2179,
+      "categories": {
+        "mechanically_enforceable": 173,
+        "irreducible_judgment": 1758,
+        "restates_code_or_types": 248
+      },
+      "skill": false,
+      "current_exists": true,
+      "current_bytes": 276324,
+      "current_sha256": "2df59bc5b7abc9e4907d50be3a2229b221833aa38ac289b329cde25c3e82bfd4"
+    },
+    {
+      "path": "docs/rule.md",
+      "bytes": 7475,
+      "sha256": "fa831988a309fe8bf27fc24ba55f81952cb89a7737797f8109e612f2a35eb5fe",
+      "claims": 216,
+      "categories": {
+        "irreducible_judgment": 194,
+        "mechanically_enforceable": 22
+      },
+      "skill": false,
+      "current_exists": false,
+      "current_bytes": 0,
+      "current_sha256": null
+    },
+    {
+      "path": "mockup.md",
+      "bytes": 42717,
+      "sha256": "321382b4ff0561c98d04fe33175a441355664658679833e84bcaa09b970f3939",
+      "claims": 441,
+      "categories": {
+        "irreducible_judgment": 405,
+        "mechanically_enforceable": 19,
+        "restates_code_or_types": 17
+      },
+      "skill": false,
+      "current_exists": true,
+      "current_bytes": 42341,
+      "current_sha256": "cb87b789ff659f92cd54726e82ca096145bc9d0248b0860d6d0b12da05cf4682"
+    }
+  ],
+  "totals": {
+    "files": 49,
+    "bytes": 982204,
+    "claims": 8803,
+    "categories": {
+      "irreducible_judgment": 7134,
+      "mechanically_enforceable": 509,
+      "restates_code_or_types": 1160
+    },
+    "current_original_document_bytes": 960154,
+    "original_prose_bytes_removed": 22050
+  },
+  "reviewed_rules": "audit/rule-map.json",
+  "reviewed_enforcement_claims": 6,
+  "auxiliary_metadata": {
+    "files": [
+      {
+        "path": ".omc/project-memory.json",
+        "bytes": 9079,
+        "classification": "generated source/command cache; inspected; no userDirectives; stale old workspace commands"
+      },
+      {
+        "path": ".omc/sessions/11ddbed4-dc2e-47e5-bae0-07e967ab9410.json",
+        "bytes": 189,
+        "classification": "ignored agent session state; content excluded from document claims"
+      },
+      {
+        "path": ".omc/sessions/1a46c108-aa49-4ff1-a091-2b5db446a020.json",
+        "bytes": 189,
+        "classification": "ignored agent session state; content excluded from document claims"
+      },
+      {
+        "path": ".omc/sessions/251180fc-0437-43fc-93c9-1cbfa28df17d.json",
+        "bytes": 189,
+        "classification": "ignored agent session state; content excluded from document claims"
+      },
+      {
+        "path": ".omc/sessions/4a43a01e-17f3-4163-bc94-f634c503a780.json",
+        "bytes": 189,
+        "classification": "ignored agent session state; content excluded from document claims"
+      },
+      {
+        "path": ".omc/sessions/4a5f2d00-8afc-4534-993a-f550bf170a26.json",
+        "bytes": 189,
+        "classification": "ignored agent session state; content excluded from document claims"
+      },
+      {
+        "path": ".omc/sessions/641aaec2-e84c-4d46-b16c-05445f97350d.json",
+        "bytes": 189,
+        "classification": "ignored agent session state; content excluded from document claims"
+      },
+      {
+        "path": ".omc/sessions/7ddb876a-e798-4422-a836-bd75eb49eddf.json",
+        "bytes": 189,
+        "classification": "ignored agent session state; content excluded from document claims"
+      },
+      {
+        "path": ".omc/sessions/81479228-cf40-4c4b-af7b-25a781c62110.json",
+        "bytes": 189,
+        "classification": "ignored agent session state; content excluded from document claims"
+      },
+      {
+        "path": ".omc/sessions/9979481a-507f-418b-9166-e30b68578f51.json",
+        "bytes": 189,
+        "classification": "ignored agent session state; content excluded from document claims"
+      },
+      {
+        "path": ".omc/sessions/9d8d0d82-0af3-4331-8e1e-1dbed4e92be6.json",
+        "bytes": 189,
+        "classification": "ignored agent session state; content excluded from document claims"
+      },
+      {
+        "path": ".omc/sessions/a2a8eed0-fcab-4ec0-9662-5e79fa7ceb22.json",
+        "bytes": 189,
+        "classification": "ignored agent session state; content excluded from document claims"
+      },
+      {
+        "path": ".omc/sessions/a9c36600-6a7b-498b-bfaf-879b983440c6.json",
+        "bytes": 189,
+        "classification": "ignored agent session state; content excluded from document claims"
+      },
+      {
+        "path": ".omc/sessions/d5d96a1c-00ce-4281-a519-aa7d118aa440.json",
+        "bytes": 189,
+        "classification": "ignored agent session state; content excluded from document claims"
+      },
+      {
+        "path": ".omc/sessions/dc8b6613-428a-4829-a0b0-b4d7049d5586.json",
+        "bytes": 189,
+        "classification": "ignored agent session state; content excluded from document claims"
+      },
+      {
+        "path": ".omc/sessions/ded0fedf-df4a-4169-9443-8324a2f98500.json",
+        "bytes": 189,
+        "classification": "ignored agent session state; content excluded from document claims"
+      },
+      {
+        "path": ".omc/sessions/e6bf7446-b87c-4189-bade-c8de8a6f30ba.json",
+        "bytes": 189,
+        "classification": "ignored agent session state; content excluded from document claims"
+      },
+      {
+        "path": ".omc/sessions/f67046ec-1537-4091-8713-8bcdb5c6c5cc.json",
+        "bytes": 189,
+        "classification": "ignored agent session state; content excluded from document claims"
+      },
+      {
+        "path": ".omc/state/checkpoints/checkpoint-2026-07-26T08-38-56-293Z.json",
+        "bytes": 285,
+        "classification": "ignored agent session state; content excluded from document claims"
+      },
+      {
+        "path": ".omc/state/sessions/11ddbed4-dc2e-47e5-bae0-07e967ab9410/pre-tool-advisory-throttle.json",
+        "bytes": 552,
+        "classification": "ignored agent session state; content excluded from document claims"
+      },
+      {
+        "path": ".omc/state/sessions/641aaec2-e84c-4d46-b16c-05445f97350d/last-tool-error-state.json",
+        "bytes": 643,
+        "classification": "ignored agent session state; content excluded from document claims"
+      },
+      {
+        "path": ".omc/state/sessions/641aaec2-e84c-4d46-b16c-05445f97350d/mission-state.json",
+        "bytes": 6230,
+        "classification": "ignored agent session state; content excluded from document claims"
+      },
+      {
+        "path": ".omc/state/sessions/641aaec2-e84c-4d46-b16c-05445f97350d/pre-tool-advisory-throttle.json",
+        "bytes": 2543,
+        "classification": "ignored agent session state; content excluded from document claims"
+      },
+      {
+        "path": ".omc/state/sessions/641aaec2-e84c-4d46-b16c-05445f97350d/subagent-tracking-state.json",
+        "bytes": 3768,
+        "classification": "ignored agent session state; content excluded from document claims"
+      },
+      {
+        "path": ".omc/state/sessions/81479228-cf40-4c4b-af7b-25a781c62110/last-tool-error-state.json",
+        "bytes": 407,
+        "classification": "ignored agent session state; content excluded from document claims"
+      },
+      {
+        "path": ".omc/state/sessions/81479228-cf40-4c4b-af7b-25a781c62110/mission-state.json",
+        "bytes": 1880,
+        "classification": "ignored agent session state; content excluded from document claims"
+      },
+      {
+        "path": ".omc/state/sessions/81479228-cf40-4c4b-af7b-25a781c62110/pre-tool-advisory-throttle.json",
+        "bytes": 1210,
+        "classification": "ignored agent session state; content excluded from document claims"
+      },
+      {
+        "path": ".omc/state/sessions/81479228-cf40-4c4b-af7b-25a781c62110/subagent-tracking-state.json",
+        "bytes": 327,
+        "classification": "ignored agent session state; content excluded from document claims"
+      }
+    ],
+    "action": "Inventory only; session state preserved. Not included in the 49-file text experiment."
+  }
+}

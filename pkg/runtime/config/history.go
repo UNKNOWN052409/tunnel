@@ -2,6 +2,7 @@ package config
 
 import (
 	"fmt"
+	"reflect"
 	"sort"
 	"sync"
 	"time"
@@ -184,7 +185,7 @@ func Diff(old, new *ConfigSnapshot) []ConfigDiff {
 				OldValue: oldVal.Value,
 				Type:     DiffRemoved,
 			})
-		} else if fmt.Sprintf("%v", oldVal.Value) != fmt.Sprintf("%v", newVal.Value) {
+		} else if !reflect.DeepEqual(oldVal.Value, newVal.Value) {
 			diffs = append(diffs, ConfigDiff{
 				Field:    k,
 				OldValue: oldVal.Value,
@@ -302,6 +303,9 @@ func (m *Manager) ReloadWithReason(reason string) error {
 
 // RollbackToVersion restores configuration to a previous version.
 func (m *Manager) RollbackToVersion(version uint64) error {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+
 	if m.history == nil {
 		return fmt.Errorf("config history not initialized — call InitHistory first")
 	}
@@ -309,7 +313,53 @@ func (m *Manager) RollbackToVersion(version uint64) error {
 	if !ok {
 		return fmt.Errorf("config version %d not found", version)
 	}
-	_ = v
-	// In production, this would merge old snapshot values and call reload
-	return fmt.Errorf("rollback to %d not fully implemented — use Reload() with saved values", version)
+	if v.Snapshot == nil {
+		return fmt.Errorf("config version %d has no snapshot", version)
+	}
+	if m.state == nil || m.state.version == ^uint64(0) {
+		return fmt.Errorf("config manager cannot advance its version")
+	}
+
+	// Validate a private copy so defaults cannot mutate a retained snapshot.
+	values := make(map[string]ConfigValue, len(v.Snapshot.values))
+	for key, value := range v.Snapshot.values {
+		values[key] = value
+	}
+	candidate := &ConfigSnapshot{values: values}
+	for comp, schema := range m.schemas {
+		for field, fSchema := range schema.Fields {
+			key := comp + "." + field
+			value := candidate.Get(key)
+			if value == nil {
+				if fSchema.Required {
+					return &ValidationError{Field: key, Message: "required field missing"}
+				}
+				if fSchema.Default != nil {
+					values[key] = ConfigValue{Value: fSchema.Default, Source: SourceDefault}
+				}
+				continue
+			}
+			if fSchema.Validation != nil {
+				if err := fSchema.Validation(value); err != nil {
+					return &ValidationError{Field: key, Message: err.Error()}
+				}
+			}
+		}
+		if schema.Validator != nil {
+			if err := schema.Validator(candidate); err != nil {
+				return fmt.Errorf("config: validator for %s failed: %w", comp, err)
+			}
+		}
+	}
+
+	m.state.snapshot = candidate
+	m.state.version++
+	m.snapshot.Store(candidate)
+	m.history.Append(candidate, fmt.Sprintf("rollback to %d", version))
+	for _, listeners := range m.listeners {
+		for _, fn := range listeners {
+			fn(candidate)
+		}
+	}
+	return nil
 }

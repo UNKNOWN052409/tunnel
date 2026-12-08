@@ -1,0 +1,82 @@
+{
+  "files": [
+    {
+      "source": "artifacts/reality/ablation-cli-09/pipeline-attempt.json",
+      "target": "reality/evidence/ablation-cli-09/runtime/pipeline-attempt.json",
+      "bytes": 197,
+      "sha256": "8755d9e737b06e46ed678627da70e70ea4a752646451670ee95f730db4ae90ba"
+    },
+    {
+      "source": "artifacts/reality/ablation-cli-09/self-test.stdout",
+      "target": "reality/evidence/ablation-cli-09/runtime/self-test.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "artifacts/reality/ablation-cli-09/self-test.stderr",
+      "target": "reality/evidence/ablation-cli-09/runtime/self-test.stderr",
+      "bytes": 138,
+      "sha256": "21874b0b8c33bf48a36acc6952eb6758fe6c73f0347a86b8b2e9b01c056c5aac"
+    },
+    {
+      "source": "artifacts/reality/ablation-cli-09/self-test-execution.json",
+      "target": "reality/evidence/ablation-cli-09/runtime/self-test-execution.json",
+      "bytes": 420,
+      "sha256": "e8d8c9d833ef91a968ebbda010fef396034644446dedde999e11b8a2eeeb4c8c"
+    },
+    {
+      "source": "artifacts/reality/ablation-cli-09/register.stdout",
+      "target": "reality/evidence/ablation-cli-09/runtime/register.stdout",
+      "bytes": 906,
+      "sha256": "9fb617e98a3c73eda9c47fbfee60da80ca2c652c29ad3f0d3c6e3179c667e335"
+    },
+    {
+      "source": "artifacts/reality/ablation-cli-09/register.stderr",
+      "target": "reality/evidence/ablation-cli-09/runtime/register.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "artifacts/reality/ablation-cli-09/register-execution.json",
+      "target": "reality/evidence/ablation-cli-09/runtime/register-execution.json",
+      "bytes": 1000,
+      "sha256": "76b622325ab3b69a13b2399a69faf96647a96f7a5fd5a9352461504cc8be7c70"
+    },
+    {
+      "source": "artifacts/reality/ablation-cli-09/amendment.json",
+      "target": "reality/evidence/ablation-cli-09/runtime/amendment.json",
+      "bytes": 103834,
+      "sha256": "1c155ebeb6d501dc7e33c68dda17ca1c4e45cea4d68023bd9ba925e2d30eb817"
+    },
+    {
+      "source": "artifacts/reality/ablation-cli-09/offline-check.stdout",
+      "target": "reality/evidence/ablation-cli-09/runtime/offline-check.stdout",
+      "bytes": 161,
+      "sha256": "13991895219a2603e18a76df6fb8eab44414633c21bd1db04d5c3b23049934a9"
+    },
+    {
+      "source": "artifacts/reality/ablation-cli-09/offline-check.stderr",
+      "target": "reality/evidence/ablation-cli-09/runtime/offline-check.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "artifacts/reality/ablation-cli-09/offline-check-execution.json",
+      "target": "reality/evidence/ablation-cli-09/runtime/offline-check-execution.json",
+      "bytes": 887,
+      "sha256": "640be6e94189e97e8d7cb1adefaa43ac66138d59a1b89589fa36e29455d23850"
+    },
+    {
+      "source": "artifacts/reality/ablation-cli-09/offline-check.json",
+      "target": "reality/evidence/ablation-cli-09/runtime/offline-check.json",
+      "bytes": 44121,
+      "sha256": "55dee03be31bd887bea616155356f5f9907ca8bb2a98d187a7ded60320a70475"
+    },
+    {
+      "source": "artifacts/reality/ablation-cli-09/pipeline-finished.json",
+      "target": "reality/evidence/ablation-cli-09/runtime/pipeline-finished.json",
+      "bytes": 440,
+      "sha256": "8e1e06352b34c92f2b77c5790d7b670b9641d551a93ed49af5925f99839f3381"
+    }
+  ]
+}

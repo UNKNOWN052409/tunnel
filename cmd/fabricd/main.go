@@ -92,14 +92,11 @@ func main() {
 		os.Exit(1)
 	}
 
-	// Initialize
-	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
-	if err := runtime.Init(ctx); err != nil {
+	// Bound startup only. Runtime owns worker lifetime until Shutdown.
+	if err := initializeRuntime(context.Background(), runtime); err != nil {
 		fmt.Fprintf(os.Stderr, "Failed to initialize runtime: %v\n", err)
-		cancel()
 		os.Exit(1)
 	}
-	cancel()
 
 	runtime.Logger().Info("fabricd started")
 
@@ -155,4 +152,10 @@ func main() {
 	}
 
 	runtime.Logger().Info("fabricd stopped")
+}
+
+func initializeRuntime(ctx context.Context, runtime *api.FabricRuntime) error {
+	initCtx, initCancel := context.WithTimeout(ctx, 10*time.Second)
+	defer initCancel()
+	return runtime.Init(initCtx)
 }

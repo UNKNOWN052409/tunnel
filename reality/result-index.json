@@ -1,0 +1,211 @@
+{
+  "schema_version": 1,
+  "manifest": {
+    "path": "reality/final-manifest.json",
+    "sha256": "9347d3fe3a750386bbdce6c8ef94d6afa82ebf95e3b23d809dc3bf5c9c911c02"
+  },
+  "source_manifest": {
+    "path": "reality/final-source-manifest.json",
+    "sha256": "aee36fe84ce877ee4d31543180ecda074eac0f3a601077c90972e2cb0ac56c19"
+  },
+  "receipts": [
+    {
+      "path": "reality/architecture-failure-review.json",
+      "bytes": 137628,
+      "sha256": "18ef969f633d511e2e831f59e8ca8342e9afe2d0bb86d0c1a59e1b743a7d4c4b",
+      "scope": "prior architecture cohort diagnosis"
+    },
+    {
+      "path": "reality/evidence/ablation-cli-11/runtime/capability.json",
+      "bytes": 72381,
+      "sha256": "743e02ca9283acb9ed2fa3ceed265ead7329bdd1287d60a21591ae3f6f281bb7",
+      "scope": "wave14 or preserved evidence"
+    },
+    {
+      "path": "reality/evidence/ablation-cli-gates-v4.json",
+      "bytes": 2818,
+      "sha256": "e4bb52a88150888651d6be0b572ae53bd038d2448aad6dc5082b04c861c927e8",
+      "scope": "ablation04 gate receipt"
+    },
+    {
+      "path": "reality/evidence/architecture-wave11-final/decision.json",
+      "bytes": 936,
+      "sha256": "5df696df6605a679a13f5160634d8290801c8fab9d83cdc4ca5680a4713c1f29",
+      "scope": "wave14 or preserved evidence"
+    },
+    {
+      "path": "reality/evidence/architecture-wave11-final/report.json",
+      "bytes": 1176604,
+      "sha256": "a81a3a9a0a7cd8e4a379745e2c9fdc656b7dc1e894009bfc66088af11c519992",
+      "scope": "wave14 or preserved evidence"
+    },
+    {
+      "path": "reality/evidence/campaign-selftest12/summary.json",
+      "bytes": 2623,
+      "sha256": "9472bd5564822c87fa7be65248a65d1a7f2a03bd5d748da46b0f3db04e3d3b2d",
+      "scope": "wave14 or preserved evidence"
+    },
+    {
+      "path": "reality/evidence/cluster-live-probe-wave11.json",
+      "bytes": 16164,
+      "sha256": "859a4a8abf898f35c3837b1f8924ecb038b0952b3b592196df8945ffc3fad3df",
+      "scope": "wave14 or preserved evidence"
+    },
+    {
+      "path": "reality/evidence/doc-inventory-current-wave13.json",
+      "bytes": 123626,
+      "sha256": "b05821ffd7a8ddfc8b3f47d168cc0943e97e328ec5849e0dd162162dc8eb9a88",
+      "scope": "wave14 or preserved evidence"
+    },
+    {
+      "path": "reality/evidence/doc-source-crosswalk-wave11.json",
+      "bytes": 259016,
+      "sha256": "3c90c7486fc56f0b85d566be179361256532c1c23d3e7105566b0dc848fe3517",
+      "scope": "22 semantic review records; static findings and unverified limits"
+    },
+    {
+      "path": "reality/evidence/doc-source-crosswalk-wave14-overlay.json",
+      "bytes": 4920,
+      "sha256": "686e63276e5e598d53c829710921ec338ce728da8e7ba4b677540990025f49d1",
+      "scope": "wave14 or preserved evidence"
+    },
+    {
+      "path": "reality/evidence/elastic-wave08/report.json",
+      "bytes": 24465,
+      "sha256": "85f3558baec0a78368cd29f0b9a9ba5f2a1c288004f59d0e506bb629b379592e",
+      "scope": "wave08 scheduler receipt"
+    },
+    {
+      "path": "reality/evidence/elastic-wave09/report.json",
+      "bytes": 15012,
+      "sha256": "701bf621315936f306028150017ea96f7245dc199440e2337bbbb90874ba0000",
+      "scope": "wave09 recovery receipt"
+    },
+    {
+      "path": "reality/evidence/format-wave14.json",
+      "bytes": 279,
+      "sha256": "5a0d4947439eb65367afff8e25508977a898b9de8fbd63d4b7b72f6190aabc61",
+      "scope": "wave14 or preserved evidence"
+    },
+    {
+      "path": "reality/evidence/model-capability-inventory-wave11-v2.json",
+      "bytes": 8731,
+      "sha256": "634fe7a9f2c92f1e415f68d510eeb14cae8f67506de31c3a7eb8298739493bf8",
+      "scope": "20 successful existing execution-surface probes; no credential reads or inference"
+    },
+    {
+      "path": "reality/evidence/network-wave11-final-analysis.json",
+      "bytes": 75965,
+      "sha256": "89fbf18429df62caafcfdbe2758287558749064fbfd6d83bc99689c0a204182e",
+      "scope": "wave14 or preserved evidence"
+    },
+    {
+      "path": "reality/evidence/task-hotspot-observations.json",
+      "bytes": 306475,
+      "sha256": "cd0d47184f973785bad780186e93838f7ddc719b2aaf7a53df25d10fc0ae3c3b",
+      "scope": "targeted sensor property receipt"
+    },
+    {
+      "path": "reality/evidence/validation-wave11/build-lab/artifacts/reality/task-build-lab.json",
+      "bytes": 38563,
+      "sha256": "ac422d6206d5493fbedcece00b9bbe5d3c4d82b8981cb080560516391596d4a5",
+      "scope": "actual lab and PKI binary build"
+    },
+    {
+      "path": "reality/evidence/validation-wave11/hmac-historical-mutation/artifacts/reality/task-mutation-plugin-hmac-discarded-result.json",
+      "bytes": 177341,
+      "sha256": "202720a09f84cf2d5e04176cfac71caa29b501da6174c4c34323d93e12567a24",
+      "scope": "exact historical discarded-HMAC-result mutation"
+    },
+    {
+      "path": "reality/evidence/validation-wave11/lab-race/artifacts/reality/task-lab.json",
+      "bytes": 37971,
+      "sha256": "5dfb0ba004567e126f24439925f167b707c7e097ee199a0ad3395fd724984ee3",
+      "scope": "uncached unfiltered lab and CLI race check"
+    },
+    {
+      "path": "reality/evidence/validation-wave11/python-discovery/artifacts/reality/task-python-check.json",
+      "bytes": 65800,
+      "sha256": "ed679dcbcbc091d2123c0a2460cc5ee99ab9e22a0e0407c0aa2c80d0ab94efbb",
+      "scope": "four audit and 163 reality Python tests"
+    },
+    {
+      "path": "reality/evidence/validation-wave11/summary.json",
+      "bytes": 3445,
+      "sha256": "3248084acecea05568d54e8b87ba22160159efb2c86442d741f1335cfd8ddd7c",
+      "scope": "frozen11 four native checks; source scope and no whole-suite pass"
+    },
+    {
+      "path": "reality/evidence/validation-wave13/api-race/artifacts/reality/task-packages.json",
+      "bytes": 38130,
+      "sha256": "062e98927876d90862b9cbc32a908b520c381769d0d812bd1f0dffb24fb73e8d",
+      "scope": "wave14 or preserved evidence"
+    },
+    {
+      "path": "reality/evidence/validation-wave13/contracts/artifacts/reality/task-contracts.json",
+      "bytes": 38423,
+      "sha256": "9987e18c87186322376ea5aed4dcb5fd27c43d7d019dcd6f71e59d9c01d3ca20",
+      "scope": "wave14 or preserved evidence"
+    },
+    {
+      "path": "reality/evidence/validation-wave13/runtime-deadline-before-fix/artifacts/reality/runtime-deadline-red13.json",
+      "bytes": 2736,
+      "sha256": "b3811b8536abba8b3befd462b15e43730f87630abdeb6d4e6f99b26212da2143",
+      "scope": "wave14 or preserved evidence"
+    },
+    {
+      "path": "reality/evidence/validation-wave13/summary.json",
+      "bytes": 1081,
+      "sha256": "e40ac2a86f1d6a6ece3a956ba490ba1361b395e07270a9f47e62989ddcc757a4",
+      "scope": "wave14 or preserved evidence"
+    },
+    {
+      "path": "reality/evidence/validation-wave14/api-race/artifacts/reality/task-packages.json",
+      "bytes": 38477,
+      "sha256": "de3c4f1029822b00a8b04c0a479a5c9a4ef8395778b35a6d4d5594454c0c5da5",
+      "scope": "wave14 or preserved evidence"
+    },
+    {
+      "path": "reality/evidence/validation-wave14/contracts/artifacts/reality/task-contracts.json",
+      "bytes": 38576,
+      "sha256": "4c8bfe93d643ca43a0b10709f4d3357317d829022abc5ee3ada2e7070948d28f",
+      "scope": "wave14 or preserved evidence"
+    },
+    {
+      "path": "reality/evidence/validation-wave14/python-check/artifacts/reality/task-python-check.json",
+      "bytes": 72464,
+      "sha256": "6441f4fcbb76ea4de777a2044e2997db06f81367caf8845ab3fee3a84d9f591d",
+      "scope": "wave14 or preserved evidence"
+    },
+    {
+      "path": "reality/evidence/validation-wave14/source-freeze.json",
+      "bytes": 124286,
+      "sha256": "ff302a94940bac2ba784a027c25b784e6fc3cd2fbc1ae600fd43e95ac03776c7",
+      "scope": "wave14 or preserved evidence"
+    },
+    {
+      "path": "reality/evidence/validation-wave14/summary.json",
+      "bytes": 2545,
+      "sha256": "9b86b73697105d93fe7be57055f9e6cba75cee4b39cbf2b5dcd06d72bc82c3c4",
+      "scope": "wave14 or preserved evidence"
+    },
+    {
+      "path": "reality/evidence/wave08/rollback-mutation-1/artifacts/reality/task-mutation-rollback-admission.json",
+      "bytes": 185924,
+      "sha256": "e78e14b5176e440a1c59559ab8b0187b9392d8db0be69d96c94ecc2ae0f80c76",
+      "scope": "rollback mutation receipt"
+    },
+    {
+      "path": "reality/final-validation.json",
+      "bytes": 16682,
+      "sha256": "d90d47a641b599ec0268a2c89152fac4c3f4bfd469f733e8f961401ede03026e",
+      "scope": "final validation status"
+    },
+    {
+      "path": "reality/history-properties-wave10.json",
+      "bytes": 24409,
+      "sha256": "6315413e9f9633211052c0f4d6a52bd14da1462d4bb5330cc69f822968a06d7c",
+      "scope": "historical property overlay with explicit format-repair provenance"
+    }
+  ]
+}

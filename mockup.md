@@ -68,22 +68,6 @@ Until that demo exists, vision is **MOCK**, not shipped product.
 
 # Chapter 2 — Engineering Philosophy
 
-## 2.1 Ordered principles (from `docs/rule.md`, binding)
-
-```
-Correctness
-  → Maintainability
-    → Performance
-      → Reliability
-        → Scalability
-          → Security
-            → Simplicity
-              → Extensibility
-```
-
-Never sacrifice correctness only for performance.  
-Never sacrifice security for “demo speed” on the Fabric Hotspot path.
-
 ## 2.2 Fabric-specific philosophy addenda
 
 | Rule | Why |

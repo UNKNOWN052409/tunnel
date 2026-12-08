@@ -1,0 +1,13 @@
+{
+  "kind": "native_receipt",
+  "task": "hmac-historical-mutation",
+  "wave": "wave-b0ff7cedf0c4478191ad8a6e94b847a5",
+  "source_digest": "4066c1be7bbfc503940ee393dfe4e78a4aa7a8aab7e337c9bd1083558a949255",
+  "runner_digest": "727d6063ec0a361f1697434126947e35a7ecd89a7ab1c24c6df013dc7ea315ca",
+  "hostname": "studio-unknown1927-unkn-node-2-281629-885a-79d5c6f559-28h2d",
+  "exit_code": 0,
+  "state_dir": "/tmp/fabric-elastic/wave-b0ff7cedf0c4478191ad8a6e94b847a5/hmac-historical-mutation-67900883f62049dbb0998986e5f72d26",
+  "report_digest": "6e77026da910c0283a1331c0901bafe2f10ac75ecba65ac090d050a57eca275c",
+  "bundle_digest": "4fe0e8b4b94ec4c2fa4b6889c6cd767db942f7eb59a0d1b2dd6880ea0c37348a",
+  "bundle_bytes": 413362
+}

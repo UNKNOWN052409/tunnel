@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "kind": "validation_wave_summary",
+  "wave": "validation-wave13",
+  "date": "2026-12-08",
+  "source_digest": "9e704dc04ea5ec26f0d0ed924cc5d1a0654adc11aee9f42de00cd04c3b758d25",
+  "registered_workers": 20,
+  "staged_workers": 20,
+  "native_tasks": 7,
+  "native_ok": 5,
+  "native_failed": 2,
+  "containers_used": 7,
+  "batch_seconds": 53.5199,
+  "failures": [
+    {
+      "task": "api-race",
+      "cause": "Python worker incompatibility: TarFile.extractall(filter=) unavailable; tests executed:false",
+      "receipt": "reality/evidence/validation-wave13/api-race/artifacts/reality/task-packages.json"
+    },
+    {
+      "task": "contracts",
+      "cause": "gofmt: pkg/runtime/distributed/sync.go; tests executed:false",
+      "receipt": "reality/evidence/validation-wave13/contracts/artifacts/reality/task-contracts.json"
+    }
+  ],
+  "passes": [
+    "config-root-race",
+    "scheduler-race",
+    "control-race",
+    "python-check",
+    "runtime-deadline-before-fix"
+  ],
+  "qualification": "Preserved failed run; repaired scope was rerun on final14."
+}

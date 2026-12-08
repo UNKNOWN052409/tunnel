@@ -2018,16 +2018,6 @@ Phase 10 extends the existing runtime architecture with three new cross-cutting 
 - **Router persistence**: `Save()`/`Load()` are called externally — the runtime builder does not auto-save (deferred to avoid filesystem coupling).
 - **Service registry**: Builds on DCFE's `NodeRegistry`, `CapabilityDiscovery`, and `MetadataStore` — the `MeshGateway` wraps these into a cluster-info API.
 
-### Verification
-
-| Check | Result |
-|-------|--------|
-| `go build ./...` | CLEAN |
-| `go vet ./pkg/runtime/...` | CLEAN |
-| `go test -race ./pkg/runtime/...` | 22 packages ALL PASS (no races) |
-| New observability tests | 10 tests ALL PASS |
-| New sharded queue tests | 4 tests ALL PASS |
-| Scheduler fix (flaky tests) | TestMultipleTasks + TestBackpressure now use polling, pass reliably |
 
 ### Brutally Honest Assessment
 
@@ -2170,14 +2160,6 @@ Phase 11 creates a complete security architecture as a new `pkg/runtime/security
 | T-013 | Insider | HIGH | Admin Over-Privilege | Audit, role partitioning |
 | T-014 | Runtime Compromise | CRITICAL | Full Key Material Exfiltration | In-process only (OPEN FCTR-098) |
 
-### Verification
-
-| Check | Result |
-|-------|--------|
-| `go build ./...` | CLEAN |
-| `go vet ./...` | CLEAN |
-| `go test -race ./pkg/runtime/...` | 22 packages ALL PASS (no races) |
-| Security package tests | 48 tests ALL PASS |
 
 ### Brutally Honest Assessment
 
@@ -2329,15 +2311,6 @@ Phase 12 enhances the existing `pkg/runtime/plugin/` package with 6 new files an
 **Would a production company adopt this architecture?**
 - For trusted, in-house plugins: Yes. The architecture is sound and the SDK is clean. For third-party plugins: No — binary signature verification and process isolation are not yet implemented (FCTR-110, FCTR-112).
 
-### Verification
-
-| Check | Result |
-|-------|--------|
-| `go build ./...` | CLEAN |
-| `go vet ./...` | CLEAN |
-| `go test -race ./pkg/runtime/...` | 25 packages ALL PASS |
-| Plugin tests (69) | ALL PASS |
-| SDK tests (16) | ALL PASS |
 
 ### Architecture Debt Additions
 
@@ -2601,17 +2574,6 @@ Phase 13 creates 3 new packages (`control/`, `cli/`, `automation/`) and extends 
 | Memory pressure from profile snapshots | Low | Medium | ProfileStore ring buffer with fixed capacity |
 | Observability blind spots (OTDP self-metrics) | Medium | Low | Register OTDP metrics in MetricsRegistry |
 
-### Verification
-
-| Check | Result |
-|-------|--------|
-| `go build ./...` | CLEAN |
-| `go vet ./...` | CLEAN |
-| `go test -race ./pkg/runtime/observability/...` | PASS (1.7s, 40+ tests) |
-| `go test -race ./pkg/runtime/control/...` | PASS |
-| `go test -race ./pkg/runtime/...` | **27 packages ALL PASS** |
-| Phase 1-13 backward compatibility | Preserved — no existing APIs modified, only additive changes |
-| No placeholders | 0 placeholders — all code is production-grade |
 
 ### Architecture Review
 

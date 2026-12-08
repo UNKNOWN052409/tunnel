@@ -1,0 +1,123 @@
+{
+  "original_go_files": 257,
+  "original_go_bytes": 2556539,
+  "original_production_go_files": 174,
+  "original_production_go_bytes": 1889258,
+  "current_original_production_go_bytes": 1883829,
+  "net_original_production_bytes_removed": 5429,
+  "net_original_production_percent_removed": 0.2873614932423205,
+  "reviewed_deleted_blocks_bytes": 4464,
+  "changed_production_files": [
+    {
+      "path": "pkg/runtime/config/config.go",
+      "before": 11385,
+      "after": 11413,
+      "delta": 28
+    },
+    {
+      "path": "pkg/runtime/config/history.go",
+      "before": 8318,
+      "after": 8309,
+      "delta": -9
+    },
+    {
+      "path": "pkg/runtime/distributed/membership_swim.go",
+      "before": 6841,
+      "after": 5039,
+      "delta": -1802
+    },
+    {
+      "path": "pkg/runtime/distributed/session.go",
+      "before": 10149,
+      "after": 9648,
+      "delta": -501
+    },
+    {
+      "path": "pkg/runtime/memory/arena.go",
+      "before": 3872,
+      "after": 3370,
+      "delta": -502
+    },
+    {
+      "path": "pkg/runtime/memory/buffer.go",
+      "before": 5093,
+      "after": 4766,
+      "delta": -327
+    },
+    {
+      "path": "pkg/runtime/memory/slab.go",
+      "before": 3658,
+      "after": 3534,
+      "delta": -124
+    },
+    {
+      "path": "pkg/runtime/observability/metrics.go",
+      "before": 10208,
+      "after": 9488,
+      "delta": -720
+    },
+    {
+      "path": "pkg/runtime/optimize/optimize.go",
+      "before": 9930,
+      "after": 9636,
+      "delta": -294
+    },
+    {
+      "path": "pkg/runtime/resilience/history.go",
+      "before": 8625,
+      "after": 8011,
+      "delta": -614
+    },
+    {
+      "path": "pkg/runtime/scheduler/scheduler.go",
+      "before": 14362,
+      "after": 13660,
+      "delta": -702
+    },
+    {
+      "path": "pkg/runtime/security/token.go",
+      "before": 9407,
+      "after": 9545,
+      "delta": 138
+    }
+  ],
+  "user_hotspot_edit_preserved": true,
+  "user_hotspot_sha256": "5a5ec066bc78874a4c539e34ecb070b2a24b879e9311f9cf53d18ba356fb8f14",
+  "current_go_files": 265,
+  "current_go_bytes": 2578058,
+  "new_go_files": [
+    {
+      "path": "pkg/runtime/config/config_properties_test.go",
+      "bytes": 3393
+    },
+    {
+      "path": "pkg/runtime/config/diff_benchmark_test.go",
+      "bytes": 1030
+    },
+    {
+      "path": "pkg/runtime/memory/buffer_properties_test.go",
+      "bytes": 4524
+    },
+    {
+      "path": "pkg/runtime/scheduler/scheduler_properties_test.go",
+      "bytes": 2433
+    },
+    {
+      "path": "pkg/runtime/security/token_properties_test.go",
+      "bytes": 2311
+    },
+    {
+      "path": "tools/contracts/dead.go",
+      "bytes": 2052
+    },
+    {
+      "path": "tools/contracts/main.go",
+      "bytes": 6569
+    },
+    {
+      "path": "tools/contracts/main_test.go",
+      "bytes": 4631
+    }
+  ],
+  "new_python_tooling_bytes": 50003
+}

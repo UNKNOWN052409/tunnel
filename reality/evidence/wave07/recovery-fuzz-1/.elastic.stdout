@@ -1,0 +1,14 @@
+{"path": "artifacts/reality/task-recovery-fuzz.json", "mode": "recovery-fuzz", "exit_code": 0, "hostname": "studio-meowghost-web-terminal-2-281308-9fb1-7659886c66-bwdgq", "started_at": 1796646386.0011044, "ended_at": 1796646454.9289439}
+fuzz: elapsed: 0s, gathering baseline coverage: 0/8 completed
+fuzz: elapsed: 0s, gathering baseline coverage: 8/8 completed, now fuzzing with 2 workers
+fuzz: elapsed: 3s, execs: 43712 (14559/sec), new interesting: 39 (total: 47)
+fuzz: elapsed: 6s, execs: 88804 (15036/sec), new interesting: 43 (total: 51)
+fuzz: elapsed: 9s, execs: 141160 (17405/sec), new interesting: 44 (total: 52)
+fuzz: elapsed: 12s, execs: 165007 (7965/sec), new interesting: 45 (total: 53)
+fuzz: elapsed: 15s, execs: 191163 (8718/sec), new interesting: 45 (total: 53)
+fuzz: elapsed: 18s, execs: 218143 (8979/sec), new interesting: 47 (total: 55)
+fuzz: elapsed: 21s, execs: 233711 (5202/sec), new interesting: 47 (total: 55)
+fuzz: elapsed: 21s, execs: 233711 (0/sec), new interesting: 47 (total: 55)
+PASS
+ok  	github.com/fabric/fabric-runtime/pkg/runtime/resilience	21.025s
+

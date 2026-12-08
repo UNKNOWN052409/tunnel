@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "checked_date": "2026-12-07",
+  "status": "VERIFIED_LOCAL_ONLY",
+  "scope": "Primary specification review; availability is not implementation or deployment evidence",
+  "sources": [
+    {
+      "url": "https://www.rfc-editor.org/rfc/rfc10069.html",
+      "title": "Managing Multiple Paths for a QUIC Connection",
+      "published": "2026-11",
+      "claims": [
+        "The standard allows simultaneous paths after negotiated support.",
+        "It does not select an application traffic scheduling algorithm or discover addresses.",
+        "Distinct paths can share bottlenecks and require congestion fairness."
+      ],
+      "implication": "The prototype chunk downloader is application scheduling over independent TLS connections; it is not a Multipath QUIC implementation."
+    },
+    {
+      "url": "https://www.rfc-editor.org/rfc/rfc8684.html",
+      "title": "TCP Extensions for Multipath Operation with Multiple Addresses",
+      "published": "2020-03",
+      "claims": [
+        "MPTCP combines subflows within a connection."
+      ],
+      "implication": "A host kernel feature bit does not prove remote support, distinct bottlenecks or achieved aggregate capacity."
+    },
+    {
+      "url": "https://kernel.org/doc/html/latest/networking/af_xdp.html",
+      "title": "AF_XDP Linux kernel documentation",
+      "claims": [
+        "Copy and zero-copy are different bind modes.",
+        "XDP_OPTIONS_ZEROCOPY reports the mode actually selected."
+      ],
+      "implication": "No AF_XDP zero-copy acceleration is claimed without a successful socket/driver probe and measured data path."
+    }
+  ]
+}

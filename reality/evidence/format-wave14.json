@@ -1,0 +1,6 @@
+{
+  "source": "pkg/runtime/distributed/sync.go",
+  "before": "90460223b188e08f99fa0d6b64b2b110dc64cce29da996c11653b2ec156a6713",
+  "after": "379f6c1b8f0ae5b2a8cb2dd4cd92a09d138f3e9ad6e0f3ad9a0f0ff813a62b3f",
+  "operation": "offloaded gofmt only; byte verified returned output"
+}

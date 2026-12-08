@@ -1,0 +1,384 @@
+[
+  {
+    "id": "race-0",
+    "argv": [
+      "python3",
+      "tools/reality/task.py",
+      "partition",
+      "0",
+      "10"
+    ],
+    "resources": {
+      "cpu": 2,
+      "memory_mb": 2048,
+      "file_mb": 256
+    },
+    "deps": [],
+    "timeout": 660,
+    "retry_safe": true,
+    "max_attempts": 2,
+    "outputs": [
+      "artifacts/reality/task-partition.json"
+    ]
+  },
+  {
+    "id": "race-1",
+    "argv": [
+      "python3",
+      "tools/reality/task.py",
+      "partition",
+      "1",
+      "10"
+    ],
+    "resources": {
+      "cpu": 2,
+      "memory_mb": 2048,
+      "file_mb": 256
+    },
+    "deps": [],
+    "timeout": 660,
+    "retry_safe": true,
+    "max_attempts": 2,
+    "outputs": [
+      "artifacts/reality/task-partition.json"
+    ]
+  },
+  {
+    "id": "race-2",
+    "argv": [
+      "python3",
+      "tools/reality/task.py",
+      "partition",
+      "2",
+      "10"
+    ],
+    "resources": {
+      "cpu": 2,
+      "memory_mb": 2048,
+      "file_mb": 256
+    },
+    "deps": [],
+    "timeout": 660,
+    "retry_safe": true,
+    "max_attempts": 2,
+    "outputs": [
+      "artifacts/reality/task-partition.json"
+    ]
+  },
+  {
+    "id": "race-3",
+    "argv": [
+      "python3",
+      "tools/reality/task.py",
+      "partition",
+      "3",
+      "10"
+    ],
+    "resources": {
+      "cpu": 2,
+      "memory_mb": 2048,
+      "file_mb": 256
+    },
+    "deps": [],
+    "timeout": 660,
+    "retry_safe": true,
+    "max_attempts": 2,
+    "outputs": [
+      "artifacts/reality/task-partition.json"
+    ]
+  },
+  {
+    "id": "race-4",
+    "argv": [
+      "python3",
+      "tools/reality/task.py",
+      "partition",
+      "4",
+      "10"
+    ],
+    "resources": {
+      "cpu": 2,
+      "memory_mb": 2048,
+      "file_mb": 256
+    },
+    "deps": [],
+    "timeout": 660,
+    "retry_safe": true,
+    "max_attempts": 2,
+    "outputs": [
+      "artifacts/reality/task-partition.json"
+    ]
+  },
+  {
+    "id": "race-5",
+    "argv": [
+      "python3",
+      "tools/reality/task.py",
+      "partition",
+      "5",
+      "10"
+    ],
+    "resources": {
+      "cpu": 2,
+      "memory_mb": 2048,
+      "file_mb": 256
+    },
+    "deps": [],
+    "timeout": 660,
+    "retry_safe": true,
+    "max_attempts": 2,
+    "outputs": [
+      "artifacts/reality/task-partition.json"
+    ]
+  },
+  {
+    "id": "race-6",
+    "argv": [
+      "python3",
+      "tools/reality/task.py",
+      "partition",
+      "6",
+      "10"
+    ],
+    "resources": {
+      "cpu": 2,
+      "memory_mb": 2048,
+      "file_mb": 256
+    },
+    "deps": [],
+    "timeout": 660,
+    "retry_safe": true,
+    "max_attempts": 2,
+    "outputs": [
+      "artifacts/reality/task-partition.json"
+    ]
+  },
+  {
+    "id": "race-7",
+    "argv": [
+      "python3",
+      "tools/reality/task.py",
+      "partition",
+      "7",
+      "10"
+    ],
+    "resources": {
+      "cpu": 2,
+      "memory_mb": 2048,
+      "file_mb": 256
+    },
+    "deps": [],
+    "timeout": 660,
+    "retry_safe": true,
+    "max_attempts": 2,
+    "outputs": [
+      "artifacts/reality/task-partition.json"
+    ]
+  },
+  {
+    "id": "race-8",
+    "argv": [
+      "python3",
+      "tools/reality/task.py",
+      "partition",
+      "8",
+      "10"
+    ],
+    "resources": {
+      "cpu": 2,
+      "memory_mb": 2048,
+      "file_mb": 256
+    },
+    "deps": [],
+    "timeout": 660,
+    "retry_safe": true,
+    "max_attempts": 2,
+    "outputs": [
+      "artifacts/reality/task-partition.json"
+    ]
+  },
+  {
+    "id": "race-9",
+    "argv": [
+      "python3",
+      "tools/reality/task.py",
+      "partition",
+      "9",
+      "10"
+    ],
+    "resources": {
+      "cpu": 2,
+      "memory_mb": 2048,
+      "file_mb": 256
+    },
+    "deps": [],
+    "timeout": 660,
+    "retry_safe": true,
+    "max_attempts": 2,
+    "outputs": [
+      "artifacts/reality/task-partition.json"
+    ]
+  },
+  {
+    "id": "contracts",
+    "argv": [
+      "python3",
+      "tools/reality/task.py",
+      "contracts"
+    ],
+    "resources": {
+      "cpu": 2,
+      "memory_mb": 2048,
+      "file_mb": 256
+    },
+    "deps": [],
+    "timeout": 660,
+    "retry_safe": true,
+    "max_attempts": 2,
+    "outputs": [
+      "artifacts/reality/task-contracts.json"
+    ]
+  },
+  {
+    "id": "vet",
+    "argv": [
+      "python3",
+      "tools/reality/task.py",
+      "vet"
+    ],
+    "resources": {
+      "cpu": 2,
+      "memory_mb": 2048,
+      "file_mb": 256
+    },
+    "deps": [],
+    "timeout": 660,
+    "retry_safe": true,
+    "max_attempts": 2,
+    "outputs": [
+      "artifacts/reality/task-vet.json"
+    ]
+  },
+  {
+    "id": "python-check",
+    "argv": [
+      "python3",
+      "tools/reality/task.py",
+      "python-check"
+    ],
+    "resources": {
+      "cpu": 2,
+      "memory_mb": 2048,
+      "file_mb": 256
+    },
+    "deps": [],
+    "timeout": 660,
+    "retry_safe": true,
+    "max_attempts": 2,
+    "outputs": [
+      "artifacts/reality/task-python-check.json"
+    ]
+  },
+  {
+    "id": "single-cpu",
+    "argv": [
+      "python3",
+      "tools/reality/task.py",
+      "scheduler-affinity"
+    ],
+    "resources": {
+      "cpu": 1,
+      "memory_mb": 2048,
+      "file_mb": 256
+    },
+    "deps": [],
+    "timeout": 660,
+    "retry_safe": true,
+    "max_attempts": 2,
+    "outputs": [
+      "artifacts/reality/task-scheduler-affinity.json"
+    ]
+  },
+  {
+    "id": "build-forward",
+    "argv": [
+      "python3",
+      "tools/reality/task.py",
+      "build-forward"
+    ],
+    "resources": {
+      "cpu": 2,
+      "memory_mb": 2048,
+      "file_mb": 256
+    },
+    "deps": [],
+    "timeout": 660,
+    "retry_safe": true,
+    "max_attempts": 2,
+    "outputs": [
+      "artifacts/reality/task-build-forward.json"
+    ]
+  },
+  {
+    "id": "rollback-mutation",
+    "argv": [
+      "python3",
+      "tools/reality/task.py",
+      "mutation-rollback-admission"
+    ],
+    "resources": {
+      "cpu": 2,
+      "memory_mb": 2048,
+      "file_mb": 256
+    },
+    "deps": [],
+    "timeout": 660,
+    "retry_safe": true,
+    "max_attempts": 2,
+    "outputs": [
+      "artifacts/reality/task-mutation-rollback-admission.json"
+    ]
+  },
+  {
+    "id": "slab-fuzz",
+    "argv": [
+      "python3",
+      "tools/reality/task.py",
+      "fuzz",
+      "./pkg/runtime/memory",
+      "FuzzHistoricalSlabFreeRecyclesExhaustedCapacity"
+    ],
+    "resources": {
+      "cpu": 2,
+      "memory_mb": 2048,
+      "file_mb": 256
+    },
+    "deps": [],
+    "timeout": 660,
+    "retry_safe": true,
+    "max_attempts": 2,
+    "outputs": [
+      "artifacts/reality/task-fuzz.json"
+    ]
+  },
+  {
+    "id": "forward-boundaries",
+    "argv": [
+      "python3",
+      "tools/reality/task.py",
+      "harness-check"
+    ],
+    "resources": {
+      "cpu": 2,
+      "memory_mb": 2048,
+      "file_mb": 256
+    },
+    "deps": [],
+    "timeout": 660,
+    "retry_safe": true,
+    "max_attempts": 2,
+    "outputs": [
+      "artifacts/reality/task-harness-check.json"
+    ]
+  }
+]

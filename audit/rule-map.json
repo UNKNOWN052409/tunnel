@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "rules": [
+    {
+      "id": "docs/CONTRIBUTING.md:51",
+      "sha256": "1d364c7d734385ba529d84b4aa6cdc5e85a2cff84d6444a3cb2f7c85ab12048b",
+      "rule": "race",
+      "replacement": "tools/audit/run.py:check",
+      "limits": "Executed paths only; passing race tests are not a proof of all interleavings.",
+      "prose_removed": true
+    },
+    {
+      "id": "docs/CONTRIBUTING.md:52",
+      "sha256": "52ca7e012ee3611d4f4ee59430225197b30502482d4153f4c4023ad1f7f68119",
+      "rule": "vet",
+      "replacement": "tools/audit/run.py:check",
+      "limits": "Go vet analyzers only.",
+      "prose_removed": true
+    },
+    {
+      "id": "docs/CONTRIBUTING.md:53",
+      "sha256": "3ee9556fddb82f918c5ef8a6702c4d25ff1fb7ec4baf9cb64c0a7a864bc69ade",
+      "rule": "build",
+      "replacement": "tools/audit/run.py:check",
+      "limits": "Cluster Linux build; other target runtimes are not exercised.",
+      "prose_removed": true
+    },
+    {
+      "id": "docs/CONTRIBUTING.md:64",
+      "sha256": "ec438edf1c51a39758c66fcf92751b995f40118fd2b899366c62ad5122edf463",
+      "rule": "formatting",
+      "replacement": "tools/contracts/main.go",
+      "limits": "New/changed files must be canonical. Exactly 29 pre-existing noncanonical byte hashes are grandfathered.",
+      "prose_removed": true
+    },
+    {
+      "id": "docs/CONTRIBUTING.md:103",
+      "sha256": "376ed61cefb3ba2cca558195aa320bcbef21d430605f7bafacb086cbc0563256",
+      "rule": "stdlib-only",
+      "replacement": "tools/contracts/main.go",
+      "limits": "Current Go module graph must contain only this module. Any approved future exception requires an explicit policy change.",
+      "prose_removed": true
+    },
+    {
+      "id": "docs/rule.md:184",
+      "sha256": "a4ff0d29236019e5fc250baaa4191b2acb2cbf0c456b6c39eed19c1c8bd0a74e",
+      "rule": "public-api",
+      "replacement": "tools/contracts/main.go",
+      "limits": "Preserves frozen exported source declarations; does not prove ABI or behavioral compatibility.",
+      "prose_removed": true
+    }
+  ]
+}

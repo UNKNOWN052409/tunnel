@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "kind": "semantic_validation_overlay",
+  "base_crosswalk": "reality/evidence/doc-source-crosswalk-wave11.json",
+  "base_crosswalk_sha256": "3c90c7486fc56f0b85d566be179361256532c1c23d3e7105566b0dc848fe3517",
+  "wave": "validation-wave14",
+  "date": "2026-12-08",
+  "source_digest": "6655c9e258b0156166afa4d8071838c1b5bc24dfe711c3c8363b0a8cb5091935",
+  "records": [
+    {
+      "id": "CFG-002-effective",
+      "original_id": "CFG-002",
+      "qualified_assertion": "Section-qualified scheduler.workers and task.deadline keys are retained with the expected dotted names.",
+      "status": "test_verified",
+      "evidence": {
+        "receipt": "reality/evidence/validation-wave14/contracts/artifacts/reality/task-contracts.json",
+        "tests": [
+          "TestFileSourceSectionQualification",
+          "TestSectionedConfigSchemaAndReload",
+          "TestFileSourceRejectsUnsupportedSections"
+        ]
+      },
+      "limit": "The original guide wording remains broader than this parser guarantee."
+    },
+    {
+      "id": "CFG-009-effective",
+      "original_id": "CFG-009",
+      "qualified_assertion": "Runtime initialization applies loaded worker configuration to the already-built scheduler before Start.",
+      "status": "test_verified",
+      "evidence": {
+        "receipt": "reality/evidence/validation-wave14/api-race/artifacts/reality/task-packages.json",
+        "tests": [
+          "TestRuntimeSchedulerWorkersUseLoadedConfig",
+          "TestConfigureBeforeStartAppliesOnlyWorkerAndDeadlineSettings"
+        ]
+      },
+      "limit": "The scheduler is still constructed during Build; the tested property is effective pre-start application."
+    },
+    {
+      "id": "CFG-010-effective",
+      "original_id": "CFG-010",
+      "qualified_assertion": "Runtime initialization applies loaded task deadline to the already-built scheduler before Start.",
+      "status": "test_verified",
+      "evidence": {
+        "receipt": "reality/evidence/validation-wave14/api-race/artifacts/reality/task-packages.json",
+        "tests": [
+          "TestRuntimeSchedulerDeadlineUsesLoadedConfig",
+          "TestConfigureBeforeStartAppliesOnlyWorkerAndDeadlineSettings"
+        ]
+      },
+      "limit": "Assigned deadlines are configuration propagation; no execution preemption claim is made."
+    },
+    {
+      "id": "CFG-history",
+      "original_id": "CFG-rollback",
+      "qualified_assertion": "Rollback creates a validated fresh snapshot, preserves caller-owned state, records history, and notifies listeners under concurrent reload/readers.",
+      "status": "test_verified",
+      "evidence": {
+        "receipt": "reality/evidence/validation-wave13/control-race/artifacts/reality/task-control.json",
+        "tests": [
+          "TestRollbackRegressionRestoresFreshValidatedSnapshot",
+          "TestRollbackRegressionRejectedRestoreDoesNotMutate",
+          "TestRollbackRegressionConcurrentReloadAndReaders"
+        ]
+      },
+      "limit": "The focused test is bounded to the manager semantics and existing control harness."
+    },
+    {
+      "id": "TOOLCHAIN-ARCHIVE",
+      "original_id": "runtime-tooling",
+      "qualified_assertion": "Go toolchain archive extraction rejects links, special files, traversal, duplicates, oversize members, and overwrite attempts without relying on Python 3.12 TarFile.extractall(filter=...).",
+      "status": "test_verified",
+      "evidence": {
+        "receipt": "reality/evidence/validation-wave14/python-check/artifacts/reality/task-python-check.json",
+        "tests": [
+          "test_regular_go_tree_and_executable_mode_without_extractall",
+          "test_unsafe_names_rejected_before_any_write",
+          "test_links_special_files_and_duplicate_names_rejected",
+          "test_resource_bounds_and_negative_sizes_precede_writes",
+          "test_existing_files_not_overwritten"
+        ]
+      },
+      "limit": "This covers the extraction helper and cached toolchain path, not every archive consumer."
+    },
+    {
+      "id": "FORMAT-SYNC",
+      "original_id": "contracts-format",
+      "qualified_assertion": "The distributed sync source is gofmt-clean and the repository contract checker passes against the repaired source freeze.",
+      "status": "test_verified",
+      "evidence": {
+        "receipt": "reality/evidence/validation-wave14/contracts/artifacts/reality/task-contracts.json",
+        "tests": [
+          "tools/contracts"
+        ],
+        "format_receipt": "reality/evidence/format-wave14.json"
+      },
+      "limit": "Contract scope is the existing checker surface."
+    }
+  ],
+  "counts": {
+    "test_verified": 6,
+    "original_crosswalk_static_test_verified": 0,
+    "original_crosswalk_preserved": true
+  },
+  "qualification": "This overlay records positive executable evidence without rewriting the immutable static crosswalk or converting its original literal claims into broader claims."
+}

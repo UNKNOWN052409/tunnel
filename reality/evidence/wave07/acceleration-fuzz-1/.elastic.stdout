@@ -1,0 +1,13 @@
+{"path": "artifacts/reality/task-acceleration-fuzz.json", "mode": "acceleration-fuzz", "exit_code": 0, "hostname": "studio-dracmac-d-05-281389-a5ad-5b58494f5d-rp8sp", "started_at": 1796646385.6689737, "ended_at": 1796646406.6826787}
+fuzz: elapsed: 0s, gathering baseline coverage: 0/3 completed
+fuzz: elapsed: 0s, gathering baseline coverage: 3/3 completed, now fuzzing with 2 workers
+fuzz: elapsed: 3s, execs: 63585 (21171/sec), new interesting: 0 (total: 3)
+fuzz: elapsed: 6s, execs: 139024 (25111/sec), new interesting: 0 (total: 3)
+fuzz: elapsed: 9s, execs: 204671 (21912/sec), new interesting: 0 (total: 3)
+fuzz: elapsed: 12s, execs: 271812 (22401/sec), new interesting: 0 (total: 3)
+fuzz: elapsed: 15s, execs: 345282 (24460/sec), new interesting: 0 (total: 3)
+fuzz: elapsed: 18s, execs: 409396 (21367/sec), new interesting: 0 (total: 3)
+fuzz: elapsed: 20s, execs: 460511 (24506/sec), new interesting: 0 (total: 3)
+PASS
+ok  	github.com/fabric/fabric-runtime/pkg/runtime/acceleration	20.099s
+

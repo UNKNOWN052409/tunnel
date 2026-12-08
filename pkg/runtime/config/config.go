@@ -8,6 +8,7 @@ import (
 	"fmt"
 	"os"
 	"reflect"
+	"strconv"
 	"strings"
 	"sync"
 	"sync/atomic"
@@ -78,12 +79,13 @@ func (s *ConfigSnapshot) GetInt(key string, def int) int {
 	case int64:
 		return int(vv)
 	case json.Number:
-		n, _ := vv.Int64()
-		return int(n)
+		n, err := strconv.Atoi(string(vv))
+		if err != nil {
+			return def
+		}
+		return n
 	case string:
-		// Try to parse as integer
-		var n int
-		if _, err := fmt.Sscanf(vv, "%d", &n); err == nil {
+		if n, err := strconv.Atoi(strings.TrimSpace(vv)); err == nil {
 			return n
 		}
 		return def
@@ -164,6 +166,7 @@ type Manager struct {
 	filePath   string
 	reloadTick chan struct{}
 	done       chan struct{}
+	closeOnce  sync.Once
 	history    *ConfigHistory // optional version history, set via InitHistory
 }
 
@@ -207,11 +210,21 @@ func (f FileSource) Load() (map[string]interface{}, error) {
 		flattenMap("", result, result)
 		return result, nil
 	}
-	// Simple line-based parser for key=value (TOML-like subset)
+	// Simple line-based parser for key=value and bare [section] headers.
+	// Keys in a section are relative to it; flat dotted keys remain supported.
+	section := ""
 	lines := strings.Split(string(data), "\n")
-	for _, line := range lines {
+	for lineNumber, line := range lines {
 		line = strings.TrimSpace(line)
 		if line == "" || strings.HasPrefix(line, "#") || strings.HasPrefix(line, "//") {
+			continue
+		}
+		if strings.HasPrefix(line, "[") {
+			var ok bool
+			section, ok = parseSectionHeader(line)
+			if !ok {
+				return nil, fmt.Errorf("config: unsupported section header in %s at line %d", f.Path, lineNumber+1)
+			}
 			continue
 		}
 		eqIdx := strings.IndexByte(line, '=')
@@ -219,6 +232,9 @@ func (f FileSource) Load() (map[string]interface{}, error) {
 			continue
 		}
 		key := strings.TrimSpace(line[:eqIdx])
+		if section != "" {
+			key = section + "." + key
+		}
 		val := strings.TrimSpace(line[eqIdx+1:])
 		// Strip quotes
 		if len(val) >= 2 && ((val[0] == '"' && val[len(val)-1] == '"') ||
@@ -228,6 +244,32 @@ func (f FileSource) Load() (map[string]interface{}, error) {
 		result[key] = val
 	}
 	return result, nil
+}
+
+// parseSectionHeader accepts bare dotted table names, not general TOML syntax.
+func parseSectionHeader(line string) (string, bool) {
+	end := strings.IndexByte(line, ']')
+	if end < 0 || strings.HasPrefix(line, "[[") {
+		return "", false
+	}
+	tail := strings.TrimSpace(line[end+1:])
+	if tail != "" && !strings.HasPrefix(tail, "#") && !strings.HasPrefix(tail, "//") {
+		return "", false
+	}
+	parts := strings.Split(line[1:end], ".")
+	for i, part := range parts {
+		part = strings.TrimSpace(part)
+		if part == "" {
+			return "", false
+		}
+		for _, r := range part {
+			if !(r >= 'a' && r <= 'z' || r >= 'A' && r <= 'Z' || r >= '0' && r <= '9' || r == '_' || r == '-') {
+				return "", false
+			}
+		}
+		parts[i] = part
+	}
+	return strings.Join(parts, "."), true
 }
 
 // EnvSource loads configuration from environment variables with a prefix.
@@ -425,7 +467,7 @@ func (m *Manager) Version() uint64 {
 
 // Close stops the configuration manager.
 func (m *Manager) Close() {
-	close(m.done)
+	m.closeOnce.Do(func() { close(m.done) })
 }
 
 func sourceFor(s ConfigSource) Source {

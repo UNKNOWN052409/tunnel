@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "registered_at": "2026-12-07",
+  "baseline_commit": "1badc40a05221ba1b1c1a116c5bd74594a576e06",
+  "frozen_prior_work": "reality/baseline.json",
+  "conditions": [
+    {
+      "id": "H1",
+      "description": "Sequential authenticated TLS object stream; established connection reuse and bounded memory",
+      "wire_lower_bound": "object_bytes for arbitrary incompressible uncached full object",
+      "hypothesis": "lowest overhead for a single path and small control results"
+    },
+    {
+      "id": "H2",
+      "description": "Content-verified independent TLS chunk transfers with bounded parallelism and retry/resume",
+      "wire_lower_bound": "object_bytes plus framing, hashes and retransmitted failed chunks",
+      "hypothesis": "helps only when independent available capacity or per-connection constraints exceed coordination cost"
+    },
+    {
+      "id": "H3",
+      "description": "Fixed typed remote data query; result equivalence checked against local query after full retrieval",
+      "wire_lower_bound": "result_bytes for query; object_bytes for full materialization",
+      "hypothesis": "reduces local bytes for selective query by keeping bulk input at authorized remote worker"
+    }
+  ],
+  "workloads": [
+    {
+      "id": "full",
+      "bytes": 33554432,
+      "data": "deterministic high-entropy bytes; SHA256 identity",
+      "required": "exact full output SHA256"
+    },
+    {
+      "id": "query",
+      "bytes": 33554432,
+      "required": "bit-identical canonical query result to local reference"
+    }
+  ],
+  "controlled_stress": [
+    "one configured path unavailable",
+    "mid-transfer connection loss",
+    "wrong object hash",
+    "slow reader",
+    "bounded memory",
+    "deadline cancellation",
+    "peer rejection"
+  ],
+  "replicates": 5,
+  "order": "seeded random permutation for each replicate; no dropping slow successful samples",
+  "measurements": [
+    "correctness",
+    "monotonic wall seconds",
+    "body bytes received by requester",
+    "body bytes sent from source",
+    "actual retries",
+    "peak RSS when observable",
+    "connection/request counts",
+    "source identity and timestamp"
+  ],
+  "prune_rule": {
+    "H2": "Keep for full retrieval only if all correctness/security/recovery gates pass AND median elapsed <= 0.87 * H1 AND requester body bytes <= 1.10 * H1; else retain simpler H1 default",
+    "H3": "Keep for remote query only if all result equivalence/security/cancellation gates pass AND requester body bytes <= 0.10 * local-materialization baseline AND median elapsed <= local reference pipeline; full transfer cannot claim query savings",
+    "no_winner": "Keep verified H1 baseline; report rejected hypotheses rather than force integration"
+  },
+  "prohibited_claims": [
+    "same-host results establish Internet throughput",
+    "tailscale aliases establish independent last-mile paths",
+    "advertised CPU count equals quota",
+    "API presence establishes transport execution",
+    "microbenchmark speedup is whole application speedup"
+  ],
+  "external_research": {
+    "state": "PENDING_PRIMARY_SOURCE_CAPTURE",
+    "attempted_tool": "web.run returned empty result bodies",
+    "primary_sources": [
+      "https://www.rfc-editor.org/rfc/rfc9000",
+      "https://www.rfc-editor.org/rfc/rfc8684",
+      "https://www.rfc-editor.org/rfc/rfc8446",
+      "https://docs.kernel.org/networking/af_xdp.html"
+    ]
+  }
+}

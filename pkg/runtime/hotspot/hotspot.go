@@ -113,8 +113,8 @@ func NewHotspotManager(cfg HotspotConfig, policy ConnectivityPolicy, logger Logg
 		cfg:          cfg,
 		policy:       policy,
 		logger:       logger,
-		thermalState: ThermalState{Level: ThermalNormal},
-		powerState:   PowerState{Source: PowerAC, BatteryLevel: 100},
+		thermalState: ThermalState{Status: SensorUnknown},
+		powerState:   PowerState{Status: SensorUnknown, Source: PowerUnknown},
 	}
 	hm.interfaceMgr = newInterfaceManager(hm)
 	hm.continuity = newSessionContinuity(hm)
@@ -220,7 +220,10 @@ func (hm *HotspotManager) evaluateAll() {
 		health, hasHealth := hm.ifaceHealth[activeID]
 		hm.mu.RUnlock()
 
-		if !hasHealth || health == nil || !health.Alive {
+		if !hasHealth || interfaceSensorStatus(health) != SensorObserved {
+			continue // Missing sensor evidence is neither an up nor a down observation.
+		}
+		if !health.Alive {
 			hm.logger("overlay %s: active interface %s is down, triggering recovery", os.ID, activeID)
 			if mc := hm.metricsCol; mc != nil {
 				mc.HotspotFailuresInc()
@@ -248,13 +251,22 @@ func (hm *HotspotManager) evaluateAll() {
 	if mc := hm.metricsCol; mc != nil {
 		hm.mu.RLock()
 		mc.HotspotOverlayCount(len(hm.overlays))
-		mc.HotspotActiveInterfaces(len(hm.ifaceHealth))
+		active := 0
+		for _, health := range hm.ifaceHealth {
+			if interfaceSensorStatus(health) == SensorObserved && health.Alive {
+				active++
+			}
+		}
+		mc.HotspotActiveInterfaces(active)
 		hm.mu.RUnlock()
 	}
 }
 
 // meetsQoS checks if interface health meets QoS requirements.
 func (hm *HotspotManager) meetsQoS(qos QoSClass, health *InterfaceHealth) bool {
+	if interfaceSensorStatus(health) != SensorObserved || !health.Alive {
+		return false
+	}
 	switch qos {
 	case QoSRealTime:
 		return health.Latency < 50*time.Millisecond &&
@@ -298,10 +310,11 @@ func (hm *HotspotManager) RegisterInterface(info InterfaceInfo) error {
 	hm.interfaces[info.ID] = &info
 	hm.ifaceHealth[info.ID] = &InterfaceHealth{
 		InterfaceID: info.ID,
-		Alive:       true,
-		CheckedAt:   now,
+		Status:      SensorUnknown,
+		Source:      "registration",
+		Error:       "interface health has not been observed",
 	}
-	hm.ifaceScores[info.ID] = 1.0 // assume good initially
+	delete(hm.ifaceScores, info.ID)
 
 	hm.fireEvent(OverlayEvent{
 		Type:      EventInterfaceAdded,
@@ -366,11 +379,13 @@ func (hm *HotspotManager) UpdateInterfaceHealth(id InterfaceID, health Interface
 	hm.mu.Lock()
 	defer hm.mu.Unlock()
 
-	if _, exists := hm.ifaceHealth[id]; !exists {
-		hm.ifaceHealth[id] = &InterfaceHealth{}
+	health.InterfaceID = id
+	health.Status = interfaceSensorStatus(&health)
+	if health.Source == "" {
+		health.Source = "caller"
 	}
 	hm.ifaceHealth[id] = &health
-	hm.ifaceHealth[id].CheckedAt = time.Now()
+	delete(hm.ifaceScores, id)
 }
 
 // GetInterfaceHealth returns current health for an interface.
@@ -381,7 +396,8 @@ func (hm *HotspotManager) GetInterfaceHealth(id InterfaceID) (*InterfaceHealth, 
 	if !ok {
 		return nil, false
 	}
-	return h, true
+	copy := *h
+	return &copy, true
 }
 
 // ──────────────────────────────────────────────
@@ -554,24 +570,31 @@ func (hm *HotspotManager) Health() []OverlayHealth {
 	for _, os := range hm.overlays {
 		os.mu.RLock()
 		health := OverlayHealth{
-			ID:         os.ID,
-			State:      os.State,
-			ActiveOn:   os.ActiveOn,
-			Uptime:     time.Since(os.CreatedAt),
-			Migrations: os.migrationCount,
+			ID:          os.ID,
+			State:       os.State,
+			ActiveOn:    os.ActiveOn,
+			Uptime:      time.Since(os.CreatedAt),
+			Migrations:  os.migrationCount,
+			Status:      SensorUnknown,
+			ScoreStatus: SensorUnknown,
+			Error:       "active interface health has not been observed",
 		}
 		os.mu.RUnlock()
 
 		// Get active interface health
-		if h, ok := hm.ifaceHealth[health.ActiveOn]; ok {
+		if h, ok := hm.ifaceHealth[health.ActiveOn]; ok && h != nil {
+			health.Status = interfaceSensorStatus(h)
+			health.Source = h.Source
+			health.Error = h.Error
+			health.CheckedAt = h.CheckedAt
 			health.Latency = h.Latency
 			health.PacketLoss = h.PacketLoss
 			health.Bandwidth = h.Bandwidth
 		}
-		if score, ok := hm.ifaceScores[health.ActiveOn]; ok {
+		if score, ok := hm.ifaceScores[health.ActiveOn]; ok && health.Status == SensorObserved {
 			health.CurrentScore = score
+			health.ScoreStatus = SensorObserved
 		}
-		health.CheckedAt = time.Now()
 		result = append(result, health)
 	}
 	return result
@@ -605,6 +628,15 @@ func (hm *HotspotManager) SessionContinuity() *SessionContinuity {
 func (hm *HotspotManager) UpdateThermalState(ts ThermalState) {
 	hm.mu.Lock()
 	defer hm.mu.Unlock()
+	if ts.Status == "" {
+		ts.Status = SensorUnknown
+	}
+	if ts.Error != "" && ts.Status == SensorObserved {
+		ts.Status = SensorError
+	}
+	if ts.Source == "" {
+		ts.Source = "caller"
+	}
 	hm.thermalState = ts
 }
 
@@ -612,6 +644,15 @@ func (hm *HotspotManager) UpdateThermalState(ts ThermalState) {
 func (hm *HotspotManager) UpdatePowerState(ps PowerState) {
 	hm.mu.Lock()
 	defer hm.mu.Unlock()
+	if ps.Status == "" {
+		ps.Status = SensorUnknown
+	}
+	if ps.Error != "" && ps.Status == SensorObserved {
+		ps.Status = SensorError
+	}
+	if ps.SourceName == "" {
+		ps.SourceName = "caller"
+	}
 	hm.powerState = ps
 }
 

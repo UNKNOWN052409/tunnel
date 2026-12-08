@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "status": "blocked",
+  "missing_configuration": [
+    "AUDIT_API_BASE",
+    "AUDIT_API_KEY",
+    "AUDIT_WORKER_MODEL",
+    "AUDIT_JUDGE_MODEL",
+    "bubblewrap OS isolation"
+  ],
+  "prereg_sha256": "31d24ff4419ea3c3c45ae5f6a4a07ebc2070877f1b2b4eff8d9c6a8c9522d5f1",
+  "conditions_sha256": "db38a7f0d8d4626d478ea23e534fd3487decf9cb8ea681d3ac9ae25cfe87c310",
+  "runs": [
+    {
+      "condition": "A",
+      "replicate": 1,
+      "status": "not_run",
+      "score": null
+    },
+    {
+      "condition": "A",
+      "replicate": 2,
+      "status": "not_run",
+      "score": null
+    },
+    {
+      "condition": "A",
+      "replicate": 3,
+      "status": "not_run",
+      "score": null
+    },
+    {
+      "condition": "B",
+      "replicate": 1,
+      "status": "not_run",
+      "score": null
+    },
+    {
+      "condition": "B",
+      "replicate": 2,
+      "status": "not_run",
+      "score": null
+    },
+    {
+      "condition": "B",
+      "replicate": 3,
+      "status": "not_run",
+      "score": null
+    },
+    {
+      "condition": "C",
+      "replicate": 1,
+      "status": "not_run",
+      "score": null
+    },
+    {
+      "condition": "C",
+      "replicate": 2,
+      "status": "not_run",
+      "score": null
+    },
+    {
+      "condition": "C",
+      "replicate": 3,
+      "status": "not_run",
+      "score": null
+    }
+  ],
+  "retention_decision": "inconclusive",
+  "never_opened": null
+}

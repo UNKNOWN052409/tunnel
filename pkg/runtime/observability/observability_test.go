@@ -407,8 +407,8 @@ func TestCrashStore(t *testing.T) {
 
 func TestCrashClassification(t *testing.T) {
 	tests := []struct {
-		value   interface{}
-		msg     string
+		value    interface{}
+		msg      string
 		expected CrashClassification
 	}{
 		{"nil pointer dereference", "", CrashNilPointer},
@@ -439,9 +439,9 @@ func TestAlertManagerBasic(t *testing.T) {
 	}))
 
 	am.RegisterRule(&AlertRule{
-		Name:    "test-rule",
+		Name:     "test-rule",
 		Severity: AlertSeverityWarning,
-		Enabled: true,
+		Enabled:  true,
 		EvaluateFn: func() (bool, string, map[string]string) {
 			return true, "test alert", nil
 		},
@@ -469,10 +469,10 @@ func TestAlertCooldown(t *testing.T) {
 	am.AddSink(NewLogAlertSink(logger))
 
 	am.RegisterRule(&AlertRule{
-		Name:      "cooldown-test",
-		Severity:  AlertSeverityError,
-		Enabled:   true,
-		Cooldown:  10 * time.Second,
+		Name:     "cooldown-test",
+		Severity: AlertSeverityError,
+		Enabled:  true,
+		Cooldown: 10 * time.Second,
 		EvaluateFn: func() (bool, string, map[string]string) {
 			fireCount++
 			return true, "always fires", nil
@@ -597,9 +597,9 @@ func TestEventRetention(t *testing.T) {
 
 func TestEventFilter(t *testing.T) {
 	ee := ExtendedEvent{
-		Type:      EventSpanStarted,
-		Source:    "tracing",
-		Timestamp: time.Now(),
+		Type:          EventSpanStarted,
+		Source:        "tracing",
+		Timestamp:     time.Now(),
 		CorrelationID: "corr-1",
 	}
 
@@ -637,11 +637,11 @@ func TestEventCorrelator(t *testing.T) {
 
 func TestExtendedEventConversion(t *testing.T) {
 	ee := ExtendedEvent{
-		Type:           EventNodeJoined,
-		Source:         "test",
-		Timestamp:      time.Now(),
-		CorrelationID:  "corr-1",
-		Priority:       EventPriorityHigh,
+		Type:          EventNodeJoined,
+		Source:        "test",
+		Timestamp:     time.Now(),
+		CorrelationID: "corr-1",
+		Priority:      EventPriorityHigh,
 	}
 	base := ee.ToEvent()
 	if base.Type != ee.Type {
@@ -836,7 +836,7 @@ func TestHealthRegistryWithDiagnostics(t *testing.T) {
 	hr.Register(NewHealthCheckFn("test", func(ctx context.Context) core.HealthStatus {
 		return core.HealthOK
 	}))
-	if hr.Status() != core.HealthOK {
-		t.Fatalf("expected OK, got %v", hr.Status())
+	if hr.Status() != core.HealthDegraded {
+		t.Fatalf("expected DEGRADED before first observation, got %v", hr.Status())
 	}
 }

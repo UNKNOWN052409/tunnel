@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "baseline_commit": "1badc40a05221ba1b1c1a116c5bd74594a576e06",
+  "files": {
+    "audit/preregistered.json": {
+      "bytes": 3265,
+      "sha256": "31d24ff4419ea3c3c45ae5f6a4a07ebc2070877f1b2b4eff8d9c6a8c9522d5f1"
+    },
+    "audit/conditions.json": {
+      "bytes": 9844,
+      "sha256": "db38a7f0d8d4626d478ea23e534fd3487decf9cb8ea681d3ac9ae25cfe87c310"
+    },
+    "audit/original-text.json.gz": {
+      "bytes": 452934,
+      "sha256": "26d8a97b11243cd660cb7a85ed3bce08f07c4f2c2ff2c57aa886a4b3468b800a"
+    },
+    "audit/baseline-source.json.gz": {
+      "bytes": 863423,
+      "sha256": "a9894602673daa14cc948a7bdbba559c7df4586eaf7fb5c226da278ab05d92f5"
+    }
+  }
+}

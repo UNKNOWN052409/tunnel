@@ -1,0 +1,70 @@
+{
+  "api_command": {
+    "code": 0,
+    "stdout": "",
+    "stderr": "",
+    "command": [
+      "/tmp/fabric-audit-tools/go/bin/go",
+      "run",
+      "./tools/contracts",
+      "-baseline",
+      "/root/projects/network-tunnel-latest/artifacts/reality/api-current-diagnostic.json",
+      "-write-baseline"
+    ],
+    "seconds": 1.097347758943215,
+    "child_cpu_seconds": 1.28201,
+    "max_child_rss_kib": 72792
+  },
+  "changes": {
+    "pkg/runtime/hotspot/core_types.go:InterfaceHealth": {
+      "before": "InterfaceHealth struct {\n\tInterfaceID InterfaceID   `json:\"interface_id\"`\n\tLatency     time.Duration `json:\"latency\"`\n\tPacketLoss  float64       `json:\"packet_loss\"`\n\tJitter      time.Duration `json:\"jitter\"`\n\tBandwidth   float64       `json:\"bandwidth\"`\n\tStability   float64       `json:\"stability\"`\n\tLinkHealth  float64       `json:\"link_health\"`\n\tCongestion  float64       `json:\"congestion\"`\n\tCheckedAt   time.Time     `json:\"checked_at\"`\n\tAlive       bool          `json:\"alive\"`\n\tError       string        `json:\"error,omitempty\"`\n}",
+      "after": "InterfaceHealth struct {\n\tStatus      SensorStatus  `json:\"status\"`\n\tSource      string        `json:\"source,omitempty\"`\n\tInterfaceID InterfaceID   `json:\"interface_id\"`\n\tLatency     time.Duration `json:\"latency\"`\n\tPacketLoss  float64       `json:\"packet_loss\"`\n\tJitter      time.Duration `json:\"jitter\"`\n\tBandwidth   float64       `json:\"bandwidth\"`\n\tStability   float64       `json:\"stability\"`\n\tLinkHealth  float64       `json:\"link_health\"`\n\tCongestion  float64       `json:\"congestion\"`\n\tCheckedAt   time.Time     `json:\"checked_at\"`\n\tAlive       bool          `json:\"alive\"`\n\tError       string        `json:\"error,omitempty\"`\n}"
+    },
+    "pkg/runtime/hotspot/core_types.go:InterfaceScore": {
+      "before": "InterfaceScore struct {\n\tInterfaceID InterfaceID `json:\"interface_id\"`\n\tTotal       float64     `json:\"total\"`\n\tLatency     float64     `json:\"latency\"`\n\tPacketLoss  float64     `json:\"packet_loss\"`\n\tJitter      float64     `json:\"jitter\"`\n\tBandwidth   float64     `json:\"bandwidth\"`\n\tStability   float64     `json:\"stability\"`\n\tLinkHealth  float64     `json:\"link_health\"`\n\tCost        float64     `json:\"cost\"`\n\tPower       float64     `json:\"power\"`\n\tPolicyFit   float64     `json:\"policy_fit\"`\n\tReasons     []string    `json:\"reasons,omitempty\"`\n}",
+      "after": "InterfaceScore struct {\n\tStatus      SensorStatus `json:\"status\"`\n\tInterfaceID InterfaceID  `json:\"interface_id\"`\n\tTotal       float64      `json:\"total\"`\n\tLatency     float64      `json:\"latency\"`\n\tPacketLoss  float64      `json:\"packet_loss\"`\n\tJitter      float64      `json:\"jitter\"`\n\tBandwidth   float64      `json:\"bandwidth\"`\n\tStability   float64      `json:\"stability\"`\n\tLinkHealth  float64      `json:\"link_health\"`\n\tCost        float64      `json:\"cost\"`\n\tPower       float64      `json:\"power\"`\n\tPolicyFit   float64      `json:\"policy_fit\"`\n\tReasons     []string     `json:\"reasons,omitempty\"`\n}"
+    },
+    "pkg/runtime/hotspot/core_types.go:OverlayHealth": {
+      "before": "OverlayHealth struct {\n\tID           OverlayID     `json:\"id\"`\n\tState        OverlayState  `json:\"state\"`\n\tActiveOn     InterfaceID   `json:\"active_on\"`\n\tCurrentScore float64       `json:\"current_score\"`\n\tLatency      time.Duration `json:\"latency\"`\n\tPacketLoss   float64       `json:\"packet_loss\"`\n\tBandwidth    float64       `json:\"bandwidth\"`\n\tUptime       time.Duration `json:\"uptime\"`\n\tMigrations   int           `json:\"migrations\"`\n\tError        string        `json:\"error,omitempty\"`\n\tCheckedAt    time.Time     `json:\"checked_at\"`\n}",
+      "after": "OverlayHealth struct {\n\tStatus       SensorStatus  `json:\"status\"`\n\tScoreStatus  SensorStatus  `json:\"score_status\"`\n\tSource       string        `json:\"source,omitempty\"`\n\tID           OverlayID     `json:\"id\"`\n\tState        OverlayState  `json:\"state\"`\n\tActiveOn     InterfaceID   `json:\"active_on\"`\n\tCurrentScore float64       `json:\"current_score\"`\n\tLatency      time.Duration `json:\"latency\"`\n\tPacketLoss   float64       `json:\"packet_loss\"`\n\tBandwidth    float64       `json:\"bandwidth\"`\n\tUptime       time.Duration `json:\"uptime\"`\n\tMigrations   int           `json:\"migrations\"`\n\tError        string        `json:\"error,omitempty\"`\n\tCheckedAt    time.Time     `json:\"checked_at\"`\n}"
+    },
+    "pkg/runtime/hotspot/estimator.go:PowerState": {
+      "before": "PowerState struct {\n\tSource        PowerSource   `json:\"source\"`\n\tBatteryLevel  float64       `json:\"battery_level\"`\n\tCharging      bool          `json:\"charging\"`\n\tTimeRemaining time.Duration `json:\"time_remaining,omitempty\"`\n}",
+      "after": "PowerState struct {\n\tStatus        SensorStatus  `json:\"status\"`\n\tSourceName    string        `json:\"source_name,omitempty\"`\n\tCheckedAt     time.Time     `json:\"checked_at\"`\n\tError         string        `json:\"error,omitempty\"`\n\tSource        PowerSource   `json:\"source\"`\n\tBatteryLevel  float64       `json:\"battery_level\"`\n\tCharging      bool          `json:\"charging\"`\n\tTimeRemaining time.Duration `json:\"time_remaining,omitempty\"`\n}"
+    },
+    "pkg/runtime/hotspot/estimator.go:SoftwareThermalProbe": {
+      "before": "SoftwareThermalProbe struct {\n}",
+      "after": "SoftwareThermalProbe struct{}"
+    },
+    "pkg/runtime/hotspot/estimator.go:ThermalState": {
+      "before": "ThermalState struct {\n\tLevel       ThermalLevel `json:\"level\"`\n\tTempCelsius float64      `json:\"temp_celsius\"`\n\tThrottled   bool         `json:\"throttled\"`\n}",
+      "after": "ThermalState struct {\n\tStatus      SensorStatus `json:\"status\"`\n\tSource      string       `json:\"source,omitempty\"`\n\tCheckedAt   time.Time    `json:\"checked_at\"`\n\tError       string       `json:\"error,omitempty\"`\n\tLevel       ThermalLevel `json:\"level\"`\n\tTempCelsius float64      `json:\"temp_celsius\"`\n\tThrottled   bool         `json:\"throttled\"`\n}"
+    },
+    "pkg/runtime/observability/recorder.go:PerformanceSample": {
+      "before": "PerformanceSample struct {\n\tTimestamp    time.Time `json:\"timestamp\"`\n\tAllocBytes   uint64    `json:\"alloc_bytes\"`\n\tTotalAlloc   uint64    `json:\"total_alloc\"`\n\tSysBytes     uint64    `json:\"sys_bytes\"`\n\tNumGoroutine int       `json:\"num_goroutine\"`\n\tNumGC        uint32    `json:\"num_gc\"`\n\tPauseNs      uint64    `json:\"pause_ns\"`\n\tAllocOps     int64     `json:\"alloc_ops\"`\n\tFreeOps      int64     `json:\"free_ops\"`\n\tMetricValue  float64   `json:\"metric_value,omitempty\"`\n}",
+      "after": "PerformanceSample struct {\n\tTimestamp    time.Time `json:\"timestamp\"`\n\tAllocBytes   uint64    `json:\"alloc_bytes\"`\n\tTotalAlloc   uint64    `json:\"total_alloc\"`\n\tSysBytes     uint64    `json:\"sys_bytes\"`\n\tNumGoroutine int       `json:\"num_goroutine\"`\n\tNumGC        uint32    `json:\"num_gc\"`\n\tPauseNs      uint64    `json:\"pause_ns\"`\n\tAllocOps     int64     `json:\"alloc_ops\"`\n\tFreeOps      int64     `json:\"free_ops\"`\n\tMetricValue  float64   `json:\"metric_value,omitempty\"`\n\n\tIntervalStart      time.Time       `json:\"interval_start\"`\n\tIntervalSeconds    float64         `json:\"interval_seconds\"`\n\tMemorySource       string          `json:\"memory_source\"`\n\tCPUStatus          string          `json:\"cpu_status\"`\n\tCPUSource          string          `json:\"cpu_source\"`\n\tRecordedAllocBytes uint64          `json:\"recorded_alloc_bytes\"`\n\tThroughputEvents   int64           `json:\"throughput_events\"`\n\tThroughput         float64         `json:\"throughput\"`\n\tThroughputSource   string          `json:\"throughput_source\"`\n\tThroughputStatus   string          `json:\"throughput_status\"`\n\tLatencyP50         float64         `json:\"latency_p50_ms\"`\n\tLatencyP90         float64         `json:\"latency_p90_ms\"`\n\tLatencyP99         float64         `json:\"latency_p99_ms\"`\n\tLatencyCount       uint64          `json:\"latency_count\"`\n\tLatencyDropped     uint64          `json:\"latency_dropped\"`\n\tLatencyInvalid     uint64          `json:\"latency_invalid\"`\n\tLatencySource      string          `json:\"latency_source\"`\n\tLatencyStatus      string          `json:\"latency_status\"`\n\tLatencyMethod      string          `json:\"latency_method\"`\n\tLatencyHistogram   []LatencyBucket `json:\"latency_histogram\"`\n}"
+    },
+    "pkg/runtime/observability/recorder.go:PerformanceSnapshot": {
+      "before": "PerformanceSnapshot struct {\n\tTime            time.Time `json:\"time\"`\n\tCPU             float64   `json:\"cpu_fraction\"`\n\tAllocBytes      uint64    `json:\"alloc_bytes\"`\n\tTotalAllocBytes uint64    `json:\"total_alloc_bytes\"`\n\tSysBytes        uint64    `json:\"sys_bytes\"`\n\tHeapObjects     uint64    `json:\"heap_objects\"`\n\tGoroutines      int       `json:\"goroutines\"`\n\tNumGC           uint32    `json:\"num_gc\"`\n\tPauseTotalNs    uint64    `json:\"pause_total_ns\"`\n\tLastPauseNs     uint64    `json:\"last_pause_ns\"`\n\tThroughput      float64   `json:\"throughput\"`\n\tLatencyP50      float64   `json:\"latency_p50_ms\"`\n\tLatencyP90      float64   `json:\"latency_p90_ms\"`\n\tLatencyP99      float64   `json:\"latency_p99_ms\"`\n\tAllocCount      int64     `json:\"alloc_count\"`\n\tAllocSize       int64     `json:\"alloc_size_bytes\"`\n\tContextSwitches int64     `json:\"context_switches,omitempty\"`\n\tQueueLength     int64     `json:\"queue_length,omitempty\"`\n}",
+      "after": "PerformanceSnapshot struct {\n\tTime            time.Time `json:\"time\"`\n\tCPU             float64   `json:\"cpu_fraction\"`\n\tCPUStatus       string    `json:\"cpu_status\"`\n\tCPUSource       string    `json:\"cpu_source\"`\n\tAllocBytes      uint64    `json:\"alloc_bytes\"`\n\tTotalAllocBytes uint64    `json:\"total_alloc_bytes\"`\n\tSysBytes        uint64    `json:\"sys_bytes\"`\n\tHeapObjects     uint64    `json:\"heap_objects\"`\n\tGoroutines      int       `json:\"goroutines\"`\n\tNumGC           uint32    `json:\"num_gc\"`\n\tPauseTotalNs    uint64    `json:\"pause_total_ns\"`\n\tLastPauseNs     uint64    `json:\"last_pause_ns\"`\n\tThroughput      float64   `json:\"throughput\"`\n\tLatencyP50      float64   `json:\"latency_p50_ms\"`\n\tLatencyP90      float64   `json:\"latency_p90_ms\"`\n\tLatencyP99      float64   `json:\"latency_p99_ms\"`\n\tAllocCount      int64     `json:\"alloc_count\"`\n\tAllocSize       int64     `json:\"alloc_size_bytes\"`\n\tContextSwitches int64     `json:\"context_switches,omitempty\"`\n\tQueueLength     int64     `json:\"queue_length,omitempty\"`\n}"
+    }
+  },
+  "recovery": {
+    "code": 0,
+    "stdout": "ok  \tgithub.com/fabric/fabric-runtime/pkg/runtime/resilience\t1.083s\n",
+    "stderr": "",
+    "command": [
+      "/tmp/fabric-audit-tools/go/bin/go",
+      "test",
+      "-race",
+      "-p",
+      "2",
+      "-count=1",
+      "-run=^TestRecoveryActionRouteMetadataScope$",
+      "./pkg/runtime/resilience"
+    ],
+    "seconds": 2.570662962971255,
+    "child_cpu_seconds": 2.060641,
+    "max_child_rss_kib": 122212
+  }
+}

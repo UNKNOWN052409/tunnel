@@ -1,0 +1,65 @@
+{"path": "artifacts/reality/task-partition.json", "mode": "partition", "exit_code": 0, "hostname": "vps-5a8c6940", "started_at": 1796656648.9056125, "ended_at": 1796656677.5763292}
+github.com/fabric/fabric-runtime/cmd/fabric
+github.com/fabric/fabric-runtime/cmd/fabric-lab
+github.com/fabric/fabric-runtime/cmd/fabricd
+github.com/fabric/fabric-runtime/internal/realitylab
+github.com/fabric/fabric-runtime/pkg/runtime
+github.com/fabric/fabric-runtime/pkg/runtime/acceleration
+github.com/fabric/fabric-runtime/pkg/runtime/api
+github.com/fabric/fabric-runtime/pkg/runtime/automation
+github.com/fabric/fabric-runtime/pkg/runtime/capabilities
+github.com/fabric/fabric-runtime/pkg/runtime/config
+github.com/fabric/fabric-runtime/pkg/runtime/control
+github.com/fabric/fabric-runtime/pkg/runtime/core
+github.com/fabric/fabric-runtime/pkg/runtime/deploy
+github.com/fabric/fabric-runtime/pkg/runtime/distributed
+github.com/fabric/fabric-runtime/pkg/runtime/errors
+github.com/fabric/fabric-runtime/pkg/runtime/forward
+github.com/fabric/fabric-runtime/pkg/runtime/genome
+github.com/fabric/fabric-runtime/pkg/runtime/hardware
+github.com/fabric/fabric-runtime/pkg/runtime/hotspot
+github.com/fabric/fabric-runtime/pkg/runtime/icee
+github.com/fabric/fabric-runtime/pkg/runtime/knowledge
+github.com/fabric/fabric-runtime/pkg/runtime/knowledge/conflict
+github.com/fabric/fabric-runtime/pkg/runtime/knowledge/decision
+github.com/fabric/fabric-runtime/pkg/runtime/knowledge/experience
+github.com/fabric/fabric-runtime/pkg/runtime/knowledge/policy
+github.com/fabric/fabric-runtime/pkg/runtime/knowledge/rule
+github.com/fabric/fabric-runtime/pkg/runtime/knowledge/store
+github.com/fabric/fabric-runtime/pkg/runtime/memory
+github.com/fabric/fabric-runtime/pkg/runtime/observability
+github.com/fabric/fabric-runtime/pkg/runtime/optimize
+github.com/fabric/fabric-runtime/pkg/runtime/optimize/adapt
+github.com/fabric/fabric-runtime/pkg/runtime/optimize/cpu
+github.com/fabric/fabric-runtime/pkg/runtime/optimize/io
+github.com/fabric/fabric-runtime/pkg/runtime/optimize/memory
+github.com/fabric/fabric-runtime/pkg/runtime/optimize/resource
+github.com/fabric/fabric-runtime/pkg/runtime/optimize/task
+github.com/fabric/fabric-runtime/pkg/runtime/orchestration
+github.com/fabric/fabric-runtime/pkg/runtime/orchestrator
+github.com/fabric/fabric-runtime/pkg/runtime/platform
+github.com/fabric/fabric-runtime/pkg/runtime/plugin
+github.com/fabric/fabric-runtime/pkg/runtime/resilience
+github.com/fabric/fabric-runtime/pkg/runtime/router
+github.com/fabric/fabric-runtime/pkg/runtime/scheduler
+github.com/fabric/fabric-runtime/pkg/runtime/security
+github.com/fabric/fabric-runtime/pkg/runtime/transport
+github.com/fabric/fabric-runtime/pkg/runtime/transport/future
+github.com/fabric/fabric-runtime/pkg/runtime/transport/http11
+github.com/fabric/fabric-runtime/pkg/runtime/transport/socks5
+github.com/fabric/fabric-runtime/pkg/runtime/transport/tcp
+github.com/fabric/fabric-runtime/pkg/runtime/transport/tls
+github.com/fabric/fabric-runtime/pkg/runtime/transport/udp
+github.com/fabric/fabric-runtime/pkg/runtime/transport/uds
+github.com/fabric/fabric-runtime/pkg/runtime/tunnel
+github.com/fabric/fabric-runtime/pkg/runtime/twin
+github.com/fabric/fabric-runtime/tools/contracts
+github.com/fabric/fabric-runtime/tools/reality
+
+ok  	github.com/fabric/fabric-runtime/cmd/fabricd	1.105s
+ok  	github.com/fabric/fabric-runtime/pkg/runtime/deploy	1.118s
+ok  	github.com/fabric/fabric-runtime/pkg/runtime/knowledge/decision	1.054s
+ok  	github.com/fabric/fabric-runtime/pkg/runtime/optimize/io	1.064s
+ok  	github.com/fabric/fabric-runtime/pkg/runtime/scheduler	8.635s
+ok  	github.com/fabric/fabric-runtime/pkg/runtime/tunnel	2.723s
+

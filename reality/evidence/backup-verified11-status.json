@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "kind": "curated_snapshot_backup_status",
+  "snapshot": "final11",
+  "source_digest": "4066c1be7bbfc503940ee393dfe4e78a4aa7a8aab7e337c9bd1083558a949255",
+  "status": "incomplete_unverified",
+  "command": "ms-sync fabric-reality-verified11-20261208",
+  "outcome": "subprocess.TimeoutExpired after 300 seconds",
+  "local_curated_directory_created": true,
+  "curated_manifest_exists": true,
+  "curated_manifest_bytes": 86019,
+  "target_process_seen_in_followup": false,
+  "remote_listing_verified": false,
+  "scope": "Curated frozen11 source and architecture receipts only; excludes current config/runtime/rollback repairs, live working tree, .git, credential stores, SSH keys, PKI private material, and unlisted files.",
+  "completion_claim": false,
+  "automatic_retry": false
+}

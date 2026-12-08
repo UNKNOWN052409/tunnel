@@ -1,0 +1,3 @@
+gofmt: pkg/runtime/distributed/sync.go
+exit status 1
+

@@ -248,11 +248,6 @@ func TestAccessorsEnabled(t *testing.T) {
 	}
 }
 
-// api runtime_test.go — TestShutdownDuplicate
-// NOTE: scheduler.Stop() panics on double-close of allDone channel.
-// This is a known pre-existing issue with the scheduler package.
-// The test exercises the runtime's own dedup logic at the api layer
-// (shutdownWithTimeout), not the scheduler itself.
 func TestShutdownDuplicate(t *testing.T) {
 	rt, err := api.NewRuntimeBuilder("dup-shutdown").WithDebug(true).Build()
 	if err != nil {
@@ -262,16 +257,12 @@ func TestShutdownDuplicate(t *testing.T) {
 	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
 	defer cancel()
 
-	_ = rt.Shutdown(ctx) // first shutdown — errors are expected for subsystems
-
-	// Second Shutdown — must not panic at the Runtime level.
-	// The api layer's shutdownWithTimeout uses per-subsystem goroutines
-	// with context deadlines, so a scheduler panic in a child goroutine
-	// is caught by the recover/report mechanism.
-	err = rt.Shutdown(ctx)
-	t.Logf("second Shutdown returned: %v", err)
-	// Accept any result — the critical requirement is no deadlock/panic
-	// that terminates the process.
+	if err := rt.Shutdown(ctx); err != nil {
+		t.Fatalf("first Shutdown: %v", err)
+	}
+	if err := rt.Shutdown(ctx); err != nil {
+		t.Fatalf("second Shutdown: %v", err)
+	}
 }
 
 // TestBuildWithConfigFile verifies Build works with a config file path.

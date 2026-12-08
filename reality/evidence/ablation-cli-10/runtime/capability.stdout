@@ -1,0 +1,1 @@
+{"blocker": "CLI inference did not satisfy request/response boundary", "capability_sha256": "9a24821411343bfa1fae1edcf44659d6b356206fe39da6793551e3a2b4f98df6", "completed_model_responses": 0, "provider_dispatch_attempts": 1, "status": "blocked", "worker_evaluations": 0}

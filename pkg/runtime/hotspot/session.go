@@ -321,7 +321,7 @@ func (sc *SessionContinuity) InitiateMigration(os *OverlaySession, targetID Inte
 	target, exists := sc.hm.ifaceHealth[targetID]
 	sc.hm.mu.RUnlock()
 
-	if !exists || target == nil || !target.Alive {
+	if !exists || interfaceSensorStatus(target) != SensorObserved || !target.Alive {
 		return ErrInterfaceNotAvailable
 	}
 

@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "production": [
+    {
+      "path": "pkg/runtime/distributed/membership_swim.go",
+      "symbol": "swimCheckNodes",
+      "bytes": 1792,
+      "sha256": "640c46a5ebb7905daf3d2b99f1544676a4782a48b0c5cd374803cb9891c88aac",
+      "reason": "Only declaration identifier appears across production and test Go ASTs; reviewed no assembly/generated/linkname hooks; API and full check gate required."
+    },
+    {
+      "path": "pkg/runtime/distributed/session.go",
+      "symbol": "authenticatePeer",
+      "bytes": 499,
+      "sha256": "5110d5ca6be260564b2eb0645d6acb2ceb47981b03c986f10115559f1c165c79",
+      "reason": "Only declaration identifier appears across production and test Go ASTs; reviewed no assembly/generated/linkname hooks; API and full check gate required."
+    },
+    {
+      "path": "pkg/runtime/memory/arena.go",
+      "symbol": "allocNoGrow",
+      "bytes": 500,
+      "sha256": "a2da99c8c32b99779c0d273e8992bc83ddacca433be61829514d71cf09ba30b0",
+      "reason": "Only declaration identifier appears across production and test Go ASTs; reviewed no assembly/generated/linkname hooks; API and full check gate required."
+    },
+    {
+      "path": "pkg/runtime/observability/metrics.go",
+      "symbol": "newMetricsExporter",
+      "bytes": 240,
+      "sha256": "d3cec6f571dfdb178697f016c47d86fc27b1ed5f9e3af6afa7dd3bc298576b7a",
+      "reason": "Only declaration identifier appears across production and test Go ASTs; reviewed no assembly/generated/linkname hooks; API and full check gate required."
+    },
+    {
+      "path": "pkg/runtime/optimize/optimize.go",
+      "symbol": "notifyOptimizationApplied",
+      "bytes": 292,
+      "sha256": "25f6e66b0595c10cbc7a72cb998511c7eaea8494b1275a30f8f2299f3ad69e89",
+      "reason": "Only declaration identifier appears across production and test Go ASTs; reviewed no assembly/generated/linkname hooks; API and full check gate required."
+    },
+    {
+      "path": "pkg/runtime/resilience/history.go",
+      "symbol": "sortStatsByCategory",
+      "bytes": 281,
+      "sha256": "22b48b373e86b90b581abbe3ef445b260706947d0050a67fad7b60f5dab78627",
+      "reason": "Only declaration identifier appears across production and test Go ASTs; reviewed no assembly/generated/linkname hooks; API and full check gate required."
+    },
+    {
+      "path": "pkg/runtime/resilience/history.go",
+      "symbol": "sortStatsBySeverity",
+      "bytes": 321,
+      "sha256": "a5ab8a81a3ef0d71028c8c38b5708c5b1e2e25be9583625871f5499310692d1a",
+      "reason": "Only declaration identifier appears across production and test Go ASTs; reviewed no assembly/generated/linkname hooks; API and full check gate required."
+    },
+    {
+      "path": "pkg/runtime/scheduler/scheduler.go",
+      "symbol": "popGlobal",
+      "bytes": 70,
+      "sha256": "47cea764d8e165f612b52f87baa2a6d70fc396aa3e2a42cd46231975bfde949c",
+      "reason": "Only declaration identifier appears across production and test Go ASTs; reviewed no assembly/generated/linkname hooks; API and full check gate required."
+    },
+    {
+      "path": "pkg/runtime/observability/metrics.go",
+      "symbol": "metricsExporter (private type and start/stop methods)",
+      "bytes": 469,
+      "sha256": "2e72718084842bceb564e783203790e0e984c096728a425d2cfa1784ad75a664",
+      "reason": "After removing the unused constructor, only self-references remain across production and tests. No exported surface."
+    }
+  ],
+  "verification": "public declaration guard, vet, build and full -race suite passed after deletion; see audit/evidence/check.json"
+}

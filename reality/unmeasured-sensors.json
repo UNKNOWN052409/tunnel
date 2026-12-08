@@ -1,0 +1,2451 @@
+{
+  "schema_version": 1,
+  "report_type": "unmeasured_sensor_source_audit",
+  "task": "Remaining hotspot, power/thermal, and hardware false-positive sensors",
+  "generated_at_utc": "2026-12-07T12:11:11.973Z",
+  "decision": "EVIDENCE_ONLY_MAIN_DECIDES_SCOPE",
+  "scope": {
+    "only_written_path": "reality/unmeasured-sensors.json",
+    "protected_file": "pkg/runtime/hotspot/hotspot_test.go",
+    "go_source_changes": 0,
+    "commits_created": 0,
+    "authorization": "Local source reads and this JSON artifact only; no shell or runtime execution."
+  },
+  "method": {
+    "kind": "static_source_trace",
+    "reader": "Node filesystem APIs; no child processes",
+    "capture_started_at_utc": "2026-12-07T12:11:11.831Z",
+    "capture_finished_at_utc": "2026-12-07T12:11:11.973Z",
+    "repository_state": "Current working tree, including preserved user changes; no commit identity inferred.",
+    "shell_commands_executed": 0,
+    "builds_executed": 0,
+    "runtime_probes_executed": 0,
+    "go_tests_executed": 0,
+    "measurements_collected": [],
+    "live_go_files_captured": 322,
+    "non_test_go_files_searched": 199,
+    "cited_files": 21,
+    "source_read_errors": [],
+    "scan_scope": "Repo-relative Go files; exclude hidden directories and node_modules, vendor, venv, dist, build, target. Historical .audit-input and frozen .reality-input snapshots are excluded from live caller claims.",
+    "search_kind": "Line-oriented symbol references, including declarations and comments; inspected caller bodies separately. Absence is limited to this source corpus and does not exclude external library consumers, method aliases, generated code outside the corpus, or reflection.",
+    "non_test_corpus_sha256": "144865b64a0ff3f010fff84a1dad09937d8df22594f846836bc60a94f542e1e1",
+    "non_test_corpus_digest_recipe": "SHA256(UTF8(JSON.stringify(entries))), entries sorted by relative path, each entry has keys path then sha256; sha256 hashes exact file bytes. Compact JSON, no spaces or trailing newline.",
+    "claim_status": "Source-confirmed constants and conditional call paths; no claim that these branches ran on a device or cluster.",
+    "initial_capture": {
+      "started_at_utc": "2026-12-07T11:42:46.859Z",
+      "non_test_corpus_sha256": "06f15fb73c4e3164705952b5c21d27b5d82d759c98a3dc9a46c17af6fa88213b"
+    }
+  },
+  "executive_findings": [
+    {
+      "id": "SENSOR-HOTSPOT-001",
+      "result": "UNMEASURED_DEFAULT",
+      "statement": "Registration asserts Alive=true and cached score=1 without probing. ProbeAll fabricates zero latency/loss/jitter, stability/link-health=1, and Alive=true; bandwidth may be supplied by a registered provider, otherwise zero is unmeasured. The captured production corpus has no ProbeAll call or RegisterInterface call.",
+      "evidence": [
+        "HS_REGISTER",
+        "HS_PROBE_DEFAULTS",
+        "HS_BW_PROBES"
+      ]
+    },
+    {
+      "id": "SENSOR-THERMAL-002",
+      "result": "UNMEASURED_DEFAULT",
+      "statement": "35 C, ThermalNormal, and not throttled are hotspot SoftwareThermalProbe constants, not an OS reading or CPU-load estimate. The manager also initializes Normal before a probe.",
+      "evidence": [
+        "HS_THERMAL",
+        "HS_MANAGER_DEFAULTS"
+      ]
+    },
+    {
+      "id": "SENSOR-POWER-003",
+      "result": "UNMEASURED_DEFAULT",
+      "statement": "AC/100%/charging=true are hotspot SoftwarePowerProbe constants. The manager initializes AC/100% separately. These are not readings from platform/resource.go.",
+      "evidence": [
+        "HS_POWER",
+        "HS_MANAGER_DEFAULTS"
+      ]
+    },
+    {
+      "id": "SENSOR-PLATFORM-004",
+      "result": "REAL_OS_READ_WITH_UNKNOWN_COLLAPSE",
+      "statement": "Platform probeOnBattery reads Linux AC0/online or ADP1/online. Unsupported OS, unavailable files, and every readable token other than 0 become false. Reading adapter online=0 is narrower evidence than proving a battery exists or discharges.",
+      "evidence": [
+        "PAL_POWER_OS",
+        "PAL_POWER_POLICY"
+      ]
+    },
+    {
+      "id": "SENSOR-HARDWARE-005",
+      "result": "UNMEASURED_HEALTH_OK",
+      "statement": "Hardware inventory does perform runtime/sysfs/proc reads, but the standalone hardware health checker and optional runtime hardware closure return OK without validating those readings or any device health.",
+      "evidence": [
+        "PAL_HEALTH",
+        "API_HW_HEALTH",
+        "HW_DETECTION",
+        "HW_NIC_OS"
+      ]
+    }
+  ],
+  "reachability": {
+    "default_daemon": {
+      "status": "NOT_ENABLED_BY_CAPTURED_ENTRYPOINT",
+      "entrypoint": "cmd/fabricd/main.go",
+      "explanation": "The builder zero-values hotspot, platform, and hardware flags to false. fabricd only enables optimizer/router/resilience/transport/tunnel in its explicit build chain; it has no hotspot/platform/hardware flags or builder calls in the captured source. Enabling --api creates a control server but does not enable these optional subsystems.",
+      "evidence": [
+        "API_DEFAULTS",
+        "DAEMON_FLAGS",
+        "DAEMON_BUILD",
+        "DAEMON_API"
+      ],
+      "runtime_observed": false
+    },
+    "optional_hotspot": {
+      "status": "PUBLIC_LIBRARY_API_CONDITIONAL",
+      "chain": [
+        "api.NewRuntimeBuilder(...).WithHotspot(true).Build()",
+        "buildPhase18Engines -> hotspot.NewHotspotManager -> default thermal/power state and newInterfaceManager with fallback probes",
+        "FabricRuntime.Init -> HotspotManager.Start -> evaluationLoop -> evaluateAll (does not call ProbeAll)",
+        "FabricRuntime.Hotspot -> ThermalState/PowerState/GetInterfaceHealth/InterfaceManager (callable by an external consumer)"
+      ],
+      "callers_not_found": [
+        "No non-test production ProbeAll invocation was found. Its comment claiming periodic evaluation-loop use does not match the captured implementation.",
+        "No non-test production RegisterInterface invocation or platform-to-hotspot enumeration bridge was found.",
+        "No non-test production bandwidth-provider registration or thermal/power-provider replacement invocation was found."
+      ],
+      "evidence": [
+        "API_HOTSPOT_FLAG",
+        "API_BUILD_HOTSPOT",
+        "API_HOTSPOT_START",
+        "HS_EVALUATION",
+        "HS_PROVIDER_WIRING",
+        "HS_ACCESSORS",
+        "API_SENSOR_ACCESSORS"
+      ],
+      "runtime_observed": false
+    },
+    "optional_hardware": {
+      "status": "PUBLIC_LIBRARY_API_AND_CONDITIONAL_HEALTH_ROUTE",
+      "chain": [
+        "WithHardwareAcceleration(true) also enables platform",
+        "Build -> buildPlatformAndHardware -> hardware.GetHardwareProfile (cached DetectHardware)",
+        "Build -> wireMissingHealthChecks -> constant hardware HealthCheckFn",
+        "Init -> health.Start -> periodic runAllChecks -> hardware closure returns core.HealthOK",
+        "FabricRuntime.HardwareProfile returns detected inventory",
+        "ControlPlane.handleHealthDetails -> runtime.Health().StatusDetails -> GET /api/{configured-version}/health/details"
+      ],
+      "evidence": [
+        "API_PLATFORM_FLAGS",
+        "API_BUILD",
+        "API_BUILD_PLATFORM",
+        "HW_CACHE",
+        "API_HW_HEALTH",
+        "API_HEALTH_START",
+        "HEALTH_AGGREGATION",
+        "API_SENSOR_ACCESSORS",
+        "CONTROL_HEALTH_HANDLERS",
+        "CONTROL_HEALTH_REGISTRATION",
+        "CONTROL_ROUTES"
+      ],
+      "runtime_observed": false
+    },
+    "health_route_boundaries": {
+      "authenticated_routes": "The /api/{configured-version}/health and /health/details route table uses command dispatch and bearer authorization. HTTP/envelope status ok describes request handling; hardware status in its payload remains the audited constant.",
+      "separate_diagnostics_route": "GET /api/{configured-version}/observability/diagnostics/health calls DiagnosticsEngine.HealthReport over registered Diagnosable subsystems; it does not read HealthRegistry. No non-test RegisterSubsystem invocation was found. Do not attribute the hardware closure directly to this diagnostic payload.",
+      "healthz": "GET /healthz checks control-plane running state only; it is not a thermal, battery, hardware, or path-health probe.",
+      "evidence": [
+        "CONTROL_ROUTES",
+        "CONTROL_AUTH",
+        "CONTROL_HEALTH_HANDLERS",
+        "CONTROL_DIAGNOSTIC_ROUTE",
+        "CONTROL_DIAGNOSTIC_HANDLER",
+        "CONTROL_DIAGNOSTIC_ACCESSOR",
+        "DIAGNOSTIC_REPORT",
+        "CONTROL_HEALTHZ"
+      ]
+    },
+    "platform_resource_policy": {
+      "status": "CALLABLE_LIBRARY_METHOD_NO_PRODUCTION_CONSTRUCTION_FOUND",
+      "chain": [
+        "ResourceAdaptiveConfig.Recompute -> probeOnBattery -> Linux file reads -> optional polling/coalescing/profiling policy changes"
+      ],
+      "explanation": "No non-test DefaultResourceConfig construction or Recompute invocation was found outside its declarations. Do not claim that fabricd applies this battery policy in its current build chain.",
+      "evidence": [
+        "PAL_POWER_OS",
+        "PAL_POWER_POLICY"
+      ]
+    },
+    "standalone_hardware_checker": {
+      "status": "DEFINED_BUT_NO_PRODUCTION_CONSTRUCTION_FOUND",
+      "symbol": "platform.HardwareHealthChecker.Check",
+      "explanation": "This checker is exercised by a name-only unit-test source but is not the runtime builder closure. Both implementations are constant OK; only the closure is wired when the optional hardware subsystem is built.",
+      "evidence": [
+        "PAL_HEALTH",
+        "API_HW_HEALTH",
+        "EXISTING_PLATFORM_TESTS"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "id": "SENSOR-HOTSPOT-001",
+      "classification": "UNMEASURED_DEFAULT",
+      "source_confirmed": true,
+      "runtime_reproduced": false,
+      "false_positive_values": {
+        "registration": {
+          "alive": true,
+          "cached_score": 1
+        },
+        "probe_all": {
+          "latency_ns": 0,
+          "packet_loss": 0,
+          "jitter_ns": 0,
+          "stability": 1,
+          "link_health": 1,
+          "alive": true
+        },
+        "also_unmeasured": {
+          "bandwidth_mbps": 0,
+          "congestion": 0
+        }
+      },
+      "observations": [
+        "RegisterInterface writes Alive=true regardless of InterfaceInfo.Available; registration is caller-supplied metadata, not a reachability test.",
+        "ProbeAll skips Available=false entries; for available entries it performs no RTT/loss/liveness operation before assigning perfect metrics.",
+        "Only bandwidth can be replaced by a registered BandwidthProbe success. No concrete production registration was found; a successful bandwidth reading would not establish RTT, loss, jitter, stability or link health.",
+        "CheckedAt is set to time.Now in ProbeAll and overwritten by UpdateInterfaceHealth. Health() again assigns time.Now when serializing overlays. These are invocation/read times, not proof of fresh measurements.",
+        "The exact requested name probeAlive is absent under the case-insensitive probe.?alive search; the source-confirmed concern is the Alive fields assigned above. Absence does not establish that an earlier version was repaired."
+      ],
+      "consumers": [
+        {
+          "path": "HotspotManager.GetInterfaceHealth and Health()",
+          "effect": "Expose synthetic or zero-valued metrics without per-field coverage."
+        },
+        {
+          "path": "evaluateAll -> meetsQoS/triggerRecovery",
+          "effect": "Alive and raw metrics affect recovery; best-effort accepts Alive alone, while bandwidth=0 fails stricter QoS. Synthetic values can therefore also produce false degradation, not uniformly high composite scores."
+        },
+        {
+          "path": "SessionContinuity.reconnectOverlay -> AdaptiveRouteSelector.SelectBestInterface -> QoSManager.ScoreInterface",
+          "effect": "Alive selects eligible entries; zero latency/loss/jitter receive ideal dimension scores, while zero bandwidth receives a bad bandwidth score. Stability/link health=1 receive positive weight."
+        },
+        {
+          "path": "api.wireMissingHealthChecks hotspot closure",
+          "effect": "A nonempty overlay slice maps to OK regardless of its states or measurements; zero overlays maps to degraded. This is a separate summary weakness, conditional on enabling and populating hotspot."
+        }
+      ],
+      "typed_repair_proposal": [
+        "Store OS/caller interface availability separately from endpoint reachability. Initialize reachability and metrics unknown; do not infer Alive from registration or net.Interfaces flags.",
+        "Represent each measurement as a typed Observation with nullable value and explicit status/provenance; bandwidth-only success must leave other fields unknown.",
+        "Preserve sensor observation time, per-field sample counts and errors. Store checked/requested time separately; rendering must not refresh samples. Apply HealthTTL to measured samples.",
+        "Use an explicit unknown-data policy in selection/recovery: unknown cannot satisfy measured QoS requirements or win a positive health bonus, but must not silently become link down and trigger repeated recoveries. Surface insufficient_evidence or a separately labeled policy fallback.",
+        "Replace the overlay-count health closure with operational state plus measurement coverage; distinguish no configured overlays from failed overlays and from unmeasured links."
+      ],
+      "evidence": [
+        "HS_TYPES",
+        "HS_REGISTER",
+        "HS_PROBE_DEFAULTS",
+        "HS_BW_PROBES",
+        "HS_HEALTH_REFRESH",
+        "HS_HEALTH_OUTPUT",
+        "HS_QOS_DECISIONS",
+        "HS_QOS_REQUIREMENTS",
+        "HS_SCORE_VALUES",
+        "HS_SCORE_ZERO",
+        "HS_SELECTION_INPUT",
+        "HS_RECOVERY_CALL",
+        "API_HOTSPOT_HEALTH"
+      ],
+      "proposed_tests": [
+        "PROBE-01",
+        "PROBE-02",
+        "PROBE-03",
+        "PROBE-04",
+        "PROBE-09"
+      ]
+    },
+    {
+      "id": "SENSOR-THERMAL-002",
+      "classification": "UNMEASURED_DEFAULT",
+      "source_confirmed": true,
+      "runtime_reproduced": false,
+      "current_provider": {
+        "name": "software-thermal",
+        "level": "normal",
+        "temp_celsius": 35,
+        "throttled": false,
+        "error": null
+      },
+      "observations": [
+        "ReadThermal constructs a literal and returns nil error; it reads no OS files or CPU-load metrics. highLoadThreshold=0.8 is not used to derive a temperature in this method.",
+        "ThermalState has mandatory numeric/bool fields and no measurement status, source, sample time, or null support. Its enum zero is ThermalNormal.",
+        "HotspotManager initializes Level=ThermalNormal before probing; its zero temperature is also not a measurement.",
+        "InterfaceManager installs the constant provider by default. ProbeAll calls it without consulting EnableThermal; that flag appears only in config declaration/defaults in the production search.",
+        "ProbeAll ignores ReadThermal errors and retains old/default state. Returning an unsupported error alone would leave the manager falsely normal.",
+        "This is an unmeasured fallback, not an explicitly opted-in simulated provider in the captured implementation. Synthetic values deliberately injected by tests are not hardware evidence."
+      ],
+      "consumers": [
+        {
+          "path": "HotspotManager.ThermalState()",
+          "effect": "Returns the default or last injected state directly."
+        },
+        {
+          "path": "AdaptiveRouteSelector.SelectBestInterface",
+          "effect": "ThermalWarning or higher halves hotspot/USB-tether scores; fabricated Normal suppresses that adjustment. This selection path is reached by library recovery, not the default daemon."
+        }
+      ],
+      "typed_repair_proposal": [
+        "Initialize thermal state as unknown; an unavailable OS backend returns unsupported with temp/level/throttled null, a disabled backend returns disabled, and a failed read returns error.",
+        "If simulation is retained for demonstrations, require an explicit simulated provider and propagate that status through accessors and policies; never call the fixed 35 C literal measured or an estimate from CPU load.",
+        "Add measured_at/source/valid-until per real thermal reading; provider errors must invalidate current coverage while preserving last-good data separately as stale.",
+        "Gate thermal policy on both enablement and valid measured coverage. Unknown temperature cannot certify no throttling; any fallback policy must be labeled a policy choice. Keep ThermalLevel severity separate from coverage, rather than inserting an unknown value into the existing >= ThermalWarning comparison."
+      ],
+      "evidence": [
+        "HS_THERMAL",
+        "HS_MANAGER_DEFAULTS",
+        "HS_PROVIDER_WIRING",
+        "HS_PROBE_ERRORS",
+        "HS_CONFIG_DEFAULTS",
+        "HS_ACCESSORS",
+        "HS_SELECTION_ADJUST",
+        "EXISTING_HOTSPOT_TESTS",
+        "EXISTING_INJECTED_STATES"
+      ],
+      "proposed_tests": [
+        "PROBE-05",
+        "PROBE-06",
+        "PROBE-07"
+      ]
+    },
+    {
+      "id": "SENSOR-POWER-003",
+      "classification": "UNMEASURED_DEFAULT",
+      "source_confirmed": true,
+      "runtime_reproduced": false,
+      "current_provider": {
+        "name": "software-power",
+        "power_source": "ac",
+        "battery_percent": 100,
+        "charging": true,
+        "error": null
+      },
+      "observations": [
+        "ReadPower returns AC/100/charging=true without querying any OS provider. The manager separately initializes AC/100, with zero-value Charging=false, so constructor and provider report different invented charging states.",
+        "PowerSource already contains PowerUnknown, but its zero enum is PowerAC; BatteryLevel and Charging are mandatory scalar fields, so PowerUnknown alone cannot express unavailable battery percentage/charging.",
+        "ProbeAll ignores power errors and does not consult EnablePower. The selector uses PowerBattery && BatteryLevel<30; constants suppress low-battery adjustments.",
+        "No bridge from platform.probeOnBattery to this PowerProbe was found. The platform reader does not supply capacity=100 or charging=true."
+      ],
+      "typed_repair_proposal": [
+        "Initialize source PowerUnknown and add nullable capacity, charging and remaining-time observations with independent status. Absence of a battery is not 100% battery.",
+        "Use a real supported power provider only for fields it actually reads; report unsupported for other fields and explicit disabled status when power-aware policy is disabled.",
+        "On read failure preserve last-good data as historical/stale, not current AC; do not leave constructor defaults as valid telemetry.",
+        "Select low-battery policy only with verified source and capacity observations; keep any conservative unknown-data policy explicit and avoid silently changing all route choices."
+      ],
+      "evidence": [
+        "HS_POWER",
+        "HS_MANAGER_DEFAULTS",
+        "HS_PROVIDER_WIRING",
+        "HS_PROBE_ERRORS",
+        "HS_SELECTION_ADJUST",
+        "HS_CONFIG_DEFAULTS",
+        "PAL_POWER_OS",
+        "EXISTING_HOTSPOT_TESTS"
+      ],
+      "proposed_tests": [
+        "PROBE-05",
+        "PROBE-06",
+        "PROBE-07"
+      ]
+    },
+    {
+      "id": "SENSOR-PLATFORM-004",
+      "classification": "OS_OBSERVATION_WITH_UNKNOWN_COLLAPSE",
+      "source_confirmed": true,
+      "runtime_reproduced": false,
+      "real_detection": {
+        "supported_branch": "runtime.GOOS == linux",
+        "first_path": "/sys/class/power_supply/AC0/online",
+        "fallback_path": "/sys/class/power_supply/ADP1/online",
+        "on_battery_result": "TrimSpace(content) == \"0\""
+      },
+      "observations": [
+        "This method performs real fixed-path file reads on Linux. It is distinct from the fixed hotspot power provider.",
+        "On non-Linux it returns false without a read; if both files fail it returns false; a readable malformed/empty token also returns false. These are indistinguishable from an adapter-online reading to its bool caller.",
+        "A successful online=1 observation concerns that adapter; online=0 reports that adapter offline. Neither alone proves battery existence, capacity, charging or whole-system power source when multiple supplies exist.",
+        "No temperature reading occurs here, and no production Recompute caller was found in the captured non-test corpus.",
+        "Adjacent resource memory reads use Linux /proc/meminfo when available but fall back to Go HeapIdle; that fallback is process-heap data, not host available memory. Do not relabel all platform detection synthetic or host-measured."
+      ],
+      "consumers": [
+        {
+          "path": "ResourceAdaptiveConfig.Recompute",
+          "effect": "Only true activates battery-mode polling/coalescing/batched RPC/profiling adjustments; unknown behaves as the non-battery policy. No current daemon use was found."
+        }
+      ],
+      "typed_repair_proposal": [
+        "Return a typed adapter-online observation and a separate power-source observation. Unsupported OS -> unsupported, missing/denied/unreadable source -> unknown/error as appropriate, invalid tokens -> parse error; all carry no current value.",
+        "Accept only valid expected online tokens and preserve exact source path and observation time. Enumerate or explicitly report incomplete supply coverage before inferring power source.",
+        "Require battery presence/status/capacity data before reporting on-battery/capacity/charging; no shell or hardcoded full-battery fallback is needed.",
+        "Have Recompute record a labeled fallback-policy reason when power is unknown. Keep optional policy tuning distinct from sensor truth; do not force the daemon to enable this currently unused component."
+      ],
+      "evidence": [
+        "PAL_POWER_OS",
+        "PAL_POWER_POLICY",
+        "PAL_MEMORY_SOURCE",
+        "EXISTING_PLATFORM_TESTS"
+      ],
+      "proposed_tests": [
+        "PROBE-08"
+      ]
+    },
+    {
+      "id": "SENSOR-HARDWARE-005",
+      "classification": "UNMEASURED_HEALTH_OK",
+      "source_confirmed": true,
+      "runtime_reproduced": false,
+      "implementations": [
+        {
+          "symbol": "platform.HardwareHealthChecker.Check",
+          "body": "return core.HealthOK",
+          "reachability": "No production construction/reference beyond definition found."
+        },
+        {
+          "symbol": "api.FabricRuntime.wireMissingHealthChecks hardware closure",
+          "body": "return core.HealthOK",
+          "reachability": "Registered when fr.hardwareProfile != nil, after WithHardwareAcceleration(true) builds it."
+        }
+      ],
+      "observations": [
+        "DetectHardware does perform runtime.NumCPU, OS page-size, Linux sysfs/proc reads and timer sampling; an unconditional health result does not make every inventory field simulated.",
+        "DetectHardware returns a profile pointer without an error channel; several detectors swallow missing OS files or use defaults. GetHardwareProfile caches it with sync.Once. A nonnil pointer therefore does not prove complete, fresh, or successful hardware sensing.",
+        "The standalone hardware checker does not inspect that profile, ctx, provider coverage, read errors or device condition; the wired runtime closure likewise ignores all of them.",
+        "The wired platform closure also always returns OK for a nonnil platform-info pointer, whereas standalone PlatformHealthChecker at least rejects nil; neither validates thermal or battery data.",
+        "Concurrent main-owned changes now initialize registrations as HealthDegraded and prevent unobserved/empty registry OK; preserve that repair. Status() still aggregates severity ordinals, and observeHealthCheck rejects values outside OK/Degraded/Critical. There is no declared HealthUnknown value; String() fallback alone is not an accepted observation state.",
+        "Detection readiness, inventory completeness and device operational health are different questions. Cached inventory or known absence of an optional accelerator need not mean failure; neither can certify device health."
+      ],
+      "typed_repair_proposal": [
+        "Report hardware_detection coverage (per provider/field status, errors, read time) separately from device_health. Unknown physical/device health should stay unknown until a real authorized diagnostic provides evidence.",
+        "Use a structured health result with severity plus observation status/reason. Preserve the numeric OK=0/Degraded=1/Critical=2 contract until main chooses a versioned API migration. Do not append Unknown to the severity enum and feed it blindly into max-ordinal aggregation.",
+        "Preserve the new degraded-before-observation behavior and its existing property tests. Add a separate typed coverage/reason dimension only if main chooses that API change. A completed detection check may be operationally OK while device-health coverage is unsupported; expose both rather than claiming all hardware healthy.",
+        "Where legacy scalar-only endpoints must remain, choose and document an explicit mapping (for example degraded with insufficient_evidence in structured details) under main review; do not silently map unknown to OK or a fatal device failure.",
+        "Inject providers/filesystem and clock into future detection/check code so errors, partial inventory, cache age and context expiry can be tested without requiring a particular machine."
+      ],
+      "evidence": [
+        "PAL_HEALTH",
+        "API_HW_HEALTH",
+        "HW_DETECTION",
+        "HW_CPU_DEFAULTS",
+        "HW_MEMORY",
+        "HW_NIC_OS",
+        "HW_CACHE",
+        "HEALTH_ENUM",
+        "HEALTH_REGISTRATION",
+        "HEALTH_AGGREGATION",
+        "EXISTING_PLATFORM_TESTS",
+        "HEALTH_NORMALIZATION",
+        "EXISTING_HEALTH_PROPERTIES",
+        "EXISTING_HEALTH_MATRIX"
+      ],
+      "proposed_tests": [
+        "PROBE-10",
+        "PROBE-11",
+        "PROBE-12"
+      ]
+    }
+  ],
+  "shared_typed_contract_proposal": {
+    "implemented": false,
+    "owner_decision_required": true,
+    "observation_type": "Observation[T] { status ObservationStatus; value *T; provider string; source_kind SourceKind; unit string; observed_at *time.Time; checked_at *time.Time; expires_at *time.Time; sample_count uint64; reason_code string; last_good *HistoricalObservation[T] }",
+    "status_values": {
+      "unknown": "No valid reading yet, or missing/incomplete evidence.",
+      "unsupported": "No supported sensor backend for this field/environment.",
+      "disabled": "Operator/configuration disables the backend.",
+      "error": "An attempted reading failed, including parse/permission/deadline failures.",
+      "stale": "A previous reading exists but has expired or failed refresh.",
+      "measured": "Value from an actual supported observation, with provenance and time.",
+      "simulated": "Explicit test/demo provider; never counted as measured.",
+      "estimated": "Derived model estimate with inputs/provenance; never represented as a direct sensor reading."
+    },
+    "source_kind_values": [
+      "os",
+      "network_probe",
+      "derived",
+      "operator_input",
+      "simulation"
+    ],
+    "invariants": [
+      "Measurement coverage is per field; a bandwidth success cannot validate link loss/latency/stability.",
+      "Unknown/unsupported/disabled/error/stale current measurements serialize value:null and do not create fresh observed_at. Preserve prior successful samples only under last_good with their original time/status.",
+      "Measured zero remains representable (e.g. observed zero loss over a stated nonzero sample count); absence is null, not a fabricated numeric zero.",
+      "A failed reachability observation is measured false/error with target and attempt provenance; an unattempted probe is unknown, not false.",
+      "A real adapter-online reading can be measured while power-source or battery percentage remains unknown.",
+      "A caller-injected or simulated state cannot become hardware-measured by passing through Update* methods; provenance must travel with it.",
+      "No exporter, serializer, score calculation or health aggregation may upgrade unsupported/simulated/unknown to measured or healthy coverage."
+    ],
+    "example_unmeasured_thermal": {
+      "status": "unsupported",
+      "value": null,
+      "provider": "no-supported-thermal-backend",
+      "source_kind": "os",
+      "unit": "degC",
+      "observed_at": null,
+      "checked_at": null,
+      "expires_at": null,
+      "sample_count": 0,
+      "reason_code": "sensor_backend_unavailable",
+      "last_good": null
+    },
+    "example_note": "Illustrative schema only; null timestamps indicate no runtime sample was collected by this audit. Not a measured artifact.",
+    "compatibility_constraints": [
+      "Existing hotspot tests expect ThermalNormal and AC/100 from fallback probes. They are source assumptions, not evidence of real sensing. Keep the protected test file unchanged; main must decide any follow-up contract/test migration.",
+      "Unknown severity must not interact accidentally with ThermalLevel >= ThermalWarning or maximum-ordinal HealthStatus aggregation. Separate state dimensions or update all comparisons with tests.",
+      "Error-only changes to ReadThermal/ReadPower are insufficient while HotspotManager retains Normal/AC/full-battery constructor defaults and ProbeAll discards errors."
+    ]
+  },
+  "objective_probe_tests": [
+    {
+      "status": "PROPOSED_NOT_IMPLEMENTED_NOT_RUN",
+      "future_owner": "main",
+      "execution_count": 0,
+      "id": "PROBE-01",
+      "name": "RegistrationIsNotLiveness",
+      "covers": [
+        "SENSOR-HOTSPOT-001"
+      ],
+      "setup": "Fresh manager; register a caller-supplied interface with Available=false and then true; perform no network probe.",
+      "oracle": [
+        "Reachability value remains null/unknown; no latency/loss/jitter/bandwidth sample or positive cached health score is created.",
+        "Registration time is distinct from measured_at; no endpoint traffic is necessary."
+      ],
+      "current_source_gap": "RegisterInterface sets Alive=true and score=1 even with Available=false.",
+      "evidence": [
+        "HS_REGISTER"
+      ]
+    },
+    {
+      "status": "PROPOSED_NOT_IMPLEMENTED_NOT_RUN",
+      "future_owner": "main",
+      "execution_count": 0,
+      "id": "PROBE-02",
+      "name": "NoProviderNoPerfectMetrics",
+      "covers": [
+        "SENSOR-HOTSPOT-001"
+      ],
+      "setup": "Fresh manager with an Available=true interface, no bandwidth provider and unsupported sensor providers; explicitly invoke InterfaceManager.ProbeAll in the test only.",
+      "oracle": [
+        "Latency, loss, jitter, bandwidth, stability, link-health and liveness have no measured values; coverage is unknown/unsupported with per-field reason.",
+        "A fresh CheckedAt alone cannot cause measured status or satisfy real-time/streaming QoS."
+      ],
+      "current_source_gap": "ProbeAll fills perfect loss/latency/jitter/stability/link-health/Alive values and zero bandwidth without measurements.",
+      "evidence": [
+        "HS_PROBE_DEFAULTS",
+        "HS_QOS_REQUIREMENTS"
+      ]
+    },
+    {
+      "status": "PROPOSED_NOT_IMPLEMENTED_NOT_RUN",
+      "future_owner": "main",
+      "execution_count": 0,
+      "id": "PROBE-03",
+      "name": "BandwidthSuccessDoesNotValidateOtherSensors",
+      "covers": [
+        "SENSOR-HOTSPOT-001"
+      ],
+      "setup": "Inject a deterministic successful BandwidthProbe returning 23.5 Mbps and an identifiable observation; separately test all providers failing.",
+      "oracle": [
+        "Only bandwidth is recorded as measured; unrelated loss/latency/liveness/stability remain unknown.",
+        "All failures retain per-provider errors and produce no measured bandwidth; a previous bandwidth success expires or becomes stale without a new sample."
+      ],
+      "current_source_gap": "ProbeAll changes only Bandwidth on success while retaining synthesized good values for unrelated dimensions and discarding errors.",
+      "evidence": [
+        "HS_BW_PROBES",
+        "HS_PROBE_DEFAULTS"
+      ]
+    },
+    {
+      "status": "PROPOSED_NOT_IMPLEMENTED_NOT_RUN",
+      "future_owner": "main",
+      "execution_count": 0,
+      "id": "PROBE-04",
+      "name": "AccessorsCannotRefreshMeasurementAge",
+      "covers": [
+        "SENSOR-HOTSPOT-001"
+      ],
+      "setup": "Use an injected clock, a successful sample at t0, and advance beyond HealthTTL with no probe; repeatedly invoke interface and overlay health accessors.",
+      "oracle": [
+        "observed_at remains t0; current coverage becomes stale/null after TTL.",
+        "Rendering, UpdateInterfaceHealth processing time and an error-only refresh cannot manufacture a new successful observation time.",
+        "Unmeasured/stale data alone does not trigger a link-down recovery loop."
+      ],
+      "current_source_gap": "UpdateInterfaceHealth and Health() stamp time.Now without preserving successful sensor sample time.",
+      "evidence": [
+        "HS_HEALTH_REFRESH",
+        "HS_HEALTH_OUTPUT",
+        "HS_CONFIG_DEFAULTS",
+        "HS_QOS_DECISIONS"
+      ]
+    },
+    {
+      "status": "PROPOSED_NOT_IMPLEMENTED_NOT_RUN",
+      "future_owner": "main",
+      "execution_count": 0,
+      "id": "PROBE-05",
+      "name": "FallbackPowerThermalSerializeUnknown",
+      "covers": [
+        "SENSOR-THERMAL-002",
+        "SENSOR-POWER-003"
+      ],
+      "setup": "Construct default manager and inspect states before any probe; explicitly request unsupported thermal/power readings and JSON-encode the proposed observation representation.",
+      "oracle": [
+        "Neither construction nor fallback probing exposes a measured 35 C, normal/no-throttling, AC/100%/charging value.",
+        "Temperature, thermal severity/throttle, capacity, source and charging carry unknown/unsupported or disabled coverage as appropriate, with nullable values and no fabricated observed_at.",
+        "Numeric zero and bool false remain distinguishable from no reading; PowerUnknown alone is insufficient for capacity/charging."
+      ],
+      "current_source_gap": "Constructors and fixed fallback probes assert Normal/AC/full battery; states are scalar-only.",
+      "evidence": [
+        "HS_THERMAL",
+        "HS_POWER",
+        "HS_MANAGER_DEFAULTS"
+      ]
+    },
+    {
+      "status": "PROPOSED_NOT_IMPLEMENTED_NOT_RUN",
+      "future_owner": "main",
+      "execution_count": 0,
+      "id": "PROBE-06",
+      "name": "SimulationAndInjectedValuesRetainProvenance",
+      "covers": [
+        "SENSOR-THERMAL-002",
+        "SENSOR-POWER-003"
+      ],
+      "setup": "Explicitly inject simulated 35 C/100% and operator-provided 75 C/25% observations through Update* methods; do not call any hardware provider.",
+      "oracle": [
+        "Known values round-trip with simulation/operator provenance; never upgrade to measured OS data.",
+        "The default production provider is not a simulator selected implicitly.",
+        "Consumer policy can deliberately use a test fixture but telemetry still labels it simulated or operator-provided."
+      ],
+      "current_source_gap": "Existing state structs and Update* methods carry no provenance; existing literal-based tests assert values, not sensor truth.",
+      "evidence": [
+        "HS_ACCESSORS",
+        "EXISTING_INJECTED_STATES",
+        "EXISTING_HOTSPOT_TESTS"
+      ]
+    },
+    {
+      "status": "PROPOSED_NOT_IMPLEMENTED_NOT_RUN",
+      "future_owner": "main",
+      "execution_count": 0,
+      "id": "PROBE-07",
+      "name": "EnableFlagsAndReadErrorsDoNotLeaveHealthyDefaults",
+      "covers": [
+        "SENSOR-THERMAL-002",
+        "SENSOR-POWER-003"
+      ],
+      "setup": "Use call-counting providers and a fake clock. Test EnableThermal/EnablePower false; then true with a measured warning/low-battery sample followed by unsupported, denied, parse-error and canceled reads.",
+      "oracle": [
+        "Disabled backends are not called and current status is disabled rather than a measured default.",
+        "Enabled errors are visible; stale last-good observations retain their original timestamp separately from current null/error coverage.",
+        "Unknown-data policy is explicit, cannot certify Normal/AC, and does not invent thermal shutdowns or change route preference because a numeric enum happened to compare high."
+      ],
+      "current_source_gap": "Flags have no consumer references and ProbeAll ignores errors while manager defaults remain healthy-looking.",
+      "evidence": [
+        "HS_CONFIG_DEFAULTS",
+        "HS_PROBE_ERRORS",
+        "HS_SELECTION_ADJUST"
+      ]
+    },
+    {
+      "status": "PROPOSED_NOT_IMPLEMENTED_NOT_RUN",
+      "future_owner": "main",
+      "execution_count": 0,
+      "id": "PROBE-08",
+      "name": "PowerSupplyFixturesSeparateAdapterBatteryAndUnsupported",
+      "covers": [
+        "SENSOR-PLATFORM-004"
+      ],
+      "setup": "Inject GOOS and a read-only fake filesystem for AC0/ADP1 plus battery presence/status/capacity fixtures. Include non-Linux, ENOENT, EACCES, empty/malformed/2 tokens, AC0 fallback, and exact 0 or 1 with whitespace.",
+      "oracle": [
+        "Non-Linux -> unsupported/no value. Missing or denied sources -> unknown/error, not a measured AC assertion.",
+        "Only valid 0/1 tokens produce measured adapter-online false/true, with exact source path; malformed readable files are parse errors.",
+        "Adapter offline with no battery evidence does not assert battery power. Capacity/charging are returned only from their own valid battery observations.",
+        "Resource policy records its unknown-power fallback explicitly; fixture tests do not depend on the runner host power source."
+      ],
+      "current_source_gap": "probeOnBattery returns a bool collapsing unsupported/errors/malformed tokens into false and treats one adapter offline as on-battery.",
+      "evidence": [
+        "PAL_POWER_OS",
+        "PAL_POWER_POLICY",
+        "EXISTING_PLATFORM_TESTS"
+      ]
+    },
+    {
+      "status": "PROPOSED_NOT_IMPLEMENTED_NOT_RUN",
+      "future_owner": "main",
+      "execution_count": 0,
+      "id": "PROBE-09",
+      "name": "OverlayCountDoesNotCertifyPathHealth",
+      "covers": [
+        "SENSOR-HOTSPOT-001"
+      ],
+      "setup": "Enable hotspot via builder; create an overlay without assigning a path or measurements, and separately exercise degraded/recovering/closed overlay states using supported APIs/test fixtures.",
+      "oracle": [
+        "A nonempty overlay collection cannot produce verified path-health OK solely from its length.",
+        "No configured overlays is represented as unconfigured/coverage status according to explicit policy, independently from an unhealthy configured overlay.",
+        "A fresh measured, valid active path can satisfy health while an unmeasured one cannot acquire positive coverage."
+      ],
+      "current_source_gap": "The hotspot closure returns OK for every nonempty Health() slice. CreateOverlay marks an overlay active without assigning ActiveOn.",
+      "evidence": [
+        "API_HOTSPOT_HEALTH",
+        "HS_CREATE_OVERLAY",
+        "HS_HEALTH_OUTPUT"
+      ]
+    },
+    {
+      "status": "PROPOSED_NOT_IMPLEMENTED_NOT_RUN",
+      "future_owner": "main",
+      "execution_count": 0,
+      "id": "PROBE-10",
+      "name": "HardwareCoverageSurvivesDetectionFailureAndCacheAge",
+      "covers": [
+        "SENSOR-HARDWARE-005"
+      ],
+      "setup": "Inject a hardware detection provider/filesystem and clock; cover complete valid inventory, nil or partial inventory, denied/malformed sysfs, unsupported OS, known-empty optional devices, canceled read, and expired cache.",
+      "oracle": [
+        "No-read/error/unsupported/stale device health cannot be reported as measured healthy.",
+        "A complete inventory may have detection-ready severity OK with device-health coverage still unsupported.",
+        "Known absence of optional accelerators is distinct from a failed required detector; partial inventory retains valid per-field observations and errors.",
+        "Context expiry never returns a fresh healthy sample."
+      ],
+      "current_source_gap": "Both hardware check implementations return OK regardless of provider outcome; cached inventory carries no detection-error or sample-age contract.",
+      "evidence": [
+        "PAL_HEALTH",
+        "API_HW_HEALTH",
+        "HW_DETECTION",
+        "HW_CACHE"
+      ]
+    },
+    {
+      "status": "FUTURE_COVERAGE_EXTENSION_EXISTING_REGISTRY_GUARDS_READ_ONLY_NOT_RUN",
+      "future_owner": "main",
+      "execution_count": 0,
+      "id": "PROBE-11",
+      "name": "HealthCoverageIsIndependentOfSeverityOrdering",
+      "covers": [
+        "SENSOR-HARDWARE-005"
+      ],
+      "setup": "Preserve current main-owned registration/aggregation property tests; if structured sensor coverage is added, extend coverage/severity combinations without duplicating those existing tests.",
+      "oracle": [
+        "Before first execution, the checker has unknown/pending coverage, not measured OK.",
+        "A critical failure stays critical when combined with unknown coverage; unknown remains visible instead of being lost or winning only due to numeric ordering.",
+        "Existing severity values OK=0/Degraded=1/Critical=2 remain stable across compatible scalar serialization, with separately tested version/mapping for structured details."
+      ],
+      "current_source_gap": "Unobserved-OK has been repaired in concurrent source and already has property tests. Remaining issue is lack of a distinct typed sensor-coverage dimension; constant hardware OK is accepted as a completed valid scalar check.",
+      "evidence": [
+        "HEALTH_REGISTRATION",
+        "HEALTH_AGGREGATION",
+        "HEALTH_ENUM",
+        "HEALTH_NORMALIZATION",
+        "EXISTING_HEALTH_PROPERTIES",
+        "EXISTING_HEALTH_MATRIX"
+      ],
+      "already_covered_in_source": [
+        "TestHealthPropertiesRegistrationIsNotAnObservation",
+        "TestHealthPropertiesAggregateMatrix",
+        "TestHealthPropertiesFailureNormalizationAndRecovery"
+      ]
+    },
+    {
+      "status": "PROPOSED_NOT_IMPLEMENTED_NOT_RUN",
+      "future_owner": "main",
+      "execution_count": 0,
+      "id": "PROBE-12",
+      "name": "OptionalSensorAPIsAndDaemonBoundary",
+      "covers": [
+        "SENSOR-HOTSPOT-001",
+        "SENSOR-HARDWARE-005"
+      ],
+      "setup": "Build default runtime and optional WithHotspot/WithHardwareAcceleration runtimes using deterministic providers. Query public getters and authenticated control health/details handlers with in-process HTTP fixtures; inspect diagnostics independently.",
+      "oracle": [
+        "Default daemon-equivalent builder does not instantiate these optional sensor subsystems or claim their measurements.",
+        "Optional hardware health/details preserves unmeasured/unsupported/error coverage through the actual registry/control payload. HTTP/envelope ok never substitutes for a sensor-health assertion.",
+        "Diagnostics uses registered Diagnosable data, not assumed registry results; /healthz remains explicitly control readiness only.",
+        "Tests make no network or physical-hardware claims beyond their fixtures and do not change authorization behavior."
+      ],
+      "current_source_gap": "Optional runtime hardware closure is constant OK; hotspot closure reduces health to overlay count. The current daemon does not enable those subsystems.",
+      "evidence": [
+        "DAEMON_BUILD",
+        "API_DEFAULTS",
+        "API_HW_HEALTH",
+        "API_HOTSPOT_HEALTH",
+        "CONTROL_HEALTH_HANDLERS",
+        "CONTROL_ROUTES",
+        "CONTROL_AUTH",
+        "CONTROL_DIAGNOSTIC_HANDLER",
+        "DIAGNOSTIC_REPORT",
+        "CONTROL_HEALTHZ"
+      ]
+    }
+  ],
+  "existing_test_evidence": [
+    {
+      "path": "pkg/runtime/hotspot/hotspot_test.go",
+      "test_names": [
+        "TestSoftwareThermalProbe",
+        "TestSoftwarePowerProbe"
+      ],
+      "what_it_checks": "Nil errors, ThermalNormal and AC/100 constants; no comparison against an OS sensor.",
+      "status": "READ_ONLY_NOT_EXECUTED",
+      "evidence": [
+        "EXISTING_HOTSPOT_TESTS"
+      ]
+    },
+    {
+      "path": "pkg/runtime/hotspot/hotspot_test.go",
+      "test_names": [
+        "TestHotspotManagerThermalPowerState"
+      ],
+      "what_it_checks": "Injected warning=75 C and battery=25 round-trip through getters; no hardware read.",
+      "status": "READ_ONLY_NOT_EXECUTED",
+      "evidence": [
+        "EXISTING_INJECTED_STATES"
+      ]
+    },
+    {
+      "path": "pkg/runtime/platform/platform_test.go",
+      "test_names": [
+        "TestPlatformHealthCheckers",
+        "TestProbeOnBattery"
+      ],
+      "what_it_checks": "Checker names and no panic from a host-dependent bool call; no error/unsupported/invalid-token oracle.",
+      "status": "READ_ONLY_NOT_EXECUTED",
+      "evidence": [
+        "EXISTING_PLATFORM_TESTS"
+      ]
+    },
+    {
+      "path": "pkg/runtime/observability/health_properties_test.go",
+      "test_names": [
+        "TestHealthPropertiesRegistrationIsNotAnObservation",
+        "TestHealthPropertiesAggregateMatrix",
+        "TestHealthPropertiesFailureNormalizationAndRecovery"
+      ],
+      "what_it_checks": "Concurrent main-owned tests cover degraded-before-observation, scalar aggregate matrices and normalization/recovery; source inspected, not executed by this audit. Preserve and extend only for a new coverage contract.",
+      "status": "READ_ONLY_NOT_EXECUTED",
+      "evidence": [
+        "EXISTING_HEALTH_PROPERTIES",
+        "EXISTING_HEALTH_MATRIX",
+        "HEALTH_NORMALIZATION"
+      ]
+    }
+  ],
+  "prioritized_followup": [
+    {
+      "priority": 1,
+      "scope": "Typed unknown states for constructor and fallback thermal/power/link data; per-field metadata and freshness.",
+      "reason": "Stops fabricated evidence at its source. Propagate coverage into accessors before enabling more callers.",
+      "changes_applied": false
+    },
+    {
+      "priority": 2,
+      "scope": "Hardware detection/device-health separation with typed measurement coverage; preserve existing main-owned registry lifecycle and pending/degraded repair.",
+      "reason": "Current optional health route can report OK solely because an inventory object exists.",
+      "changes_applied": false
+    },
+    {
+      "priority": 3,
+      "scope": "Injectable OS power reader and unknown-data routing policy with focused probes.",
+      "reason": "Preserves real OS detection while avoiding missing-file/unsupported => AC inferences.",
+      "changes_applied": false
+    }
+  ],
+  "limits": [
+    "No shell, offload command, subprocess, network probe, Go build/test, benchmark or device sensor reading was run. Proposed test outcomes are expectations, not executions.",
+    "This is a working-tree source snapshot, not proof of the deployed binary, build tags selected on a cluster, host OS sensor availability or actual API responses.",
+    "A syntax reference search is not a whole-program call-graph proof and does not exclude external consumers or aliases. Optional/library reachability is stated separately from default fabricd behavior.",
+    "No claim that every field in platform/hardware detection is fabricated. Real OS reads, portable fallbacks and unmeasured health constants are distinguished.",
+    "No production integration, Go repair, protected-test modification, documentation edit or performance/result claim is made by this task."
+  ],
+  "reproducible_reference_searches": [
+    {
+      "name": "probeAlive",
+      "pattern": "probe.?alive",
+      "flags": "i",
+      "matches": []
+    },
+    {
+      "name": "ProbeAll references",
+      "pattern": "\\bProbeAll\\b",
+      "flags": "",
+      "matches": [
+        {
+          "path": "pkg/runtime/hotspot/interface.go",
+          "line": 59,
+          "text": "// ProbeAll updates health data for all registered interfaces."
+        },
+        {
+          "path": "pkg/runtime/hotspot/interface.go",
+          "line": 61,
+          "text": "func (im *InterfaceManager) ProbeAll() {"
+        }
+      ]
+    },
+    {
+      "name": "Interface registration",
+      "pattern": "\\bRegisterInterface\\b",
+      "flags": "",
+      "matches": [
+        {
+          "path": "pkg/runtime/hotspot/hotspot.go",
+          "line": 288,
+          "text": "// RegisterInterface adds a network interface to the manager."
+        },
+        {
+          "path": "pkg/runtime/hotspot/hotspot.go",
+          "line": 289,
+          "text": "func (hm *HotspotManager) RegisterInterface(info InterfaceInfo) error {"
+        }
+      ]
+    },
+    {
+      "name": "Hardware checker references",
+      "pattern": "\\bHardwareHealthChecker\\b",
+      "flags": "",
+      "matches": [
+        {
+          "path": "pkg/runtime/platform/observability.go",
+          "line": 43,
+          "text": "// HardwareHealthChecker implements HealthCheck for hardware detection."
+        },
+        {
+          "path": "pkg/runtime/platform/observability.go",
+          "line": 44,
+          "text": "type HardwareHealthChecker struct{}"
+        },
+        {
+          "path": "pkg/runtime/platform/observability.go",
+          "line": 46,
+          "text": "func (h *HardwareHealthChecker) Name() string { return \"hardware\" }"
+        },
+        {
+          "path": "pkg/runtime/platform/observability.go",
+          "line": 47,
+          "text": "func (h *HardwareHealthChecker) Check(ctx context.Context) core.HealthStatus {"
+        }
+      ]
+    },
+    {
+      "name": "Thermal/power flags",
+      "pattern": "\\bEnable(?:Thermal|Power)\\b",
+      "flags": "",
+      "matches": [
+        {
+          "path": "pkg/runtime/hotspot/hotspot.go",
+          "line": 61,
+          "text": "EnableThermal    bool"
+        },
+        {
+          "path": "pkg/runtime/hotspot/hotspot.go",
+          "line": 62,
+          "text": "EnablePower      bool"
+        },
+        {
+          "path": "pkg/runtime/hotspot/hotspot.go",
+          "line": 72,
+          "text": "EnableThermal:    false,"
+        },
+        {
+          "path": "pkg/runtime/hotspot/hotspot.go",
+          "line": 73,
+          "text": "EnablePower:      false,"
+        }
+      ]
+    },
+    {
+      "name": "Resource recomputation",
+      "pattern": "\\b(?:DefaultResourceConfig|Recompute|probeOnBattery)\\b",
+      "flags": "",
+      "matches": [
+        {
+          "path": "pkg/runtime/platform/resource.go",
+          "line": 56,
+          "text": "// DefaultResourceConfig returns sensible defaults for a desktop/server system."
+        },
+        {
+          "path": "pkg/runtime/platform/resource.go",
+          "line": 57,
+          "text": "func DefaultResourceConfig() *ResourceAdaptiveConfig {"
+        },
+        {
+          "path": "pkg/runtime/platform/resource.go",
+          "line": 83,
+          "text": "// Recompute adapts all configuration values to the current platform conditions."
+        },
+        {
+          "path": "pkg/runtime/platform/resource.go",
+          "line": 84,
+          "text": "func (rc *ResourceAdaptiveConfig) Recompute() {"
+        },
+        {
+          "path": "pkg/runtime/platform/resource.go",
+          "line": 166,
+          "text": "if probeOnBattery() {"
+        },
+        {
+          "path": "pkg/runtime/platform/resource.go",
+          "line": 236,
+          "text": "func probeOnBattery() bool {"
+        }
+      ]
+    },
+    {
+      "name": "Optional builder flags",
+      "pattern": "\\bWith(?:Hotspot|Platform|HardwareAcceleration)\\b",
+      "flags": "",
+      "matches": [
+        {
+          "path": "pkg/runtime/api/runtime.go",
+          "line": 181,
+          "text": "// WithHotspot enables the Adaptive Hotspot Overlay Engine (AHOE)."
+        },
+        {
+          "path": "pkg/runtime/api/runtime.go",
+          "line": 182,
+          "text": "func (b *RuntimeBuilder) WithHotspot(enabled bool) *RuntimeBuilder {"
+        },
+        {
+          "path": "pkg/runtime/api/runtime.go",
+          "line": 208,
+          "text": "// WithPlatform enables the Platform Abstraction Layer (PAL) — cross-platform"
+        },
+        {
+          "path": "pkg/runtime/api/runtime.go",
+          "line": 211,
+          "text": "func (b *RuntimeBuilder) WithPlatform(enabled bool) *RuntimeBuilder {"
+        },
+        {
+          "path": "pkg/runtime/api/runtime.go",
+          "line": 216,
+          "text": "// WithHardwareAcceleration enables the CPHAPF subsystem bundle — hardware"
+        },
+        {
+          "path": "pkg/runtime/api/runtime.go",
+          "line": 220,
+          "text": "func (b *RuntimeBuilder) WithHardwareAcceleration(enabled bool) *RuntimeBuilder {"
+        }
+      ]
+    },
+    {
+      "name": "Bandwidth provider registration",
+      "pattern": "\\bRegisterBandwidthProbe\\b",
+      "flags": "",
+      "matches": [
+        {
+          "path": "pkg/runtime/hotspot/interface.go",
+          "line": 38,
+          "text": "// RegisterBandwidthProbe adds a bandwidth probe."
+        },
+        {
+          "path": "pkg/runtime/hotspot/interface.go",
+          "line": 39,
+          "text": "func (im *InterfaceManager) RegisterBandwidthProbe(probe BandwidthProbe) {"
+        }
+      ]
+    },
+    {
+      "name": "Thermal/power provider replacement",
+      "pattern": "\\b(?:SetThermalProbe|SetPowerProbe)\\b",
+      "flags": "",
+      "matches": [
+        {
+          "path": "pkg/runtime/hotspot/interface.go",
+          "line": 45,
+          "text": "// SetThermalProbe sets the thermal probe."
+        },
+        {
+          "path": "pkg/runtime/hotspot/interface.go",
+          "line": 46,
+          "text": "func (im *InterfaceManager) SetThermalProbe(probe ThermalProbe) {"
+        },
+        {
+          "path": "pkg/runtime/hotspot/interface.go",
+          "line": 52,
+          "text": "// SetPowerProbe sets the power probe."
+        },
+        {
+          "path": "pkg/runtime/hotspot/interface.go",
+          "line": 53,
+          "text": "func (im *InterfaceManager) SetPowerProbe(probe PowerProbe) {"
+        }
+      ]
+    },
+    {
+      "name": "Diagnostic registrations",
+      "pattern": "\\bRegisterSubsystem\\b",
+      "flags": "",
+      "matches": [
+        {
+          "path": "pkg/runtime/observability/diagnostics.go",
+          "line": 152,
+          "text": "// RegisterSubsystem registers a subsystem as diagnosable."
+        },
+        {
+          "path": "pkg/runtime/observability/diagnostics.go",
+          "line": 153,
+          "text": "func (de *DiagnosticsEngine) RegisterSubsystem(d Diagnosable) {"
+        }
+      ]
+    },
+    {
+      "name": "Platform network enumeration",
+      "pattern": "\\b(?:net\\.Interfaces|ListInterfaces)\\b",
+      "flags": "",
+      "matches": [
+        {
+          "path": "pkg/runtime/hotspot/hotspot.go",
+          "line": 342,
+          "text": "// ListInterfaces returns registered interfaces."
+        },
+        {
+          "path": "pkg/runtime/hotspot/hotspot.go",
+          "line": 343,
+          "text": "func (hm *HotspotManager) ListInterfaces() []InterfaceInfo {"
+        },
+        {
+          "path": "pkg/runtime/hotspot/interface.go",
+          "line": 82,
+          "text": "ifaces := im.hm.ListInterfaces()"
+        },
+        {
+          "path": "pkg/runtime/hotspot/qos.go",
+          "line": 352,
+          "text": "for _, info := range hm.ListInterfaces() {"
+        },
+        {
+          "path": "pkg/runtime/platform/platform.go",
+          "line": 58,
+          "text": "return net.Interfaces()"
+        },
+        {
+          "path": "pkg/runtime/platform/platform.go",
+          "line": 528,
+          "text": "// ListInterfaces returns all network interfaces on the system."
+        },
+        {
+          "path": "pkg/runtime/platform/platform.go",
+          "line": 529,
+          "text": "func ListInterfaces() []net.Interface {"
+        },
+        {
+          "path": "pkg/runtime/platform/platform.go",
+          "line": 530,
+          "text": "interfaces, err := net.Interfaces()"
+        }
+      ]
+    }
+  ],
+  "source_manifest": [
+    {
+      "path": "cmd/fabricd/main.go",
+      "bytes": 4722,
+      "sha256": "aa65384f06586628785bb744be0c629f6a9bc4f00e627868ed1985475300654f"
+    },
+    {
+      "path": "pkg/runtime/api/runtime.go",
+      "bytes": 51803,
+      "sha256": "bd92f288ae94c6d18d37515ce6ac16f45f0478f364fa42a666ae6e4328c8ce12"
+    },
+    {
+      "path": "pkg/runtime/control/control.go",
+      "bytes": 31275,
+      "sha256": "d7ff6be80c27830f63f8e77d7790d9e43fa8c2951fbe9dbac8297e64709830e8"
+    },
+    {
+      "path": "pkg/runtime/control/server.go",
+      "bytes": 9667,
+      "sha256": "b93f052f3db889cb347c3027b91fdce850b086f44198b5f595a593579df70276"
+    },
+    {
+      "path": "pkg/runtime/control/server_routes.go",
+      "bytes": 8343,
+      "sha256": "684f903d64aa3473aa4a7d3ae2c78be984c09c0fb859ce80a0b7ae6d6a7071e1"
+    },
+    {
+      "path": "pkg/runtime/core/types.go",
+      "bytes": 5017,
+      "sha256": "4ae3e72b3dcab978469467fe060f59743911431946ab0c7b3ddf71cd19d09320"
+    },
+    {
+      "path": "pkg/runtime/hardware/hardware.go",
+      "bytes": 17883,
+      "sha256": "861cd128c653540b4d21613eed5b07c8e129f42fdcdb0580f8a0df47044057d8"
+    },
+    {
+      "path": "pkg/runtime/hotspot/core_types.go",
+      "bytes": 11517,
+      "sha256": "7f4f6faf175359349458b0539666dc39e688d4b5467a326d92fd8e64a0a4ed25"
+    },
+    {
+      "path": "pkg/runtime/hotspot/estimator.go",
+      "bytes": 6490,
+      "sha256": "736d71be33da73f342988684714ad9ea107ea2a710d349dde966f19318a747ef"
+    },
+    {
+      "path": "pkg/runtime/hotspot/hotspot.go",
+      "bytes": 17291,
+      "sha256": "cfb1201623c0c1b36fb50f295bbf9b1a8017ec5dcde8987dbe4e232f14f55ec1"
+    },
+    {
+      "path": "pkg/runtime/hotspot/hotspot_test.go",
+      "bytes": 33956,
+      "sha256": "5a5ec066bc78874a4c539e34ecb070b2a24b879e9311f9cf53d18ba356fb8f14"
+    },
+    {
+      "path": "pkg/runtime/hotspot/interface.go",
+      "bytes": 2994,
+      "sha256": "ac7490949c4f9774c4548c20f59d77053a64d614f6c0507b41182ab9c34ed2ca"
+    },
+    {
+      "path": "pkg/runtime/hotspot/qos.go",
+      "bytes": 11609,
+      "sha256": "d09b6c34da997db017938e39bd7f1dfeab2cd3f5d2c729a743f515884e9aaaf8"
+    },
+    {
+      "path": "pkg/runtime/hotspot/session.go",
+      "bytes": 10595,
+      "sha256": "3304eb5e45b02349a1c62c818d13bd21049b554591697bc1a54d57320a1e3b9e"
+    },
+    {
+      "path": "pkg/runtime/observability/diagnostics.go",
+      "bytes": 13849,
+      "sha256": "a4654c2f627c7031636df2a43170c6c5cb3f1cd03d06c2b232e1e9b3af434c33"
+    },
+    {
+      "path": "pkg/runtime/observability/health.go",
+      "bytes": 5869,
+      "sha256": "faa438734d524cb88950c1ba7965ce13050161e30a8a2979f501332fcff1c4e0"
+    },
+    {
+      "path": "pkg/runtime/observability/health_properties_test.go",
+      "bytes": 15231,
+      "sha256": "84e78e10d30ad862c38abf478d31533d884be25d976d4fbf407873564b71d7de"
+    },
+    {
+      "path": "pkg/runtime/platform/observability.go",
+      "bytes": 6165,
+      "sha256": "f2b0d9e8c81f161975ff2c0a4fe374aca70958f40ef65fdf55694c2cb921d452"
+    },
+    {
+      "path": "pkg/runtime/platform/platform.go",
+      "bytes": 18785,
+      "sha256": "ae6a43afd4dccf28ff77737c9c0c6d0e34c3eea5ae3b0909e6ee9dce188ec5b2"
+    },
+    {
+      "path": "pkg/runtime/platform/platform_test.go",
+      "bytes": 7755,
+      "sha256": "f1f97016c439eb84c4aa6d614a31dc4c4a16e7dc2fd7cf08d1eb4ddd72632d04"
+    },
+    {
+      "path": "pkg/runtime/platform/resource.go",
+      "bytes": 7302,
+      "sha256": "4c943c004a4e992bd2f8d51302885c68584e0c1f53ac6cae7f65c0f5cf8b51bf"
+    }
+  ],
+  "evidence": {
+    "HS_TYPES": {
+      "path": "pkg/runtime/hotspot/core_types.go",
+      "sha256": "7f4f6faf175359349458b0539666dc39e688d4b5467a326d92fd8e64a0a4ed25",
+      "line_start": 85,
+      "line_end": 110,
+      "excerpt_fragments": [
+        {
+          "line_start": 85,
+          "line_end": 87,
+          "text": "// InterfaceInfo describes a physical network interface.\ntype InterfaceInfo struct {\n\tID        InterfaceID   `json:\"id\"`"
+        },
+        {
+          "line_start": 108,
+          "line_end": 110,
+          "text": "\tAlive       bool          `json:\"alive\"`\n\tError       string        `json:\"error,omitempty\"`\n}"
+        }
+      ]
+    },
+    "HS_PROBE_DEFAULTS": {
+      "path": "pkg/runtime/hotspot/interface.go",
+      "sha256": "ac7490949c4f9774c4548c20f59d77053a64d614f6c0507b41182ab9c34ed2ca",
+      "line_start": 81,
+      "line_end": 112,
+      "excerpt_fragments": [
+        {
+          "line_start": 81,
+          "line_end": 83,
+          "text": "\t// Probe each interface\n\tifaces := im.hm.ListInterfaces()\n\tfor _, iface := range ifaces {"
+        },
+        {
+          "line_start": 110,
+          "line_end": 112,
+          "text": "\n\t\tim.hm.UpdateInterfaceHealth(iface.ID, health)\n\t}"
+        }
+      ]
+    },
+    "HS_PROVIDER_WIRING": {
+      "path": "pkg/runtime/hotspot/interface.go",
+      "sha256": "ac7490949c4f9774c4548c20f59d77053a64d614f6c0507b41182ab9c34ed2ca",
+      "line_start": 28,
+      "line_end": 35,
+      "excerpt_fragments": [
+        {
+          "line_start": 28,
+          "line_end": 30,
+          "text": "func newInterfaceManager(hm *HotspotManager) *InterfaceManager {\n\treturn &InterfaceManager{\n\t\thm:           hm,"
+        },
+        {
+          "line_start": 33,
+          "line_end": 35,
+          "text": "\t\tthermalProbe: NewSoftwareThermalProbe(),\n\t\tpowerProbe:   NewSoftwarePowerProbe(),\n\t}"
+        }
+      ]
+    },
+    "HS_PROBE_ERRORS": {
+      "path": "pkg/runtime/hotspot/interface.go",
+      "sha256": "ac7490949c4f9774c4548c20f59d77053a64d614f6c0507b41182ab9c34ed2ca",
+      "line_start": 59,
+      "line_end": 79,
+      "excerpt_fragments": [
+        {
+          "line_start": 59,
+          "line_end": 61,
+          "text": "// ProbeAll updates health data for all registered interfaces.\n// This is called periodically by the evaluation loop or on-demand.\nfunc (im *InterfaceManager) ProbeAll() {"
+        },
+        {
+          "line_start": 77,
+          "line_end": 79,
+          "text": "\t\t\tim.hm.UpdatePowerState(ps)\n\t\t}\n\t}"
+        }
+      ]
+    },
+    "HS_BW_PROBES": {
+      "path": "pkg/runtime/hotspot/interface.go",
+      "sha256": "ac7490949c4f9774c4548c20f59d77053a64d614f6c0507b41182ab9c34ed2ca",
+      "line_start": 103,
+      "line_end": 111,
+      "excerpt_fragments": [
+        {
+          "line_start": 103,
+          "line_end": 105,
+          "text": "\t\t// Run bandwidth probes if available\n\t\tfor _, probe := range bwProbes {\n\t\t\tif bw, err := probe.ProbeBW(iface.ID); err == nil {"
+        },
+        {
+          "line_start": 109,
+          "line_end": 111,
+          "text": "\t\t}\n\n\t\tim.hm.UpdateInterfaceHealth(iface.ID, health)"
+        }
+      ]
+    },
+    "HS_CONFIG_DEFAULTS": {
+      "path": "pkg/runtime/hotspot/hotspot.go",
+      "sha256": "cfb1201623c0c1b36fb50f295bbf9b1a8017ec5dcde8987dbe4e232f14f55ec1",
+      "line_start": 55,
+      "line_end": 74,
+      "excerpt_fragments": [
+        {
+          "line_start": 55,
+          "line_end": 57,
+          "text": "// HotspotConfig configures the hotspot manager.\ntype HotspotConfig struct {\n\tCheckInterval    time.Duration // how often to re-evaluate interfaces"
+        },
+        {
+          "line_start": 72,
+          "line_end": 74,
+          "text": "\t\tEnableThermal:    false,\n\t\tEnablePower:      false,\n\t}"
+        }
+      ]
+    },
+    "HS_MANAGER_DEFAULTS": {
+      "path": "pkg/runtime/hotspot/hotspot.go",
+      "sha256": "cfb1201623c0c1b36fb50f295bbf9b1a8017ec5dcde8987dbe4e232f14f55ec1",
+      "line_start": 106,
+      "line_end": 121,
+      "excerpt_fragments": [
+        {
+          "line_start": 106,
+          "line_end": 108,
+          "text": "\thm := &HotspotManager{\n\t\tphase:        PhaseNew,\n\t\tstopCh:       make(chan struct{}),"
+        },
+        {
+          "line_start": 119,
+          "line_end": 121,
+          "text": "\thm.interfaceMgr = newInterfaceManager(hm)\n\thm.continuity = newSessionContinuity(hm)\n\treturn hm"
+        }
+      ]
+    },
+    "HS_REGISTER": {
+      "path": "pkg/runtime/hotspot/hotspot.go",
+      "sha256": "cfb1201623c0c1b36fb50f295bbf9b1a8017ec5dcde8987dbe4e232f14f55ec1",
+      "line_start": 288,
+      "line_end": 304,
+      "excerpt_fragments": [
+        {
+          "line_start": 288,
+          "line_end": 290,
+          "text": "// RegisterInterface adds a network interface to the manager.\nfunc (hm *HotspotManager) RegisterInterface(info InterfaceInfo) error {\n\thm.mu.Lock()"
+        },
+        {
+          "line_start": 302,
+          "line_end": 304,
+          "text": "\t\tCheckedAt:   now,\n\t}\n\thm.ifaceScores[info.ID] = 1.0 // assume good initially"
+        }
+      ]
+    },
+    "HS_HEALTH_REFRESH": {
+      "path": "pkg/runtime/hotspot/hotspot.go",
+      "sha256": "cfb1201623c0c1b36fb50f295bbf9b1a8017ec5dcde8987dbe4e232f14f55ec1",
+      "line_start": 364,
+      "line_end": 384,
+      "excerpt_fragments": [
+        {
+          "line_start": 364,
+          "line_end": 366,
+          "text": "// UpdateInterfaceHealth updates health data for an interface.\nfunc (hm *HotspotManager) UpdateInterfaceHealth(id InterfaceID, health InterfaceHealth) {\n\thm.mu.Lock()"
+        },
+        {
+          "line_start": 382,
+          "line_end": 384,
+          "text": "\t\treturn nil, false\n\t}\n\treturn h, true"
+        }
+      ]
+    },
+    "HS_EVALUATION": {
+      "path": "pkg/runtime/hotspot/hotspot.go",
+      "sha256": "cfb1201623c0c1b36fb50f295bbf9b1a8017ec5dcde8987dbe4e232f14f55ec1",
+      "line_start": 171,
+      "line_end": 205,
+      "excerpt_fragments": [
+        {
+          "line_start": 171,
+          "line_end": 173,
+          "text": "// evaluationLoop periodically checks interface health and triggers\n// route reevaluation.\nfunc (hm *HotspotManager) evaluationLoop(ctx context.Context) {"
+        },
+        {
+          "line_start": 203,
+          "line_end": 205,
+          "text": "\t\tifaceIDs = append(ifaceIDs, id)\n\t}\n\thm.mu.RUnlock()"
+        }
+      ]
+    },
+    "HS_QOS_DECISIONS": {
+      "path": "pkg/runtime/hotspot/hotspot.go",
+      "sha256": "cfb1201623c0c1b36fb50f295bbf9b1a8017ec5dcde8987dbe4e232f14f55ec1",
+      "line_start": 218,
+      "line_end": 244,
+      "excerpt_fragments": [
+        {
+          "line_start": 218,
+          "line_end": 220,
+          "text": "\t\t// Get current health\n\t\thm.mu.RLock()\n\t\thealth, hasHealth := hm.ifaceHealth[activeID]"
+        },
+        {
+          "line_start": 242,
+          "line_end": 244,
+          "text": "\t\t\t}\n\t\t\thm.triggerRecovery(os.ID, activeID, \"qos_degraded\")\n\t\t}"
+        }
+      ]
+    },
+    "HS_QOS_REQUIREMENTS": {
+      "path": "pkg/runtime/hotspot/hotspot.go",
+      "sha256": "cfb1201623c0c1b36fb50f295bbf9b1a8017ec5dcde8987dbe4e232f14f55ec1",
+      "line_start": 256,
+      "line_end": 276,
+      "excerpt_fragments": [
+        {
+          "line_start": 256,
+          "line_end": 258,
+          "text": "// meetsQoS checks if interface health meets QoS requirements.\nfunc (hm *HotspotManager) meetsQoS(qos QoSClass, health *InterfaceHealth) bool {\n\tswitch qos {"
+        },
+        {
+          "line_start": 274,
+          "line_end": 276,
+          "text": "\tdefault:\n\t\treturn health.Alive\n\t}"
+        }
+      ]
+    },
+    "HS_HEALTH_OUTPUT": {
+      "path": "pkg/runtime/hotspot/hotspot.go",
+      "sha256": "cfb1201623c0c1b36fb50f295bbf9b1a8017ec5dcde8987dbe4e232f14f55ec1",
+      "line_start": 548,
+      "line_end": 577,
+      "excerpt_fragments": [
+        {
+          "line_start": 548,
+          "line_end": 550,
+          "text": "// Health returns composite health for all overlays.\nfunc (hm *HotspotManager) Health() []OverlayHealth {\n\thm.mu.RLock()"
+        },
+        {
+          "line_start": 575,
+          "line_end": 577,
+          "text": "\t\tresult = append(result, health)\n\t}\n\treturn result"
+        }
+      ]
+    },
+    "HS_ACCESSORS": {
+      "path": "pkg/runtime/hotspot/hotspot.go",
+      "sha256": "cfb1201623c0c1b36fb50f295bbf9b1a8017ec5dcde8987dbe4e232f14f55ec1",
+      "line_start": 594,
+      "line_end": 629,
+      "excerpt_fragments": [
+        {
+          "line_start": 594,
+          "line_end": 596,
+          "text": "// InterfaceManager returns the interface manager.\nfunc (hm *HotspotManager) InterfaceManager() *InterfaceManager {\n\treturn hm.interfaceMgr"
+        },
+        {
+          "line_start": 627,
+          "line_end": 629,
+          "text": "\thm.mu.RLock()\n\tdefer hm.mu.RUnlock()\n\treturn hm.powerState"
+        }
+      ]
+    },
+    "HS_CREATE_OVERLAY": {
+      "path": "pkg/runtime/hotspot/hotspot.go",
+      "sha256": "cfb1201623c0c1b36fb50f295bbf9b1a8017ec5dcde8987dbe4e232f14f55ec1",
+      "line_start": 391,
+      "line_end": 405,
+      "excerpt_fragments": [
+        {
+          "line_start": 391,
+          "line_end": 393,
+          "text": "// CreateOverlay creates a new overlay session.\nfunc (hm *HotspotManager) CreateOverlay(id OverlayID, qos QoSClass, remote string) (*OverlaySession, error) {\n\thm.mu.Lock()"
+        },
+        {
+          "line_start": 403,
+          "line_end": 405,
+          "text": "\tos := NewOverlaySession(id, qos, remote)\n\tos.State = OverlayActive\n\thm.overlays[id] = os"
+        }
+      ]
+    },
+    "HS_THERMAL": {
+      "path": "pkg/runtime/hotspot/estimator.go",
+      "sha256": "736d71be33da73f342988684714ad9ea107ea2a710d349dde966f19318a747ef",
+      "line_start": 123,
+      "line_end": 163,
+      "excerpt_fragments": [
+        {
+          "line_start": 123,
+          "line_end": 125,
+          "text": "// ThermalState carries thermal information.\ntype ThermalState struct {\n\tLevel       ThermalLevel `json:\"level\"`"
+        },
+        {
+          "line_start": 161,
+          "line_end": 163,
+          "text": "}\n\nfunc (p *SoftwareThermalProbe) Name() string { return \"software-thermal\" }"
+        }
+      ]
+    },
+    "HS_POWER": {
+      "path": "pkg/runtime/hotspot/estimator.go",
+      "sha256": "736d71be33da73f342988684714ad9ea107ea2a710d349dde966f19318a747ef",
+      "line_start": 169,
+      "line_end": 225,
+      "excerpt_fragments": [
+        {
+          "line_start": 169,
+          "line_end": 171,
+          "text": "// PowerSource describes the current power source.\ntype PowerSource int8\n"
+        },
+        {
+          "line_start": 223,
+          "line_end": 225,
+          "text": "}\n\nfunc (p *SoftwarePowerProbe) Name() string { return \"software-power\" }"
+        }
+      ]
+    },
+    "HS_SCORE_VALUES": {
+      "path": "pkg/runtime/hotspot/qos.go",
+      "sha256": "d09b6c34da997db017938e39bd7f1dfeab2cd3f5d2c729a743f515884e9aaaf8",
+      "line_start": 86,
+      "line_end": 114,
+      "excerpt_fragments": [
+        {
+          "line_start": 86,
+          "line_end": 88,
+          "text": "// ScoreInterface computes a composite score for an interface against a QoS class.\n// Returns 0.0 (worst) to 1.0 (best).\nfunc (qm *QoSManager) ScoreInterface(qos QoSClass, health *InterfaceHealth, policy ConnectivityPolicy) *InterfaceScore {"
+        },
+        {
+          "line_start": 112,
+          "line_end": 114,
+          "text": "\n\t// Apply policy fit\n\tscore.PolicyFit = qm.scorePolicyFit(health, policy)"
+        }
+      ]
+    },
+    "HS_SCORE_ZERO": {
+      "path": "pkg/runtime/hotspot/qos.go",
+      "sha256": "d09b6c34da997db017938e39bd7f1dfeab2cd3f5d2c729a743f515884e9aaaf8",
+      "line_start": 254,
+      "line_end": 272,
+      "excerpt_fragments": [
+        {
+          "line_start": 254,
+          "line_end": 256,
+          "text": "// scoreLinear maps a value between ideal and max to 1.0→0.0.\nfunc (qm *QoSManager) scoreLinear(ideal, max, val time.Duration) float64 {\n\tif val <= ideal {"
+        },
+        {
+          "line_start": 270,
+          "line_end": 272,
+          "text": "\t\treturn 0.0\n\t}\n\treturn 1.0 - (val-ideal)/(max-ideal)"
+        }
+      ]
+    },
+    "HS_SELECTION_INPUT": {
+      "path": "pkg/runtime/hotspot/qos.go",
+      "sha256": "d09b6c34da997db017938e39bd7f1dfeab2cd3f5d2c729a743f515884e9aaaf8",
+      "line_start": 318,
+      "line_end": 337,
+      "excerpt_fragments": [
+        {
+          "line_start": 318,
+          "line_end": 320,
+          "text": "// SelectBestInterface finds the best interface for an overlay session.\nfunc (ars *AdaptiveRouteSelector) SelectBestInterface(os *OverlaySession, policy ConnectivityPolicy) (*InterfaceScore, error) {\n\thm := ars.hm"
+        },
+        {
+          "line_start": 335,
+          "line_end": 337,
+          "text": "\t// Check thermal/power state\n\tthermal := hm.thermalState\n\tpower := hm.powerState"
+        }
+      ]
+    },
+    "HS_SELECTION_ADJUST": {
+      "path": "pkg/runtime/hotspot/qos.go",
+      "sha256": "d09b6c34da997db017938e39bd7f1dfeab2cd3f5d2c729a743f515884e9aaaf8",
+      "line_start": 372,
+      "line_end": 387,
+      "excerpt_fragments": [
+        {
+          "line_start": 372,
+          "line_end": 374,
+          "text": "\t\t// Apply thermal throttling — if thermal is critical, deprioritize high-power interfaces\n\t\tif thermal.Level >= ThermalWarning {\n\t\t\tif ifaceType == InterfaceMobileHotspot || ifaceType == InterfaceUSBTethering {"
+        },
+        {
+          "line_start": 385,
+          "line_end": 387,
+          "text": "\t\t\t\ts.Total *= 0.3 // strongly deprioritize hotspot on low battery\n\t\t\t}\n\t\t}"
+        }
+      ]
+    },
+    "HS_RECOVERY_CALL": {
+      "path": "pkg/runtime/hotspot/session.go",
+      "sha256": "3304eb5e45b02349a1c62c818d13bd21049b554591697bc1a54d57320a1e3b9e",
+      "line_start": 175,
+      "line_end": 189,
+      "excerpt_fragments": [
+        {
+          "line_start": 175,
+          "line_end": 177,
+          "text": "\tfor rs.Attempts < rs.Max {\n\t\trs.Attempts++\n\t\trs.State = RecConnecting"
+        },
+        {
+          "line_start": 187,
+          "line_end": 189,
+          "text": "\n\t\t// Attempt migration to the new interface\n\t\terr = sc.migrateSession(os, best)"
+        }
+      ]
+    },
+    "OS_NETWORK_ENUM": {
+      "path": "pkg/runtime/platform/platform.go",
+      "sha256": "ae6a43afd4dccf28ff77737c9c0c6d0e34c3eea5ae3b0909e6ee9dce188ec5b2",
+      "line_start": 53,
+      "line_end": 59,
+      "excerpt_fragments": [
+        {
+          "line_start": 53,
+          "line_end": 55,
+          "text": "// Networking abstracts network operations that differ across platforms.\ntype Networking struct{}\n"
+        },
+        {
+          "line_start": 57,
+          "line_end": 59,
+          "text": "func (Networking) Interfaces() ([]net.Interface, error) {\n\treturn net.Interfaces()\n}"
+        }
+      ]
+    },
+    "OS_NETWORK_ENUM_ERRORS": {
+      "path": "pkg/runtime/platform/platform.go",
+      "sha256": "ae6a43afd4dccf28ff77737c9c0c6d0e34c3eea5ae3b0909e6ee9dce188ec5b2",
+      "line_start": 528,
+      "line_end": 535,
+      "excerpt_fragments": [
+        {
+          "line_start": 528,
+          "line_end": 530,
+          "text": "// ListInterfaces returns all network interfaces on the system.\nfunc ListInterfaces() []net.Interface {\n\tinterfaces, err := net.Interfaces()"
+        },
+        {
+          "line_start": 533,
+          "line_end": 535,
+          "text": "\t}\n\treturn interfaces\n}"
+        }
+      ]
+    },
+    "PAL_POWER_OS": {
+      "path": "pkg/runtime/platform/resource.go",
+      "sha256": "4c943c004a4e992bd2f8d51302885c68584e0c1f53ac6cae7f65c0f5cf8b51bf",
+      "line_start": 236,
+      "line_end": 250,
+      "excerpt_fragments": [
+        {
+          "line_start": 236,
+          "line_end": 238,
+          "text": "func probeOnBattery() bool {\n\tif runtime.GOOS != \"linux\" {\n\t\treturn false"
+        },
+        {
+          "line_start": 248,
+          "line_end": 250,
+          "text": "\t}\n\treturn strings.TrimSpace(string(data)) == \"0\"\n}"
+        }
+      ]
+    },
+    "PAL_POWER_POLICY": {
+      "path": "pkg/runtime/platform/resource.go",
+      "sha256": "4c943c004a4e992bd2f8d51302885c68584e0c1f53ac6cae7f65c0f5cf8b51bf",
+      "line_start": 165,
+      "line_end": 171,
+      "excerpt_fragments": [
+        {
+          "line_start": 165,
+          "line_end": 167,
+          "text": "\t// ── On battery ──\n\tif probeOnBattery() {\n\t\trc.PollingIntervalMs = int(math.Max(float64(rc.PollingIntervalMs), 250))"
+        },
+        {
+          "line_start": 169,
+          "line_end": 171,
+          "text": "\t\trc.BatchRPCs = true\n\t\trc.ProfilingEnabled = false\n\t}"
+        }
+      ]
+    },
+    "PAL_MEMORY_SOURCE": {
+      "path": "pkg/runtime/platform/resource.go",
+      "sha256": "4c943c004a4e992bd2f8d51302885c68584e0c1f53ac6cae7f65c0f5cf8b51bf",
+      "line_start": 213,
+      "line_end": 234,
+      "excerpt_fragments": [
+        {
+          "line_start": 213,
+          "line_end": 215,
+          "text": "func readAvailableMemoryMB() int64 {\n\tif runtime.GOOS == \"linux\" {\n\t\tdata, err := os.ReadFile(\"/proc/meminfo\")"
+        },
+        {
+          "line_start": 232,
+          "line_end": 234,
+          "text": "\truntime.ReadMemStats(&mstats)\n\treturn int64(mstats.HeapIdle / 1024 / 1024)\n}"
+        }
+      ]
+    },
+    "PAL_HEALTH": {
+      "path": "pkg/runtime/platform/observability.go",
+      "sha256": "f2b0d9e8c81f161975ff2c0a4fe374aca70958f40ef65fdf55694c2cb921d452",
+      "line_start": 24,
+      "line_end": 49,
+      "excerpt_fragments": [
+        {
+          "line_start": 24,
+          "line_end": 26,
+          "text": "// NewPlatformHealthChecker creates a health checker for platform state.\nfunc NewPlatformHealthChecker() *PlatformHealthChecker {\n\treturn &PlatformHealthChecker{"
+        },
+        {
+          "line_start": 47,
+          "line_end": 49,
+          "text": "func (h *HardwareHealthChecker) Check(ctx context.Context) core.HealthStatus {\n\treturn core.HealthOK\n}"
+        }
+      ]
+    },
+    "HW_DETECTION": {
+      "path": "pkg/runtime/hardware/hardware.go",
+      "sha256": "861cd128c653540b4d21613eed5b07c8e129f42fdcdb0580f8a0df47044057d8",
+      "line_start": 103,
+      "line_end": 125,
+      "excerpt_fragments": [
+        {
+          "line_start": 103,
+          "line_end": 105,
+          "text": "// DetectHardware probes the current system and returns a complete HardwareProfile.\nfunc DetectHardware() *HardwareProfile {\n\tstart := time.Now()"
+        },
+        {
+          "line_start": 123,
+          "line_end": 125,
+          "text": "\t\tSockets:      1,\n\t\tCaches:       make([]CacheInfo, 0),\n\t}"
+        }
+      ]
+    },
+    "HW_CPU_DEFAULTS": {
+      "path": "pkg/runtime/hardware/hardware.go",
+      "sha256": "861cd128c653540b4d21613eed5b07c8e129f42fdcdb0580f8a0df47044057d8",
+      "line_start": 127,
+      "line_end": 153,
+      "excerpt_fragments": [
+        {
+          "line_start": 127,
+          "line_end": 129,
+          "text": "\tif runtime.GOOS != \"linux\" {\n\t\treturn ci\n\t}"
+        },
+        {
+          "line_start": 151,
+          "line_end": 153,
+          "text": "\t\tci.Sockets = 1\n\t\tci.PhysicalCPUs = 1\n\t}"
+        }
+      ]
+    },
+    "HW_MEMORY": {
+      "path": "pkg/runtime/hardware/hardware.go",
+      "sha256": "861cd128c653540b4d21613eed5b07c8e129f42fdcdb0580f8a0df47044057d8",
+      "line_start": 244,
+      "line_end": 286,
+      "excerpt_fragments": [
+        {
+          "line_start": 244,
+          "line_end": 246,
+          "text": "func detectMemory() *MemoryInfo {\n\tmi := &MemoryInfo{\n\t\tPageSizeKB: os.Getpagesize() / 1024,"
+        },
+        {
+          "line_start": 284,
+          "line_end": 286,
+          "text": "\t}\n\n\treturn mi"
+        }
+      ]
+    },
+    "HW_NIC_OS": {
+      "path": "pkg/runtime/hardware/hardware.go",
+      "sha256": "861cd128c653540b4d21613eed5b07c8e129f42fdcdb0580f8a0df47044057d8",
+      "line_start": 349,
+      "line_end": 384,
+      "excerpt_fragments": [
+        {
+          "line_start": 349,
+          "line_end": 351,
+          "text": "func detectNICs() []NICInfo {\n\tif runtime.GOOS != \"linux\" {\n\t\treturn nil"
+        },
+        {
+          "line_start": 382,
+          "line_end": 384,
+          "text": "\t\t\t\t\tnic.PCI = strings.TrimPrefix(line, \"PCI_SLOT_NAME=\")\n\t\t\t\t}\n\t\t\t}"
+        }
+      ]
+    },
+    "HW_CACHE": {
+      "path": "pkg/runtime/hardware/hardware.go",
+      "sha256": "861cd128c653540b4d21613eed5b07c8e129f42fdcdb0580f8a0df47044057d8",
+      "line_start": 600,
+      "line_end": 616,
+      "excerpt_fragments": [
+        {
+          "line_start": 600,
+          "line_end": 602,
+          "text": "var (\n\thardwareProfile     *HardwareProfile\n\thardwareProfileOnce sync.Once"
+        },
+        {
+          "line_start": 614,
+          "line_end": 616,
+          "text": "func ResetHardwareProfile() {\n\thardwareProfileOnce = sync.Once{}\n\thardwareProfile = nil"
+        }
+      ]
+    },
+    "API_DEFAULTS": {
+      "path": "pkg/runtime/api/runtime.go",
+      "sha256": "bd92f288ae94c6d18d37515ce6ac16f45f0478f364fa42a666ae6e4328c8ce12",
+      "line_start": 76,
+      "line_end": 83,
+      "excerpt_fragments": [
+        {
+          "line_start": 76,
+          "line_end": 78,
+          "text": "// NewRuntimeBuilder creates a new builder with defaults.\nfunc NewRuntimeBuilder(name string) *RuntimeBuilder {\n\treturn &RuntimeBuilder{"
+        },
+        {
+          "line_start": 81,
+          "line_end": 83,
+          "text": "\t\tdebug:      false,\n\t\tlogLevel:   core.LogLevelInfo,\n\t}"
+        }
+      ]
+    },
+    "API_HOTSPOT_FLAG": {
+      "path": "pkg/runtime/api/runtime.go",
+      "sha256": "bd92f288ae94c6d18d37515ce6ac16f45f0478f364fa42a666ae6e4328c8ce12",
+      "line_start": 181,
+      "line_end": 187,
+      "excerpt_fragments": [
+        {
+          "line_start": 181,
+          "line_end": 183,
+          "text": "// WithHotspot enables the Adaptive Hotspot Overlay Engine (AHOE).\nfunc (b *RuntimeBuilder) WithHotspot(enabled bool) *RuntimeBuilder {\n\tb.withHotspot = enabled"
+        },
+        {
+          "line_start": 185,
+          "line_end": 187,
+          "text": "\t\tb.hotspotCfg = hotspot.DefaultHotspotConfig()\n\t}\n\treturn b"
+        }
+      ]
+    },
+    "API_PLATFORM_FLAGS": {
+      "path": "pkg/runtime/api/runtime.go",
+      "sha256": "bd92f288ae94c6d18d37515ce6ac16f45f0478f364fa42a666ae6e4328c8ce12",
+      "line_start": 208,
+      "line_end": 225,
+      "excerpt_fragments": [
+        {
+          "line_start": 208,
+          "line_end": 210,
+          "text": "// WithPlatform enables the Platform Abstraction Layer (PAL) — cross-platform\n// OS normalization for filesystem, networking, processes, timers, signals,\n// memory mapping, scheduling, permissions, and environment."
+        },
+        {
+          "line_start": 223,
+          "line_end": 225,
+          "text": "\t\tb.withPlatform = true\n\t}\n\treturn b"
+        }
+      ]
+    },
+    "API_BUILD": {
+      "path": "pkg/runtime/api/runtime.go",
+      "sha256": "bd92f288ae94c6d18d37515ce6ac16f45f0478f364fa42a666ae6e4328c8ce12",
+      "line_start": 265,
+      "line_end": 285,
+      "excerpt_fragments": [
+        {
+          "line_start": 265,
+          "line_end": 267,
+          "text": "\t// Build Phase 14 observability extensions\n\tb.buildObservabilityExtensions(fr)\n"
+        },
+        {
+          "line_start": 283,
+          "line_end": 285,
+          "text": "\n\t// Register health checks for all active subsystems (after wiring)\n\tfr.wireMissingHealthChecks()"
+        }
+      ]
+    },
+    "API_BUILD_PLATFORM": {
+      "path": "pkg/runtime/api/runtime.go",
+      "sha256": "bd92f288ae94c6d18d37515ce6ac16f45f0478f364fa42a666ae6e4328c8ce12",
+      "line_start": 472,
+      "line_end": 486,
+      "excerpt_fragments": [
+        {
+          "line_start": 472,
+          "line_end": 474,
+          "text": "func (b *RuntimeBuilder) buildPlatformAndHardware(fr *FabricRuntime) {\n\tif b.withPlatform {\n\t\tfr.platformInfo = platform.GetPlatformInfo()"
+        },
+        {
+          "line_start": 484,
+          "line_end": 486,
+          "text": "\t\t\tfr.hardwareProfile.CPU.LogicalCPUs, fr.hardwareProfile.Memory.TotalMB,\n\t\t\tlen(fr.hardwareProfile.NICs), len(fr.hardwareProfile.Accelerators)))\n\t}"
+        }
+      ]
+    },
+    "API_BUILD_HOTSPOT": {
+      "path": "pkg/runtime/api/runtime.go",
+      "sha256": "bd92f288ae94c6d18d37515ce6ac16f45f0478f364fa42a666ae6e4328c8ce12",
+      "line_start": 580,
+      "line_end": 589,
+      "excerpt_fragments": [
+        {
+          "line_start": 580,
+          "line_end": 582,
+          "text": "\t// Create the AHOE hotspot overlay engine if enabled\n\tif b.withHotspot {\n\t\thotspotLogger := func(format string, args ...interface{}) {"
+        },
+        {
+          "line_start": 587,
+          "line_end": 589,
+          "text": "\t\t\treturn fmt.Errorf(\"hotspot init failed: %w\", err)\n\t\t}\n\t\tfr.logger.Info(\"adaptive hotspot overlay engine (AHOE) initialized\")"
+        }
+      ]
+    },
+    "API_HOTSPOT_HEALTH": {
+      "path": "pkg/runtime/api/runtime.go",
+      "sha256": "bd92f288ae94c6d18d37515ce6ac16f45f0478f364fa42a666ae6e4328c8ce12",
+      "line_start": 726,
+      "line_end": 738,
+      "excerpt_fragments": [
+        {
+          "line_start": 726,
+          "line_end": 728,
+          "text": "\t// Phase 18.2 — AHOE hotspot overlay engine\n\tif fr.hotspot != nil {\n\t\tfr.health.Register(observability.NewHealthCheckFn(\"hotspot\","
+        },
+        {
+          "line_start": 736,
+          "line_end": 738,
+          "text": "\t\t))\n\t\t// Wire hotspot metrics into the runtime observability pipeline\n\t\tfr.hotspot.SetMetricsCollector(fr.metricsCol)"
+        }
+      ]
+    },
+    "API_HW_HEALTH": {
+      "path": "pkg/runtime/api/runtime.go",
+      "sha256": "bd92f288ae94c6d18d37515ce6ac16f45f0478f364fa42a666ae6e4328c8ce12",
+      "line_start": 768,
+      "line_end": 787,
+      "excerpt_fragments": [
+        {
+          "line_start": 768,
+          "line_end": 770,
+          "text": "\t// Phase 16 — CPHAPF cross-platform, hardware & acceleration\n\tif fr.platformInfo != nil {\n\t\tfr.health.Register(observability.NewHealthCheckFn(\"platform\","
+        },
+        {
+          "line_start": 785,
+          "line_end": 787,
+          "text": "\t\t\tfunc(ctx context.Context) core.HealthStatus {\n\t\t\t\treturn core.HealthOK\n\t\t\t},"
+        }
+      ]
+    },
+    "API_HEALTH_START": {
+      "path": "pkg/runtime/api/runtime.go",
+      "sha256": "bd92f288ae94c6d18d37515ce6ac16f45f0478f364fa42a666ae6e4328c8ce12",
+      "line_start": 979,
+      "line_end": 990,
+      "excerpt_fragments": [
+        {
+          "line_start": 979,
+          "line_end": 981,
+          "text": "func (fr *FabricRuntime) initSubsystems(ctx context.Context) error {\n\tif err := startRuntimeStep(ctx, \"runtime init failed\", fr.cfg.Init); err != nil {\n\t\treturn err"
+        },
+        {
+          "line_start": 988,
+          "line_end": 990,
+          "text": "\n\t// These samplers belong to the runtime lifetime, including failed startup cleanup.\n\tfr.health.Start()"
+        }
+      ]
+    },
+    "API_HOTSPOT_START": {
+      "path": "pkg/runtime/api/runtime.go",
+      "sha256": "bd92f288ae94c6d18d37515ce6ac16f45f0478f364fa42a666ae6e4328c8ce12",
+      "line_start": 1053,
+      "line_end": 1058,
+      "excerpt_fragments": [
+        {
+          "line_start": 1053,
+          "line_end": 1058,
+          "text": "\t// Start the AHOE hotspot overlay engine if enabled\n\tif fr.hotspot != nil {\n\t\tif err := startRuntimeStep(ctx, \"hotspot start failed\", func() error { return fr.hotspot.Start(ctx) }); err != nil {\n\t\t\treturn err\n\t\t}\n\t\tfr.logger.Info(\"adaptive hotspot overlay engine (AHOE) started\")"
+        }
+      ]
+    },
+    "API_SENSOR_ACCESSORS": {
+      "path": "pkg/runtime/api/runtime.go",
+      "sha256": "bd92f288ae94c6d18d37515ce6ac16f45f0478f364fa42a666ae6e4328c8ce12",
+      "line_start": 1419,
+      "line_end": 1435,
+      "excerpt_fragments": [
+        {
+          "line_start": 1419,
+          "line_end": 1421,
+          "text": "// Hotspot returns the AHOE hotspot overlay engine, or nil if not enabled.\nfunc (fr *FabricRuntime) Hotspot() *hotspot.HotspotManager { return fr.hotspot }\n"
+        },
+        {
+          "line_start": 1433,
+          "line_end": 1435,
+          "text": "\n// HardwareProfile returns the hardware capability profile, or nil if not enabled.\nfunc (fr *FabricRuntime) HardwareProfile() *hardware.HardwareProfile { return fr.hardwareProfile }"
+        }
+      ]
+    },
+    "DAEMON_FLAGS": {
+      "path": "cmd/fabricd/main.go",
+      "sha256": "aa65384f06586628785bb744be0c629f6a9bc4f00e627868ed1985475300654f",
+      "line_start": 20,
+      "line_end": 30,
+      "excerpt_fragments": [
+        {
+          "line_start": 20,
+          "line_end": 22,
+          "text": "func main() {\n\t// Parse flags\n\tconfigPath := \"\""
+        },
+        {
+          "line_start": 28,
+          "line_end": 30,
+          "text": "\ttransportEnabled := false\n\ttunnelEnabled := false\n"
+        }
+      ]
+    },
+    "DAEMON_BUILD": {
+      "path": "cmd/fabricd/main.go",
+      "sha256": "aa65384f06586628785bb744be0c629f6a9bc4f00e627868ed1985475300654f",
+      "line_start": 68,
+      "line_end": 89,
+      "excerpt_fragments": [
+        {
+          "line_start": 68,
+          "line_end": 70,
+          "text": "\t// Build runtime\n\tbuilder := api.NewRuntimeBuilder(\"fabricd\").\n\t\tWithConfig(configPath)."
+        },
+        {
+          "line_start": 87,
+          "line_end": 89,
+          "text": "\t}\n\n\truntime, err := builder.Build()"
+        }
+      ]
+    },
+    "DAEMON_API": {
+      "path": "cmd/fabricd/main.go",
+      "sha256": "aa65384f06586628785bb744be0c629f6a9bc4f00e627868ed1985475300654f",
+      "line_start": 103,
+      "line_end": 131,
+      "excerpt_fragments": [
+        {
+          "line_start": 103,
+          "line_end": 105,
+          "text": "\t// Optionally start the Control Plane REST API\n\tif apiEnabled {\n\t\tidentities := security.NewIdentityProvider()"
+        },
+        {
+          "line_start": 129,
+          "line_end": 131,
+          "text": "\t\t\tos.Exit(1)\n\t\t}\n\t\truntime.Logger().Info(\"REST API server started\", \"addr\", apiServer.Addr())"
+        }
+      ]
+    },
+    "CONTROL_HEALTH_HANDLERS": {
+      "path": "pkg/runtime/control/control.go",
+      "sha256": "d7ff6be80c27830f63f8e77d7790d9e43fa8c2951fbe9dbac8297e64709830e8",
+      "line_start": 672,
+      "line_end": 681,
+      "excerpt_fragments": [
+        {
+          "line_start": 672,
+          "line_end": 674,
+          "text": "func (cp *ControlPlane) handleHealthStatus(ctx context.Context, req *ManagementRequest) (*ManagementResponse, error) {\n\tfr := cp.runtime\n\treturn &ManagementResponse{Status: \"ok\", Payload: map[string]interface{}{"
+        },
+        {
+          "line_start": 679,
+          "line_end": 681,
+          "text": "func (cp *ControlPlane) handleHealthDetails(ctx context.Context, req *ManagementRequest) (*ManagementResponse, error) {\n\tfr := cp.runtime\n\treturn &ManagementResponse{Status: \"ok\", Payload: fr.Health().StatusDetails()}, nil"
+        }
+      ]
+    },
+    "CONTROL_HEALTH_REGISTRATION": {
+      "path": "pkg/runtime/control/control.go",
+      "sha256": "d7ff6be80c27830f63f8e77d7790d9e43fa8c2951fbe9dbac8297e64709830e8",
+      "line_start": 249,
+      "line_end": 250,
+      "excerpt_fragments": [
+        {
+          "line_start": 249,
+          "line_end": 250,
+          "text": "\tcp.dispatcher.RegisterHandler(\"health.status\", cp.handleHealthStatus)\n\tcp.dispatcher.RegisterHandler(\"health.details\", cp.handleHealthDetails)"
+        }
+      ]
+    },
+    "CONTROL_ROUTES": {
+      "path": "pkg/runtime/control/server_routes.go",
+      "sha256": "684f903d64aa3473aa4a7d3ae2c78be984c09c0fb859ce80a0b7ae6d6a7071e1",
+      "line_start": 22,
+      "line_end": 42,
+      "excerpt_fragments": [
+        {
+          "line_start": 22,
+          "line_end": 24,
+          "text": "func (s *APIServer) registerRoutes() {\n\ts.routes = make(map[string]map[string]controlRoute)\n\tprefix := \"/api/\" + s.cfg.APIVersion + \"/\""
+        },
+        {
+          "line_start": 40,
+          "line_end": 42,
+          "text": "\t\t{\"config/preview\", \"config.preview\"},\n\t\t{\"health\", \"health.status\"},\n\t\t{\"health/details\", \"health.details\"},"
+        }
+      ]
+    },
+    "CONTROL_DIAGNOSTIC_ROUTE": {
+      "path": "pkg/runtime/control/server_routes.go",
+      "sha256": "684f903d64aa3473aa4a7d3ae2c78be984c09c0fb859ce80a0b7ae6d6a7071e1",
+      "line_start": 74,
+      "line_end": 83,
+      "excerpt_fragments": [
+        {
+          "line_start": 74,
+          "line_end": 76,
+          "text": "\t\t{\"observability/traces\", \"observability.traces\", s.handleAPIObservabilityTraces},\n\t\t{\"observability/profiles\", \"observability.profiles\", s.handleAPIObservabilityProfiles},\n\t\t{\"observability/diagnostics/snapshot\", \"observability.diagnostics.snapshot\", s.handleAPIObservabilitySnapshot},"
+        },
+        {
+          "line_start": 81,
+          "line_end": 83,
+          "text": "\t\t{\"observability/logs\", \"observability.logs\", s.handleAPIObservabilityLogs},\n\t} {\n\t\tregister(http.MethodGet, route.path, route.command, false, route.handler)"
+        }
+      ]
+    },
+    "CONTROL_AUTH": {
+      "path": "pkg/runtime/control/server_routes.go",
+      "sha256": "684f903d64aa3473aa4a7d3ae2c78be984c09c0fb859ce80a0b7ae6d6a7071e1",
+      "line_start": 180,
+      "line_end": 198,
+      "excerpt_fragments": [
+        {
+          "line_start": 180,
+          "line_end": 182,
+          "text": "\t\tpermission, ok := permissionForCommand(route.command)\n\t\tif !ok {\n\t\t\ts.writeError(w, http.StatusForbidden, \"route has no authorization policy\")"
+        },
+        {
+          "line_start": 196,
+          "line_end": 198,
+          "text": "\t\t\ts.auditRequest(\"\", permission, \"deny\", \"authentication or authorization failed\")\n\t\t\ts.writeResponse(w, nil, err)\n\t\t\treturn"
+        }
+      ]
+    },
+    "CONTROL_DIAGNOSTIC_HANDLER": {
+      "path": "pkg/runtime/control/server.go",
+      "sha256": "b93f052f3db889cb347c3027b91fdce850b086f44198b5f595a593579df70276",
+      "line_start": 266,
+      "line_end": 272,
+      "excerpt_fragments": [
+        {
+          "line_start": 266,
+          "line_end": 268,
+          "text": "func (s *APIServer) handleAPIObservabilityHealth(w http.ResponseWriter, r *http.Request) {\n\tif s.cp == nil || s.cp.Diagnostics() == nil {\n\t\ts.writeError(w, http.StatusNotImplemented, \"diagnostics not available\")"
+        },
+        {
+          "line_start": 270,
+          "line_end": 272,
+          "text": "\t}\n\treport := s.cp.Diagnostics().HealthReport(r.Context())\n\ts.writeResponse(w, &ManagementResponse{Status: \"ok\", Payload: report}, nil)"
+        }
+      ]
+    },
+    "CONTROL_DIAGNOSTIC_ACCESSOR": {
+      "path": "pkg/runtime/control/control.go",
+      "sha256": "d7ff6be80c27830f63f8e77d7790d9e43fa8c2951fbe9dbac8297e64709830e8",
+      "line_start": 101,
+      "line_end": 107,
+      "excerpt_fragments": [
+        {
+          "line_start": 101,
+          "line_end": 103,
+          "text": "// Diagnostics returns the diagnostics engine, or nil if not created.\nfunc (cp *ControlPlane) Diagnostics() *observability.DiagnosticsEngine {\n\tif cp.runtime == nil {"
+        },
+        {
+          "line_start": 105,
+          "line_end": 107,
+          "text": "\t}\n\t// Diagnostics engine is stored in the control plane or runtime\n\treturn cp.runtime.Diagnostics()"
+        }
+      ]
+    },
+    "CONTROL_HEALTHZ": {
+      "path": "pkg/runtime/control/server.go",
+      "sha256": "b93f052f3db889cb347c3027b91fdce850b086f44198b5f595a593579df70276",
+      "line_start": 150,
+      "line_end": 158,
+      "excerpt_fragments": [
+        {
+          "line_start": 150,
+          "line_end": 152,
+          "text": "\tw.Header().Set(\"Content-Type\", \"application/json\")\n\tw.Header().Set(\"Cache-Control\", \"no-store\")\n\tif s.cp == nil || s.cp.State() != StateRunning {"
+        },
+        {
+          "line_start": 156,
+          "line_end": 158,
+          "text": "\t}\n\tw.WriteHeader(http.StatusOK)\n\t_, _ = w.Write([]byte(`{\"status\":\"ok\"}`))"
+        }
+      ]
+    },
+    "DIAGNOSTIC_REPORT": {
+      "path": "pkg/runtime/observability/diagnostics.go",
+      "sha256": "a4654c2f627c7031636df2a43170c6c5cb3f1cd03d06c2b232e1e9b3af434c33",
+      "line_start": 223,
+      "line_end": 242,
+      "excerpt_fragments": [
+        {
+          "line_start": 223,
+          "line_end": 225,
+          "text": "// HealthReport produces a health report for all registered subsystems.\nfunc (de *DiagnosticsEngine) HealthReport(ctx context.Context) []DiagnosticHealth {\n\tde.mu.RLock()"
+        },
+        {
+          "line_start": 240,
+          "line_end": 242,
+          "text": "\t\tresult = append(result, h)\n\t}\n\treturn result"
+        }
+      ]
+    },
+    "HEALTH_ENUM": {
+      "path": "pkg/runtime/core/types.go",
+      "sha256": "4ae3e72b3dcab978469467fe060f59743911431946ab0c7b3ddf71cd19d09320",
+      "line_start": 128,
+      "line_end": 146,
+      "excerpt_fragments": [
+        {
+          "line_start": 128,
+          "line_end": 130,
+          "text": "// HealthStatus represents the aggregate health of a subsystem.\ntype HealthStatus int8\n"
+        },
+        {
+          "line_start": 144,
+          "line_end": 146,
+          "text": "\t\treturn \"CRITICAL\"\n\tdefault:\n\t\treturn \"UNKNOWN\""
+        }
+      ]
+    },
+    "HEALTH_REGISTRATION": {
+      "path": "pkg/runtime/observability/health.go",
+      "sha256": "faa438734d524cb88950c1ba7965ce13050161e30a8a2979f501332fcff1c4e0",
+      "line_start": 64,
+      "line_end": 70,
+      "excerpt_fragments": [
+        {
+          "line_start": 64,
+          "line_end": 66,
+          "text": "// Register adds or replaces a check. Registration is not an OK observation.\nfunc (hr *HealthRegistry) Register(check HealthCheck) {\n\tname := check.Name()"
+        },
+        {
+          "line_start": 68,
+          "line_end": 70,
+          "text": "\tdefer hr.mu.Unlock()\n\thr.checks[name] = &healthCheckRegistration{check: check, status: core.HealthDegraded}\n}"
+        }
+      ]
+    },
+    "HEALTH_AGGREGATION": {
+      "path": "pkg/runtime/observability/health.go",
+      "sha256": "faa438734d524cb88950c1ba7965ce13050161e30a8a2979f501332fcff1c4e0",
+      "line_start": 206,
+      "line_end": 220,
+      "excerpt_fragments": [
+        {
+          "line_start": 206,
+          "line_end": 208,
+          "text": "// Status returns the worst current check status. An empty or unobserved\n// registry is degraded; OK requires a completed, valid, uncanceled check.\nfunc (hr *HealthRegistry) Status() core.HealthStatus {"
+        },
+        {
+          "line_start": 218,
+          "line_end": 220,
+          "text": "\t\t}\n\t}\n\treturn worst"
+        }
+      ]
+    },
+    "EXISTING_HOTSPOT_TESTS": {
+      "path": "pkg/runtime/hotspot/hotspot_test.go",
+      "sha256": "5a5ec066bc78874a4c539e34ecb070b2a24b879e9311f9cf53d18ba356fb8f14",
+      "line_start": 822,
+      "line_end": 844,
+      "excerpt_fragments": [
+        {
+          "line_start": 822,
+          "line_end": 824,
+          "text": "func TestSoftwareThermalProbe(t *testing.T) {\n\tprobe := NewSoftwareThermalProbe()\n\tstate, err := probe.ReadThermal()"
+        },
+        {
+          "line_start": 842,
+          "line_end": 844,
+          "text": "\tif state.BatteryLevel != 100 {\n\t\tt.Fatalf(\"expected 100%% battery, got %f\", state.BatteryLevel)\n\t}"
+        }
+      ]
+    },
+    "EXISTING_INJECTED_STATES": {
+      "path": "pkg/runtime/hotspot/hotspot_test.go",
+      "sha256": "5a5ec066bc78874a4c539e34ecb070b2a24b879e9311f9cf53d18ba356fb8f14",
+      "line_start": 208,
+      "line_end": 228,
+      "excerpt_fragments": [
+        {
+          "line_start": 208,
+          "line_end": 210,
+          "text": "func TestHotspotManagerThermalPowerState(t *testing.T) {\n\thm := NewHotspotManager(DefaultHotspotConfig(), DefaultConnectivityPolicy(), nil)\n"
+        },
+        {
+          "line_start": 226,
+          "line_end": 228,
+          "text": "\tif ps.BatteryLevel != 25 {\n\t\tt.Fatalf(\"expected 25%%, got %f\", ps.BatteryLevel)\n\t}"
+        }
+      ]
+    },
+    "EXISTING_PLATFORM_TESTS": {
+      "path": "pkg/runtime/platform/platform_test.go",
+      "sha256": "f1f97016c439eb84c4aa6d614a31dc4c4a16e7dc2fd7cf08d1eb4ddd72632d04",
+      "line_start": 295,
+      "line_end": 317,
+      "excerpt_fragments": [
+        {
+          "line_start": 295,
+          "line_end": 297,
+          "text": "func TestPlatformHealthCheckers(t *testing.T) {\n\tpc := NewPlatformHealthChecker()\n\tif pc.Name() != \"platform\" {"
+        },
+        {
+          "line_start": 315,
+          "line_end": 317,
+          "text": "func TestProbeOnBattery(t *testing.T) {\n\tonBattery := probeOnBattery()\n\t_ = onBattery // just ensure no panic"
+        }
+      ]
+    },
+    "HEALTH_NORMALIZATION": {
+      "path": "pkg/runtime/observability/health.go",
+      "sha256": "faa438734d524cb88950c1ba7965ce13050161e30a8a2979f501332fcff1c4e0",
+      "line_start": 181,
+      "line_end": 194,
+      "excerpt_fragments": [
+        {
+          "line_start": 181,
+          "line_end": 183,
+          "text": "func observeHealthCheck(ctx context.Context, check HealthCheck) (status core.HealthStatus) {\n\tstatus = core.HealthCritical\n\tdefer func() {"
+        },
+        {
+          "line_start": 192,
+          "line_end": 194,
+          "text": "\t\treturn core.HealthDegraded\n\t}\n\treturn check.Check(ctx)"
+        }
+      ]
+    },
+    "EXISTING_HEALTH_PROPERTIES": {
+      "path": "pkg/runtime/observability/health_properties_test.go",
+      "sha256": "84e78e10d30ad862c38abf478d31533d884be25d976d4fbf407873564b71d7de",
+      "line_start": 50,
+      "line_end": 74,
+      "excerpt_fragments": [
+        {
+          "line_start": 50,
+          "line_end": 52,
+          "text": "func TestHealthPropertiesRegistrationIsNotAnObservation(t *testing.T) {\n\thr := NewHealthRegistry(time.Hour)\n\thealthPropertyAssert(t, hr, map[string]core.HealthStatus{})"
+        },
+        {
+          "line_start": 72,
+          "line_end": 74,
+          "text": "\thr.Register(healthPropertyFixed(\"probe\", core.HealthOK))\n\thealthPropertyAssert(t, hr, map[string]core.HealthStatus{\"probe\": core.HealthDegraded})\n\thr.Stop()"
+        }
+      ]
+    },
+    "EXISTING_HEALTH_MATRIX": {
+      "path": "pkg/runtime/observability/health_properties_test.go",
+      "sha256": "84e78e10d30ad862c38abf478d31533d884be25d976d4fbf407873564b71d7de",
+      "line_start": 77,
+      "line_end": 97,
+      "excerpt_fragments": [
+        {
+          "line_start": 77,
+          "line_end": 79,
+          "text": "func TestHealthPropertiesAggregateMatrix(t *testing.T) {\n\tfor count, combinations := 0, 1; count <= 4; count, combinations = count+1, combinations*3 {\n\t\tfor code := 0; code < combinations; code++ {"
+        },
+        {
+          "line_start": 95,
+          "line_end": 97,
+          "text": "\t\t\thr.Stop()\n\t\t}\n\t}"
+        }
+      ]
+    }
+  },
+  "integrity_checks": {
+    "status": "LOCAL_ARTIFACT_CHECKS_ONLY",
+    "checked_at_utc": "2026-12-07T12:11:11.973Z",
+    "runtime_validation": "NOT_RUN",
+    "evidence_references_resolved": true,
+    "evidence_fragments_match_captured_source": true,
+    "source_file_rechecks": 322,
+    "concurrent_changes_incorporated": [
+      "pkg/runtime/acceleration/acceleration.go",
+      "pkg/runtime/acceleration/acceleration_test.go",
+      "pkg/runtime/api/runtime.go",
+      "pkg/runtime/api/telemetry_lifecycle_test.go",
+      "pkg/runtime/distributed/membership_properties_test.go",
+      "pkg/runtime/distributed/membership_swim.go",
+      "pkg/runtime/observability/observability_test.go",
+      "pkg/runtime/observability/recorder.go",
+      "pkg/runtime/resilience/actions_properties_test.go"
+    ],
+    "source_snapshot_not_atomic": "Files are individually captured from a concurrently edited working tree; claims are pinned to the per-file SHA256, not a claimed atomic commit.",
+    "protected_test": {
+      "path": "pkg/runtime/hotspot/hotspot_test.go",
+      "sha256_at_capture": "5a5ec066bc78874a4c539e34ecb070b2a24b879e9311f9cf53d18ba356fb8f14",
+      "sha256_at_final_read": "5a5ec066bc78874a4c539e34ecb070b2a24b879e9311f9cf53d18ba356fb8f14",
+      "unchanged_since_capture": true,
+      "written_by_this_task": false
+    },
+    "write_boundary": "Only reality/unmeasured-sensors.json is written by this task. All Go/test files are read-only."
+  },
+  "concurrent_repairs": {
+    "observed_at_utc": "2026-12-07T11:59:21.604Z",
+    "path": "pkg/runtime/observability/health.go",
+    "previous_sha256": "aa9f0c9b78d8c7611d1399b55bfce9c35dd440500870298779899c485b23bbc6",
+    "current_sha256": "faa438734d524cb88950c1ba7965ce13050161e30a8a2979f501332fcff1c4e0",
+    "preserved": "Registration now starts degraded, an empty registry is degraded, runner lifetime/context handling changed, and health_properties_test.go provides property-style coverage. This task edits neither file.",
+    "remaining": "Unconditional hardware check bodies and scalar sensor coverage remain as audited.",
+    "runtime_validation": "NOT_RUN_BY_THIS_TASK"
+  }
+}

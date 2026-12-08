@@ -69,6 +69,9 @@ func (r *Role) HasPermission(action Action, resource Resource) bool {
 func (r *Role) Clone() *Role {
 	perms := make([]Permission, len(r.Permissions))
 	copy(perms, r.Permissions)
+	for i := range perms {
+		perms[i].Conditions = append([]Condition(nil), r.Permissions[i].Conditions...)
+	}
 	parents := make([]RoleID, len(r.Parents))
 	copy(parents, r.Parents)
 	return &Role{
@@ -149,11 +152,11 @@ func NewRBACEngine() *RBACEngine {
 		assignments: make(map[IdentityID][]RoleID),
 	}
 	// Register built-in roles
-	e.roles[RoleAdmin.ID] = RoleAdmin
-	e.roles[RoleOperator.ID] = RoleOperator
-	e.roles[RoleDeveloper.ID] = RoleDeveloper
-	e.roles[RoleObserver.ID] = RoleObserver
-	e.roles[RoleNone.ID] = RoleNone
+	e.roles[RoleAdmin.ID] = RoleAdmin.Clone()
+	e.roles[RoleOperator.ID] = RoleOperator.Clone()
+	e.roles[RoleDeveloper.ID] = RoleDeveloper.Clone()
+	e.roles[RoleObserver.ID] = RoleObserver.Clone()
+	e.roles[RoleNone.ID] = RoleNone.Clone()
 	return e
 }
 
@@ -164,7 +167,7 @@ func (e *RBACEngine) RegisterRole(role *Role) error {
 	}
 	e.mu.Lock()
 	defer e.mu.Unlock()
-	e.roles[role.ID] = role
+	e.roles[role.ID] = role.Clone()
 	return nil
 }
 
@@ -210,37 +213,41 @@ func (e *RBACEngine) RevokeRole(identity IdentityID, role RoleID) error {
 // HasPermission checks if an identity has a permission, including inherited roles.
 // Role hierarchy depth is bounded at 3 to prevent recursion loops.
 func (e *RBACEngine) HasPermission(identity IdentityID, action Action, resource Resource) bool {
+	return e.hasPermission(identity, action, resource, nil)
+}
+
+func permissionMatches(perm Permission, action Action, resource Resource) bool {
+	return (perm.Action == action && (perm.Resource == resource || perm.Resource == Resource("*"))) ||
+		(perm.Action == ActionAdminister && perm.Resource == Resource("*"))
+}
+
+func (e *RBACEngine) hasPermission(identity IdentityID, action Action, resource Resource, accept func(Permission) bool) bool {
+	if e == nil {
+		return false
+	}
 	e.mu.RLock()
-	assignedRoles := e.assignments[identity]
-	e.mu.RUnlock()
+	defer e.mu.RUnlock()
 
-	// Walk role assignments and parents (bounded depth 3)
-	seen := make(map[RoleID]bool)
-	var check func(rid RoleID, depth int) bool
+	// Evaluate one consistent snapshot of assignments and their role hierarchy.
+	seen := make(map[RoleID]int)
+	var check func(RoleID, int) bool
 	check = func(rid RoleID, depth int) bool {
-		if depth > 3 || seen[rid] {
+		if depth > 3 {
 			return false
 		}
-		seen[rid] = true
-
-		e.mu.RLock()
-		role, exists := e.roles[rid]
-		e.mu.RUnlock()
-
-		if !exists {
+		if previous, ok := seen[rid]; ok && previous <= depth {
 			return false
 		}
-
-		// Direct permission check
-		if role.HasPermission(action, resource) {
-			return true
+		seen[rid] = depth
+		role := e.roles[rid]
+		if role == nil {
+			return false
 		}
-		// Administer implies everything
-		if role.HasPermission(ActionAdminister, Resource("*")) {
-			return true
+		for _, perm := range role.Permissions {
+			if permissionMatches(perm, action, resource) && (accept == nil || accept(perm)) {
+				return true
+			}
 		}
-
-		// Check inherited roles
 		for _, parent := range role.Parents {
 			if check(parent, depth+1) {
 				return true
@@ -248,8 +255,7 @@ func (e *RBACEngine) HasPermission(identity IdentityID, action Action, resource 
 		}
 		return false
 	}
-
-	for _, rid := range assignedRoles {
+	for _, rid := range e.assignments[identity] {
 		if check(rid, 0) {
 			return true
 		}
@@ -350,33 +356,15 @@ func NewAccessController(rbac *RBACEngine, abac *ABACEngine) *AccessController {
 // CheckAccess checks if an identity can perform an action on a resource.
 // Returns nil if allowed, error with reason if denied.
 func (ac *AccessController) CheckAccess(identity IdentityID, action Action, resource Resource, ctx map[string]string) error {
-	// RBAC check first (fast path)
-	if !ac.rbac.HasPermission(identity, action, resource) {
-		return fmt.Errorf("access denied: identity %s has no %s permission on %s",
-			identity, action, resource)
+	if ac == nil || ac.rbac == nil {
+		return fmt.Errorf("access controller is unavailable")
 	}
-
-	// If there are ABAC conditions, evaluate them
-	if len(ctx) > 0 {
-		abacCtx := ABACContext{
-			Subject:  identity,
-			Resource: resource,
-			Action:   action,
-			Attrs:    ctx,
-		}
-		// Evaluate all permissions that match action+resource
-		for _, role := range ac.rbac.ListRoles() {
-			for _, perm := range role.Permissions {
-				if perm.Action == action && perm.Resource == resource {
-					if !ac.abac.Eval(perm, abacCtx) {
-						return fmt.Errorf("access denied: ABAC conditions not met for %s %s",
-							action, resource)
-					}
-				}
-			}
-		}
+	abacCtx := ABACContext{Subject: identity, Resource: resource, Action: action, Attrs: ctx}
+	if !ac.rbac.hasPermission(identity, action, resource, func(perm Permission) bool {
+		return len(perm.Conditions) == 0 || (ac.abac != nil && ac.abac.Eval(perm, abacCtx))
+	}) {
+		return fmt.Errorf("access denied: identity %s has no matching %s grant on %s with satisfied conditions", identity, action, resource)
 	}
-
 	return nil
 }
 

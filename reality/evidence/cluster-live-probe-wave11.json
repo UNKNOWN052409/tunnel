@@ -1,0 +1,497 @@
+{
+  "diagnostics": [],
+  "samples": {
+    "head": {
+      "accounting": "affinity+cgroup_ancestors+MemAvailable",
+      "affinity": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "cgroup_count": 4,
+      "cpu": 12,
+      "cpu_pressure": 4.22,
+      "hostname": "vps-5a8c6940",
+      "identity": "23e4566863f62e87d4f827f08b069a9abd8f87aefb0698c6606ba64b7fec50d0",
+      "memory_bytes": 5784432640,
+      "memory_pressure": 0,
+      "pids_available": 76646,
+      "remote_sampled_at": 1796668652.1993573,
+      "sampled_at": 1796668652.2527156
+    },
+    "ms-terminal@ms-dm-01.tail42abc9.ts.net:2222": {
+      "accounting": "affinity+cgroup_ancestors+MemAvailable",
+      "affinity": [
+        0,
+        1
+      ],
+      "cgroup_count": 13,
+      "cpu": 2,
+      "cpu_pressure": 0,
+      "hostname": "studio-dracmac-d-01-281385-42be-694c85cf56-57lsm",
+      "identity": "b784ed661cc7adc6667ed04a0877da94560df560954033b662715f77be9c825d",
+      "memory_bytes": 5634777088,
+      "memory_pressure": 0,
+      "pids_available": null,
+      "remote_sampled_at": 1796668655.5309224,
+      "sampled_at": 1796668655.6573107
+    },
+    "ms-terminal@ms-dm-02.tail42abc9.ts.net:2222": {
+      "accounting": "affinity+cgroup_ancestors+MemAvailable",
+      "affinity": [
+        0,
+        1
+      ],
+      "cgroup_count": 13,
+      "cpu": 2,
+      "cpu_pressure": 0,
+      "hostname": "studio-dracmac-d-02-281386-29af-9bd545bf9-p9zr6",
+      "identity": "b8ce9af3acc080d958014a56b2be0a34fb8b76ba64c19c2b836d12fc2f7f5117",
+      "memory_bytes": 11215630336,
+      "memory_pressure": 0,
+      "pids_available": null,
+      "remote_sampled_at": 1796668654.962254,
+      "sampled_at": 1796668655.0857513
+    },
+    "ms-terminal@ms-dm-03.tail42abc9.ts.net:2222": {
+      "accounting": "affinity+cgroup_ancestors+MemAvailable",
+      "affinity": [
+        0,
+        1
+      ],
+      "cgroup_count": 13,
+      "cpu": 2,
+      "cpu_pressure": 0,
+      "hostname": "studio-dracmac-d-03-281387-f44e-845f9ccfdd-pc4zj",
+      "identity": "cc5bbf1c17606d559e55f567b339475c8c2680691174c99ecd722c043e475a88",
+      "memory_bytes": 10142502912,
+      "memory_pressure": 0,
+      "pids_available": null,
+      "remote_sampled_at": 1796668656.0758488,
+      "sampled_at": 1796668656.2099268
+    },
+    "ms-terminal@ms-dm-04.tail42abc9.ts.net:2222": {
+      "accounting": "affinity+cgroup_ancestors+MemAvailable",
+      "affinity": [
+        0,
+        1
+      ],
+      "cgroup_count": 13,
+      "cpu": 2,
+      "cpu_pressure": 0,
+      "hostname": "studio-dracmac-d-04-281388-2934-6c49cb7cb4-ttwwc",
+      "identity": "3fdf770e1d67abb4c4c01ae0d80dc19e9de8b7267e0ae92bf59e80c7f7d93e3d",
+      "memory_bytes": 11158847488,
+      "memory_pressure": 0,
+      "pids_available": null,
+      "remote_sampled_at": 1796668655.0956008,
+      "sampled_at": 1796668655.2316399
+    },
+    "ms-terminal@ms-dm-05.tail42abc9.ts.net:2222": {
+      "accounting": "affinity+cgroup_ancestors+MemAvailable",
+      "affinity": [
+        0,
+        1
+      ],
+      "cgroup_count": 13,
+      "cpu": 2,
+      "cpu_pressure": 0,
+      "hostname": "studio-dracmac-d-05-281389-a5ad-5b58494f5d-rp8sp",
+      "identity": "77a7174962d64fc72536499cc71b2d1aac8d1263b5b30559f0ab78a894fb4d28",
+      "memory_bytes": 11623702528,
+      "memory_pressure": 0,
+      "pids_available": null,
+      "remote_sampled_at": 1796668655.0019834,
+      "sampled_at": 1796668655.127793
+    },
+    "ms-terminal@ms-mw-01.tail42abc9.ts.net:2222": {
+      "accounting": "affinity+cgroup_ancestors+MemAvailable",
+      "affinity": [
+        0,
+        1
+      ],
+      "cgroup_count": 13,
+      "cpu": 2,
+      "cpu_pressure": 0,
+      "hostname": "studio-meowghost-web-terminal-281284-36f6-5fb8c7c89c-nd4j6",
+      "identity": "5ddbe2a0016817b7716cfabd0431752d99c34285ecf82cc5c7c4a98c452ef435",
+      "memory_bytes": 11958317056,
+      "memory_pressure": 0,
+      "pids_available": null,
+      "remote_sampled_at": 1796668655.053785,
+      "sampled_at": 1796668655.1856294
+    },
+    "ms-terminal@ms-mw-2.tail42abc9.ts.net:2222": {
+      "accounting": "affinity+cgroup_ancestors+MemAvailable",
+      "affinity": [
+        0,
+        1
+      ],
+      "cgroup_count": 13,
+      "cpu": 2,
+      "cpu_pressure": 0,
+      "hostname": "studio-meowghost-web-terminal-2-281308-9fb1-7659886c66-bwdgq",
+      "identity": "840ff0612cf7f25f93496349cb7c111e0711f7d57d64e798bffdbe435568eb05",
+      "memory_bytes": 12668817408,
+      "memory_pressure": 0,
+      "pids_available": null,
+      "remote_sampled_at": 1796668655.1531572,
+      "sampled_at": 1796668655.2798815
+    },
+    "ms-terminal@ms-mw-3.tail42abc9.ts.net:2222": {
+      "accounting": "affinity+cgroup_ancestors+MemAvailable",
+      "affinity": [
+        0,
+        1
+      ],
+      "cgroup_count": 13,
+      "cpu": 2,
+      "cpu_pressure": 0,
+      "hostname": "studio-meowghost-web-terminal-3-281315-7743-6467cc7bb8-bfvcg",
+      "identity": "2456ef51c39603ac9d91907e0fe487f295d0ac2bf3e79c2f21d32f15a0d4efa3",
+      "memory_bytes": 8203038720,
+      "memory_pressure": 0,
+      "pids_available": null,
+      "remote_sampled_at": 1796668655.13458,
+      "sampled_at": 1796668655.27077
+    },
+    "ms-terminal@ms-mw-4.tail42abc9.ts.net:2222": {
+      "accounting": "affinity+cgroup_ancestors+MemAvailable",
+      "affinity": [
+        0,
+        1
+      ],
+      "cgroup_count": 13,
+      "cpu": 2,
+      "cpu_pressure": 0,
+      "hostname": "studio-meowghost-web-terminal-4-281384-3d1e-594bb55b45-m86xz",
+      "identity": "b0b58423c2fd5bcfa71655f488ad58c297d852c0f42dc878bad5f6defc18d5a9",
+      "memory_bytes": 5927993344,
+      "memory_pressure": 0,
+      "pids_available": null,
+      "remote_sampled_at": 1796668655.9398625,
+      "sampled_at": 1796668656.0735626
+    },
+    "ms-terminal@ms-mw-fastghost.tail42abc9.ts.net:2222": {
+      "accounting": "affinity+cgroup_ancestors+MemAvailable",
+      "affinity": [
+        0,
+        1
+      ],
+      "cgroup_count": 13,
+      "cpu": 2,
+      "cpu_pressure": 0,
+      "hostname": "studio-meowghost-fastghost-281276-a297-99848dc9b-2r9l2",
+      "identity": "168f0186a0ff0d156096f5ec9aab3ac3e1884b7fb37555ef7e4cfcd68444bc6a",
+      "memory_bytes": 10656923648,
+      "memory_pressure": 0,
+      "pids_available": null,
+      "remote_sampled_at": 1796668655.0374532,
+      "sampled_at": 1796668655.1600997
+    },
+    "ms-terminal@ms-node-03.tail42abc9.ts.net:2222": {
+      "accounting": "affinity+cgroup_ancestors+MemAvailable",
+      "affinity": [
+        0,
+        1
+      ],
+      "cgroup_count": 13,
+      "cpu": 2,
+      "cpu_pressure": 0,
+      "hostname": "studio-yooounknown-node-03-281380-460d-69dd7cb69d-j56dv",
+      "identity": "f2414f465a35c9f8d6b2d8bed8497a96d1d13b3ad1cb45edba75256a73389779",
+      "memory_bytes": 11418062848,
+      "memory_pressure": 0,
+      "pids_available": null,
+      "remote_sampled_at": 1796668655.7955718,
+      "sampled_at": 1796668655.9242861
+    },
+    "ms-terminal@ms-node-04.tail42abc9.ts.net:2222": {
+      "accounting": "affinity+cgroup_ancestors+MemAvailable",
+      "affinity": [
+        0,
+        1
+      ],
+      "cgroup_count": 13,
+      "cpu": 2,
+      "cpu_pressure": 0,
+      "hostname": "studio-yooounknown-node-04-281381-ecc8-64c8fbf49f-9f2m2",
+      "identity": "e137bafc30ff8e9aa5df547a0e718f764106b362611d9de30cce6c6750351d64",
+      "memory_bytes": 9558691840,
+      "memory_pressure": 0,
+      "pids_available": null,
+      "remote_sampled_at": 1796668657.0285022,
+      "sampled_at": 1796668657.171731
+    },
+    "ms-terminal@ms-unkn-node-2.tail42abc9.ts.net:2222": {
+      "accounting": "affinity+cgroup_ancestors+MemAvailable",
+      "affinity": [
+        0,
+        1
+      ],
+      "cgroup_count": 13,
+      "cpu": 2,
+      "cpu_pressure": 0,
+      "hostname": "studio-unknown1927-unkn-node-2-281629-885a-79d5c6f559-28h2d",
+      "identity": "f429c6df03ec42972d567c24fdd75b4613a0b429a70ce8ddb10e5f88efed680c",
+      "memory_bytes": 8863662080,
+      "memory_pressure": 0,
+      "pids_available": null,
+      "remote_sampled_at": 1796668656.0152338,
+      "sampled_at": 1796668656.133359
+    },
+    "ms-terminal@ms-unkn-node-3.tail42abc9.ts.net:2222": {
+      "accounting": "affinity+cgroup_ancestors+MemAvailable",
+      "affinity": [
+        0,
+        1
+      ],
+      "cgroup_count": 13,
+      "cpu": 2,
+      "cpu_pressure": 0,
+      "hostname": "studio-unknown1927-unkn-node-3-281630-c129-7768d8d98c-f2b6z",
+      "identity": "55f6f144cc53f72c920bbca2120c4dcf1288393e825b47c4c8a2f0174206cbd8",
+      "memory_bytes": 11438268416,
+      "memory_pressure": 0,
+      "pids_available": null,
+      "remote_sampled_at": 1796668655.0347927,
+      "sampled_at": 1796668655.156961
+    },
+    "ms-terminal@ms-unkn-node-4.tail42abc9.ts.net:2222": {
+      "accounting": "affinity+cgroup_ancestors+MemAvailable",
+      "affinity": [
+        0,
+        1
+      ],
+      "cgroup_count": 13,
+      "cpu": 2,
+      "cpu_pressure": 0,
+      "hostname": "studio-unknown1927-unkn-node-4-281631-2399-6dc7dcd567-2hd5n",
+      "identity": "f576038704987f327491d82bee1834d39dee7f4d1c352108dc896c84494fe85d",
+      "memory_bytes": 12140544000,
+      "memory_pressure": 0,
+      "pids_available": null,
+      "remote_sampled_at": 1796668655.2625263,
+      "sampled_at": 1796668655.3889987
+    },
+    "ms-terminal@ms-unkn-node-5.tail42abc9.ts.net:2222": {
+      "accounting": "affinity+cgroup_ancestors+MemAvailable",
+      "affinity": [
+        0,
+        1
+      ],
+      "cgroup_count": 13,
+      "cpu": 2,
+      "cpu_pressure": 0,
+      "hostname": "studio-unknown1927-unkn-node-5-281632-4059-54fff6597b-6v25x",
+      "identity": "05b274b4a581c676d04854f3880c894305b817b9676bd116026c21cfe19934ca",
+      "memory_bytes": 10558988288,
+      "memory_pressure": 0,
+      "pids_available": null,
+      "remote_sampled_at": 1796668655.0495894,
+      "sampled_at": 1796668655.1760817
+    },
+    "ms-terminal@ms-unkn-node.tail42abc9.ts.net:2222": {
+      "accounting": "affinity+cgroup_ancestors+MemAvailable",
+      "affinity": [
+        0,
+        1
+      ],
+      "cgroup_count": 13,
+      "cpu": 2,
+      "cpu_pressure": 0,
+      "hostname": "studio-unknown1927-unkn-node-281628-4f99-8665f66856-wzdf6",
+      "identity": "9fa8005b2ecd3fabf1ce1722601c5fae08cce76531f5b1098f5555d33c9915a0",
+      "memory_bytes": 9899577344,
+      "memory_pressure": 0,
+      "pids_available": null,
+      "remote_sampled_at": 1796668655.41938,
+      "sampled_at": 1796668655.5877604
+    },
+    "ms-terminal@ms-yo-node-01.tail42abc9.ts.net:2222": {
+      "accounting": "affinity+cgroup_ancestors+MemAvailable",
+      "affinity": [
+        0,
+        1
+      ],
+      "cgroup_count": 13,
+      "cpu": 2,
+      "cpu_pressure": 0,
+      "hostname": "studio-yooounknown-node-01-281372-4c7a-6665548455-bttlx",
+      "identity": "3c5e47258c1b315bdb3014ba8ce87ee5b35de3913f8494a0af65d025e2c65053",
+      "memory_bytes": 6210801664,
+      "memory_pressure": 0,
+      "pids_available": null,
+      "remote_sampled_at": 1796668655.0152802,
+      "sampled_at": 1796668655.1422052
+    },
+    "ms-terminal@ms-yo-node-02.tail42abc9.ts.net:2222": {
+      "accounting": "affinity+cgroup_ancestors+MemAvailable",
+      "affinity": [
+        0,
+        1
+      ],
+      "cgroup_count": 13,
+      "cpu": 2,
+      "cpu_pressure": 0,
+      "hostname": "studio-yooounknown-node-02-281379-1e86-5d89bcb6bc-7xjbw",
+      "identity": "23686a2441c643b97d28276771d176eaa2f62e417987fbe27a9378e89488ec3d",
+      "memory_bytes": 8109641728,
+      "memory_pressure": 0,
+      "pids_available": null,
+      "remote_sampled_at": 1796668655.1787908,
+      "sampled_at": 1796668655.331586
+    }
+  },
+  "workers": {
+    "head": {
+      "host": "ms-vps-head",
+      "local": true,
+      "name": "vps-head",
+      "port": 2222,
+      "user": "ms-terminal"
+    },
+    "ms-terminal@ms-dm-01.tail42abc9.ts.net:2222": {
+      "host": "ms-dm-01.tail42abc9.ts.net",
+      "local": false,
+      "name": "ms-dm-01.tail42abc9.ts.net",
+      "port": 2222,
+      "user": "ms-terminal"
+    },
+    "ms-terminal@ms-dm-02.tail42abc9.ts.net:2222": {
+      "host": "ms-dm-02.tail42abc9.ts.net",
+      "local": false,
+      "name": "ms-dm-02.tail42abc9.ts.net",
+      "port": 2222,
+      "user": "ms-terminal"
+    },
+    "ms-terminal@ms-dm-03.tail42abc9.ts.net:2222": {
+      "host": "ms-dm-03.tail42abc9.ts.net",
+      "local": false,
+      "name": "ms-dm-03.tail42abc9.ts.net",
+      "port": 2222,
+      "user": "ms-terminal"
+    },
+    "ms-terminal@ms-dm-04.tail42abc9.ts.net:2222": {
+      "host": "ms-dm-04.tail42abc9.ts.net",
+      "local": false,
+      "name": "ms-dm-04.tail42abc9.ts.net",
+      "port": 2222,
+      "user": "ms-terminal"
+    },
+    "ms-terminal@ms-dm-05.tail42abc9.ts.net:2222": {
+      "host": "ms-dm-05.tail42abc9.ts.net",
+      "local": false,
+      "name": "ms-dm-05.tail42abc9.ts.net",
+      "port": 2222,
+      "user": "ms-terminal"
+    },
+    "ms-terminal@ms-mw-01.tail42abc9.ts.net:2222": {
+      "host": "ms-mw-01.tail42abc9.ts.net",
+      "local": false,
+      "name": "ms-mw-01.tail42abc9.ts.net",
+      "port": 2222,
+      "user": "ms-terminal"
+    },
+    "ms-terminal@ms-mw-2.tail42abc9.ts.net:2222": {
+      "host": "ms-mw-2.tail42abc9.ts.net",
+      "local": false,
+      "name": "ms-mw-2.tail42abc9.ts.net",
+      "port": 2222,
+      "user": "ms-terminal"
+    },
+    "ms-terminal@ms-mw-3.tail42abc9.ts.net:2222": {
+      "host": "ms-mw-3.tail42abc9.ts.net",
+      "local": false,
+      "name": "ms-mw-3.tail42abc9.ts.net",
+      "port": 2222,
+      "user": "ms-terminal"
+    },
+    "ms-terminal@ms-mw-4.tail42abc9.ts.net:2222": {
+      "host": "ms-mw-4.tail42abc9.ts.net",
+      "local": false,
+      "name": "ms-mw-4.tail42abc9.ts.net",
+      "port": 2222,
+      "user": "ms-terminal"
+    },
+    "ms-terminal@ms-mw-fastghost.tail42abc9.ts.net:2222": {
+      "host": "ms-mw-fastghost.tail42abc9.ts.net",
+      "local": false,
+      "name": "ms-mw-fastghost.tail42abc9.ts.net",
+      "port": 2222,
+      "user": "ms-terminal"
+    },
+    "ms-terminal@ms-node-03.tail42abc9.ts.net:2222": {
+      "host": "ms-node-03.tail42abc9.ts.net",
+      "local": false,
+      "name": "ms-node-03.tail42abc9.ts.net",
+      "port": 2222,
+      "user": "ms-terminal"
+    },
+    "ms-terminal@ms-node-04.tail42abc9.ts.net:2222": {
+      "host": "ms-node-04.tail42abc9.ts.net",
+      "local": false,
+      "name": "ms-node-04.tail42abc9.ts.net",
+      "port": 2222,
+      "user": "ms-terminal"
+    },
+    "ms-terminal@ms-unkn-node-2.tail42abc9.ts.net:2222": {
+      "host": "ms-unkn-node-2.tail42abc9.ts.net",
+      "local": false,
+      "name": "ms-unkn-node-2.tail42abc9.ts.net",
+      "port": 2222,
+      "user": "ms-terminal"
+    },
+    "ms-terminal@ms-unkn-node-3.tail42abc9.ts.net:2222": {
+      "host": "ms-unkn-node-3.tail42abc9.ts.net",
+      "local": false,
+      "name": "ms-unkn-node-3.tail42abc9.ts.net",
+      "port": 2222,
+      "user": "ms-terminal"
+    },
+    "ms-terminal@ms-unkn-node-4.tail42abc9.ts.net:2222": {
+      "host": "ms-unkn-node-4.tail42abc9.ts.net",
+      "local": false,
+      "name": "ms-unkn-node-4.tail42abc9.ts.net",
+      "port": 2222,
+      "user": "ms-terminal"
+    },
+    "ms-terminal@ms-unkn-node-5.tail42abc9.ts.net:2222": {
+      "host": "ms-unkn-node-5.tail42abc9.ts.net",
+      "local": false,
+      "name": "ms-unkn-node-5.tail42abc9.ts.net",
+      "port": 2222,
+      "user": "ms-terminal"
+    },
+    "ms-terminal@ms-unkn-node.tail42abc9.ts.net:2222": {
+      "host": "ms-unkn-node.tail42abc9.ts.net",
+      "local": false,
+      "name": "ms-unkn-node.tail42abc9.ts.net",
+      "port": 2222,
+      "user": "ms-terminal"
+    },
+    "ms-terminal@ms-yo-node-01.tail42abc9.ts.net:2222": {
+      "host": "ms-yo-node-01.tail42abc9.ts.net",
+      "local": false,
+      "name": "ms-yo-node-01.tail42abc9.ts.net",
+      "port": 2222,
+      "user": "ms-terminal"
+    },
+    "ms-terminal@ms-yo-node-02.tail42abc9.ts.net:2222": {
+      "host": "ms-yo-node-02.tail42abc9.ts.net",
+      "local": false,
+      "name": "ms-yo-node-02.tail42abc9.ts.net",
+      "port": 2222,
+      "user": "ms-terminal"
+    }
+  }
+}

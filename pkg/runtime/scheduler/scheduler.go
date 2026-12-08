@@ -6,6 +6,7 @@ package scheduler
 import (
 	"container/heap"
 	"context"
+	"fmt"
 	"math/rand"
 	"runtime"
 	"sync"
@@ -93,8 +94,7 @@ type worker struct {
 	parked     atomic.Bool
 	active     atomic.Bool
 	tasks      atomic.Int64
-	wakeReq    atomic.Bool   // non-blocking wake request; prevents lost wakeups
-	parkSignal chan struct{} // buffered(1) wake signal (safe with wakeReq guard)
+	parkSignal chan struct{}
 }
 
 func newWorker(id int, sched *Scheduler) *worker {
@@ -135,8 +135,10 @@ func DefaultConfig() Config {
 
 // Scheduler is a hybrid work-stealing task scheduler.
 type Scheduler struct {
-	cfg   Config
-	phase func() core.RuntimePhase
+	// startupMu serializes initial configuration with Start and task admission.
+	startupMu sync.RWMutex
+	cfg       Config
+	phase     func() core.RuntimePhase
 
 	workers  []*worker
 	shardedQ *ShardedQueue
@@ -202,8 +204,32 @@ func defaultWorkerCount() int {
 	return 4
 }
 
+// ConfigureBeforeStart applies runtime worker and deadline settings in place.
+// Nonpositive values retain New's default behavior. Configuration is frozen once
+// workers start, any task is admitted, or the scheduler is drained or stopped.
+func (s *Scheduler) ConfigureBeforeStart(workerCount int, taskTimeout time.Duration) error {
+	s.startupMu.Lock()
+	defer s.startupMu.Unlock()
+
+	if len(s.workers) != 0 || s.tasksSubmitted.Load() != 0 || s.stopped.Load() || s.drained.Load() {
+		return fmt.Errorf("scheduler: cannot configure after start, submission, drain, or stop")
+	}
+	if workerCount <= 0 {
+		workerCount = defaultWorkerCount()
+	}
+	if taskTimeout <= 0 {
+		taskTimeout = DefaultConfig().TaskTimeout
+	}
+	s.cfg.WorkerCount = workerCount
+	s.cfg.TaskTimeout = taskTimeout
+	return nil
+}
+
 // Start launches the worker goroutines.
 func (s *Scheduler) Start(ctx context.Context) error {
+	s.startupMu.Lock()
+	defer s.startupMu.Unlock()
+
 	// Guard against multiple Start calls
 	if len(s.workers) > 0 {
 		return nil
@@ -238,6 +264,7 @@ func (s *Scheduler) Submit(ctx context.Context, priority core.Priority, fn func(
 		return nil, ctx.Err()
 	}
 
+	s.startupMu.RLock()
 	taskID := s.nextID.Add(1)
 	task := &Task{
 		ID:       taskID,
@@ -249,6 +276,7 @@ func (s *Scheduler) Submit(ctx context.Context, priority core.Priority, fn func(
 	}
 
 	s.tasksSubmitted.Add(1)
+	s.startupMu.RUnlock()
 
 	// Fast path: if called from a worker goroutine, push to its local queue.
 	// This avoids global queue contention and enables work-stealing.
@@ -416,41 +444,34 @@ func (s *Scheduler) pushGlobal(task *Task) {
 	s.wakeOneWorker()
 }
 
-func (s *Scheduler) popGlobal() *Task {
-	return s.shardedQ.TryPop(0)
-}
-
 func (s *Scheduler) wakeOneWorker() {
 	s.parkedMu.Lock()
 	defer s.parkedMu.Unlock()
-
 	for len(s.parkedWorkers) > 0 {
-		// Pop last parked worker (LIFO for cache locality)
 		idx := s.parkedWorkers[len(s.parkedWorkers)-1]
 		s.parkedWorkers = s.parkedWorkers[:len(s.parkedWorkers)-1]
-
-		if idx < len(s.workers) {
-			w := s.workers[idx]
-			// Set wakeReq BEFORE checking parked. If the worker is between
-			// its wakeReq swap and the select, it will see wakeReq and loop.
-			w.wakeReq.Store(true)
-			if w.parked.Load() {
-				select {
-				case w.parkSignal <- struct{}{}:
-				default:
-				}
-				return
+		if idx < len(s.workers) && s.workers[idx].parked.Swap(false) {
+			select {
+			case s.workers[idx].parkSignal <- struct{}{}:
+			default:
 			}
-			// Worker is no longer parked; wakeReq remains set so it will
-			// recheck work on its next park-or-sleep attempt.
+			return
 		}
 	}
 }
 
-func (s *Scheduler) markParked(idx int) {
+func (s *Scheduler) markParked(idx int) bool {
 	s.parkedMu.Lock()
 	defer s.parkedMu.Unlock()
+	w := s.workers[idx]
+	// Register and recheck under the same lock used by the producer's wakeup.
+	if s.shardedQ.Len() != 0 {
+		w.parked.Store(false)
+		return false
+	}
+	w.parked.Store(true)
 	s.parkedWorkers = append(s.parkedWorkers, idx)
+	return true
 }
 
 func (s *Scheduler) stealWork(thiefID int) *Task {
@@ -506,17 +527,7 @@ func (w *worker) run(ctx context.Context) {
 			task = w.sched.stealWork(w.id)
 		}
 		if task == nil {
-			// Park: use wakeReq to prevent lost-wakeup race.
-			// Sequence:
-			//   1. Set wakeReq false, mark parked
-			//   2. Check if wakeReq became true while marking
-			//   3. If not, park on channel (safe from lost signal)
-			w.parked.Store(true)
-			w.sched.markParked(w.id)
-
-			// If wakeReq was set concurrently, loop instead of sleeping
-			if w.wakeReq.Swap(false) {
-				w.parked.Store(false)
+			if !w.sched.markParked(w.id) {
 				continue
 			}
 

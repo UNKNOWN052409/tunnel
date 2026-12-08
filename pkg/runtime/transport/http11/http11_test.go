@@ -4,6 +4,8 @@ import (
 	"context"
 	"testing"
 	"time"
+
+	"github.com/fabric/fabric-runtime/pkg/runtime/transport"
 )
 
 func TestNew(t *testing.T) {
@@ -19,6 +21,9 @@ func TestInfo(t *testing.T) {
 	if info.Name != "http" {
 		t.Errorf("expected http, got %s", info.Name)
 	}
+	if info.Security != transport.SecurityNone {
+		t.Errorf("unencrypted HTTP security = %v, want none", info.Security)
+	}
 }
 
 func TestCapabilities(t *testing.T) {
@@ -27,6 +32,9 @@ func TestCapabilities(t *testing.T) {
 	if !caps.Reliable {
 		t.Error("HTTP/1.1 should be reliable")
 	}
+	if caps.Encryption {
+		t.Error("HTTP/1.1 must not advertise endpoint encryption")
+	}
 }
 
 func TestHealth(t *testing.T) {
@@ -34,8 +42,8 @@ func TestHealth(t *testing.T) {
 	ctx, cancel := context.WithTimeout(context.Background(), 3*time.Second)
 	defer cancel()
 	health := tr.Health(ctx)
-	if !health.Alive {
-		t.Error("HTTP/1.1 Health should report alive")
+	if health.Alive || health.Error == "" || health.Latency != 0 {
+		t.Errorf("unprobed HTTP health = %+v", health)
 	}
 }
 

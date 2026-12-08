@@ -1,0 +1,128 @@
+{
+  "head": {
+    "args": [
+      "git",
+      "--git-dir=/root/projects/network-tunnel-latest/.reality-input/history",
+      "--work-tree=/root/projects/network-tunnel-latest",
+      "rev-parse",
+      "HEAD"
+    ],
+    "code": 0,
+    "stdout": "1badc40a05221ba1b1c1a116c5bd74594a576e06\n",
+    "stderr": "",
+    "seconds": 0.015222496003843844
+  },
+  "branch": {
+    "args": [
+      "git",
+      "--git-dir=/root/projects/network-tunnel-latest/.reality-input/history",
+      "--work-tree=/root/projects/network-tunnel-latest",
+      "symbolic-ref",
+      "--short",
+      "HEAD"
+    ],
+    "code": 0,
+    "stdout": "main\n",
+    "stderr": "",
+    "seconds": 0.0052458730060607195
+  },
+  "status": {
+    "args": [
+      "git",
+      "--git-dir=/root/projects/network-tunnel-latest/.reality-input/history",
+      "--work-tree=/root/projects/network-tunnel-latest",
+      "status",
+      "--porcelain=v1",
+      "--untracked-files=all"
+    ],
+    "code": 0,
+    "stdout": " M .gitignore\n M README.md\n M docs/ARCHITECTURE.md\n M docs/CONTRIBUTING.md\n M docs/report.md\n D docs/rule.md\n M mockup.md\n M pkg/runtime/config/config.go\n M pkg/runtime/config/history.go\n M pkg/runtime/distributed/membership_swim.go\n M pkg/runtime/distributed/session.go\n M pkg/runtime/hotspot/hotspot_test.go\n M pkg/runtime/memory/arena.go\n M pkg/runtime/memory/buffer.go\n M pkg/runtime/memory/slab.go\n M pkg/runtime/observability/metrics.go\n M pkg/runtime/optimize/optimize.go\n M pkg/runtime/resilience/history.go\n M pkg/runtime/scheduler/scheduler.go\n M pkg/runtime/scheduler/scheduler_test.go\n M pkg/runtime/security/token.go\n?? .github/workflows/contracts.yml\n?? AGENTS.md\n?? audit/REPORT.md\n?? audit/baseline-source.json.gz\n?? audit/claims.jsonl\n?? audit/code-metrics.json\n?? audit/conditions.json\n?? audit/deletions.json\n?? audit/evidence/ablation.json\n?? audit/evidence/benchmark.json\n?? audit/evidence/check-before-scheduler-fix.json\n?? audit/evidence/check.json\n?? audit/evidence/counterexamples.json\n?? audit/evidence/cursor_bounds_and_no_signed_overflow.proof.txt\n?? audit/evidence/diff-benchmark.json\n?? audit/evidence/final-review.json\n?? audit/evidence/fuzz.json\n?? audit/evidence/history-summary.json\n?? audit/evidence/pool_capacity_lower_bound.proof.txt\n?? audit/evidence/proofs-bitvector.json\n?? audit/evidence/proofs.json\n?? audit/evidence/red.json\n?? audit/evidence/scheduler-red.json\n?? audit/evidence/slab-red.json\n?? audit/evidence/verification.json\n?? audit/format-debt.json\n?? audit/inventory.json\n?? audit/original-text.json.gz\n?? audit/plan.json\n?? audit/preregistered.json\n?? audit/prose-pruning.json\n?? audit/public-api.json\n?? audit/regressions.json\n?? audit/removed-generated-files.json\n?? audit/rule-map.json\n?? audit/runner-lock.json\n?? audit/snapshots.json\n?? audit/source-receipt.json\n?? pkg/runtime/config/config_properties_test.go\n?? pkg/runtime/config/diff_benchmark_test.go\n?? pkg/runtime/memory/buffer_properties_test.go\n?? pkg/runtime/scheduler/scheduler_properties_test.go\n?? pkg/runtime/security/token_properties_test.go\n?? reality/baseline.json\n?? tools/audit/ablation.py\n?? tools/audit/benchmark_diff.py\n?? tools/audit/common.py\n?? tools/audit/counterexamples.py\n?? tools/audit/final_review.py\n?? tools/audit/inventory.py\n?? tools/audit/probes/security_test.go.txt\n?? tools/audit/prove.py\n?? tools/audit/restore_inputs.py\n?? tools/audit/run.py\n?? tools/audit/scheduler_red.py\n?? tools/audit/test_ablation.py\n?? tools/audit/verify.py\n?? tools/contracts/dead.go\n?? tools/contracts/main.go\n?? tools/contracts/main_test.go\n?? tools/reality/bootstrap.py\n",
+    "stderr": "",
+    "seconds": 0.03824787004850805
+  },
+  "diff": {
+    "args": [
+      "git",
+      "--git-dir=/root/projects/network-tunnel-latest/.reality-input/history",
+      "--work-tree=/root/projects/network-tunnel-latest",
+      "diff",
+      "--stat"
+    ],
+    "code": 0,
+    "stdout": " .gitignore                                 |   11 +\n README.md                                  |  144 +-\n docs/ARCHITECTURE.md                       |   65 -\n docs/CONTRIBUTING.md                       |  158 +--\n docs/report.md                             |   38 -\n docs/rule.md                               |  490 -------\n mockup.md                                  |   16 -\n pkg/runtime/config/config.go               |   12 +-\n pkg/runtime/config/history.go              |    3 +-\n pkg/runtime/distributed/membership_swim.go |   64 -\n pkg/runtime/distributed/session.go         |    9 -\n pkg/runtime/hotspot/hotspot_test.go        | 2082 ++++++++++++++--------------\n pkg/runtime/memory/arena.go                |   20 -\n pkg/runtime/memory/buffer.go               |   89 +-\n pkg/runtime/memory/slab.go                 |   33 +-\n pkg/runtime/observability/metrics.go       |   36 -\n pkg/runtime/optimize/optimize.go           |   10 -\n pkg/runtime/resilience/history.go          |   20 -\n pkg/runtime/scheduler/scheduler.go         |   50 +-\n pkg/runtime/scheduler/scheduler_test.go    |   13 +-\n pkg/runtime/security/token.go              |   46 +-\n 21 files changed, 1172 insertions(+), 2237 deletions(-)\n",
+    "stderr": "",
+    "seconds": 0.02329738298431039
+  },
+  "log": {
+    "args": [
+      "git",
+      "--git-dir=/root/projects/network-tunnel-latest/.reality-input/history",
+      "--work-tree=/root/projects/network-tunnel-latest",
+      "log",
+      "--format=%H %aI %s",
+      "-n",
+      "30"
+    ],
+    "code": 0,
+    "stdout": "1badc40a05221ba1b1c1a116c5bd74594a576e06 2026-10-03T15:45:08+05:30 auto: backup 2026-10-03 15:45\n4c0d825006615273d4c44ac52f37c853fabafa12 2026-07-23T20:48:30+05:30 Address remaining \u0930\u092b-\u092a\u091f\u094d\u091f\u0940 items and add deep cross-subsystem integration tests\nabd85c6312d8652263f8b90554c7466e78005a6c 2026-07-23T19:36:39+05:30 Clean up 69 unused-import workarounds and add tests for 14 previously untested packages\n9896c4103089319590b3627ace34e5435db5466d 2026-07-23T14:41:57+05:30 Phase 18.7.1 \u2014 Runtime Orchestrator\nbc708b2da07838d8ff6b764a9dfe0d5eb0f54d4e 2026-07-22T21:16:46+05:30 Move documentation into docs/ so code is visible at repo root\n998b7aa462d23c1fe056ac0927ae528cde3c4e05 2026-07-22T20:06:55+05:30 Initial commit: fabric-runtime network tunnel project\n",
+    "stderr": "",
+    "seconds": 0.010980822029523551
+  },
+  "fetch": {
+    "args": [
+      "git",
+      "--git-dir=/root/projects/network-tunnel-latest/.reality-input/history",
+      "--work-tree=/root/projects/network-tunnel-latest",
+      "fetch",
+      "--no-tags",
+      "origin"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": "From https://github.com/UNKNOWN052409/tunnel\n * [new branch]      auto-backup/daily/network-tunnel -> origin/auto-backup/daily/network-tunnel\n",
+    "seconds": 0.9671604739269242
+  },
+  "origin_head": {
+    "args": [
+      "git",
+      "--git-dir=/root/projects/network-tunnel-latest/.reality-input/history",
+      "--work-tree=/root/projects/network-tunnel-latest",
+      "rev-parse",
+      "origin/main"
+    ],
+    "code": 0,
+    "stdout": "1badc40a05221ba1b1c1a116c5bd74594a576e06\n",
+    "stderr": "",
+    "seconds": 0.007975853979587555
+  },
+  "ahead_behind": {
+    "args": [
+      "git",
+      "--git-dir=/root/projects/network-tunnel-latest/.reality-input/history",
+      "--work-tree=/root/projects/network-tunnel-latest",
+      "rev-list",
+      "--left-right",
+      "--count",
+      "HEAD...origin/main"
+    ],
+    "code": 0,
+    "stdout": "0\t0\n",
+    "stderr": "",
+    "seconds": 0.007462598965503275
+  },
+  "upstream_changes": {
+    "args": [
+      "git",
+      "--git-dir=/root/projects/network-tunnel-latest/.reality-input/history",
+      "--work-tree=/root/projects/network-tunnel-latest",
+      "log",
+      "--format=%H %aI %s",
+      "HEAD..origin/main"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": "",
+    "seconds": 0.00877729698549956
+  },
+  "deployment": "No deployment endpoint or production state supplied; not inferred from a build."
+}

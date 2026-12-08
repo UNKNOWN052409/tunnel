@@ -1,0 +1,953 @@
+{
+  "schema_version": 1,
+  "kind": "fabric-wave09-recorded-failure-analysis",
+  "created_at": "2026-12-07T18:05:51.007Z",
+  "scope": {
+    "repository": "D:/all project/network tunnel-latest",
+    "owned_output": "reality/evidence/network-wave09-failure-analysis.json",
+    "cohort_artifact_root": "/root/projects/network-tunnel-latest/artifacts/reality/architecture-wave09-20261207T172154Z-206c3494",
+    "analyzed_task_ordinals": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "measurement_window_utc": {
+      "started_at": "2026-12-07T17:22:42.48573392Z",
+      "ended_at": "2026-12-07T17:33:51.246790973Z"
+    },
+    "mode": "Bounded analysis of existing records only; no failed task replay, fresh highload probes, or cohort process-control commands.",
+    "recovery_pid_user_reported": 2300999,
+    "recovery_deadline_user_reported_utc": "2026-12-07T20:21:00Z",
+    "recovery_state_independently_rechecked": false
+  },
+  "verdict": {
+    "actual_six_task_cohort_passes": 0,
+    "recorded_failed_tasks": 6,
+    "client_correct_results": 2,
+    "client_correct_is_cohort_pass": false,
+    "root_cause_level": "Observed failure mechanisms established; underlying per-connection/link cause remains unknown.",
+    "finding": "The all-origins rejection is supported by actual timed manifest TLS-handshake timeouts/EOF, not missing endpoint metadata. Three tasks additionally fail to finish the required body by 180 seconds; H2/query instead fails at about 50 seconds after chunk EOF retry exhaustion. Two correct client results remain invalid two-origin comparisons.",
+    "topology_metadata_gate_defect_demonstrated": false,
+    "production_fix_justified_by_this_evidence": false,
+    "performance_winner_established": false
+  },
+  "failure_mechanisms": [
+    {
+      "id": "observed_manifest_path_failure",
+      "task_ids": [
+        "network-query-r01-H1",
+        "network-query-r01-H2",
+        "network-query-r01-H3",
+        "network-full-r01-H1",
+        "network-full-r01-H2"
+      ],
+      "evidence_pointers": [
+        "/result/endpoints",
+        "/result/requests"
+      ],
+      "conclusion": "The client emitted one failed endpoint check with a concrete TLS timeout or EOF. Both endpoint records are retained. This is a real failed protocol exchange on the forwarding/TLS path; it does not prove which hop failed."
+    },
+    {
+      "id": "incomplete_body_at_deadline",
+      "task_ids": [
+        "network-full-r01-H3",
+        "network-query-r01-H1",
+        "network-full-r01-H1"
+      ],
+      "evidence_pointers": [
+        "/result/error",
+        "/result/elapsed_ns",
+        "/result/data_response_body_bytes",
+        "/result/requests/2",
+        "/raw/exit/full_artifact"
+      ],
+      "conclusion": "Authenticated status-200 responses made partial body progress but did not reach the prescribed 33,554,432 bytes before the task context expired. This establishes failure to deliver within budget, not a pure link-throughput diagnosis."
+    },
+    {
+      "id": "chunk_retry_exhaustion",
+      "task_ids": [
+        "network-query-r01-H2"
+      ],
+      "evidence_pointers": [
+        "/result/error",
+        "/result/requests/5",
+        "/result/requests/7",
+        "/result/requests/9"
+      ],
+      "conclusion": "Chunk 2 failed with EOF on attempts 1, 2, and 3; the task ended at 50,010,563,487ns. Two concurrent context-canceled requests are consequences of the fatal exit."
+    },
+    {
+      "id": "correct_result_with_invalid_comparison_topology",
+      "task_ids": [
+        "network-query-r01-H3",
+        "network-full-r01-H2"
+      ],
+      "evidence_pointers": [
+        "/result/correct",
+        "/raw/exit/returncode",
+        "/result/endpoints",
+        "/validation_errors"
+      ],
+      "conclusion": "Correct output and exit zero prove result correctness using one surviving origin. They do not satisfy the preregistered all-origins requirement. Preserve passed=false."
+    }
+  ],
+  "raw_evidence": {
+    "dataset": {
+      "bytes": 33554432,
+      "sha256": "860695d952ff9b0725e73714d248ef898eabadafc55325bce861d25b4cc03fb2",
+      "query_oracle_digest": "7e9c9d0ef1c971efd2eb383d22d5905c3d8a034a99ac0c5b0eec6453e8490675"
+    },
+    "report_snapshot": {
+      "path": "/root/projects/network-tunnel-latest/artifacts/reality/architecture-wave09-20261207T172154Z-206c3494/report.json",
+      "sha256": "06ab1d5af2dc98761c1f340c721c895bc4d681081d278590985853b290c96fa5",
+      "observed_at": "2026-12-07T18:01:17.325507+00:00",
+      "scope": "Existing report snapshot. The report is mutable during recovery; hash identifies this read only. Original six task files are cited separately."
+    },
+    "tasks": [
+      {
+        "task_id": "network-full-r01-H3",
+        "ordinal": 1,
+        "hypothesis": "H3",
+        "workload": "full",
+        "artifact": {
+          "path": "/root/projects/network-tunnel-latest/artifacts/reality/architecture-wave09-20261207T172154Z-206c3494/tasks/network-full-r01-H3-2312362ea33f47b3.json",
+          "sha256": "28e2df1a0272f36595af3e8195f5a61f92a46f23c29fcce1b0142bb1ad3d8694",
+          "size_bytes": 45407
+        },
+        "raw_fields": {
+          "/task/ordinal": 1,
+          "/passed": false,
+          "/raw/exit/returncode": 1,
+          "/raw/exit/termination_reason": null,
+          "/result/correct": false,
+          "/result/error": "context deadline exceeded",
+          "/result/started_at": "2026-12-07T17:22:42.48573392Z",
+          "/result/ended_at": "2026-12-07T17:25:42.489930876Z",
+          "/result/elapsed_ns": 180004197046,
+          "/result/data_response_body_bytes": 4210688,
+          "/result/retries": 0,
+          "/result/endpoints": [
+            {
+              "endpoint": "https://127.0.0.1:24037",
+              "eligible": true,
+              "tls_server_name": "100.109.2.91"
+            },
+            {
+              "endpoint": "https://127.0.0.1:24058",
+              "eligible": true,
+              "tls_server_name": "100.127.54.12"
+            }
+          ],
+          "/validation_errors": [
+            "client exit/correctness gate failed",
+            "full-object task did not actually receive all object bytes",
+            "published full-object artifact missing or has wrong size/SHA",
+            "result object digest differs from prescribed dataset"
+          ]
+        },
+        "request_timings": [
+          {
+            "json_pointer": "/result/requests/0",
+            "raw_fields": {
+              "operation": "manifest",
+              "endpoint": "https://127.0.0.1:24058",
+              "elapsed_ns": 1138552774,
+              "status": 200,
+              "response_body_bytes_read": 8803,
+              "certificate_verified": true,
+              "tls_version": 772
+            }
+          },
+          {
+            "json_pointer": "/result/requests/1",
+            "raw_fields": {
+              "operation": "manifest",
+              "endpoint": "https://127.0.0.1:24037",
+              "elapsed_ns": 1304908909,
+              "status": 200,
+              "response_body_bytes_read": 8803,
+              "certificate_verified": true,
+              "tls_version": 772
+            }
+          },
+          {
+            "json_pointer": "/result/requests/2",
+            "raw_fields": {
+              "operation": "query-full",
+              "endpoint": "https://127.0.0.1:24037",
+              "started_at": "2026-12-07T17:22:43.790972939Z",
+              "ended_at": "2026-12-07T17:25:42.489927116Z",
+              "elapsed_ns": 178698955177,
+              "status": 200,
+              "error": "context deadline exceeded",
+              "response_body_bytes_read": 4210688,
+              "request_body_bytes_read_by_transport": 144,
+              "certificate_verified": true,
+              "tls_version": 772,
+              "reused_connection": true
+            }
+          }
+        ],
+        "request_aggregate": null,
+        "classification": [
+          "incomplete_body_at_task_deadline"
+        ],
+        "interpretation": "Both configured origins passed timed manifest discovery. The verified HTTP response body remained incomplete at the 180-second task deadline. This failure does not involve the all-origins eligibility gate. Body-progress counters do not locate the physical bottleneck."
+      },
+      {
+        "task_id": "network-query-r01-H1",
+        "ordinal": 2,
+        "hypothesis": "H1",
+        "workload": "query",
+        "artifact": {
+          "path": "/root/projects/network-tunnel-latest/artifacts/reality/architecture-wave09-20261207T172154Z-206c3494/tasks/network-query-r01-H1-f717548cc11f4bea.json",
+          "sha256": "8f141d07f3eed6fa25c0a5c2f326b175888d4967ccbf8e8a0afb571f8207a3dd",
+          "size_bytes": 46171
+        },
+        "raw_fields": {
+          "/task/ordinal": 2,
+          "/passed": false,
+          "/raw/exit/returncode": 1,
+          "/raw/exit/termination_reason": null,
+          "/result/correct": false,
+          "/result/error": "context deadline exceeded",
+          "/result/started_at": "2026-12-07T17:25:44.731087871Z",
+          "/result/ended_at": "2026-12-07T17:28:44.731589861Z",
+          "/result/elapsed_ns": 180000502090,
+          "/result/data_response_body_bytes": 9715712,
+          "/result/retries": 0,
+          "/result/endpoints": [
+            {
+              "endpoint": "https://127.0.0.1:24037",
+              "eligible": false,
+              "tls_server_name": "100.109.2.91",
+              "error": "Get \"https://127.0.0.1:24037/v1/manifest\": net/http: TLS handshake timeout"
+            },
+            {
+              "endpoint": "https://127.0.0.1:24058",
+              "eligible": true,
+              "tls_server_name": "100.127.54.12"
+            }
+          ],
+          "/validation_errors": [
+            "H1/H2 exact query did not first transfer the verified object",
+            "client exit/correctness gate failed",
+            "natural comparison did not retain all configured eligible origins",
+            "remote/local canonical query differs from independent Python oracle",
+            "result object digest differs from prescribed dataset"
+          ]
+        },
+        "request_timings": [
+          {
+            "json_pointer": "/result/requests/0",
+            "raw_fields": {
+              "operation": "manifest",
+              "endpoint": "https://127.0.0.1:24058",
+              "elapsed_ns": 649697543,
+              "status": 200,
+              "response_body_bytes_read": 8803,
+              "certificate_verified": true,
+              "tls_version": 772
+            }
+          },
+          {
+            "json_pointer": "/result/requests/1",
+            "raw_fields": {
+              "operation": "manifest",
+              "endpoint": "https://127.0.0.1:24037",
+              "started_at": "2026-12-07T17:25:44.731397241Z",
+              "ended_at": "2026-12-07T17:25:59.737639835Z",
+              "elapsed_ns": 15006243084,
+              "status": 0,
+              "error": "Get \"https://127.0.0.1:24037/v1/manifest\": net/http: TLS handshake timeout",
+              "response_body_bytes_read": 0,
+              "certificate_verified": false,
+              "tls_version": 0
+            }
+          },
+          {
+            "json_pointer": "/result/requests/2",
+            "raw_fields": {
+              "operation": "object",
+              "endpoint": "https://127.0.0.1:24058",
+              "started_at": "2026-12-07T17:25:59.738501781Z",
+              "ended_at": "2026-12-07T17:28:44.731587701Z",
+              "elapsed_ns": 164993086120,
+              "status": 200,
+              "error": "context deadline exceeded",
+              "response_body_bytes_read": 9715712,
+              "certificate_verified": true,
+              "tls_version": 772,
+              "reused_connection": true
+            }
+          }
+        ],
+        "request_aggregate": null,
+        "classification": [
+          "manifest_tls_handshake_timeout",
+          "incomplete_body_at_task_deadline"
+        ],
+        "interpretation": "Origin A failed timed TLS discovery; the client continued using B after the discovery barrier. Full materialization needed for the query did not complete. Oracle/digest errors are downstream of this incomplete transfer, not independent proof of wrong query computation."
+      },
+      {
+        "task_id": "network-query-r01-H2",
+        "ordinal": 3,
+        "hypothesis": "H2",
+        "workload": "query",
+        "artifact": {
+          "path": "/root/projects/network-tunnel-latest/artifacts/reality/architecture-wave09-20261207T172154Z-206c3494/tasks/network-query-r01-H2-ab25dbfa20b14a52.json",
+          "sha256": "9343418e2cc702cb544f7570e0b7a343f0c32813f137c0cecb0487581887e02b",
+          "size_bytes": 63921
+        },
+        "raw_fields": {
+          "/task/ordinal": 3,
+          "/passed": false,
+          "/raw/exit/returncode": 1,
+          "/raw/exit/termination_reason": null,
+          "/result/correct": false,
+          "/result/error": "chunk 2 exhausted 3 attempts: Get \"https://127.0.0.1:24037/v1/chunk?index=2\": EOF",
+          "/result/started_at": "2026-12-07T17:28:47.276018055Z",
+          "/result/ended_at": "2026-12-07T17:29:37.286581282Z",
+          "/result/elapsed_ns": 50010563487,
+          "/result/data_response_body_bytes": 786432,
+          "/result/retries": 5,
+          "/result/endpoints": [
+            {
+              "endpoint": "https://127.0.0.1:24037",
+              "eligible": true,
+              "tls_server_name": "100.109.2.91"
+            },
+            {
+              "endpoint": "https://127.0.0.1:24058",
+              "eligible": false,
+              "tls_server_name": "100.127.54.12",
+              "error": "Get \"https://127.0.0.1:24058/v1/manifest\": net/http: TLS handshake timeout"
+            }
+          ],
+          "/validation_errors": [
+            "H1/H2 exact query did not first transfer the verified object",
+            "client exit/correctness gate failed",
+            "natural comparison did not retain all configured eligible origins",
+            "remote/local canonical query differs from independent Python oracle",
+            "result object digest differs from prescribed dataset"
+          ]
+        },
+        "request_timings": [
+          {
+            "json_pointer": "/result/requests/0",
+            "raw_fields": {
+              "operation": "manifest",
+              "endpoint": "https://127.0.0.1:24058",
+              "elapsed_ns": 15004316246,
+              "status": 0,
+              "error": "Get \"https://127.0.0.1:24058/v1/manifest\": net/http: TLS handshake timeout",
+              "response_body_bytes_read": 0,
+              "certificate_verified": false,
+              "tls_version": 0
+            }
+          },
+          {
+            "json_pointer": "/result/requests/1",
+            "raw_fields": {
+              "operation": "manifest",
+              "endpoint": "https://127.0.0.1:24037",
+              "elapsed_ns": 618840621,
+              "status": 200,
+              "response_body_bytes_read": 8803
+            }
+          },
+          {
+            "json_pointer": "/result/requests/5",
+            "raw_fields": {
+              "operation": "chunk",
+              "endpoint": "https://127.0.0.1:24037",
+              "attempt": 1,
+              "started_at": "2026-12-07T17:29:02.283540325Z",
+              "ended_at": "2026-12-07T17:29:14.267786663Z",
+              "elapsed_ns": 11984247098,
+              "status": 0,
+              "error": "Get \"https://127.0.0.1:24037/v1/chunk?index=2\": EOF",
+              "response_body_bytes_read": 0
+            }
+          },
+          {
+            "json_pointer": "/result/requests/7",
+            "raw_fields": {
+              "operation": "chunk",
+              "endpoint": "https://127.0.0.1:24037",
+              "attempt": 2,
+              "started_at": "2026-12-07T17:29:14.267816094Z",
+              "ended_at": "2026-12-07T17:29:27.235981245Z",
+              "elapsed_ns": 12968165781,
+              "status": 0,
+              "error": "Get \"https://127.0.0.1:24037/v1/chunk?index=2\": EOF",
+              "response_body_bytes_read": 0
+            }
+          },
+          {
+            "json_pointer": "/result/requests/9",
+            "raw_fields": {
+              "operation": "chunk",
+              "endpoint": "https://127.0.0.1:24037",
+              "attempt": 3,
+              "started_at": "2026-12-07T17:29:27.236001086Z",
+              "ended_at": "2026-12-07T17:29:37.284891543Z",
+              "elapsed_ns": 10048891267,
+              "status": 0,
+              "error": "Get \"https://127.0.0.1:24037/v1/chunk?index=2\": EOF",
+              "response_body_bytes_read": 0
+            }
+          }
+        ],
+        "request_aggregate": {
+          "provenance": "Computed on HEAD from all /result/requests during bounded read; parallel elapsed_ns sums are not wall time.",
+          "request_count": 13,
+          "chunk_requests": 11,
+          "successful_chunk_requests": 3,
+          "successful_chunk_body_bytes": 786432,
+          "chunk_eof_errors": 6,
+          "secondary_context_canceled_errors": 2,
+          "chunk_elapsed_ns_sum": 140013286002,
+          "chunk_elapsed_ns_min": 299309,
+          "chunk_elapsed_ns_max": 24954751247
+        },
+        "classification": [
+          "manifest_tls_handshake_timeout",
+          "chunk_eof_retry_exhaustion"
+        ],
+        "interpretation": "Primary exit is chunk 2 exhausting three EOF attempts at approximately 50 seconds, before the 180-second task deadline. Concurrent requests canceled after fatal failure are secondary. Data loss, certificate rejection, and an incorrect query value are not established by these EOF records."
+      },
+      {
+        "task_id": "network-query-r01-H3",
+        "ordinal": 4,
+        "hypothesis": "H3",
+        "workload": "query",
+        "artifact": {
+          "path": "/root/projects/network-tunnel-latest/artifacts/reality/architecture-wave09-20261207T172154Z-206c3494/tasks/network-query-r01-H3-aaba1e9bb6184f01.json",
+          "sha256": "ed834111750d16e57b99cf817ee5a48c9b971d0c6cc319aab2516ffe508b5ef6",
+          "size_bytes": 47174
+        },
+        "raw_fields": {
+          "/task/ordinal": 4,
+          "/passed": false,
+          "/raw/exit/returncode": 0,
+          "/raw/exit/termination_reason": null,
+          "/result/correct": true,
+          "/result/error": null,
+          "/result/started_at": "2026-12-07T17:29:39.349836332Z",
+          "/result/ended_at": "2026-12-07T17:29:55.145805154Z",
+          "/result/elapsed_ns": 15795968922,
+          "/result/data_response_body_bytes": 0,
+          "/result/retries": 0,
+          "/result/endpoints": [
+            {
+              "endpoint": "https://127.0.0.1:24037",
+              "eligible": true,
+              "tls_server_name": "100.109.2.91"
+            },
+            {
+              "endpoint": "https://127.0.0.1:24058",
+              "eligible": false,
+              "tls_server_name": "100.127.54.12",
+              "error": "Get \"https://127.0.0.1:24058/v1/manifest\": net/http: TLS handshake timeout"
+            }
+          ],
+          "/validation_errors": [
+            "natural comparison did not retain all configured eligible origins"
+          ],
+          "/result/query/digest": "7e9c9d0ef1c971efd2eb383d22d5905c3d8a034a99ac0c5b0eec6453e8490675",
+          "/result/validation": "canonical result digest compared with independently supplied exact local query digest"
+        },
+        "request_timings": [
+          {
+            "json_pointer": "/result/requests/0",
+            "raw_fields": {
+              "operation": "manifest",
+              "endpoint": "https://127.0.0.1:24058",
+              "started_at": "2026-12-07T17:29:39.349899344Z",
+              "ended_at": "2026-12-07T17:29:54.357847117Z",
+              "elapsed_ns": 15007948643,
+              "status": 0,
+              "error": "Get \"https://127.0.0.1:24058/v1/manifest\": net/http: TLS handshake timeout",
+              "response_body_bytes_read": 0,
+              "certificate_verified": false,
+              "tls_version": 0
+            }
+          },
+          {
+            "json_pointer": "/result/requests/1",
+            "raw_fields": {
+              "operation": "manifest",
+              "endpoint": "https://127.0.0.1:24037",
+              "elapsed_ns": 823918889,
+              "status": 200,
+              "response_body_bytes_read": 8803
+            }
+          },
+          {
+            "json_pointer": "/result/requests/2",
+            "raw_fields": {
+              "operation": "query",
+              "endpoint": "https://127.0.0.1:24037",
+              "started_at": "2026-12-07T17:29:54.358147605Z",
+              "ended_at": "2026-12-07T17:29:55.145797864Z",
+              "elapsed_ns": 787650749,
+              "status": 200,
+              "response_body_bytes_read": 413,
+              "request_body_bytes_read_by_transport": 150,
+              "certificate_verified": true,
+              "tls_version": 772,
+              "server_reported_query_elapsed_ns": 572474918
+            }
+          }
+        ],
+        "request_aggregate": null,
+        "classification": [
+          "correct_client_result_rejected_for_observed_origin_failure"
+        ],
+        "interpretation": "The canonical query is correct and the process exits zero; origin B actually failed its timed manifest handshake. Both endpoint records are present. The all-origins gate correctly rejects a comparison that retained only A. The zero data_response_body_bytes field excludes the 413-byte query result; it does not mean no query response was received."
+      },
+      {
+        "task_id": "network-full-r01-H1",
+        "ordinal": 5,
+        "hypothesis": "H1",
+        "workload": "full",
+        "artifact": {
+          "path": "/root/projects/network-tunnel-latest/artifacts/reality/architecture-wave09-20261207T172154Z-206c3494/tasks/network-full-r01-H1-e64d284020a44020.json",
+          "sha256": "ddacb288f985f7e0e266b095c1754a22dfd92aa122cc23ff07396a34b81f60d7",
+          "size_bytes": 45271
+        },
+        "raw_fields": {
+          "/task/ordinal": 5,
+          "/passed": false,
+          "/raw/exit/returncode": 1,
+          "/raw/exit/termination_reason": null,
+          "/result/correct": false,
+          "/result/error": "context deadline exceeded",
+          "/result/started_at": "2026-12-07T17:29:56.709175867Z",
+          "/result/ended_at": "2026-12-07T17:32:56.710620684Z",
+          "/result/elapsed_ns": 180001445067,
+          "/result/data_response_body_bytes": 3260416,
+          "/result/retries": 0,
+          "/result/endpoints": [
+            {
+              "endpoint": "https://127.0.0.1:24037",
+              "eligible": true,
+              "tls_server_name": "100.109.2.91"
+            },
+            {
+              "endpoint": "https://127.0.0.1:24058",
+              "eligible": false,
+              "tls_server_name": "100.127.54.12",
+              "error": "Get \"https://127.0.0.1:24058/v1/manifest\": net/http: TLS handshake timeout"
+            }
+          ],
+          "/validation_errors": [
+            "client exit/correctness gate failed",
+            "full-object task did not actually receive all object bytes",
+            "natural comparison did not retain all configured eligible origins",
+            "published full-object artifact missing or has wrong size/SHA",
+            "result object digest differs from prescribed dataset"
+          ]
+        },
+        "request_timings": [
+          {
+            "json_pointer": "/result/requests/0",
+            "raw_fields": {
+              "operation": "manifest",
+              "endpoint": "https://127.0.0.1:24058",
+              "started_at": "2026-12-07T17:29:56.709261499Z",
+              "ended_at": "2026-12-07T17:30:11.724152575Z",
+              "elapsed_ns": 15014891746,
+              "status": 0,
+              "error": "Get \"https://127.0.0.1:24058/v1/manifest\": net/http: TLS handshake timeout",
+              "response_body_bytes_read": 0,
+              "certificate_verified": false,
+              "tls_version": 0
+            }
+          },
+          {
+            "json_pointer": "/result/requests/1",
+            "raw_fields": {
+              "operation": "manifest",
+              "endpoint": "https://127.0.0.1:24037",
+              "elapsed_ns": 821441816,
+              "status": 200,
+              "response_body_bytes_read": 8803
+            }
+          },
+          {
+            "json_pointer": "/result/requests/2",
+            "raw_fields": {
+              "operation": "object",
+              "endpoint": "https://127.0.0.1:24037",
+              "started_at": "2026-12-07T17:30:11.724469914Z",
+              "ended_at": "2026-12-07T17:32:56.710618284Z",
+              "elapsed_ns": 164986148930,
+              "status": 200,
+              "error": "context deadline exceeded",
+              "response_body_bytes_read": 3260416,
+              "certificate_verified": true,
+              "tls_version": 772
+            }
+          }
+        ],
+        "request_aggregate": null,
+        "classification": [
+          "manifest_tls_handshake_timeout",
+          "incomplete_body_at_task_deadline"
+        ],
+        "interpretation": "Origin B fails discovery; A begins an authenticated object response but supplies only 3,260,416 of 33,554,432 required bytes before the task deadline. This is not only a metadata rejection."
+      },
+      {
+        "task_id": "network-full-r01-H2",
+        "ordinal": 6,
+        "hypothesis": "H2",
+        "workload": "full",
+        "artifact": {
+          "path": "/root/projects/network-tunnel-latest/artifacts/reality/architecture-wave09-20261207T172154Z-206c3494/tasks/network-full-r01-H2-487720a5940f47bd.json",
+          "sha256": "682c9611c28e9efe103c8fef128c1ba4e5d9aec995868fa476a9692a5f9bc421",
+          "size_bytes": 313632
+        },
+        "raw_fields": {
+          "/task/ordinal": 6,
+          "/passed": false,
+          "/raw/exit/returncode": 0,
+          "/raw/exit/termination_reason": null,
+          "/result/correct": true,
+          "/result/error": null,
+          "/result/started_at": "2026-12-07T17:32:58.329146515Z",
+          "/result/ended_at": "2026-12-07T17:33:51.246790973Z",
+          "/result/elapsed_ns": 52917645178,
+          "/result/data_response_body_bytes": 33554432,
+          "/result/retries": 0,
+          "/result/endpoints": [
+            {
+              "endpoint": "https://127.0.0.1:24037",
+              "eligible": false,
+              "tls_server_name": "100.109.2.91",
+              "error": "Get \"https://127.0.0.1:24037/v1/manifest\": EOF"
+            },
+            {
+              "endpoint": "https://127.0.0.1:24058",
+              "eligible": true,
+              "tls_server_name": "100.127.54.12"
+            }
+          ],
+          "/validation_errors": [
+            "natural comparison did not retain all configured eligible origins"
+          ],
+          "/raw/exit/full_artifact": {
+            "bytes": 33554432,
+            "sha256": "860695d952ff9b0725e73714d248ef898eabadafc55325bce861d25b4cc03fb2"
+          },
+          "/result/validation": "complete object SHA256 equals independently supplied object SHA256"
+        },
+        "request_timings": [
+          {
+            "json_pointer": "/result/requests/0",
+            "raw_fields": {
+              "operation": "manifest",
+              "endpoint": "https://127.0.0.1:24058",
+              "elapsed_ns": 642481522,
+              "status": 200,
+              "response_body_bytes_read": 8803,
+              "certificate_verified": true,
+              "tls_version": 772
+            }
+          },
+          {
+            "json_pointer": "/result/requests/1",
+            "raw_fields": {
+              "operation": "manifest",
+              "endpoint": "https://127.0.0.1:24037",
+              "started_at": "2026-12-07T17:32:58.329237808Z",
+              "ended_at": "2026-12-07T17:33:09.413512259Z",
+              "elapsed_ns": 11084275021,
+              "status": 0,
+              "error": "Get \"https://127.0.0.1:24037/v1/manifest\": EOF",
+              "response_body_bytes_read": 0,
+              "certificate_verified": false,
+              "tls_version": 0
+            }
+          },
+          {
+            "json_pointer": "/result/requests/129",
+            "raw_fields": {
+              "operation": "chunk",
+              "endpoint": "https://127.0.0.1:24058",
+              "attempt": 1,
+              "started_at": "2026-12-07T17:33:50.677513025Z",
+              "ended_at": "2026-12-07T17:33:51.104832336Z",
+              "elapsed_ns": 427319671,
+              "status": 200,
+              "response_body_bytes_read": 262144,
+              "certificate_verified": true,
+              "tls_version": 772
+            }
+          }
+        ],
+        "request_aggregate": {
+          "provenance": "Computed on HEAD from all /result/requests; concurrent elapsed_ns sums are not wall time.",
+          "request_count": 130,
+          "chunk_endpoint": "https://127.0.0.1:24058",
+          "chunk_requests": 128,
+          "chunk_status_200_count": 128,
+          "chunk_body_bytes": 33554432,
+          "chunk_errors": 0,
+          "chunk_elapsed_ns_sum": 166525292930,
+          "chunk_elapsed_ns_min": 218362696,
+          "chunk_elapsed_ns_max": 10216021813
+        },
+        "classification": [
+          "correct_client_result_rejected_for_observed_origin_failure"
+        ],
+        "interpretation": "All 128 chunks and the published object SHA are correct using B alone. Origin A failed its manifest request with EOF. This demonstrates single-origin completion, not an eligible two-origin H2 comparison or evidence for a multi-origin throughput gain."
+      }
+    ],
+    "original_topology": {
+      "report_json_pointer": "/topologies/0",
+      "raw_fields": {
+        "/id": "0db8741b6fbb0789f6a44939",
+        "/phase": "network",
+        "/created_at": "2026-12-07T17:22:41.271695+00:00",
+        "/data_transport": "ssh-forward",
+        "/same_host": false,
+        "/distinct_actual_ssh_control_peers": 2,
+        "/distinct_origin_host_identities": 2,
+        "/distinct_origin_tailscale_addresses": 0,
+        "/separate_server_processes": 2,
+        "/physical_path_independence": null,
+        "/controlled_faults": {}
+      },
+      "interpretation": "The selected origin container address inventories are empty, while the receipts independently identify two actual SSH peers and two host hashes. The zero address inventory count is separate from the endpoint.eligible gate at network.py:1487. No physical path independence is established."
+    },
+    "original_servers": [
+      {
+        "report_json_pointer": "/server_instances/0",
+        "name": "server-network-92b59cd90584489f",
+        "origin_alias": "ms-mw-2.tail42abc9.ts.net",
+        "ssh_control_peer": {
+          "ip": "100.109.2.91",
+          "port": 2222
+        },
+        "origin_host_identity_sha256": "bac471bccf79744f6e566b07456145b7b29eb58e58d3694340eb6e3df5dbbc6a",
+        "raw_fields": {
+          "/spec/faults": {},
+          "/spec/bind": "127.0.0.1",
+          "/spec/port": 24043,
+          "/readiness/started_at": "2026-12-07T17:22:26.911909+00:00",
+          "/readiness/ended_at": "2026-12-07T17:22:28.227490+00:00",
+          "/readiness/status": 200,
+          "/readiness/response_body_bytes": 8803,
+          "/readiness/certificate_verified": true,
+          "/readiness/tls_version": "TLSv1.3",
+          "/readiness/tls_server_name": "100.109.2.91",
+          "/readiness/certificate_der_sha256": "0dd142cd5a8a3f04232e12937aa7d3878ab1ea276dc899eb6c38651ef0b571a2",
+          "/readiness/manifest_sha256": "5e05dc7fdd0135f88c87e574b2f745d27cc777b447f41889e2d13cc510274da5"
+        }
+      },
+      {
+        "report_json_pointer": "/server_instances/1",
+        "name": "server-network-3ce3de850fcd4e94",
+        "origin_alias": "ms-mw-01.tail42abc9.ts.net",
+        "ssh_control_peer": {
+          "ip": "100.127.54.12",
+          "port": 2222
+        },
+        "origin_host_identity_sha256": "0b7a57507bdf1b3288fd0a17d4917c02eb800ac82754442b01d41827b136289b",
+        "raw_fields": {
+          "/spec/faults": {},
+          "/spec/bind": "127.0.0.1",
+          "/spec/port": 24045,
+          "/readiness/started_at": "2026-12-07T17:22:37.474651+00:00",
+          "/readiness/ended_at": "2026-12-07T17:22:38.130804+00:00",
+          "/readiness/status": 200,
+          "/readiness/response_body_bytes": 8803,
+          "/readiness/certificate_verified": true,
+          "/readiness/tls_version": "TLSv1.3",
+          "/readiness/tls_server_name": "100.127.54.12",
+          "/readiness/certificate_der_sha256": "33893fa677ec719379a4bc0b4aa7924ebed7f9fa144fe883839c00fef011efc0",
+          "/readiness/manifest_sha256": "5e05dc7fdd0135f88c87e574b2f745d27cc777b447f41889e2d13cc510274da5"
+        }
+      }
+    ],
+    "original_forwards": [
+      {
+        "report_json_pointer": "/ssh_forward_instances/0/observed",
+        "name": "forward-a9ea64d0bdb04675",
+        "raw_fields": {
+          "authenticated": true,
+          "strict_host_key_checking": true,
+          "local_bind": "127.0.0.1:24037",
+          "remote_target": "127.0.0.1:24043",
+          "ssh_alias": "ms-mw-2.tail42abc9.ts.net",
+          "ssh_control_peer": {
+            "ip": "100.109.2.91",
+            "port": 2222
+          },
+          "observed_at": "2026-12-07T17:22:26.445521+00:00",
+          "pid_identity": {
+            "pid": 2264904,
+            "start_ticks": 69478295,
+            "boot_id": "6996b601-fac9-437e-ad54-542e98612dca",
+            "command_sha256": "6971b3d6f3186ab428e7342ec0c49023912d28f8b10d8a3c8624e609c1afb1e7"
+          }
+        }
+      },
+      {
+        "report_json_pointer": "/ssh_forward_instances/1/observed",
+        "name": "forward-35643a3561214d70",
+        "raw_fields": {
+          "authenticated": true,
+          "strict_host_key_checking": true,
+          "local_bind": "127.0.0.1:24058",
+          "remote_target": "127.0.0.1:24045",
+          "ssh_alias": "ms-mw-01.tail42abc9.ts.net",
+          "ssh_control_peer": {
+            "ip": "100.127.54.12",
+            "port": 2222
+          },
+          "observed_at": "2026-12-07T17:22:36.985911+00:00",
+          "pid_identity": {
+            "pid": 2265089,
+            "start_ticks": 69479339,
+            "boot_id": "6996b601-fac9-437e-ad54-542e98612dca",
+            "command_sha256": "37465c6089f0d528ca6260bb94c8b9c6b482a65c8a45a8f0e10ef65ec6ad1fc3"
+          }
+        }
+      }
+    ],
+    "receipt_limits": "Readiness and forward authentication precede the timed tasks. They prove successful setup and mapped identities then, not continuous later health. These bounded receipts do not contain contemporaneous per-connection server/SSH errors proving the physical cause."
+  },
+  "source_citations": {
+    "hashes_match_existing_report_source_pins": [
+      "tools/reality/network.py",
+      "internal/realitylab/client.go",
+      "internal/realitylab/server.go"
+    ],
+    "files": [
+      {
+        "path": "tools/reality/network.py",
+        "sha256": "db5c4014f8650bd9658d7f0e24914236466f298ff5b112e861e7c66bdb8f3bc0",
+        "lines": [
+          1485,
+          1486,
+          1487,
+          1488
+        ],
+        "observation": "For network/baseline tasks, error is emitted when result.endpoints count differs from configured endpoints OR any endpoint eligible is not exactly true. The six results each contain two endpoints; the five discovery-failure tasks have an explicit false value with a request error."
+      },
+      {
+        "path": "internal/realitylab/client.go",
+        "sha256": "dd5d3086e1dfd58201459b38a279bc79e28cf50fcde4f6f1f90bdfdd5a091c7b",
+        "lines": [
+          100,
+          103,
+          106,
+          161,
+          299,
+          313,
+          322,
+          337
+        ],
+        "observation": "discover launches manifest calls for each endpoint, waits for all, retains false eligibility when a manifest fails, and marks true only after manifest identity/geometry validation. Request/TLS/header default budget is 15 seconds; body default is 3 minutes. This explains observed approximately 15-second discovery waits; it does not identify why the network/endpoint failed."
+      },
+      {
+        "path": "internal/realitylab/server.go",
+        "sha256": "0c864eae5f2fd509b717de6e7ea0a262bd8d7be2f15a67d433682b2aa7817ff5",
+        "lines": [
+          353,
+          354
+        ],
+        "observation": "ServerHTTP configures ReadHeaderTimeout 5s, ReadTimeout 30s, WriteTimeout 2m, IdleTimeout 30s. The 120s write timeout is shorter than the 180s task/body ceiling. This is a potential deadline interaction, not demonstrated as the cause of these transfers because no per-connection server deadline log was available in the bounded receipts."
+      },
+      {
+        "path": "tools/reality/compare.py",
+        "sha256": "1cd53dfcc23269716cd2c6120c271a8aba06c4dfc156ac69c1fb4158bb14bd19",
+        "lines": [],
+        "observation": "Read locally only. No finding in this report depends on changing comparison policy."
+      }
+    ],
+    "intentional_source_edits": 0,
+    "runtime_correspondence": "Existing /source/provenance records working-tree byte hashes and explicitly does not infer prebuilt/source correspondence. Source observations corroborate the raw result structure; they are not build-provenance proof or proof of runtime timeout settings."
+  },
+  "honest_unknowns": [
+    {
+      "question": "Why did TLS handshakes time out and HTTP requests return EOF?",
+      "answer": "Unknown. The records establish failed exchanges but do not isolate origin TLS acceptance, server scheduling/resource/deadline pressure, SSH channel handling, Tailscale transport, or another path component. A setup authenticated=true or process identity observation is insufficient to resolve this."
+    },
+    {
+      "question": "Why did full response bodies make insufficient progress?",
+      "answer": "Unknown physical bottleneck. Body-read counters include time spent stalled and report no TLS/IP wire counts. No per-connection server timing, SSH flow-control/CPU attribution, packet loss, congestion, or route-capacity measurement was inspected or added."
+    },
+    {
+      "question": "Did the 120-second server write timeout truncate full responses before the 180-second client/task deadline?",
+      "answer": "Possible deadline interaction in the pinned source; unproven for these connections. Do not turn it into the asserted root cause or change timeouts in the frozen cohort."
+    },
+    {
+      "question": "Does certificate_verified=false on failed requests indicate a bad certificate?",
+      "answer": "No such conclusion follows. These records have no successfully verified TLS session attached to the failed exchange; the explicit error is TLS handshake timeout or EOF, not a certificate SAN/CA verification rejection. Both origins previously passed verified readiness and the first timed manifests."
+    },
+    {
+      "question": "Can the correct H2/full and H3/query be counted as passes or compared as two-origin performance?",
+      "answer": "No. The existing all-origins gate failed on actual endpoint errors. Do not revise passed=false, replace failed entries, silently shrink the origin set, or promote client correctness to a cohort pass."
+    }
+  ],
+  "bounded_next_implementation": {
+    "change_during_frozen_run": "none",
+    "production_counterexample_proven": false,
+    "recommendations": [
+      {
+        "priority": 1,
+        "action": "Preserve the six task JSON files, their passed=false values, configured origin set, and raw request timings. Keep original result correctness and cohort eligibility as separate reported facts.",
+        "basis": "All six /passed values are false; two /result/correct values are true."
+      },
+      {
+        "priority": 2,
+        "action": "After the frozen run ends, use the six immutable JSON records as offline classifier fixtures so reporting explicitly distinguishes discovery failure, retry exhaustion, body deadline failure, and correct result rejected by comparison policy. Preserve the strict eligibility decision.",
+        "basis": "The current single eligibility error is easy to misread as a metadata-shape defect even though endpoint errors are recorded."
+      },
+      {
+        "priority": 3,
+        "action": "If a follow-up implementation is needed, add bounded server TLS-connection/deadline and SSH channel-error correlation with request timestamps in a new source revision and new preregistered cohort after completion. Reuse already-existing logs first; do not reproduce failed measurements in the active run.",
+        "basis": "Ultimate path-layer diagnosis is not possible from setup receipts plus client timings alone."
+      },
+      {
+        "priority": 4,
+        "action": "Before changing timeout policy, check the server 120s write deadline against the intended 180s operation contract using an isolated deterministic slow-reader fixture. Change deadline handling only if that fixture proves the contract counterexample; record a new source pin and independent cohort.",
+        "basis": "Static timeout mismatch is visible, but the raw six tasks do not prove it caused their failures."
+      }
+    ]
+  },
+  "operational_boundary_exception": {
+    "occurred": true,
+    "description": "The installed local ms-offload.ps1 unconditionally tar-syncs its current directory before execution and provides no no-sync switch. Two invocations from the repository directory performed that automatic sync to /root/projects/network-tunnel-latest (one requested pwd, one requested artifact cat). This crossed the intended read-only remote-source boundary; it must not be represented as an untouched remote source tree.",
+    "mitigation": "Subsequent HEAD reads invoked ms-offload.ps1 from the unrelated Documents/PowerShell directory and read existing artifacts only. No lab code was intentionally edited, and no cohort process-control, cohort rerun, or network measurement command was issued. The initial pwd offload invocation was later interrupted through its own command session after it remained in copying; that session exited code 1. No signal was directed at the cohort runner, server, or forward PIDs.",
+    "integrity_limit": "The three inspected executable-source hashes were verified on HEAD against report pins after evidence collection. Full pinned-tree before/after integrity, extraction mtime effects, and additional transfer effects were not audited. No claim of complete pinned-tree immutability or zero concurrent-run interference is made.",
+    "additional_limits": "An early whole-task cat response exceeded the output cap; conclusions and hashes use the later bounded field extraction, not unseen truncated output.",
+    "transfer_observation": "The initial pwd invocation selected node-01 (ms-mw-01.tail42abc9.ts.net) and emitted tar warnings that ./reality and ./.reality-input/cohort09 changed while being read. This copying is an operational confound for concurrent recovery; its effect was not measured. Remote descendant cleanup was not independently audited. The six analyzed failures were already recorded before this analysis began."
+  },
+  "verification": {
+    "status": "passed",
+    "transport": "ms-offload.ps1; HEAD read-only Python assertions; invoked from unrelated Documents/PowerShell directory",
+    "checked_at": "2026-12-07T18:08:11.632Z",
+    "checks": {
+      "six_original_task_sha256_hashes_match": true,
+      "six_cited_core_task_fields_match": true,
+      "six_recorded_passed_values_false": true,
+      "client_correct_count": 2,
+      "eligibility_gate_failure_count": 5,
+      "eligibility_error_matches_exact_gate_predicate": true,
+      "H2_full_128_chunks_all_status_200_and_no_error": true,
+      "H2_full_published_33554432_byte_artifact_sha_matches": true,
+      "three_inspected_source_pins_match": true,
+      "actual_six_task_passes": 0,
+      "measurement_commands_executed": 0
+    },
+    "limits": "Verification re-read the same six immutable task artifacts and the three cited source files. It did not re-execute measurements, inspect other cohort outcomes, establish full pinned-tree before/after integrity, or prove runtime binary/source correspondence."
+  }
+}

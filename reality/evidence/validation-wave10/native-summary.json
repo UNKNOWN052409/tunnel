@@ -1,0 +1,524 @@
+{
+  "schema": 1,
+  "source_digest": "1692f892204dbb774e3090a9cccab232e9e364c6e19c09aab88e51b842d994a9",
+  "native_total": 6,
+  "native_ok": 5,
+  "native_failed": 1,
+  "containers_used": 6,
+  "results": [
+    {
+      "task": "scheduler-properties",
+      "native_node": "vps-head",
+      "hostname": "vps-5a8c6940",
+      "exit_code": 0,
+      "native_attempts": 1,
+      "receipt": {
+        "kind": "native_receipt",
+        "task": "scheduler-properties",
+        "wave": "wave-ceb4be979fbf41cca4422d10a577f4e5",
+        "source_digest": "1692f892204dbb774e3090a9cccab232e9e364c6e19c09aab88e51b842d994a9",
+        "runner_digest": "727d6063ec0a361f1697434126947e35a7ecd89a7ab1c24c6df013dc7ea315ca",
+        "hostname": "vps-5a8c6940",
+        "exit_code": 0,
+        "state_dir": "/tmp/fabric-elastic/wave-ceb4be979fbf41cca4422d10a577f4e5/scheduler-properties-b70b483735904b3abc952c1a77aeed46",
+        "report_digest": "109969f1cb26e89e706f36f53264bbf3ca8678eae7dfae5ddad41176ca0b7084",
+        "bundle_digest": "e6de36601c13f0da5faf380fb34ba17ac55d0dcd307d9cff04f4e38ac73efd31",
+        "bundle_bytes": 71894
+      },
+      "report": {
+        "agent_processes_claimed": 0,
+        "attempts": [
+          {
+            "acquired": 1796667202.6349585,
+            "ended": 1796667214.975293,
+            "fence": 1,
+            "heartbeat": 1796667213.0568812,
+            "lease": 1796667273.0568812,
+            "remote_ended": 1796667214.870907,
+            "remote_started": 1796667203.1118631,
+            "result": "84b53b23fbe9673d4683c535b0998e7b6d12812c11882a21ce0a07bb183fd120",
+            "source": "1692f892204dbb774e3090a9cccab232e9e364c6e19c09aab88e51b842d994a9",
+            "started": 1796667203.1418948,
+            "state": "done",
+            "task": "scheduler-properties",
+            "worker": "4c6bc9600d8b7c20f949b4ffd3949a6924562f95fe6459093a40997db9131d03"
+          }
+        ],
+        "controller_digest": "727d6063ec0a361f1697434126947e35a7ecd89a7ab1c24c6df013dc7ea315ca",
+        "controller_hostname": "vps-5a8c6940",
+        "controller_payload_slots": 30,
+        "currently_probed_workers": 1,
+        "interval_basis": "HEAD receipt times; includes transport delay; expired spans end at last heartbeat, not assumed exit",
+        "interval_limit": "receipt overlap is not CPU utilization or clock-synchronized proof of process overlap",
+        "namespace": "e384838adf10ecdf21fea789",
+        "observed_task_seconds": 11.83339810371399,
+        "peak_observed_node_overlap": 1,
+        "peak_observed_task_overlap": 1,
+        "quarantine": [],
+        "registered_workers": 1,
+        "registry_diagnostics": [
+          {
+            "registry": "/tmp/fabric-elastic/wave-ceb4be979fbf41cca4422d10a577f4e5/scheduler-properties-b70b483735904b3abc952c1a77aeed46/no-other-workers",
+            "status": "unreadable"
+          }
+        ],
+        "sample_count": 2,
+        "samples": [
+          {
+            "accounting": "affinity+cgroup_ancestors+MemAvailable",
+            "affinity": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11
+            ],
+            "at": 1796667212.6542392,
+            "cgroup_count": 4,
+            "cpu": 12,
+            "cpu_pressure": 3.6,
+            "hostname": "vps-5a8c6940",
+            "identity": "4c6bc9600d8b7c20f949b4ffd3949a6924562f95fe6459093a40997db9131d03",
+            "memory_bytes": 6349111296,
+            "memory_pressure": 0,
+            "pids_available": 76696,
+            "remote_sampled_at": 1796667212.5342126,
+            "sampled_at": 1796667212.5721018,
+            "worker": "head"
+          }
+        ],
+        "source_digest": "1692f892204dbb774e3090a9cccab232e9e364c6e19c09aab88e51b842d994a9",
+        "states": {
+          "scheduler-properties": "done"
+        }
+      }
+    },
+    {
+      "task": "security-properties",
+      "native_node": "node-14",
+      "hostname": "studio-meowghost-fastghost-281276-a297-99848dc9b-2r9l2",
+      "exit_code": 0,
+      "native_attempts": 2,
+      "receipt": {
+        "kind": "native_receipt",
+        "task": "security-properties",
+        "wave": "wave-ceb4be979fbf41cca4422d10a577f4e5",
+        "source_digest": "1692f892204dbb774e3090a9cccab232e9e364c6e19c09aab88e51b842d994a9",
+        "runner_digest": "727d6063ec0a361f1697434126947e35a7ecd89a7ab1c24c6df013dc7ea315ca",
+        "hostname": "studio-meowghost-fastghost-281276-a297-99848dc9b-2r9l2",
+        "exit_code": 0,
+        "state_dir": "/tmp/fabric-elastic/wave-ceb4be979fbf41cca4422d10a577f4e5/security-properties-23b68a15831245c1abbb3ec3853f71dc",
+        "report_digest": "3712a2aacc42ba36a1d410d3f106f956672ec3e70088fccfef2a6982e06ca016",
+        "bundle_digest": "dce8086fbe7b33ec3d7456cac2d76dfe1d59806813f04a5ad0b595475fff3128",
+        "bundle_bytes": 71963
+      },
+      "report": {
+        "agent_processes_claimed": 0,
+        "attempts": [
+          {
+            "acquired": 1796667203.180265,
+            "ended": 1796667212.4702775,
+            "fence": 1,
+            "heartbeat": 1796667211.4474196,
+            "lease": 1796667271.4474196,
+            "remote_ended": 1796667212.38696,
+            "remote_started": 1796667203.6781173,
+            "result": "b5917cd49ac951a1376dc6382a094cdbe8b69eb1f1ca014e9dcecebd1afa0cb0",
+            "source": "1692f892204dbb774e3090a9cccab232e9e364c6e19c09aab88e51b842d994a9",
+            "started": 1796667203.7010183,
+            "state": "done",
+            "task": "security-properties",
+            "worker": "168f0186a0ff0d156096f5ec9aab3ac3e1884b7fb37555ef7e4cfcd68444bc6a"
+          }
+        ],
+        "controller_digest": "727d6063ec0a361f1697434126947e35a7ecd89a7ab1c24c6df013dc7ea315ca",
+        "controller_hostname": "studio-meowghost-fastghost-281276-a297-99848dc9b-2r9l2",
+        "controller_payload_slots": 50,
+        "currently_probed_workers": 1,
+        "interval_basis": "HEAD receipt times; includes transport delay; expired spans end at last heartbeat, not assumed exit",
+        "interval_limit": "receipt overlap is not CPU utilization or clock-synchronized proof of process overlap",
+        "namespace": "350e66ae998d00dee7b5aa92",
+        "observed_task_seconds": 8.769259214401245,
+        "peak_observed_node_overlap": 1,
+        "peak_observed_task_overlap": 1,
+        "quarantine": [],
+        "registered_workers": 1,
+        "registry_diagnostics": [
+          {
+            "registry": "/tmp/fabric-elastic/wave-ceb4be979fbf41cca4422d10a577f4e5/security-properties-23b68a15831245c1abbb3ec3853f71dc/no-other-workers",
+            "status": "unreadable"
+          }
+        ],
+        "sample_count": 1,
+        "samples": [
+          {
+            "accounting": "affinity+cgroup_ancestors+MemAvailable",
+            "affinity": [
+              0,
+              1
+            ],
+            "at": 1796667203.1786928,
+            "cgroup_count": 13,
+            "cpu": 2,
+            "cpu_pressure": 0,
+            "hostname": "studio-meowghost-fastghost-281276-a297-99848dc9b-2r9l2",
+            "identity": "168f0186a0ff0d156096f5ec9aab3ac3e1884b7fb37555ef7e4cfcd68444bc6a",
+            "memory_bytes": 10427756544,
+            "memory_pressure": 0,
+            "pids_available": null,
+            "remote_sampled_at": 1796667203.0948634,
+            "sampled_at": 1796667203.1110547,
+            "worker": "head"
+          }
+        ],
+        "source_digest": "1692f892204dbb774e3090a9cccab232e9e364c6e19c09aab88e51b842d994a9",
+        "states": {
+          "security-properties": "done"
+        }
+      }
+    },
+    {
+      "task": "python-discovery",
+      "native_node": "node-04",
+      "hostname": "studio-meowghost-web-terminal-4-281384-3d1e-594bb55b45-m86xz",
+      "exit_code": 0,
+      "native_attempts": 1,
+      "receipt": {
+        "kind": "native_receipt",
+        "task": "python-discovery",
+        "wave": "wave-ceb4be979fbf41cca4422d10a577f4e5",
+        "source_digest": "1692f892204dbb774e3090a9cccab232e9e364c6e19c09aab88e51b842d994a9",
+        "runner_digest": "727d6063ec0a361f1697434126947e35a7ecd89a7ab1c24c6df013dc7ea315ca",
+        "hostname": "studio-meowghost-web-terminal-4-281384-3d1e-594bb55b45-m86xz",
+        "exit_code": 0,
+        "state_dir": "/tmp/fabric-elastic/wave-ceb4be979fbf41cca4422d10a577f4e5/python-discovery-83f56e60240941899d2b31d4f49112c0",
+        "report_digest": "ba17a84458fbc843f183c92e2f9d126f8fdbbeab28a3122453ddaceddd5b7cfe",
+        "bundle_digest": "4b119e84a9150a8d59e722fcb70907e3320e5dea3efb74caf9c01a60a61483de",
+        "bundle_bytes": 126582
+      },
+      "report": {
+        "agent_processes_claimed": 0,
+        "attempts": [
+          {
+            "acquired": 1796667202.718437,
+            "ended": 1796667252.9474118,
+            "fence": 1,
+            "heartbeat": 1796667250.9967287,
+            "lease": 1796667310.9967287,
+            "remote_ended": 1796667252.8681974,
+            "remote_started": 1796667203.1984537,
+            "result": "5ad490b04d88dbb204decb9b080938fa4db17b8ac88beabccb52428b00003d62",
+            "source": "1692f892204dbb774e3090a9cccab232e9e364c6e19c09aab88e51b842d994a9",
+            "started": 1796667203.257826,
+            "state": "done",
+            "task": "python-discovery",
+            "worker": "b0b58423c2fd5bcfa71655f488ad58c297d852c0f42dc878bad5f6defc18d5a9"
+          }
+        ],
+        "controller_digest": "727d6063ec0a361f1697434126947e35a7ecd89a7ab1c24c6df013dc7ea315ca",
+        "controller_hostname": "studio-meowghost-web-terminal-4-281384-3d1e-594bb55b45-m86xz",
+        "controller_payload_slots": 27,
+        "currently_probed_workers": 1,
+        "interval_basis": "HEAD receipt times; includes transport delay; expired spans end at last heartbeat, not assumed exit",
+        "interval_limit": "receipt overlap is not CPU utilization or clock-synchronized proof of process overlap",
+        "namespace": "36876d69bc9343c7f4cfc12d",
+        "observed_task_seconds": 49.68958568572998,
+        "peak_observed_node_overlap": 1,
+        "peak_observed_task_overlap": 1,
+        "quarantine": [],
+        "registered_workers": 1,
+        "registry_diagnostics": [
+          {
+            "registry": "/tmp/fabric-elastic/wave-ceb4be979fbf41cca4422d10a577f4e5/python-discovery-83f56e60240941899d2b31d4f49112c0/no-other-workers",
+            "status": "unreadable"
+          }
+        ],
+        "sample_count": 6,
+        "samples": [
+          {
+            "accounting": "affinity+cgroup_ancestors+MemAvailable",
+            "affinity": [
+              0,
+              1
+            ],
+            "at": 1796667252.9391708,
+            "cgroup_count": 13,
+            "cpu": 2,
+            "cpu_pressure": 0,
+            "hostname": "studio-meowghost-web-terminal-4-281384-3d1e-594bb55b45-m86xz",
+            "identity": "b0b58423c2fd5bcfa71655f488ad58c297d852c0f42dc878bad5f6defc18d5a9",
+            "memory_bytes": 5892661248,
+            "memory_pressure": 0,
+            "pids_available": null,
+            "remote_sampled_at": 1796667252.891331,
+            "sampled_at": 1796667252.911396,
+            "worker": "head"
+          }
+        ],
+        "source_digest": "1692f892204dbb774e3090a9cccab232e9e364c6e19c09aab88e51b842d994a9",
+        "states": {
+          "python-discovery": "done"
+        }
+      }
+    },
+    {
+      "task": "finalizer-properties",
+      "native_node": "node-09",
+      "hostname": "studio-dracmac-d-05-281389-a5ad-5b58494f5d-rp8sp",
+      "exit_code": 0,
+      "native_attempts": 1,
+      "receipt": {
+        "kind": "native_receipt",
+        "task": "finalizer-properties",
+        "wave": "wave-ceb4be979fbf41cca4422d10a577f4e5",
+        "source_digest": "1692f892204dbb774e3090a9cccab232e9e364c6e19c09aab88e51b842d994a9",
+        "runner_digest": "727d6063ec0a361f1697434126947e35a7ecd89a7ab1c24c6df013dc7ea315ca",
+        "hostname": "studio-dracmac-d-05-281389-a5ad-5b58494f5d-rp8sp",
+        "exit_code": 0,
+        "state_dir": "/tmp/fabric-elastic/wave-ceb4be979fbf41cca4422d10a577f4e5/finalizer-properties-f66490ca788b48dbae4d427022f59f8b",
+        "report_digest": "ef9de13482d3e91b1555f008dad1c0ca9a2b4ef749fdd63e05752779220004f0",
+        "bundle_digest": "59b20958127581b1d55f6d5d18f2518a25c13431df7732cfcd4c74986464e5f7",
+        "bundle_bytes": 17354
+      },
+      "report": {
+        "agent_processes_claimed": 0,
+        "attempts": [
+          {
+            "acquired": 1796667202.7153516,
+            "ended": 1796667203.7715178,
+            "fence": 1,
+            "heartbeat": 1796667203.4042993,
+            "lease": 1796667263.4042993,
+            "remote_ended": 1796667203.7405303,
+            "remote_started": 1796667203.3277001,
+            "result": "2aed692a07e51d8d96bde929770fdf7dc2ba737c5a28a1be6eeb935faa8bfa4c",
+            "source": "1692f892204dbb774e3090a9cccab232e9e364c6e19c09aab88e51b842d994a9",
+            "started": 1796667203.4042993,
+            "state": "done",
+            "task": "finalizer-properties",
+            "worker": "77a7174962d64fc72536499cc71b2d1aac8d1263b5b30559f0ab78a894fb4d28"
+          }
+        ],
+        "controller_digest": "727d6063ec0a361f1697434126947e35a7ecd89a7ab1c24c6df013dc7ea315ca",
+        "controller_hostname": "studio-dracmac-d-05-281389-a5ad-5b58494f5d-rp8sp",
+        "controller_payload_slots": 56,
+        "currently_probed_workers": 1,
+        "interval_basis": "HEAD receipt times; includes transport delay; expired spans end at last heartbeat, not assumed exit",
+        "interval_limit": "receipt overlap is not CPU utilization or clock-synchronized proof of process overlap",
+        "namespace": "e7deb61f850ffcce6a5f6775",
+        "observed_task_seconds": 0.3672184944152832,
+        "peak_observed_node_overlap": 1,
+        "peak_observed_task_overlap": 1,
+        "quarantine": [],
+        "registered_workers": 1,
+        "registry_diagnostics": [
+          {
+            "registry": "/tmp/fabric-elastic/wave-ceb4be979fbf41cca4422d10a577f4e5/finalizer-properties-f66490ca788b48dbae4d427022f59f8b/no-other-workers",
+            "status": "unreadable"
+          }
+        ],
+        "sample_count": 1,
+        "samples": [
+          {
+            "accounting": "affinity+cgroup_ancestors+MemAvailable",
+            "affinity": [
+              0,
+              1
+            ],
+            "at": 1796667202.7132416,
+            "cgroup_count": 13,
+            "cpu": 2,
+            "cpu_pressure": 0,
+            "hostname": "studio-dracmac-d-05-281389-a5ad-5b58494f5d-rp8sp",
+            "identity": "77a7174962d64fc72536499cc71b2d1aac8d1263b5b30559f0ab78a894fb4d28",
+            "memory_bytes": 11643531264,
+            "memory_pressure": 0,
+            "pids_available": null,
+            "remote_sampled_at": 1796667202.632218,
+            "sampled_at": 1796667202.6515822,
+            "worker": "head"
+          }
+        ],
+        "source_digest": "1692f892204dbb774e3090a9cccab232e9e364c6e19c09aab88e51b842d994a9",
+        "states": {
+          "finalizer-properties": "done"
+        }
+      }
+    },
+    {
+      "task": "reproduce-properties",
+      "native_node": "node-19",
+      "hostname": "studio-unknown1927-unkn-node-5-281632-4059-54fff6597b-6v25x",
+      "exit_code": 0,
+      "native_attempts": 2,
+      "receipt": {
+        "kind": "native_receipt",
+        "task": "reproduce-properties",
+        "wave": "wave-ceb4be979fbf41cca4422d10a577f4e5",
+        "source_digest": "1692f892204dbb774e3090a9cccab232e9e364c6e19c09aab88e51b842d994a9",
+        "runner_digest": "727d6063ec0a361f1697434126947e35a7ecd89a7ab1c24c6df013dc7ea315ca",
+        "hostname": "studio-unknown1927-unkn-node-5-281632-4059-54fff6597b-6v25x",
+        "exit_code": 0,
+        "state_dir": "/tmp/fabric-elastic/wave-ceb4be979fbf41cca4422d10a577f4e5/reproduce-properties-3eb6c0d87cb14cfbb1a3ea993a82d039",
+        "report_digest": "c4ec9852b911c99d150cc8bb4f06175d146cf47e70a9c8412d4edba866ea66f3",
+        "bundle_digest": "63026f236d16f1bfefbccd11e560ad4731e93762fb11ead32a54285267cdfab3",
+        "bundle_bytes": 17382
+      },
+      "report": {
+        "agent_processes_claimed": 0,
+        "attempts": [
+          {
+            "acquired": 1796667203.1900315,
+            "ended": 1796667204.015112,
+            "fence": 1,
+            "heartbeat": 1796667203.6020267,
+            "lease": 1796667263.6020267,
+            "remote_ended": 1796667204.0012143,
+            "remote_started": 1796667203.5804918,
+            "result": "0705846d06a3b78cc585e0ba61b9f04ae59cda42f17e51dce5c6ccc4790dbfdd",
+            "source": "1692f892204dbb774e3090a9cccab232e9e364c6e19c09aab88e51b842d994a9",
+            "started": 1796667203.6020267,
+            "state": "done",
+            "task": "reproduce-properties",
+            "worker": "05b274b4a581c676d04854f3880c894305b817b9676bd116026c21cfe19934ca"
+          }
+        ],
+        "controller_digest": "727d6063ec0a361f1697434126947e35a7ecd89a7ab1c24c6df013dc7ea315ca",
+        "controller_hostname": "studio-unknown1927-unkn-node-5-281632-4059-54fff6597b-6v25x",
+        "controller_payload_slots": 52,
+        "currently_probed_workers": 1,
+        "interval_basis": "HEAD receipt times; includes transport delay; expired spans end at last heartbeat, not assumed exit",
+        "interval_limit": "receipt overlap is not CPU utilization or clock-synchronized proof of process overlap",
+        "namespace": "b6e50f7b28ed973fabaca048",
+        "observed_task_seconds": 0.4130852222442627,
+        "peak_observed_node_overlap": 1,
+        "peak_observed_task_overlap": 1,
+        "quarantine": [],
+        "registered_workers": 1,
+        "registry_diagnostics": [
+          {
+            "registry": "/tmp/fabric-elastic/wave-ceb4be979fbf41cca4422d10a577f4e5/reproduce-properties-3eb6c0d87cb14cfbb1a3ea993a82d039/no-other-workers",
+            "status": "unreadable"
+          }
+        ],
+        "sample_count": 1,
+        "samples": [
+          {
+            "accounting": "affinity+cgroup_ancestors+MemAvailable",
+            "affinity": [
+              0,
+              1
+            ],
+            "at": 1796667203.188431,
+            "cgroup_count": 13,
+            "cpu": 2,
+            "cpu_pressure": 0,
+            "hostname": "studio-unknown1927-unkn-node-5-281632-4059-54fff6597b-6v25x",
+            "identity": "05b274b4a581c676d04854f3880c894305b817b9676bd116026c21cfe19934ca",
+            "memory_bytes": 10893139968,
+            "memory_pressure": 0,
+            "pids_available": null,
+            "remote_sampled_at": 1796667203.099645,
+            "sampled_at": 1796667203.1145544,
+            "worker": "head"
+          }
+        ],
+        "source_digest": "1692f892204dbb774e3090a9cccab232e9e364c6e19c09aab88e51b842d994a9",
+        "states": {
+          "reproduce-properties": "done"
+        }
+      }
+    },
+    {
+      "task": "ablation-properties",
+      "native_node": "node-18",
+      "hostname": "studio-unknown1927-unkn-node-4-281631-2399-6dc7dcd567-2hd5n",
+      "exit_code": 1,
+      "native_attempts": 2,
+      "receipt": {
+        "kind": "native_receipt",
+        "task": "ablation-properties",
+        "wave": "wave-ceb4be979fbf41cca4422d10a577f4e5",
+        "source_digest": "1692f892204dbb774e3090a9cccab232e9e364c6e19c09aab88e51b842d994a9",
+        "runner_digest": "727d6063ec0a361f1697434126947e35a7ecd89a7ab1c24c6df013dc7ea315ca",
+        "hostname": "studio-unknown1927-unkn-node-4-281631-2399-6dc7dcd567-2hd5n",
+        "exit_code": 1,
+        "state_dir": "/tmp/fabric-elastic/wave-ceb4be979fbf41cca4422d10a577f4e5/ablation-properties-7269dbddfaf5469386f950ab00c52151",
+        "report_digest": "f9922098db67465c7cc6a3414782117f6852d4cb7a9055891e4e6bf27562431c",
+        "bundle_digest": "9d5b6aa5661c7f9645ed9977ee35bbcd041a113d5162b223a0ac56a085de8dd2",
+        "bundle_bytes": 17383
+      },
+      "report": {
+        "agent_processes_claimed": 0,
+        "attempts": [
+          {
+            "acquired": 1796667203.180655,
+            "ended": 1796667203.9023445,
+            "fence": 1,
+            "heartbeat": 1796667203.5948496,
+            "lease": 1796667263.5948496,
+            "remote_ended": 1796667203.8025057,
+            "remote_started": 1796667203.5884268,
+            "result": "7bd1adad156ee52fb1047e761904a987b3545555995a9a8a673749c8e65f7e12",
+            "source": "1692f892204dbb774e3090a9cccab232e9e364c6e19c09aab88e51b842d994a9",
+            "started": 1796667203.5948496,
+            "state": "failed",
+            "task": "ablation-properties",
+            "worker": "f576038704987f327491d82bee1834d39dee7f4d1c352108dc896c84494fe85d"
+          }
+        ],
+        "controller_digest": "727d6063ec0a361f1697434126947e35a7ecd89a7ab1c24c6df013dc7ea315ca",
+        "controller_hostname": "studio-unknown1927-unkn-node-4-281631-2399-6dc7dcd567-2hd5n",
+        "controller_payload_slots": 59,
+        "currently_probed_workers": 1,
+        "interval_basis": "HEAD receipt times; includes transport delay; expired spans end at last heartbeat, not assumed exit",
+        "interval_limit": "receipt overlap is not CPU utilization or clock-synchronized proof of process overlap",
+        "namespace": "59acb3c4af769d3c50fd6d8a",
+        "observed_task_seconds": 0.3074948787689209,
+        "peak_observed_node_overlap": 1,
+        "peak_observed_task_overlap": 1,
+        "quarantine": [],
+        "registered_workers": 1,
+        "registry_diagnostics": [
+          {
+            "registry": "/tmp/fabric-elastic/wave-ceb4be979fbf41cca4422d10a577f4e5/ablation-properties-7269dbddfaf5469386f950ab00c52151/no-other-workers",
+            "status": "unreadable"
+          }
+        ],
+        "sample_count": 1,
+        "samples": [
+          {
+            "accounting": "affinity+cgroup_ancestors+MemAvailable",
+            "affinity": [
+              0,
+              1
+            ],
+            "at": 1796667203.1789205,
+            "cgroup_count": 13,
+            "cpu": 2,
+            "cpu_pressure": 0,
+            "hostname": "studio-unknown1927-unkn-node-4-281631-2399-6dc7dcd567-2hd5n",
+            "identity": "f576038704987f327491d82bee1834d39dee7f4d1c352108dc896c84494fe85d",
+            "memory_bytes": 12188819456,
+            "memory_pressure": 0,
+            "pids_available": null,
+            "remote_sampled_at": 1796667203.1302023,
+            "sampled_at": 1796667203.1526423,
+            "worker": "head"
+          }
+        ],
+        "source_digest": "1692f892204dbb774e3090a9cccab232e9e364c6e19c09aab88e51b842d994a9",
+        "states": {
+          "ablation-properties": "failed"
+        }
+      }
+    }
+  ]
+}

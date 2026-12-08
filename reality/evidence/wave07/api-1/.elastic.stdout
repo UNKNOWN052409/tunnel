@@ -1,0 +1,3 @@
+{"path": "artifacts/reality/task-api.json", "mode": "api", "exit_code": 0, "hostname": "vps-5a8c6940", "started_at": 1796646377.5075104, "ended_at": 1796646394.2478156}
+ok  	github.com/fabric/fabric-runtime/pkg/runtime/api	3.874s
+

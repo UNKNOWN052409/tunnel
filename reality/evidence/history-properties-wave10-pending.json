@@ -1,0 +1,360 @@
+{
+  "schema_version": 1,
+  "kind": "historical_properties_wave10_pending_overlay",
+  "created_at": "2026-12-07T18:16:35.372Z",
+  "status": "pending_main_race_receipt",
+  "scope": {
+    "source_freeze": "final10 (reported by main; frozen manifest not independently inspected)",
+    "method": "local Node filesystem reads and JSON/source inspection only",
+    "source_files_inspected": [
+      "pkg/runtime/scheduler/scheduler_properties_test.go",
+      "pkg/runtime/security/pluginsec_test.go"
+    ],
+    "ledger_and_overlay_files_inspected": [
+      "reality/history-properties.json",
+      "reality/history-properties-latest.json",
+      "reality/claims.jsonl"
+    ],
+    "files_created": [
+      "reality/evidence/history-properties-wave10-pending.json"
+    ],
+    "source_edits": [],
+    "shell_or_test_execution": false,
+    "prior_receipts_modified": false,
+    "other_overlays_inspected": false
+  },
+  "source_pins": [
+    {
+      "path": "pkg/runtime/scheduler/scheduler_properties_test.go",
+      "sha256": "61a725ef14f36991010b29e39ed9ac644a45433f11d95f1ea9cc3c4d31b7a4b7",
+      "bytes": 10262,
+      "symbol": "TestHistoricalNestedLocalPublicationConservesTasks",
+      "line": 84,
+      "symbol_sha256": "1626dfca38f9fbd7ca2a4864f273e6b26921221b3a29b25c422064de15ae2b84",
+      "symbol_hash_extent": "UTF-8 func declaration through its final closing brace; trailing file whitespace excluded"
+    },
+    {
+      "path": "pkg/runtime/security/pluginsec_test.go",
+      "sha256": "03bd84ddbd4e5874f5c142173a39fb01464ce93e3474e89683737a5f3ab89df1",
+      "bytes": 7814,
+      "symbol": "TestHistoricalPluginSignatureAuthenticatesFileBytes",
+      "line": 185,
+      "symbol_sha256": "a325167bd3704aaba83d953ba214054e19704e4295812b9b380f0e0f5ba03ffb",
+      "symbol_hash_extent": "UTF-8 func declaration through its final closing brace; trailing file whitespace excluded"
+    }
+  ],
+  "ledger_pins": [
+    {
+      "path": "reality/history-properties.json",
+      "sha256": "c3bc184331342af610465bdce4ff5a540766e38ad112ff1bb6fa23786a428dbe",
+      "bytes": 246776
+    },
+    {
+      "path": "reality/history-properties-latest.json",
+      "sha256": "e0d1d0f067d8299e3261fd13c3d23e7d3294b0f5df6f14fd72bc7d352a92eaac",
+      "bytes": 3453
+    },
+    {
+      "path": "reality/claims.jsonl",
+      "sha256": "188d3684b6911dbfcb648e92425bd0e10876cfc89c15873f6afc022333203d17",
+      "bytes": 1770231
+    }
+  ],
+  "interpretation": {
+    "source_coverage": "Assertions present in the exact source bytes inspected; no compile, execution, race, mutation-detection or universal-correctness result implied.",
+    "bounded_property": "A relation or invariant asserted across enumerated/generated inputs or controlled schedules. Neither new symbol is a Go fuzz target.",
+    "example": "A fixed known-answer or single setup/round-trip example; retained as example evidence and not promoted to a general property.",
+    "preexisting": "Existing assertions in these same two files, plus claim associations recorded in the pinned historical ledger. Other test files and historical implementation blobs were not reread.",
+    "no_aggregate_recalculation": true
+  },
+  "mappings": [
+    {
+      "symbol": "TestHistoricalNestedLocalPublicationConservesTasks",
+      "source": {
+        "path": "pkg/runtime/scheduler/scheduler_properties_test.go",
+        "sha256": "61a725ef14f36991010b29e39ed9ac644a45433f11d95f1ea9cc3c4d31b7a4b7",
+        "bytes": 10262,
+        "symbol": "TestHistoricalNestedLocalPublicationConservesTasks",
+        "line": 84,
+        "symbol_sha256": "1626dfca38f9fbd7ca2a4864f273e6b26921221b3a29b25c422064de15ae2b84",
+        "symbol_hash_extent": "UTF-8 func declaration through its final closing brace; trailing file whitespace excluded"
+      },
+      "package": "pkg/runtime/scheduler",
+      "primary_claim": {
+        "id": "FCTR-002",
+        "reference": {
+          "path": "reality/history-properties.json",
+          "sha256": "c3bc184331342af610465bdce4ff5a540766e38ad112ff1bb6fa23786a428dbe",
+          "json_pointer": "/historical_core_claims/0"
+        },
+        "headline": "Scheduler currentWorker always nil; local-queue and work-stealing fast path bypassed.",
+        "historical_status": "FIXED",
+        "prior_source_coverage": "uncovered",
+        "history_references": [
+          {
+            "source": ".audit-input/original/docs/report.md",
+            "line": 40,
+            "end_line": 48
+          },
+          {
+            "source": ".audit-input/original/docs/report.md",
+            "line": 717,
+            "end_line": 722
+          }
+        ],
+        "attribution_limit": "Historical resolution claim; not an isolated pre-fix/post-fix pair in the available six commits."
+      },
+      "coverage_now": {
+        "classification": "bounded_regression_property_in_source_execution_pending",
+        "cases": {
+          "worker_counts": [
+            2,
+            4
+          ],
+          "child_counts": [
+            1,
+            17,
+            65
+          ],
+          "combinations": 6,
+          "child_priorities": "cycles over the five named priorities"
+        },
+        "assertions": [
+          "Initial callbacks observe a complete, non-nil worker array and distinct real currentWorker identities.",
+          "Nested accepted tasks have unique pointers/IDs and are present exactly once in the owner local queue while peers and owner are blocked; the global sharded queue is empty.",
+          "With the owner still blocked, every child executes on a real peer worker, reports its expected payload, and executes exactly once.",
+          "Submitted, started, completed, failed, inflight, capacity tokens, and remaining queues satisfy the bounded conservation assertions."
+        ],
+        "example_component": "The fixed enumeration of worker/child counts is the bounded input domain; this is not a fuzz campaign or an exhaustive schedule proof."
+      },
+      "related_reused_id": {
+        "id": "FCTR-002",
+        "reference": {
+          "path": "reality/history-properties.json",
+          "sha256": "c3bc184331342af610465bdce4ff5a540766e38ad112ff1bb6fa23786a428dbe",
+          "json_pointer": "/historical_core_claims/0/distinct_reused_id_claim"
+        },
+        "headline": "A separate worker-start publication race reused FCTR-002: populate the workers array before launching workers and guard stealWork.",
+        "prior_source_coverage": "uncovered",
+        "coverage_now": "partial_startup_publication_invariant_in_source_execution_pending",
+        "limit": "First callbacks check complete publication, but no hook forces a stealing attempt during Start array publication. The decisive nested stealing portion runs after Start returns; the historical startup-steal race is not fully discharged."
+      },
+      "preexisting_coverage": [
+        {
+          "symbol": "TestQueuedWorkCannotLoseWakeupBeforePark",
+          "file": "pkg/runtime/scheduler/scheduler_properties_test.go",
+          "line": 14,
+          "kind": "bounded_forced_interleaving_property",
+          "claim_id": "FCTR-008",
+          "ledger_coverage": "direct_regression",
+          "incremental_credit_for_new_test": false,
+          "limit": "Covers the pre-park lost-wakeup interval, a distinct historical issue."
+        },
+        {
+          "symbol": "FuzzSchedulerAcceptedTasksExecute",
+          "file": "pkg/runtime/scheduler/scheduler_properties_test.go",
+          "line": 39,
+          "kind": "preexisting_fuzz_property",
+          "claim_id": "FCTR-008 (ledger association)",
+          "incremental_credit_for_new_test": false,
+          "limit": "Accepted-task completion alone does not assert owner local publication or actual peer stealing. An ordinary test run executes registered seeds; it is not evidence of an extended fuzz campaign."
+        }
+      ],
+      "limits": [
+        "No Go execution or race receipt inspected by this task.",
+        "No restored historical implementation or mutation was run, so actual discrimination of a historical version remains unmeasured.",
+        "The six bounded cases do not prove all worker counts, all schedules, fairness, throughput or all scheduler defects."
+      ]
+    },
+    {
+      "symbol": "TestHistoricalPluginSignatureAuthenticatesFileBytes",
+      "source": {
+        "path": "pkg/runtime/security/pluginsec_test.go",
+        "sha256": "03bd84ddbd4e5874f5c142173a39fb01464ce93e3474e89683737a5f3ab89df1",
+        "bytes": 7814,
+        "symbol": "TestHistoricalPluginSignatureAuthenticatesFileBytes",
+        "line": 185,
+        "symbol_sha256": "a325167bd3704aaba83d953ba214054e19704e4295812b9b380f0e0f5ba03ffb",
+        "symbol_hash_extent": "UTF-8 func declaration through its final closing brace; trailing file whitespace excluded"
+      },
+      "package": "pkg/runtime/security",
+      "primary_claim": {
+        "id": "HC-20",
+        "reference": {
+          "path": "reality/history-properties.json",
+          "sha256": "c3bc184331342af610465bdce4ff5a540766e38ad112ff1bb6fa23786a428dbe",
+          "json_pointer": "/additional_commit_repairs/19"
+        },
+        "headline": "Plugin signature verification now splits a trailing 32-byte HMAC and compares it with the expected HMAC instead of discarding the result.",
+        "prior_source_coverage": "uncovered",
+        "history_commit": "1badc40a05221ba1b1c1a116c5bd74594a576e06",
+        "previous_commit": "4c0d825006615273d4c44ac52f37c853fabafa12",
+        "historical_implementation": {
+          "commit": "1badc40a05221ba1b1c1a116c5bd74594a576e06",
+          "previous_commit": "4c0d825006615273d4c44ac52f37c853fabafa12",
+          "path": "pkg/runtime/security/pluginsec.go",
+          "before": {
+            "git_blob_sha1": "26dbf3b1b6b5fe30591e05a0aa20ccebfe4953e4",
+            "line": 70
+          },
+          "after": {
+            "git_blob_sha1": "40d9314c547d4b76d0e643d7b0b978d9b748af54",
+            "line": 84
+          }
+        },
+        "prior_gap": "Create signed files and test trusted valid, unknown signer, wrong key, short/unsigned and mutated content/signature cases; require rejection before load. This is shared-key HMAC, not asymmetric publisher signature verification."
+      },
+      "coverage_now": {
+        "classification": "bounded_file_authentication_property_with_known_answer_example_in_source_execution_pending",
+        "property_component": {
+          "key_count": 2,
+          "body_sizes": [
+            0,
+            1,
+            31,
+            32,
+            33,
+            64,
+            257
+          ],
+          "generated_key_size_combinations": 14,
+          "fixture": "Independent standard-library HMAC-SHA256 over body, followed by its 32-byte tag.",
+          "assertions": [
+            "Accept the valid body/tag under the named trusted key.",
+            "Reject every single-bit flip of each body byte and each tag byte within the enumerated fixtures.",
+            "Reject a different trusted key, unknown signer, unsigned body, appended byte, each 1..32-byte suffix truncation, and each 0..31-byte short file.",
+            "Accept the original valid fixture again after the rejected mutations."
+          ]
+        },
+        "example_component": {
+          "subtest": "RFC4231",
+          "kind": "fixed_known_answer_example",
+          "message": "Hi There",
+          "key": "0b repeated 20 bytes",
+          "expected_hmac_sha256": "b0344c61d8db38535ca8afceaf0bf12b881dc200c9833da726e9376c2e32cff7",
+          "limit": "One accepted known-answer vector is example evidence, not by itself the generated tamper property."
+        }
+      },
+      "preexisting_coverage": [
+        {
+          "symbol": "TestPluginVerifierAddTrustedSigner",
+          "file": "pkg/runtime/security/pluginsec_test.go",
+          "line": 15,
+          "kind": "single_registration_example",
+          "ledger_test_key": "pluginSigner",
+          "ledger_relation": "related_insufficient",
+          "incremental_credit_for_new_test": false,
+          "limit": "Checks signer-map entry count; does not call VerifySignature on a file."
+        },
+        {
+          "symbols": [
+            "TestConfigProtectorSealOpen",
+            "TestConfigProtectorTampered",
+            "TestConfigProtectorVerifyIntegrity"
+          ],
+          "file": "pkg/runtime/security/pluginsec_test.go",
+          "kind": "fixed_examples_for_another_component",
+          "incremental_credit_for_new_test": false,
+          "limit": "Config protection examples do not establish plugin-file signature verification."
+        }
+      ],
+      "limits": [
+        "Shared-key HMAC file integrity only; no asymmetric publisher signature, certificate chain or OS sandbox claim.",
+        "Calls VerifySignature directly; does not exercise a plugin loader or prove that rejection precedes loading/execution.",
+        "Finite deterministic key/message fixtures and single-bit/suffix mutations do not establish cryptographic security for all messages or all adversarial changes.",
+        "No Go execution/race output, historical restoration or mutation result inspected by this task."
+      ]
+    }
+  ],
+  "preexisting_ledger_test_references": {
+    "parkWake": {
+      "id": "parkWake",
+      "path": "pkg/runtime/scheduler/scheduler_properties_test.go",
+      "symbol": "TestQueuedWorkCannotLoseWakeupBeforePark",
+      "line": 13,
+      "end_line": 37,
+      "kind": "bounded_property",
+      "asserts": "Force queued work between the empty check and park registration over shard/priority/task-ID combinations; require a wake signal.",
+      "limitations": "",
+      "helpers": [],
+      "execution": "not_run_by_this_audit",
+      "source_sha256": "ee942180ee378b815f50a2e3ce0f6e3e79d43ea143e84ada919e4e03a76390b6",
+      "command_for_main": "go test ./pkg/runtime/scheduler -run '^TestQueuedWorkCannotLoseWakeupBeforePark$' -count=1"
+    },
+    "schedExecution": {
+      "id": "schedExecution",
+      "path": "pkg/runtime/scheduler/scheduler_properties_test.go",
+      "symbol": "FuzzSchedulerAcceptedTasksExecute",
+      "line": 38,
+      "end_line": 81,
+      "kind": "fuzz_property",
+      "asserts": "Vary workers, batch sizes and rounds; every accepted task ID must execute within the bounded round.",
+      "limitations": "Bounded worker/task domain and wall-clock timeout; not all possible schedules.",
+      "helpers": [],
+      "execution": "not_run_by_this_audit",
+      "source_sha256": "ee942180ee378b815f50a2e3ce0f6e3e79d43ea143e84ada919e4e03a76390b6",
+      "command_for_main": "go test ./pkg/runtime/scheduler -run '^$' -fuzz '^FuzzSchedulerAcceptedTasksExecute$' -fuzztime=30s"
+    },
+    "pluginSigner": {
+      "id": "pluginSigner",
+      "path": "pkg/runtime/security/pluginsec_test.go",
+      "symbol": "TestPluginVerifierAddTrustedSigner",
+      "line": 8,
+      "end_line": 16,
+      "kind": "example",
+      "asserts": "Adding a trusted signer changes signer count.",
+      "limitations": "Never calls VerifyPluginSignature.",
+      "helpers": [],
+      "execution": "not_run_by_this_audit",
+      "source_sha256": "4b49682ad97de77766754e41abc0a7249508d7055e06c0256ac67099bd3aae00",
+      "command_for_main": "go test ./pkg/runtime/security -run '^TestPluginVerifierAddTrustedSigner$' -count=1"
+    }
+  },
+  "validation": {
+    "state": "pending_actual_main_race_receipt",
+    "reported_by_main": "Native six-task validation launched, including full uncached scheduler/security race checks.",
+    "reported_launch_is_pass_evidence": false,
+    "receipt_path": null,
+    "receipt_sha256": null,
+    "pass": null,
+    "fail": null,
+    "tests_launched_by_this_task": [],
+    "processes_launched_by_this_task": [],
+    "integration_requirements": [
+      "Main must attach the completed race receipt and raw output for both packages.",
+      "Match the receipt tested-source hashes to these two source_pins and the final10 source identity.",
+      "Check that both exact named tests ran and their outcomes, package outcomes, exit status and any race diagnostics are present. A launch or an unrelated/cached run is insufficient.",
+      "Retain example/property, preexisting/new and reused-ID distinctions when integrating; do not convert this pending overlay into universal historical coverage."
+    ]
+  },
+  "unsupported_aggregate_review": {
+    "scope": "Pinned historical ledger, current history-properties-latest overlay, and necessary claim ledger only.",
+    "unqualified_all_bugs_aggregate_found_in_inspected_history_overlays": false,
+    "current_history_overlay_scope": "Scoped evidence only; no broad historical coverage claim.",
+    "universal_claim": {
+      "ledger": "reality/claims.jsonl",
+      "ledger_sha256": "188d3684b6911dbfcb648e92425bd0e10876cfc89c15873f6afc022333203d17",
+      "line": 79,
+      "id": "F-E006",
+      "assertion": "Every historical bug and implicit invariant has been converted to a passing property test.",
+      "recorded_status": "CONTRADICTED_BY_EVIDENCE",
+      "status_origin": "Preexisting ledger assessment, not a new runtime result."
+    },
+    "assessment": "Any rollup asserting that every historical bug/implicit invariant is now a passing property is unsupported. Two bounded additions have pending race results; the startup-steal and load-before-execution boundaries remain partial. No all-bugs denominator or percentage is established.",
+    "other_current_overlays_not_reviewed": true,
+    "no_existing_overlay_rewritten": true
+  },
+  "existing_overlay_format_observation": {
+    "path": "reality/history-properties-latest.json",
+    "sha256": "e0d1d0f067d8299e3261fd13c3d23e7d3294b0f5df6f14fd72bc7d352a92eaac",
+    "strict_json_parse": "failed on observed bytes: unexpected non-whitespace after JSON at position 3451",
+    "observed_suffix": "literal backslash+n after the closing JSON object",
+    "modified": false
+  },
+  "limitations": [
+    "Historical claim text and historical implementation hashes are carried from the pinned ledger; original reports/Git blobs were not reread.",
+    "The two current test-file hashes match the values observed in the previous bounded comparison. No frozen final10 manifest was read or independently verified.",
+    "No current validation receipt was read and no execution was started, stopped or polled. Main owns integration of actual validation outcomes.",
+    "This new overlay supplements immutable prior evidence and does not rewrite historical coverage counts or old receipts."
+  ]
+}

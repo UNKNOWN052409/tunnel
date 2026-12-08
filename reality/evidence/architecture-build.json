@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "kind": "fabric-reality-build",
+  "hostname": "vps-5a8c6940",
+  "started_at": "2026-12-07T12:29:23.246792+00:00",
+  "ended_at": "2026-12-07T12:29:25.419781+00:00",
+  "command": [
+    "/tmp/fabric-audit-tools/go/bin/go",
+    "build",
+    "-p",
+    "2",
+    "-trimpath",
+    "-ldflags=-s -w",
+    "-o",
+    "/root/projects/network-tunnel-latest/artifacts/reality/architecture-build/fabric-lab",
+    "./cmd/fabric-lab"
+  ],
+  "result": {
+    "code": 0
+  },
+  "build_results": [
+    {
+      "code": 0,
+      "stdout": "",
+      "stderr": "",
+      "command": [
+        "/tmp/fabric-audit-tools/go/bin/go",
+        "build",
+        "-p",
+        "2",
+        "-trimpath",
+        "-ldflags=-s -w",
+        "-o",
+        "/root/projects/network-tunnel-latest/artifacts/reality/architecture-build/fabric-lab",
+        "./cmd/fabric-lab"
+      ],
+      "seconds": 1.5862966630375013,
+      "child_cpu_seconds": 1.7398770000000003,
+      "max_child_rss_kib": 129252
+    },
+    {
+      "code": 0,
+      "stdout": "",
+      "stderr": "",
+      "command": [
+        "/tmp/fabric-audit-tools/go/bin/go",
+        "build",
+        "-p",
+        "2",
+        "-trimpath",
+        "-ldflags=-s -w",
+        "-o",
+        "/root/projects/network-tunnel-latest/artifacts/reality/architecture-build/fabric-pki",
+        "./tools/reality/pki.go"
+      ],
+      "seconds": 0.5860224779462442,
+      "child_cpu_seconds": 0.772705,
+      "max_child_rss_kib": 129252
+    }
+  ],
+  "source_sha256": "fe28f5a98953b81991d3af16d0ebfe4076b784af82a3b187412b6a5d00ecc63d",
+  "executable_sha256": "e5303075d031de648f329c62ebdb2d736c3b84a6c035c2ddfd0e990191778d1b",
+  "pki_helper_sha256": "72ed26a7e1e145811ce4975b0c75537bfaddf0b4fe6b8389afeb87cc9e98eaaa",
+  "source_unchanged_during_execution": true,
+  "measured_prebuilt_bytes_match_rebuild": true
+}

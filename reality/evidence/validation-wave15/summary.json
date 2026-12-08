@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "wave": "wave15",
+  "date": "2026-12-08",
+  "purpose": "record telemetry and H2 regression changes plus honest execution status",
+  "source_files": {
+    "internal/realitylab/measure.go": "30f57a1af7d22f956f15ab064bb0d8c40d5b0badcea331bd33122e71763a1518",
+    "internal/realitylab/measure_properties_test.go": "676bfbac5ff0f85e907e1aa1268f9c7404a0181f96bdec79fab8fa0b710b32d7",
+    "internal/realitylab/deadline_retry_regression_test.go": "962b4d748783467d6bd5c09f23e66fee2c73497756ec0c5c8c600256da7ae415",
+    ".audit-work/tasks-wave15.txt": "e7979164be432004a081fd3d9bb44e1f5d69b38f39674b4b68a61a072835591f",
+    ".audit-work/run-wave15.ps1": "a20821d69ae8e97de34b48bf970cdae464f61b2d10c9b95020a8eb1d65b6e80d"
+  },
+  "prior_snapshot_hashes": {
+    "internal/realitylab/measure.go": "c75469f646e34aa30ad83433efa7ee85f83ba737b8d61d787f34504baadd7f3a",
+    "internal/realitylab/deadline_properties_test.go": "130960c5ec5fe69366262fd639a26186e09e04b95507c07ecbb8690f6ec6d076"
+  },
+  "dispatch": [
+    {
+      "attempt": "direct-go-batch",
+      "status": "failed_before_source_test",
+      "workers": [
+        "vps-head",
+        "node-16"
+      ],
+      "reason": "go command absent from worker PATH",
+      "exit_code": 127
+    },
+    {
+      "attempt": "receipt-producing-task-batch",
+      "status": "blocked_before_schedule",
+      "reason": "ms-offload primary VPS and fallback container unreachable",
+      "exit_code": null
+    },
+    {
+      "attempt": "final-resource-status-probe",
+      "status": "stopped_after_timeout",
+      "reason": "ms-offload produced no result within bounded wait; latest fail-fast directive forbids another retry"
+    }
+  ],
+  "tests": {
+    "telemetry_concurrency": "added, unverified due unavailable execution surface",
+    "h2_alternate_origin_retry": "added and harness-hardened, unverified because both ms-offload execution targets were unreachable",
+    "prior_deadline_tests": "previously verified in wave14"
+  },
+  "claims": {
+    "source_changed": true,
+    "architecture_rerun": false,
+    "completion_claim": false
+  },
+  "notes": [
+    "No source test was run after the final harness hardening patch.",
+    "The prior successful wave14 deadline tests remain the only execution evidence for this source snapshot lineage.",
+    "No architecture hypothesis was promoted or rerun."
+  ]
+}

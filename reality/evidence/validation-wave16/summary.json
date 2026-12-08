@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "wave": "wave16",
+  "date": "2026-12-08",
+  "purpose": "record local Windows cache publication repair and reproducible package validation",
+  "source_files": {
+    "internal/realitylab/cache.go": {
+      "bytes": 7529,
+      "sha256": "0904880cc272c8c37828cfb437edd996be0ecfc7e108d3c600ca2c2c76b29084"
+    },
+    "internal/realitylab/replace_other.go": {
+      "bytes": 142,
+      "sha256": "7a7d7b0cb6b34d118a21c5248e0a64841e6707f9f1f641911efb0bff0b54c1fa"
+    },
+    "internal/realitylab/replace_windows.go": {
+      "bytes": 1042,
+      "sha256": "fe0e184e5e72b9c17aada29f14507bef1cbe2f502e022589026e0b37f9c62071"
+    },
+    "internal/realitylab/measure.go": {
+      "bytes": 4930,
+      "sha256": "30f57a1af7d22f956f15ab064bb0d8c40d5b0badcea331bd33122e71763a1518"
+    },
+    "internal/realitylab/measure_properties_test.go": {
+      "bytes": 1284,
+      "sha256": "676bfbac5ff0f85e907e1aa1268f9c7404a0181f96bdec79fab8fa0b710b32d7"
+    },
+    "internal/realitylab/deadline_retry_regression_test.go": {
+      "bytes": 2409,
+      "sha256": "962b4d748783467d6bd5c09f23e66fee2c73497756ec0c5c8c600256da7ae415"
+    }
+  },
+  "failure_reproduced": {
+    "test": "TestResumeRevalidatesCacheAndFencesWrongObject",
+    "command": "go test ./internal/realitylab -run TestResumeRevalidatesCacheAndFencesWrongObject -count=1 -timeout=120s",
+    "result": "failed_before_fix",
+    "error": "Access is denied while replacing an existing resume manifest on Windows",
+    "cause": "os.Rename does not replace an existing destination on Windows; the validated resume manifest handle also remained open"
+  },
+  "repair": {
+    "files": [
+      "internal/realitylab/cache.go",
+      "internal/realitylab/replace_other.go",
+      "internal/realitylab/replace_windows.go"
+    ],
+    "behavior": "Use MoveFileExW with MOVEFILE_REPLACE_EXISTING|MOVEFILE_WRITE_THROUGH on Windows, retain os.Rename elsewhere, and close the validated manifest before republishing it.",
+    "scope": "resume manifest and authenticated chunk publication only"
+  },
+  "validation": [
+    {
+      "name": "focused regression and networking checks",
+      "command": "go test ./internal/realitylab -run 'TestResumeRevalidatesCacheAndFencesWrongObject|TestMeasuredBodyConcurrentReadCloseIsRaceFree|TestStripedRetriesRequestEOFOnAlternateEndpoint' -count=1 -timeout=120s",
+      "status": "passed",
+      "elapsed_seconds": 1.941
+    },
+    {
+      "name": "focused race checks",
+      "command": "go test -race ./internal/realitylab -run 'TestMeasuredBodyConcurrentReadCloseIsRaceFree|TestStripedRetriesRequestEOFOnAlternateEndpoint' -count=1 -timeout=120s",
+      "status": "passed",
+      "elapsed_seconds": 2.556
+    },
+    {
+      "name": "complete internal realitylab package",
+      "command": "go test ./internal/realitylab -count=1 -timeout=180s",
+      "status": "passed",
+      "elapsed_seconds": 20.66
+    },
+    {
+      "name": "complete internal realitylab package race run",
+      "command": "go test -race ./internal/realitylab -count=1 -timeout=240s",
+      "status": "passed",
+      "elapsed_seconds": 23.755
+    }
+  ],
+  "execution_scope": "local Windows host; Windows-only contract kept local",
+  "claims": {
+    "windows_cache_replacement": "verified_local_only",
+    "telemetry_lifecycle": "verified_local_only_in_focused_and_package_tests",
+    "alternate_origin_retry": "verified_local_only_in_focused_and_package_tests",
+    "cluster_validation": "not_claimed",
+    "architecture_promotion": "not_claimed",
+    "full_repository_suite": "not_claimed"
+  },
+  "notes": [
+    "The prior wave14 source freeze remains immutable historical evidence.",
+    "This wave is a current-source overlay; it does not alter the frozen 392-file digest.",
+    "Cluster dispatch remained unavailable under the fail-fast execution rule."
+  ]
+}

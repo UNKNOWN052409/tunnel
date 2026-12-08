@@ -1,0 +1,8 @@
+{
+  "entry": "/usr/local/bin/codex",
+  "target": "/root/.codex/packages/standalone/releases/0.174.0-x86_64-unknown-linux-musl/bin/codex",
+  "bytes": 292071096,
+  "sha256": "3ad531ae35b6619a9a6545d8d337aefb6efe9a63c7595da813a2c1e837944c1f",
+  "first_line": "\u007fELF\u0002\u0001\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0003\u0000>\u0000\u0001\u0000\u0000\u0000@7\ufffd\u0002\u0000\u0000\u0000\u0000@\u0000\u0000\u0000\u0000\u0000\u0000\u0000\ufffd\ufffdh\u0011\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000@\u00008\u0000",
+  "packages": []
+}

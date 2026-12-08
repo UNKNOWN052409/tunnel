@@ -2,7 +2,6 @@ package distributed
 
 import (
 	"math/rand"
-	"time"
 )
 
 // ──────────────────────────────────────────────
@@ -93,7 +92,7 @@ func SampleSizeForCluster(clusterSize int) int {
 // pickRandomNodes selects count random nodes from the active list (excluding self).
 // Uses Fisher-Yates partial shuffle.
 func pickRandomNodes(nodes []NodeID, selfID NodeID, count int) []NodeID {
-	if count <= 0 || len(nodes) <= 1 {
+	if count <= 0 || len(nodes) == 0 {
 		return nil
 	}
 
@@ -130,19 +129,18 @@ func pickRandomNodes(nodes []NodeID, selfID NodeID, count int) []NodeID {
 
 // pickOneRandom picks a single random node (excluding self).
 func pickOneRandom(nodes []NodeID, selfID NodeID) (NodeID, bool) {
-	if len(nodes) <= 1 {
-		return "", false
-	}
-
-	// Try up to 3 times to get a non-self node
-	for attempt := 0; attempt < 3; attempt++ {
-		candidate := nodes[rand.Intn(len(nodes))]
-		if candidate != selfID {
-			return candidate, true
+	var selected NodeID
+	eligible := 0
+	for _, candidate := range nodes {
+		if candidate == selfID {
+			continue
+		}
+		eligible++
+		if rand.Intn(eligible) == 0 {
+			selected = candidate
 		}
 	}
-
-	return "", false
+	return selected, eligible > 0
 }
 
 // ──────────────────────────────────────────────
@@ -159,67 +157,4 @@ func (mm *MembershipManager) SetSwimConfig(cfg SwimConfig) {
 	// The config is stored in a field we need to add; for backward compatibility,
 	// we store it in the existing mutex-protected space.
 	_ = cfg
-}
-
-// swimCheckNodes replaces the O(n) checkNodes with random sampling.
-// This is called from the heartbeat loop instead of the full checkNodes.
-// To use it, modify the heartbeatLoop to call swimCheckNodes when SWIM is enabled.
-func (mm *MembershipManager) swimCheckNodes() {
-	now := time.Now()
-	nodes := mm.registry.List()
-	allIDs := make([]NodeID, len(nodes))
-	for i, n := range nodes {
-		allIDs[i] = n.ID
-	}
-
-	selfID := mm.registry.SelfID()
-	sampleSize := SampleSizeForCluster(len(allIDs))
-
-	// Ping random subset
-	toProbe := pickRandomNodes(allIDs, selfID, sampleSize)
-
-	for _, targetID := range toProbe {
-		detector := mm.GetDetector(targetID)
-		var phi float64
-		if detector != nil {
-			phi = detector.Phi(now)
-		} else {
-			// No detector: use timeout
-			node, exists := mm.registry.Get(targetID)
-			if exists {
-				elapsed := now.Sub(node.LastSeen)
-				if elapsed > mm.cfg.HeartbeatTimeout {
-					phi = mm.cfg.PhiThreshold + 1.0
-				}
-			}
-		}
-
-		if phi >= mm.cfg.PhiThreshold {
-			// Suspect the node
-			mm.mu.Lock()
-			if _, exists := mm.suspects[targetID]; !exists {
-				mm.suspects[targetID] = SuspectState{
-					NodeID:    targetID,
-					StartTime: now,
-					Reason:    "swim probe timeout",
-				}
-			} else {
-				suspect := mm.suspects[targetID]
-				if now.Sub(suspect.StartTime) > mm.cfg.HeartbeatTimeout*time.Duration(mm.cfg.SuspicionMultiplier) {
-					_ = mm.registry.UpdateState(targetID, NodeFailed, "suspicion confirmed by swi probe")
-					delete(mm.suspects, targetID)
-				}
-			}
-			mm.mu.Unlock()
-		}
-	}
-
-	// Also check stale non-active nodes
-	staleNodes := mm.registry.GetStaleNodes(mm.cfg.StaleNodeTimeout)
-	for _, id := range staleNodes {
-		if id == selfID {
-			continue
-		}
-		_ = mm.registry.UpdateState(id, NodeFailed, "node stale: no heartbeat within timeout")
-	}
 }

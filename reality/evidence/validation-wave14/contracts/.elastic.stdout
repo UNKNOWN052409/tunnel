@@ -1,0 +1,3 @@
+{"path": "artifacts/reality/task-contracts.json", "mode": "contracts", "exit_code": 0, "hostname": "studio-yooounknown-node-02-281379-1e86-5d89bcb6bc-7xjbw", "started_at": 1796676113.8671448, "ended_at": 1796676115.6784768}
+contracts passed: stdlib-only, no new formatting debt, 4686 baseline declarations checked against exact declarations or reviewed evolution pins, no unreferenced private function candidates, root context budget
+

@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "kind": "before_fix_real_regression_validation",
+  "status": "expected_regressions_reproduced",
+  "source_digest": "816d03e71aa496bb9ee62646628396ffeb32a7fe432b4c1d37fdd3b3dce64ef6",
+  "frozen_files": 386,
+  "registered_workers": 20,
+  "staged_workers": 20,
+  "native_tasks": 2,
+  "native_failed": 2,
+  "worker_nodes": [
+    "vps-head",
+    "node-10"
+  ],
+  "checks": [
+    {
+      "task": "section-loading-before-fix",
+      "node": "vps-head",
+      "exit": 1,
+      "receipt": "reality/evidence/regression-red12/section-loading-before-fix/artifacts/reality/task-packages.json",
+      "original_sha256": "7e62f47a46a67f46b636eabfdbaa1be99568ac5e629c6b0d644abc6a59535e26",
+      "code": 1,
+      "property_assertion_failures": true,
+      "compiler_failures": false
+    },
+    {
+      "task": "control-history-before-fix",
+      "node": "node-10",
+      "exit": 1,
+      "receipt": "reality/evidence/regression-red12/control-history-before-fix/artifacts/reality/task-packages.json",
+      "original_sha256": "9273bf13623fe0e5d0d4055aa18dde0907adc0f453e154469d8c858de2539d03",
+      "code": 1,
+      "property_assertion_failures": true,
+      "compiler_failures": false
+    }
+  ],
+  "launcher_error": {
+    "kind": "main_python_driver_newline_serialization_error_before_execution",
+    "original_source_sha256": "800390f5e9f552c6b869b6708f57fc899c97adbc2edd2ae58b18e4e54d52f400",
+    "corrected_source_sha256": "a954e200e9cefe2b545c2e988a5977337b1a77f3bb60920c95eb69cf49e94d3e",
+    "corrected_before_launch_tombstone_and_snapshot_created": true
+  },
+  "qualifications": [
+    "Two task receipt intervals, not a measured cluster CPU utilization value.",
+    "Expected red tests reproduce real pre-fix failures, not a passing validation wave.",
+    "Original frozen11 source plus two new property files; no current production bytes substituted."
+  ]
+}

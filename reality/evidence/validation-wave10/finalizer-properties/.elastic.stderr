@@ -1,0 +1,11 @@
+test_discovery_and_recovery_tools_included_once (__main__.self_test.<locals>.Properties.test_discovery_and_recovery_tools_included_once) ... ok
+test_duplicate_and_unsafe_names_rejected (__main__.self_test.<locals>.Properties.test_duplicate_and_unsafe_names_rejected) ... ok
+test_file_and_root_links_rejected (__main__.self_test.<locals>.Properties.test_file_and_root_links_rejected) ... ok
+test_nonregular_input_rejected (__main__.self_test.<locals>.Properties.test_nonregular_input_rejected) ... ok
+test_snapshot_bytes_modes_and_read_only_manifest (__main__.self_test.<locals>.Properties.test_snapshot_bytes_modes_and_read_only_manifest) ... ok
+test_source_byte_budget_enforced (__main__.self_test.<locals>.Properties.test_source_byte_budget_enforced) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.038s
+
+OK

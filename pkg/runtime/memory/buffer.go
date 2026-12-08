@@ -1,6 +1,7 @@
 package memory
 
 import (
+	"slices"
 	"sync"
 	"sync/atomic"
 )
@@ -45,21 +46,19 @@ func (b *Buffer) Bytes() []byte {
 // Slice returns a sub-slice of the unread portion without copying.
 // Advances the read cursor by n bytes.
 func (b *Buffer) Slice(n int) []byte {
-	start := b.readPos
-	end := b.readPos + n
-	if end > len(b.data) {
-		end = len(b.data)
+	if n <= 0 {
+		return nil
 	}
+	start := b.readPos
+	end := start + min(n, b.Len())
 	b.readPos = end
 	return b.data[start:end]
 }
 
 // Advance moves the read cursor forward by n bytes without returning data.
 func (b *Buffer) Advance(n int) {
-	if b.readPos+n < len(b.data) {
-		b.readPos += n
-	} else {
-		b.readPos = len(b.data)
+	if n > 0 {
+		b.readPos += min(n, b.Len())
 	}
 }
 
@@ -90,7 +89,6 @@ func (b *Buffer) Unref() int32 {
 		return 0
 	}
 	if refs == 0 && b.pool != nil {
-		b.Reset()
 		b.pool.put(b)
 	}
 	return refs
@@ -99,6 +97,7 @@ func (b *Buffer) Unref() int32 {
 // Reset prepares the buffer for reuse: clears the data and resets the read
 // cursor. Does NOT zero the backing memory for performance.
 func (b *Buffer) Reset() {
+	b.data = b.data[:0]
 	b.readPos = 0
 }
 
@@ -118,10 +117,8 @@ func (b *Buffer) WriteByte(c byte) error {
 
 // Grow ensures the buffer has at least n bytes of additional capacity.
 func (b *Buffer) Grow(n int) {
-	if b.cap-b.readPos < n {
-		newData := make([]byte, b.readPos, b.cap+n)
-		copy(newData, b.data[:b.readPos])
-		b.data = newData
+	if n > 0 {
+		b.data = slices.Grow(b.data, n)
 		b.cap = cap(b.data)
 	}
 }
@@ -129,59 +126,44 @@ func (b *Buffer) Grow(n int) {
 // BufferPool recycles Buffer objects to reduce allocation pressure.
 // Buckets are keyed by capacity ranges.
 type BufferPool struct {
-	mu       sync.Mutex
-	buckets  map[int]int // bucket index -> count
-	pool     []*Buffer
-	minSize  int
-	maxSize  int
-	bucketSz int // power-of-2 quantization
+	mu      sync.Mutex
+	buckets [8][]*Buffer
+	count   int
 }
 
 var bucketSizes = []int{512, 1024, 2048, 4096, 8192, 16384, 32768, 65536}
 
 // NewBufferPool creates a buffer pool with the standard bucket sizes.
 func NewBufferPool() *BufferPool {
-	return &BufferPool{
-		pool:     make([]*Buffer, 0, 128),
-		buckets:  make(map[int]int),
-		minSize:  512,
-		maxSize:  65536,
-		bucketSz: 0,
-	}
+	return &BufferPool{}
 }
 
 // Get returns a Buffer with at least the given capacity.
 // If the pool has a matching buffer, it's reused; otherwise a new one is allocated.
 func (p *BufferPool) Get(size int) *Buffer {
 	if size <= 0 {
-		size = p.minSize
+		size = bucketSizes[0]
 	}
-	// Find closest bucket >= size
+	if size > bucketSizes[len(bucketSizes)-1] {
+		return &Buffer{data: make([]byte, 0, size), cap: size, refs: 1}
+	}
 	bucketIdx := quantize(size)
-	if bucketIdx >= len(bucketSizes) {
-		bucketIdx = len(bucketSizes) - 1
-	}
-
 	p.mu.Lock()
-
-	// Scan for a buffer of the right capacity
-	for i, b := range p.pool {
-		if b.cap >= bucketSizes[bucketIdx] {
-			// Check we're not giving out something oversized
-			if b.cap <= bucketSizes[bucketIdx]*2 || b.cap >= size {
-				p.pool[i] = p.pool[len(p.pool)-1]
-				p.pool = p.pool[:len(p.pool)-1]
-				p.mu.Unlock()
-				b.Reset()
-				b.refs = 1
-				b.pool = p
-				return b
-			}
+	for i := bucketIdx; i < len(p.buckets); i++ {
+		bucket := p.buckets[i]
+		if len(bucket) > 0 {
+			b := bucket[len(bucket)-1]
+			bucket[len(bucket)-1] = nil
+			p.buckets[i] = bucket[:len(bucket)-1]
+			p.count--
+			p.mu.Unlock()
+			b.Reset()
+			b.refs = 1
+			return b
 		}
 	}
 	p.mu.Unlock()
 
-	// No match; allocate new
 	return &Buffer{
 		data: make([]byte, 0, bucketSizes[bucketIdx]),
 		cap:  bucketSizes[bucketIdx],
@@ -195,13 +177,18 @@ func (p *BufferPool) put(b *Buffer) {
 		return
 	}
 	b.Reset()
-	// Only return buckets within min/max range
-	if b.cap < p.minSize || b.cap > p.maxSize {
+	if b.cap < bucketSizes[0] || b.cap > bucketSizes[len(bucketSizes)-1] {
 		return
 	}
 	p.mu.Lock()
-	if len(p.pool) < 1024 { // cap pool growth
-		p.pool = append(p.pool, b)
+	if p.count < 1024 {
+		// A grown buffer may fall between buckets; index by the largest size it can satisfy.
+		i := quantize(b.cap)
+		if bucketSizes[i] > b.cap {
+			i--
+		}
+		p.buckets[i] = append(p.buckets[i], b)
+		p.count++
 	}
 	p.mu.Unlock()
 }

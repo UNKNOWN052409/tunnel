@@ -1,0 +1,25 @@
+{
+  "pid": 2443265,
+  "launched_at": 1796670010.1387138,
+  "source_digest": "4066c1be7bbfc503940ee393dfe4e78a4aa7a8aab7e337c9bd1083558a949255",
+  "driver_sha256": "fae180fb64557cf555fa2a71d9a5ef224aeb43b91bf5daafe0a215f16fbf3ca9",
+  "argv": [
+    "/usr/bin/python3",
+    "tools/reality/cohort_current.py",
+    "run",
+    "--build-receipt",
+    ".reality-input/cohort11/build-receipt.json",
+    "--race-receipt",
+    ".reality-input/cohort11/race-receipt.json",
+    "--binary",
+    ".reality-input/cohort11/fabric-lab",
+    "--pki",
+    ".reality-input/cohort11/fabric-pki",
+    "--snapshot",
+    ".reality-input/snapshots/final11",
+    "--out",
+    "artifacts/reality/architecture-wave11-independent-setup",
+    "--amendment",
+    "reality/architecture-wave11-independent-setup.json"
+  ]
+}

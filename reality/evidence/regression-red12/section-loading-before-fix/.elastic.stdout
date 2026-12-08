@@ -1,0 +1,27 @@
+{"path": "artifacts/reality/task-packages.json", "mode": "packages", "exit_code": 1, "hostname": "vps-5a8c6940", "started_at": 1796673259.5373015, "ended_at": 1796673261.679541}
+--- FAIL: TestFileSourceSectionQualification (0.00s)
+    --- FAIL: TestFileSourceSectionQualification/documented_runtime_section (0.00s)
+        section_loading_regression_test.go:49: fully qualified configuration = map[string]interface {}{"port":"8123", "scheduler.workers":"6", "task.deadline":"37s"}, want map[string]interface {}{"runtime.scheduler.workers":"6", "runtime.task.deadline":"37s", "transport.tcp.port":"8123"}
+    --- FAIL: TestFileSourceSectionQualification/nested_sections (0.00s)
+        section_loading_regression_test.go:49: fully qualified configuration = map[string]interface {}{"deadline":"37s", "port":"8123", "workers":"6"}, want map[string]interface {}{"runtime.scheduler.workers":"6", "runtime.task.deadline":"37s", "transport.tcp.port":"8123"}
+    --- FAIL: TestFileSourceSectionQualification/flat_key_then_independent_sections (0.00s)
+        section_loading_regression_test.go:49: fully qualified configuration = map[string]interface {}{"deadline":"37s", "transport.tcp.port":"8123", "workers":"6"}, want map[string]interface {}{"runtime.scheduler.workers":"6", "runtime.task.deadline":"37s", "transport.tcp.port":"8123"}
+--- FAIL: TestSectionedConfigSchemaAndReload (0.00s)
+    section_loading_regression_test.go:76: documented section must satisfy qualified schema: config: field runtime.label: required field missing
+--- FAIL: TestFileSourceRejectsUnsupportedSections (0.00s)
+    --- FAIL: TestFileSourceRejectsUnsupportedSections/[] (0.00s)
+        section_loading_regression_test.go:126: unsupported section must fail rather than reuse the preceding section
+    --- FAIL: TestFileSourceRejectsUnsupportedSections/[runtime (0.00s)
+        section_loading_regression_test.go:126: unsupported section must fail rather than reuse the preceding section
+    --- FAIL: TestFileSourceRejectsUnsupportedSections/[[runtime]] (0.00s)
+        section_loading_regression_test.go:126: unsupported section must fail rather than reuse the preceding section
+    --- FAIL: TestFileSourceRejectsUnsupportedSections/[runtime]_trailing_text (0.00s)
+        section_loading_regression_test.go:126: unsupported section must fail rather than reuse the preceding section
+    --- FAIL: TestFileSourceRejectsUnsupportedSections/[runtime..scheduler] (0.00s)
+        section_loading_regression_test.go:126: unsupported section must fail rather than reuse the preceding section
+    --- FAIL: TestFileSourceRejectsUnsupportedSections/["runtime"] (0.00s)
+        section_loading_regression_test.go:126: unsupported section must fail rather than reuse the preceding section
+FAIL
+FAIL	github.com/fabric/fabric-runtime/pkg/runtime/config	0.068s
+FAIL
+

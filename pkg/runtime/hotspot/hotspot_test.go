@@ -144,6 +144,7 @@ func TestHotspotManagerUpdateInterfaceHealth(t *testing.T) {
 	hm.RegisterInterface(iface)
 
 	health := InterfaceHealth{
+		Status:      SensorObserved,
 		InterfaceID: "wlan0",
 		Latency:     10 * time.Millisecond,
 		PacketLoss:  0.01,
@@ -254,6 +255,7 @@ func TestQoSManagerScoreInterface(t *testing.T) {
 	qm := NewQoSManager()
 
 	health := &InterfaceHealth{
+		Status:      SensorObserved,
 		InterfaceID: "wlan0",
 		Latency:     10 * time.Millisecond,
 		PacketLoss:  0.005,
@@ -277,6 +279,7 @@ func TestQoSManagerScoreBadInterface(t *testing.T) {
 	qm := NewQoSManager()
 
 	health := &InterfaceHealth{
+		Status:      SensorObserved,
 		InterfaceID: "wan",
 		Latency:     1 * time.Second,
 		PacketLoss:  0.3,
@@ -301,6 +304,7 @@ func TestQoSManagerQoSClassScoring(t *testing.T) {
 
 	// Same health should score differently for different QoS classes
 	health := &InterfaceHealth{
+		Status:      SensorObserved,
 		InterfaceID: "mobile",
 		Latency:     150 * time.Millisecond,
 		PacketLoss:  0.05,
@@ -334,10 +338,12 @@ func TestAdaptiveRouteSelector(t *testing.T) {
 
 	// Set health
 	hm.UpdateInterfaceHealth("eth0", InterfaceHealth{
+		Status:      SensorObserved,
 		InterfaceID: "eth0", Latency: 1 * time.Millisecond, PacketLoss: 0.001,
 		Bandwidth: 1000, Stability: 0.999, LinkHealth: 0.99, Alive: true,
 	})
 	hm.UpdateInterfaceHealth("wlan0", InterfaceHealth{
+		Status:      SensorObserved,
 		InterfaceID: "wlan0", Latency: 20 * time.Millisecond, PacketLoss: 0.01,
 		Bandwidth: 100, Stability: 0.95, LinkHealth: 0.9, Alive: true,
 	})
@@ -375,9 +381,11 @@ func TestAdaptiveRouteSelectorPreferredInterface(t *testing.T) {
 
 	// Both healthy but wifi slightly better on paper
 	hm.UpdateInterfaceHealth("eth0", InterfaceHealth{
+		Status:      SensorObserved,
 		InterfaceID: "eth0", Latency: 10 * time.Millisecond, Bandwidth: 100, Alive: true,
 	})
 	hm.UpdateInterfaceHealth("wlan0", InterfaceHealth{
+		Status:      SensorObserved,
 		InterfaceID: "wlan0", Latency: 5 * time.Millisecond, Bandwidth: 200, Alive: true,
 	})
 
@@ -456,6 +464,7 @@ func TestSessionContinuityInterfaceLost(t *testing.T) {
 
 	hm.RegisterInterface(InterfaceInfo{ID: "eth0", Type: InterfaceEthernet, Name: "Ethernet"})
 	hm.UpdateInterfaceHealth("eth0", InterfaceHealth{
+		Status:      SensorObserved,
 		InterfaceID: "eth0", Latency: 5 * time.Millisecond, Bandwidth: 100, Alive: true,
 	})
 
@@ -464,6 +473,7 @@ func TestSessionContinuityInterfaceLost(t *testing.T) {
 
 	// Lose eth0, should switch to... nothing available, so should fail gracefully
 	hm.UpdateInterfaceHealth("eth0", InterfaceHealth{
+		Status:      SensorObserved,
 		InterfaceID: "eth0", Alive: false,
 	})
 
@@ -484,9 +494,11 @@ func TestSessionContinuityMigration(t *testing.T) {
 	hm.RegisterInterface(InterfaceInfo{ID: "eth0", Type: InterfaceEthernet, Name: "Ethernet"})
 	hm.RegisterInterface(InterfaceInfo{ID: "wlan0", Type: InterfaceWiFi, Name: "Wi-Fi"})
 	hm.UpdateInterfaceHealth("eth0", InterfaceHealth{
+		Status:      SensorObserved,
 		InterfaceID: "eth0", Latency: 1 * time.Millisecond, Bandwidth: 1000, Alive: true,
 	})
 	hm.UpdateInterfaceHealth("wlan0", InterfaceHealth{
+		Status:      SensorObserved,
 		InterfaceID: "wlan0", Latency: 20 * time.Millisecond, Bandwidth: 50, Alive: true,
 	})
 
@@ -512,6 +524,7 @@ func TestSessionContinuityMigrationToUnavailable(t *testing.T) {
 	// Register interface but mark it unavailable
 	hm.RegisterInterface(InterfaceInfo{ID: "eth0", Type: InterfaceEthernet, Name: "Ethernet"})
 	hm.UpdateInterfaceHealth("eth0", InterfaceHealth{
+		Status:      SensorObserved,
 		InterfaceID: "eth0", Alive: false,
 	})
 
@@ -822,25 +835,16 @@ func TestOverlaySessionSnapshot(t *testing.T) {
 func TestSoftwareThermalProbe(t *testing.T) {
 	probe := NewSoftwareThermalProbe()
 	state, err := probe.ReadThermal()
-	if err != nil {
-		t.Fatalf("ReadThermal failed: %v", err)
-	}
-	if state.Level != ThermalNormal {
-		t.Fatalf("expected ThermalNormal, got %v", state.Level)
+	if err == nil || state.Status != SensorUnsupported || state.Error == "" || state.Level != ThermalNormal || state.TempCelsius != 0 || !state.CheckedAt.IsZero() {
+		t.Fatalf("software thermal probe invented a reading: state=%+v err=%v", state, err)
 	}
 }
 
 func TestSoftwarePowerProbe(t *testing.T) {
 	probe := NewSoftwarePowerProbe()
 	state, err := probe.ReadPower()
-	if err != nil {
-		t.Fatalf("ReadPower failed: %v", err)
-	}
-	if state.Source != PowerAC {
-		t.Fatalf("expected PowerAC, got %v", state.Source)
-	}
-	if state.BatteryLevel != 100 {
-		t.Fatalf("expected 100%% battery, got %f", state.BatteryLevel)
+	if err == nil || state.Status != SensorUnsupported || state.Error == "" || state.Source != PowerUnknown || state.BatteryLevel != 0 || state.Charging || !state.CheckedAt.IsZero() {
+		t.Fatalf("software power probe invented a reading: state=%+v err=%v", state, err)
 	}
 }
 
@@ -985,8 +989,8 @@ func TestInterfaceManagerProbeAll(t *testing.T) {
 	if !ok {
 		t.Fatal("expected health after ProbeAll")
 	}
-	if !health.Alive {
-		t.Fatal("expected interface to be alive")
+	if health.Alive || health.Status != SensorUnsupported || health.Error == "" {
+		t.Fatalf("unavailable interface sensors looked observed: %+v", health)
 	}
 }
 
@@ -999,6 +1003,7 @@ func BenchmarkHotspotManager(b *testing.B) {
 	hm.Init(context.Background())
 	hm.RegisterInterface(InterfaceInfo{ID: "eth0", Type: InterfaceEthernet, Name: "Ethernet"})
 	hm.UpdateInterfaceHealth("eth0", InterfaceHealth{
+		Status:      SensorObserved,
 		InterfaceID: "eth0", Latency: 1 * time.Millisecond, Bandwidth: 1000, Alive: true,
 	})
 	b.ResetTimer()
@@ -1013,6 +1018,7 @@ func BenchmarkHotspotManager(b *testing.B) {
 func BenchmarkQoSScoring(b *testing.B) {
 	qm := NewQoSManager()
 	health := &InterfaceHealth{
+		Status:      SensorObserved,
 		InterfaceID: "eth0", Latency: 10 * time.Millisecond,
 		PacketLoss: 0.01, Bandwidth: 100, Alive: true,
 	}
@@ -1029,6 +1035,7 @@ func BenchmarkRouteSelection(b *testing.B) {
 		id := InterfaceID(InterfaceEthernet.String())
 		hm.RegisterInterface(InterfaceInfo{ID: id, Type: InterfaceEthernet})
 		hm.UpdateInterfaceHealth(id, InterfaceHealth{
+		Status:      SensorObserved,
 			InterfaceID: id, Latency: time.Duration(i*10) * time.Millisecond, Bandwidth: 100, Alive: true,
 		})
 	}

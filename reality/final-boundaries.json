@@ -1,0 +1,472 @@
+{
+  "schema_version": 1,
+  "review_date": "2026-12-07",
+  "purpose": "Current source boundaries and five prioritized overlays for the frozen forensic ledger.",
+  "scope": {
+    "only_file_created": "reality/final-boundaries.json",
+    "method": "Local Node fs reads, static call tracing and exact-byte SHA-256; no source edits.",
+    "shell_commands_executed": 0,
+    "go_commands_executed": 0,
+    "tests_executed": 0
+  },
+  "verification_status": "STATIC_SOURCE_REVIEW_ONLY",
+  "source_sha256": "0fb08e97ec52967988b47e482b52632dc317517067b390181b980adfe1e85159",
+  "source_hash_definition": "SHA-256 of UTF-8 compact JSON.stringify(source_manifest), no newline; path/sha256 entries sorted by relative path; file hashes cover exact bytes.",
+  "source_manifest": [
+    {
+      "path": "cmd/fabricd/main.go",
+      "sha256": "aa65384f06586628785bb744be0c629f6a9bc4f00e627868ed1985475300654f"
+    },
+    {
+      "path": "pkg/runtime/api/lifecycle_test.go",
+      "sha256": "4281e71d3f77716fcefb803e2b26f117d1d6fc5bd764349f2d5ae9c4dac4ed49"
+    },
+    {
+      "path": "pkg/runtime/api/reality_test.go",
+      "sha256": "3eafe218b5af59908db80e55f1a1227d16196d356fb00f2bf7694ea9dc352b7e"
+    },
+    {
+      "path": "pkg/runtime/api/runtime.go",
+      "sha256": "2f1224fd8d3ad5efa8e4a25c12d80d1d2ec6e8ea64b5318ae864137301e02f41"
+    },
+    {
+      "path": "pkg/runtime/control/authorization.go",
+      "sha256": "50ab1b0c0ec3edaf455237bed91eae26f42cb36636a50e148b02eb4c220ec447"
+    },
+    {
+      "path": "pkg/runtime/control/authorization_test.go",
+      "sha256": "e9024a6d4ab7e06bf17d8b9c715eb401771fc92c5377fadc397633dec0509be6"
+    },
+    {
+      "path": "pkg/runtime/control/control.go",
+      "sha256": "d7ff6be80c27830f63f8e77d7790d9e43fa8c2951fbe9dbac8297e64709830e8"
+    },
+    {
+      "path": "pkg/runtime/control/dispatcher.go",
+      "sha256": "2dc157399de9191a58b2772153bd56699c5c421005db4ff7f109fba821a259cb"
+    },
+    {
+      "path": "pkg/runtime/control/lifecycle.go",
+      "sha256": "5e7db30fa6ceb72e64d387b04696f95a08e8d66c5f6ba8cc08db500de1ceb1d5"
+    },
+    {
+      "path": "pkg/runtime/control/server.go",
+      "sha256": "b93f052f3db889cb347c3027b91fdce850b086f44198b5f595a593579df70276"
+    },
+    {
+      "path": "pkg/runtime/control/server_routes.go",
+      "sha256": "684f903d64aa3473aa4a7d3ae2c78be984c09c0fb859ce80a0b7ae6d6a7071e1"
+    },
+    {
+      "path": "pkg/runtime/control/server_security.go",
+      "sha256": "f1fe1c24166bd72e9edeacf3f2ac50975b976e6feb30636288f9c9bd91ceb641"
+    },
+    {
+      "path": "pkg/runtime/control/server_security_test.go",
+      "sha256": "bb4691e64dc951a6eb8073974efb0a94e27b76cc705c1cdf45cd0f783cce9f50"
+    },
+    {
+      "path": "pkg/runtime/observability/diagnostics.go",
+      "sha256": "a4654c2f627c7031636df2a43170c6c5cb3f1cd03d06c2b232e1e9b3af434c33"
+    },
+    {
+      "path": "pkg/runtime/observability/health.go",
+      "sha256": "aa9f0c9b78d8c7611d1399b55bfce9c35dd440500870298779899c485b23bbc6"
+    },
+    {
+      "path": "pkg/runtime/observability/metrics.go",
+      "sha256": "59ee00d64e38c9cd5b9e15a27e8b47c9212edc06bd7e7f1df37ae93e93ec30e7"
+    },
+    {
+      "path": "pkg/runtime/observability/metrics_collector.go",
+      "sha256": "3db1764f1a2e36da6c1825f335e29fbd488fdeaa03f0a257e8f11a044fd12228"
+    },
+    {
+      "path": "pkg/runtime/observability/metrics_properties_test.go",
+      "sha256": "eab5b6a4dd5220f0adab33c282fb2a27f070ea11eb472a1f4ad4e4891664c256"
+    },
+    {
+      "path": "pkg/runtime/scheduler/scheduler.go",
+      "sha256": "d45cebdbc3d38b7e788b516ac9e8ad92c8db8c4549209ab1faac7fe69d747b5a"
+    },
+    {
+      "path": "pkg/runtime/security/ztengine.go",
+      "sha256": "36cbfdf1449bd2f045139909900131270c8ff014fd28a40ea2491c0499b6dc36"
+    },
+    {
+      "path": "pkg/runtime/transport/tls/tls.go",
+      "sha256": "023ea20776bf64f2c404accc1d274c28feb9839335c31ecffb5e859f91e745df"
+    },
+    {
+      "path": "pkg/runtime/transport/udp/udp.go",
+      "sha256": "1b789e62b2f1d3773bd7d1b7943fa5e0087be02baea8a81b00233c26bd8f7d4b"
+    }
+  ],
+  "call_site_scan": {
+    "roots": [
+      "pkg/runtime",
+      "cmd"
+    ],
+    "include": "Recursive production .go files; exclude *_test.go",
+    "file_count": 186,
+    "manifest_sha256": "d08dd08bd9c3fd1330f54468b0c5af02f6cd241593e880a88972a82420cce194",
+    "hash_definition": "SHA-256 of the compact sorted path/sha256 manifest over the included production files.",
+    "results": {
+      "bounded_registry_external_constructor_calls": 0,
+      "scheduler_worker_queue_latency_metric_calls": 0,
+      "transport_payload_metric_calls": 0,
+      "runtime_health_registry_start_calls_in_api_or_fabricd": 0
+    },
+    "qualification": "Textual call-site scan; embedders may call exported APIs."
+  },
+  "metrics_review": {
+    "status": "SOURCE_REPAIR_PRESENT_EXECUTION_PENDING",
+    "confirmed_in_source": [
+      "Positive limits retain at most limit series per name/type, including one shared overflow; limit 1 retains overflow only. Rejected label identities are not retained.",
+      "Policy maps, labels and buckets are copied. Admission and histogram snapshots are locked; label sorting uses a private copy.",
+      "Histogram finite buckets are cumulative, +Inf=count, labels/help are escaped, and _sum retains original units; duration collectors supply seconds.",
+      "Overflow/drop diagnostics are registry-owned registration-call counters, not counts of rejected unique identities or later pointer updates."
+    ],
+    "retained_contract_limits": [
+      "Default/nonpositive limits remain unlimited. Positive limits do not bound metric names, label bytes or bucket counts.",
+      "Overflow counters/histograms aggregate; gauge Set replaces one shared value. Histogram buckets follow the first family descriptor.",
+      "Snapshots are coherent per histogram, not across all metrics. Identifier validity, duplicate label names and cross-type/suffix collisions remain caller constraints."
+    ],
+    "evidence": [
+      "pkg/runtime/observability/metrics.go:151-173",
+      "pkg/runtime/observability/metrics.go:204-302",
+      "pkg/runtime/observability/metrics.go:365-414",
+      "pkg/runtime/observability/metrics.go:418-494",
+      "pkg/runtime/observability/metrics.go:509-538"
+    ],
+    "property_test_source": "pkg/runtime/observability/metrics_properties_test.go"
+  },
+  "current_findings": [
+    {
+      "id": "FB-001",
+      "priority": "P1",
+      "kind": "measurement",
+      "status": "SOURCE_CONFIRMED_EXECUTION_PENDING",
+      "title": "Control health can stay successful after runtime shutdown",
+      "trigger_and_effect": "A permitted lifecycle.shutdown stops FabricRuntime only. ControlPlane stays Running, so public /healthz can still return 200; system.status also hard-codes scheduler state as running. fabricd keeps waiting for a process signal.",
+      "reachability": "Authenticated lifecycle route for a provisioned control-plane embedding; /healthz itself is public. No authentication bypass is asserted.",
+      "related_ledger_claims": [
+        "F-S032"
+      ],
+      "evidence": [
+        "pkg/runtime/control/control.go:286-319",
+        "pkg/runtime/control/control.go:749-758",
+        "pkg/runtime/control/server.go:150-158",
+        "cmd/fabricd/main.go:119-149"
+      ],
+      "additional_boundary": "RuntimeBuilder registers checks in its own HealthRegistry but Init never starts that registry. Register seeds HealthOK. The control-plane health loop uses a separate registry; transport readiness checks do not become live runtime health evidence.",
+      "additional_evidence": [
+        "pkg/runtime/api/runtime.go:309-339",
+        "pkg/runtime/api/runtime.go:721-808",
+        "pkg/runtime/api/runtime.go:979-1079",
+        "pkg/runtime/observability/health.go:55-65",
+        "pkg/runtime/control/control.go:159-161"
+      ],
+      "next_verification": "Start a provisioned control/API instance; shut down runtime; assert health/status reflect it. Separately prove runtime checks execute."
+    },
+    {
+      "id": "FB-002",
+      "priority": "P2",
+      "kind": "measurement",
+      "status": "SOURCE_CONFIRMED_EXECUTION_PENDING",
+      "title": "Scheduler detail metrics are exported without producers",
+      "trigger_and_effect": "The first poll registers worker-active/parked and queue gauges and task-latency histogram. The poller updates only six counter deltas and inflight; no production detail-metric calls were found. Detail series stay zero despite task activity.",
+      "reachability": "Ordinary runtime initialization followed by its first metrics poll; visible through the registry and authenticated metrics.snapshot.",
+      "evidence": [
+        "pkg/runtime/observability/metrics_collector.go:385-431",
+        "pkg/runtime/api/runtime.go:1448-1479",
+        "pkg/runtime/api/runtime.go:1501-1522"
+      ],
+      "remaining_sampling_boundary": "First poll is after 5s; no final flush. Last-interval activity can be lost. A reset catching up between samples is undetectable without an epoch ID.",
+      "related_ledger_claims": [
+        "F-S034",
+        "F-S038"
+      ],
+      "related_transport_boundary": "No transport payload byte/active-connection/latency collector calls found; lifecycle events are not payload I/O.",
+      "next_verification": "Run blocked/queued tasks and compare worker/queue/latency exports with activity; assert first-poll/final-flush behavior."
+    },
+    {
+      "id": "FB-003",
+      "priority": "P2",
+      "kind": "measurement",
+      "status": "SOURCE_CONFIRMED_EXECUTION_PENDING",
+      "title": "One allowed HTTP operation records two security verification attempts",
+      "trigger_and_effect": "authorizeControlRequest calls VerifyRequest then VerifyContextRequest -> CheckAccess -> VerifyRequest. Each verificationResult increments security_auth_total and appends audit. Allowed HTTP requests contribute two attempts; first-pass denials contribute one.",
+      "reachability": "Allowed control HTTP requests when a metrics collector and valid credential are configured; fabricd attaches its collector to the ZTEngine.",
+      "interpretation": "HELP says authentication attempts; counts represent verification calls, not incoming requests. Request-based denial-rate denominators are biased. Preserve fresh authorization checks.",
+      "evidence": [
+        "pkg/runtime/control/authorization.go:94-116",
+        "pkg/runtime/security/ztengine.go:188-207",
+        "pkg/runtime/security/ztengine.go:257-277",
+        "pkg/runtime/observability/metrics_collector.go:611-631",
+        "cmd/fabricd/main.go:117"
+      ],
+      "next_verification": "Send one allowed/denied request and read counters/audit; assert request-count or verification-count semantics."
+    },
+    {
+      "id": "FB-004",
+      "priority": "P2",
+      "kind": "availability_configuration_boundary",
+      "status": "SOURCE_CONFIRMED_EXECUTION_PENDING",
+      "title": "The runtime does not enable the repaired cardinality policy",
+      "trigger_and_effect": "RuntimeBuilder calls NewMetricsRegistry with unlimited policy. No production caller opts into the safe positive default. Programmatic registration of distinct labels can still grow the runtime registry.",
+      "reachability": "Programmatic metric registration through the runtime registry. The reviewed HTTP metrics route reads metrics and does not register attacker-controlled names/labels; a remote memory-exhaustion exploit is not established.",
+      "evidence": [
+        "pkg/runtime/api/runtime.go:309",
+        "pkg/runtime/observability/metrics.go:151-173",
+        "pkg/runtime/observability/metrics.go:204-206",
+        "pkg/runtime/observability/metrics.go:295-301"
+      ],
+      "next_verification": "If fabricd should opt in, verify a positive cap on the actual built runtime registry."
+    },
+    {
+      "id": "FB-005",
+      "priority": "P2",
+      "kind": "cooperative_cancellation_limit",
+      "status": "SOURCE_CONFIRMED_EXECUTION_PENDING",
+      "title": "Cancellation bounds waiting, not arbitrary subsystem execution",
+      "trigger_and_effect": "Context-free Init callbacks run synchronously. Cleanup waits for initDone before its 30s budget starts, so a stuck callback can block the cleanup owner indefinitely. Timed Stop wrappers bound waiting but leave uncooperative Stop goroutines running.",
+      "reachability": "An embedding/subsystem with a blocking callback, task or handler that ignores context; not a demonstrated remote trigger in the reviewed built-in routes.",
+      "related_boundaries": [
+        "Scheduler invokes task.Fn(ctx) synchronously. Stop ignores its context and uses a fixed 30s drain timeout. Cancellation cannot terminate an uncooperative task.",
+        "Dispatch checks context then invokes the handler directly; HTTP context/socket timeouts do not preempt a running handler."
+      ],
+      "evidence": [
+        "pkg/runtime/api/runtime.go:968-976",
+        "pkg/runtime/api/runtime.go:1085-1107",
+        "pkg/runtime/api/runtime.go:1111-1152",
+        "pkg/runtime/scheduler/scheduler.go:303-325",
+        "pkg/runtime/scheduler/scheduler.go:520-526",
+        "pkg/runtime/control/dispatcher.go:76-94"
+      ],
+      "next_verification": "Use test-released blocking callbacks; assert caller cancellation, then release and join them. Timeout does not prove termination."
+    }
+  ],
+  "security_boundary": {
+    "conclusion": "No HTTP authorization bypass established by this static trace; not a security certification.",
+    "source_repairs": "Explicit method/path/action/resource policy, verified credential identity, fresh authorization checks, TLS/bind validation and bounded request bodies are present.",
+    "evidence": [
+      "pkg/runtime/control/authorization.go:17-63",
+      "pkg/runtime/control/authorization.go:77-116",
+      "pkg/runtime/control/server_routes.go:131-227",
+      "pkg/runtime/control/server.go:63-110",
+      "pkg/runtime/control/server_security.go:139-164"
+    ],
+    "execution_requirement": "Verify action/resource, revocation, scoped API keys, TLS, request bounds and cancellation on these bytes."
+  },
+  "prioritized_claim_overlays": [
+    {
+      "rank": 1,
+      "primary_claim": "F-S029",
+      "related_claims": [
+        "F-S030",
+        "F-S061"
+      ],
+      "frozen_statuses": [
+        {
+          "id": "F-S029",
+          "status": "CONTRADICTED_BY_EVIDENCE"
+        },
+        {
+          "id": "F-S030",
+          "status": "CONTRADICTED_BY_EVIDENCE"
+        },
+        {
+          "id": "F-S061",
+          "status": "CONTRADICTED_BY_EVIDENCE"
+        }
+      ],
+      "current_status": "IMPLEMENTED_UNVERIFIED",
+      "overlay": "Explicit route action/resource policy and fresh verification replace generic control.execute/stale-cache behavior. Empty API-key permissions deny. Frozen evidence describes older bytes.",
+      "evidence": [
+        "pkg/runtime/control/authorization.go:17-63",
+        "pkg/runtime/control/authorization.go:94-116",
+        "pkg/runtime/security/ztengine.go:201-218",
+        "pkg/runtime/security/ztengine.go:249-254"
+      ],
+      "tests_to_verify": [
+        "TestControlAuthorizationResourceAndActionMatrix",
+        "TestControlReadPermissionCannotMutate",
+        "TestControlAuthorizationRechecksRevokedRoleAfterRead",
+        "TestControlScopedAPIKeyPreservesVerifiedIdentityAndReadOnlyPermissions"
+      ],
+      "limits": "Verify scoped conditions/revocation. No whole-security certification; telemetry issue FB-003 remains."
+    },
+    {
+      "rank": 2,
+      "primary_claim": "F-S002",
+      "related_claims": [
+        "F-C015"
+      ],
+      "frozen_statuses": [
+        {
+          "id": "F-S002",
+          "status": "CONTRADICTED_BY_EVIDENCE"
+        },
+        {
+          "id": "F-C015",
+          "status": "IMPLEMENTED_UNVERIFIED"
+        }
+      ],
+      "current_status": "IMPLEMENTED_UNVERIFIED",
+      "overlay": "Init now owns its worker lifetime, bridges caller cancellation only during startup, and has one shutdown owner. Main can cancel the startup budget after successful Init; frozen caller-context evidence is outdated.",
+      "evidence": [
+        "pkg/runtime/api/runtime.go:919-958",
+        "pkg/runtime/api/runtime.go:1111-1160",
+        "cmd/fabricd/main.go:157-160"
+      ],
+      "tests_to_verify": [
+        "TestRuntimeLifetimeSurvivesInitContextCancellation",
+        "TestRuntimeCanceledInitDoesNotStartWorkers",
+        "TestRuntimeConfigInitFailureCleansConstructedSubsystems",
+        "TestRuntimeConcurrentShutdownSharesCleanupAndErrors",
+        "TestRuntimeShutdownDuringInitCancelsAndWaits"
+      ],
+      "limits": "Wave-03/user-reported lifecycle passes are historical, not current per-file-hash attestations. FB-005 remains; standalone config-manager Close is not cleared."
+    },
+    {
+      "rank": 3,
+      "primary_claim": "F-E006",
+      "related_claims": [
+        "F-Q-412676efa8a96ab6"
+      ],
+      "frozen_statuses": [
+        {
+          "id": "F-E006",
+          "status": "CONTRADICTED_BY_EVIDENCE"
+        },
+        {
+          "id": "F-Q-412676efa8a96ab6",
+          "status": "UNKNOWN"
+        }
+      ],
+      "current_status": "PARTIAL_SOURCE_REPAIR_UNVERIFIED",
+      "overlay": "Metrics-cardinality/export subclaims only: positive caps, overflow and property assertions are present. The broad claim that every historical invariant is a passing property test remains unproven; other F-E006 counterexamples are not cleared.",
+      "evidence": [
+        "pkg/runtime/observability/metrics.go:295-301",
+        "pkg/runtime/observability/metrics.go:449-463",
+        "pkg/runtime/observability/metrics_properties_test.go:148-211",
+        "pkg/runtime/observability/metrics_properties_test.go:268-321",
+        "pkg/runtime/observability/metrics_properties_test.go:424-483"
+      ],
+      "tests_to_verify": [
+        "TestMetricsPropertiesBoundedRegistration",
+        "TestMetricsPropertiesConcurrentAdmissionBound",
+        "TestMetricsPropertiesInputOwnershipAndEscaping",
+        "TestMetricsPropertiesHistogramMatchesReference",
+        "TestMetricsPropertiesHistogramSecondsFromCollector",
+        "TestMetricsPropertiesConcurrentRegistrationAndScrapes"
+      ],
+      "limits": "No current property-test execution. Runtime remains unlimited (FB-004); per-family caps do not bound total registry memory."
+    },
+    {
+      "rank": 4,
+      "primary_claim": "F-S034",
+      "related_claims": [
+        "F-C015"
+      ],
+      "frozen_statuses": [
+        {
+          "id": "F-S034",
+          "status": "CONTRADICTED_BY_EVIDENCE"
+        },
+        {
+          "id": "F-C015",
+          "status": "IMPLEMENTED_UNVERIFIED"
+        }
+      ],
+      "current_status": "IMPLEMENTED_UNVERIFIED",
+      "overlay": "First valid counters count from zero, repeats add zero, decreases contribute the new epoch value, missing/negative samples preserve baseline; inflight is a gauge. Frozen cumulative-addition evidence is superseded.",
+      "evidence": [
+        "pkg/runtime/api/runtime.go:1440-1479"
+      ],
+      "tests_to_verify": [
+        "TestRealitySchedMetricsCumulativeCountersAndGauge",
+        "TestRealitySchedMetricsRetainsValuesAndIntegerPrecision",
+        "TestRealitySchedMetricsReadsRealSchedulerSnapshot"
+      ],
+      "limits": "Observed-decrease reset semantics only; polling staleness, unobserved resets, final-interval loss and unproduced detail series remain FB-002."
+    },
+    {
+      "rank": 5,
+      "primary_claim": "F-S003",
+      "related_claims": [
+        "F-C015"
+      ],
+      "frozen_statuses": [
+        {
+          "id": "F-S003",
+          "status": "IMPLEMENTED_UNWIRED"
+        },
+        {
+          "id": "F-C015",
+          "status": "IMPLEMENTED_UNVERIFIED"
+        }
+      ],
+      "current_status": "IMPLEMENTED_UNVERIFIED",
+      "overlay": "WithTransport registers concrete TCP/UDP/TLS. UDP test expectations are Datagram=true, Multiplex=false; the empty-registry finding is superseded.",
+      "evidence": [
+        "pkg/runtime/api/runtime.go:414-426",
+        "pkg/runtime/api/reality_test.go:45-100"
+      ],
+      "tests_to_verify": [
+        "TestRealityDefaultTransportRegistry",
+        "TestRealityTransportRemainsOptional",
+        "TestRealityRegisteredTCPAndUDPRoundTrip",
+        "TestRealityRegisteredTLSRequiresIdentityConfiguration",
+        "TestRealityTransportHealthReportsEvidence"
+      ],
+      "limits": "No automatic proxy/forwarding or reliable UDP claim. TLS clients verify identity; servers require certificates. Registry readiness does not prove endpoint reachability or payload telemetry."
+    }
+  ],
+  "existing_receipts": {
+    "wave03_api": {
+      "path": "reality/evidence/wave-03-scorecard.json",
+      "sha256": "f7375beae253af6857d3de4a34262a25721f415f205446bb138e89ada47e3913",
+      "task_id": "api",
+      "exit_code": 0,
+      "result": "ok github.com/fabric/fabric-runtime/pkg/runtime/api 2.936s",
+      "qualification": "Historical record; no current per-file-hash attestation."
+    },
+    "wave04": {
+      "path": "reality/evidence/wave-04.json",
+      "sha256": "498076814bf4a704814aae5c5be0e288b3bf0a9e64ac4ae1d5a607d586a5db52",
+      "qualification": "Task plan. control-wave-04.json preparation success is not a Go test pass."
+    },
+    "metrics_format": {
+      "path": "reality/evidence/format-metrics.json",
+      "sha256": "cee5c7cf539fdf08a79ce999bbbc41a3947228e41ef9a9011002f81a9ee60abe",
+      "qualification": "Two-path receipt, not passing property/race tests."
+    },
+    "frozen_ledger": {
+      "path": "reality/claims.jsonl",
+      "sha256": "188d3684b6911dbfcb648e92425bd0e10876cfc89c15873f6afc022333203d17",
+      "qualification": "Unmodified; overlays apply only to reviewed hashes."
+    }
+  },
+  "limitations": [
+    "Static review only. Main owns formatting, builds, race tests and cluster execution; none were performed here.",
+    "No Go files, frozen claims, evidence files or shared tools were changed. The only created file is this receipt.",
+    "This is a bounded trace of metrics/API/control integration and cancellation boundaries, not an exhaustive security or subsystem audit.",
+    "Current-byte source repairs are not passing-test claims. Any later source changes require rehashing and rerunning the relevant tests."
+  ],
+  "snapshot_stability": {
+    "reviewed_files_rechecked": 32,
+    "reviewed_file_changes": 0,
+    "production_scan_files_rechecked": 186,
+    "concurrent_changes": [
+      {
+        "path": "cmd/fabric-lab/main.go",
+        "before": "ac2b1f08bbe9c19d007d1852cb63230ff7e3329223ed076275629f4bc03f5a38",
+        "after": "38de23db8d0785d40a8c97ab7312b2b9025b2ffc1dacefad2cb835777312515c"
+      }
+    ],
+    "handling": "Re-read the changed lab source and refreshed the call-site scan and production manifest. No matching calls were added. Directly reviewed source hash stayed stable.",
+    "qualification": "Read/hash observations are not an atomic repository freeze."
+  }
+}

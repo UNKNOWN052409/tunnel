@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "source_digest": "4066c1be7bbfc503940ee393dfe4e78a4aa7a8aab7e337c9bd1083558a949255",
+  "batch_sha256": "d90c8355188549df83ceeaf8f6502d435428bf556555a6a3869a7a30ef7f9ef1",
+  "all_bundle_and_object_sha256_verified": true,
+  "tasks": [
+    {
+      "task": "lab-race",
+      "node": "node-07",
+      "exit": 0,
+      "attempts": 1,
+      "process_elapsed_seconds": 29.636191232013516,
+      "files": [
+        {
+          "relative": ".elastic.stdout",
+          "bytes": 341,
+          "sha256": "28a9ab22bc8aabc300934cc893254953885132df49678735ea1e07f702b7ca81"
+        },
+        {
+          "relative": ".elastic.stderr",
+          "bytes": 1,
+          "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        },
+        {
+          "relative": "artifacts/reality/task-lab.json",
+          "bytes": 37971,
+          "sha256": "5dfb0ba004567e126f24439925f167b707c7e097ee199a0ad3395fd724984ee3"
+        }
+      ]
+    },
+    {
+      "task": "build-lab",
+      "node": "vps-head",
+      "exit": 0,
+      "attempts": 1,
+      "process_elapsed_seconds": 3.08724969800096,
+      "files": [
+        {
+          "relative": ".elastic.stdout",
+          "bytes": 183,
+          "sha256": "59084f8e519e7322f630945af27c7074f28c023aee113d58062bf7a5f0c7f785"
+        },
+        {
+          "relative": ".elastic.stderr",
+          "bytes": 2,
+          "sha256": "75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070"
+        },
+        {
+          "relative": "artifacts/reality/task-build-lab.json",
+          "bytes": 38563,
+          "sha256": "ac422d6206d5493fbedcece00b9bbe5d3c4d82b8981cb080560516391596d4a5"
+        },
+        {
+          "relative": "artifacts/reality/fabric-lab",
+          "bytes": 7282953,
+          "sha256": "83081aef51bb37a39392cd3d482fc6b6168aa309f4626ab1c6925ca9a1da5de8"
+        },
+        {
+          "relative": "artifacts/reality/fabric-pki",
+          "bytes": 4043017,
+          "sha256": "72ed26a7e1e145811ce4975b0c75537bfaddf0b4fe6b8389afeb87cc9e98eaaa"
+        }
+      ]
+    },
+    {
+      "task": "hmac-historical-mutation",
+      "node": "node-16",
+      "exit": 0,
+      "attempts": 1,
+      "process_elapsed_seconds": 42.244216847000644,
+      "files": [
+        {
+          "relative": ".elastic.stdout",
+          "bytes": 124910,
+          "sha256": "19f0aa0d374ee94872407e905f2d0f122ab023d685720d88910dc53fe9c20d22"
+        },
+        {
+          "relative": ".elastic.stderr",
+          "bytes": 1485,
+          "sha256": "9620aab13de8e5f8a40350ec194ea0e373e8ba057068a61b12ee8bbc75b7cc40"
+        },
+        {
+          "relative": "artifacts/reality/task-mutation-plugin-hmac-discarded-result.json",
+          "bytes": 177341,
+          "sha256": "202720a09f84cf2d5e04176cfac71caa29b501da6174c4c34323d93e12567a24"
+        }
+      ]
+    },
+    {
+      "task": "python-discovery",
+      "node": "node-05",
+      "exit": 0,
+      "attempts": 1,
+      "process_elapsed_seconds": 49.1116669990588,
+      "files": [
+        {
+          "relative": ".elastic.stdout",
+          "bytes": 920,
+          "sha256": "c95b2105da33e2d8142ead385b9bd33781425b29872dde859d008a479a4d152a"
+        },
+        {
+          "relative": ".elastic.stderr",
+          "bytes": 26672,
+          "sha256": "e3d256905e29d82106db2697fa654e4d09970c1d6d05589581b749c4a9c32b0c"
+        },
+        {
+          "relative": "artifacts/reality/task-python-check.json",
+          "bytes": 65800,
+          "sha256": "ed679dcbcbc091d2123c0a2460cc5ee99ab9e22a0e0407c0aa2c80d0ab94efbb"
+        }
+      ]
+    }
+  ]
+}

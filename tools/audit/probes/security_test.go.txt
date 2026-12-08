@@ -1,0 +1,97 @@
+package security
+
+import (
+	"sync"
+	"testing"
+	"time"
+)
+
+func ablationFixture(t *testing.T) (*APIKeyManager, string, *APIKey) {
+	t.Helper()
+	m := NewAPIKeyManager()
+	raw, key, err := m.Generate("original", []Permission{{Action: ActionRead, Resource: "task", Conditions: []Condition{{Attribute: "region", Value: "original"}}}}, []string{"reader"}, time.Hour)
+	if err != nil { t.Fatal(err) }
+	return m, raw, key
+}
+
+func ablationUnchanged(t *testing.T, m *APIKeyManager, raw string) {
+	t.Helper()
+	k, ok := m.Verify(raw)
+	if !ok || k.Name != "original" || k.Permissions[0].Action != ActionRead || k.Permissions[0].Conditions[0].Value != "original" || k.Roles[0] != "reader" { t.Fatal("mutable manager state escaped") }
+}
+
+func TestAblationGenerateScalar(t *testing.T) {
+	m, raw, key := ablationFixture(t)
+	key.Name, key.Revoked, key.Expires = "changed", true, time.Unix(1, 0)
+	ablationUnchanged(t, m, raw)
+}
+
+func TestAblationGenerateSlices(t *testing.T) {
+	m, raw, key := ablationFixture(t)
+	key.Permissions[0].Action = ActionDelete
+	key.Permissions[0].Conditions[0].Value = "changed"
+	key.Roles[0] = "admin"
+	ablationUnchanged(t, m, raw)
+	input := []Permission{{Action: ActionRead, Conditions: []Condition{{Value: "original"}}}}
+	r, _, err := m.Generate("input", input, nil, 0)
+	if err != nil { t.Fatal(err) }
+	input[0].Conditions[0].Value = "changed"
+	k, ok := m.Verify(r)
+	if !ok || k.Permissions[0].Conditions[0].Value != "original" { t.Fatal("nested input alias") }
+}
+
+func TestAblationVerifyOwnership(t *testing.T) {
+	m, raw, _ := ablationFixture(t)
+	k, ok := m.Verify(raw)
+	if !ok { t.Fatal("valid key rejected") }
+	k.Name, k.Revoked = "changed", true
+	k.Permissions[0].Conditions[0].Value = "changed"
+	ablationUnchanged(t, m, raw)
+}
+
+func TestAblationListOwnership(t *testing.T) {
+	m, raw, _ := ablationFixture(t)
+	for i := 0; i < 12; i++ { if _, _, err := m.Generate("other", nil, nil, 0); err != nil { t.Fatal(err) } }
+	list := m.List()
+	for i, k := range list {
+		if i > 0 && list[i-1].ID >= k.ID { t.Fatal("unordered keys") }
+		k.Revoked = true
+		if len(k.Roles) != 0 { k.Roles[0] = "admin" }
+		if len(k.Permissions) != 0 { k.Permissions[0].Conditions[0].Value = "changed" }
+	}
+	ablationUnchanged(t, m, raw)
+}
+
+func TestAblationConcurrentRevoke(t *testing.T) {
+	m, raw, key := ablationFixture(t)
+	var wg sync.WaitGroup
+	start := make(chan struct{})
+	for i := 0; i < 8; i++ {
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			<-start
+			for j := 0; j < 100; j++ {
+				if k, ok := m.Verify(raw); ok { k.Name = "caller"; k.Revoked = false }
+				for _, k := range m.List() { k.LastUsed = time.Time{} }
+			}
+		}()
+	}
+	close(start)
+	for j := 0; j < 100; j++ { if err := m.Revoke(key.ID); err != nil { t.Error(err) } }
+	wg.Wait()
+	if _, ok := m.Verify(raw); ok { t.Fatal("revoked key accepted") }
+}
+
+func TestAblationCriticalAuthentication(t *testing.T) {
+ m, raw, key := ablationFixture(t)
+ for _, invalid := range []string{"", "not-issued", raw + "x"} {
+  if _, ok := m.Verify(invalid); ok { t.Fatal("unissued key accepted") }
+ }
+ if _, ok := m.Verify(raw); !ok { t.Fatal("valid key rejected") }
+ if err := m.Revoke(key.ID); err != nil { t.Fatal(err) }
+ if _, ok := m.Verify(raw); ok { t.Fatal("revoked key accepted") }
+ expiring, _, err := m.Generate("expiring", nil, nil, time.Nanosecond)
+ if err != nil { t.Fatal(err) }
+ if _, ok := m.Verify(expiring); ok { t.Fatal("expired key accepted") }
+}

@@ -10,7 +10,7 @@ import (
 )
 
 func TestHealthzEndpoint(t *testing.T) {
-	s := &APIServer{}
+	s := &APIServer{cp: &ControlPlane{state: StateRunning}}
 	handler := s.handleHealthz
 
 	req := httptest.NewRequest("GET", "/healthz", nil)
@@ -114,23 +114,11 @@ func TestGenerateRequestID(t *testing.T) {
 }
 
 func TestCORSHeaders(t *testing.T) {
-	handler := func(w http.ResponseWriter, r *http.Request) {
-		w.WriteHeader(http.StatusNoContent)
-	}
-
-	mw := func(next http.HandlerFunc) http.HandlerFunc {
-		return func(w http.ResponseWriter, r *http.Request) {
-			w.Header().Set("Access-Control-Allow-Origin", "*")
-			w.Header().Set("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
-			w.Header().Set("Access-Control-Allow-Headers", "Content-Type, Authorization")
-			next(w, r)
-		}
-	}
-
-	req := httptest.NewRequest("OPTIONS", "/api/v1/test", nil)
+	s := NewAPIServer(nil, DefaultConfig(), nil, nil)
+	req := httptest.NewRequest(http.MethodOptions, "/api/v1/config", nil)
+	req.Header.Set("Access-Control-Request-Method", http.MethodPost)
 	w := httptest.NewRecorder()
-
-	mw(handler)(w, req)
+	s.mux.ServeHTTP(w, req)
 
 	resp := w.Result()
 	if resp.StatusCode != http.StatusNoContent {
@@ -138,6 +126,60 @@ func TestCORSHeaders(t *testing.T) {
 	}
 	if resp.Header.Get("Access-Control-Allow-Origin") != "*" {
 		t.Fatal("expected CORS header")
+	}
+	if got := resp.Header.Get("Access-Control-Allow-Methods"); got != "GET, POST, OPTIONS" {
+		t.Fatalf("CORS advertised unrecognized methods: %s", got)
+	}
+	for _, test := range []struct {
+		path, method string
+		status       int
+	}{
+		{"/api/v1/config", http.MethodDelete, http.StatusMethodNotAllowed},
+		{"/api/v1/lifecycle/shutdown", http.MethodGet, http.StatusMethodNotAllowed},
+		{"/api/v1/unknown", http.MethodPost, http.StatusNotFound},
+	} {
+		request := httptest.NewRequest(http.MethodOptions, test.path, nil)
+		request.Header.Set("Access-Control-Request-Method", test.method)
+		response := httptest.NewRecorder()
+		s.mux.ServeHTTP(response, request)
+		if response.Code != test.status {
+			t.Errorf("preflight %s %s: %d, want %d", test.method, test.path, response.Code, test.status)
+		}
+	}
+}
+
+func TestHealthzReportsOnlyActualControlReadiness(t *testing.T) {
+	for _, test := range []struct {
+		name   string
+		cp     *ControlPlane
+		status int
+	}{
+		{"missing control plane", nil, http.StatusServiceUnavailable},
+		{"starting", &ControlPlane{state: StateStarting}, http.StatusServiceUnavailable},
+		{"running", &ControlPlane{state: StateRunning}, http.StatusOK},
+		{"paused", &ControlPlane{state: StatePaused}, http.StatusServiceUnavailable},
+		{"draining", &ControlPlane{state: StateDraining}, http.StatusServiceUnavailable},
+		{"stopped", &ControlPlane{state: StateStopped}, http.StatusServiceUnavailable},
+		{"failed", &ControlPlane{state: StateFailed}, http.StatusServiceUnavailable},
+	} {
+		t.Run(test.name, func(t *testing.T) {
+			server := NewAPIServer(test.cp, DefaultConfig(), nil, nil)
+			response := httptest.NewRecorder()
+			server.mux.ServeHTTP(response, httptest.NewRequest(http.MethodGet, "/healthz", nil))
+			if response.Code != test.status {
+				t.Fatalf("status %d, want %d: %s", response.Code, test.status, response.Body.String())
+			}
+			var payload map[string]interface{}
+			if err := json.Unmarshal(response.Body.Bytes(), &payload); err != nil || len(payload) != 1 || payload["status"] == nil {
+				t.Fatalf("healthz exposed measurements or invalid response: %s", response.Body.String())
+			}
+		})
+	}
+	server := NewAPIServer(&ControlPlane{state: StateRunning}, DefaultConfig(), nil, nil)
+	response := httptest.NewRecorder()
+	server.mux.ServeHTTP(response, httptest.NewRequest(http.MethodPost, "/healthz", nil))
+	if response.Code != http.StatusMethodNotAllowed {
+		t.Fatalf("healthz accepted unsupported method: %d", response.Code)
 	}
 }
 

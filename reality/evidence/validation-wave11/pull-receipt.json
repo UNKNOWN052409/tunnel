@@ -1,0 +1,64 @@
+{
+  "files": [
+    {
+      "source": "artifacts/reality/validation-wave11/batch.stdout",
+      "target": "reality/evidence/validation-wave11/runtime/batch.stdout",
+      "bytes": 15801320,
+      "sha256": "d90c8355188549df83ceeaf8f6502d435428bf556555a6a3869a7a30ef7f9ef1"
+    },
+    {
+      "source": "artifacts/reality/validation-wave11/batch.stderr",
+      "target": "reality/evidence/validation-wave11/runtime/batch.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "artifacts/reality/validation-wave11/batch-finished.json",
+      "target": "reality/evidence/validation-wave11/runtime/batch-finished.json",
+      "bytes": 258,
+      "sha256": "b1b00ed111e14f8a56e9d70724c3f252e76e6c867fd6460ec07ddf18c7b60134"
+    },
+    {
+      "source": "artifacts/reality/validation-wave11/driver.log",
+      "target": "reality/evidence/validation-wave11/runtime/driver.log",
+      "bytes": 316,
+      "sha256": "91b38e63fcc36427a7c3c6a9d8410a0d00e8866b46e46be53401232ca961c984"
+    },
+    {
+      "source": "artifacts/reality/validation-wave11/staging.json",
+      "target": "reality/evidence/validation-wave11/runtime/staging.json",
+      "bytes": 15645,
+      "sha256": "a8499e749028e09332573a3ee7f3c8b71ad602117e816f1c9e8139a6277ae59c"
+    },
+    {
+      "source": "artifacts/reality/validation-wave11/source-freeze.json",
+      "target": "reality/evidence/validation-wave11/runtime/source-freeze.json",
+      "bytes": 152321,
+      "sha256": "f6745ee426dfd8525c3f13c8cee575504a31fdc363f051b3c3bff595503804dc"
+    },
+    {
+      "source": "artifacts/reality/validation-wave11/prepare.stderr",
+      "target": "reality/evidence/validation-wave11/runtime/prepare.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "reality/validation-wave11.json",
+      "target": "reality/validation-wave11.json",
+      "bytes": 19286,
+      "sha256": "ba00d22bb002e9acd5fc9ec1ff199fd062ecd65c53931a4b92afffe670997ad1"
+    },
+    {
+      "source": "reality/final-manifest.json",
+      "target": "reality/final-manifest.json",
+      "bytes": 20474,
+      "sha256": "503af7e41535957e1c7706ba7484d8107b4bb4cf4f86148e47a5b71238d5c1a9"
+    },
+    {
+      "source": "reality/final-source-manifest.json",
+      "target": "reality/final-source-manifest.json",
+      "bytes": 73840,
+      "sha256": "9cdab090e91dc8fb1defd7f647631af12204082521845f958df1b2b3c5764409"
+    }
+  ]
+}

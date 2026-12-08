@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "status": "bounded_attempt_stopped_after_receipt_postprocessor_error",
+  "amendment_sha256": "1b60a5e2ee6d90a89fdd24cebc74afab7f93ae5ef904e3ef069c8b20bde25a84",
+  "attempt_handle": 8591,
+  "attempt_handle_status": "exited",
+  "outer_exit_code": 1,
+  "offload_attempts": 1,
+  "head_hostname": "vps-5a8c6940",
+  "helper_completed_both_role_captures": true,
+  "helper_exit_code": 0,
+  "raw_capture_path_on_HEAD": "/root/projects/network-tunnel-latest/.reality-input/ablation08/exact06-raw-capture.json",
+  "raw_capture_retrieved_locally": false,
+  "remote_result_path": "/root/projects/network-tunnel-latest/reality/evidence/ablation-cli-08/diagnostic-result.json",
+  "error": {
+    "type": "KeyError",
+    "scope": "08 receipt postprocessing after helper exited successfully",
+    "missing_key_recorded": false,
+    "raw_traceback_not_retained": true
+  },
+  "fragment_hash": null,
+  "fragment_hash_certified": false,
+  "adapter_sha256_before": "d32839eab0a9bd31196f4f2659ee0b52f4ff806c8f6aeaf8fa86bb31b0f68792",
+  "adapter_sha256_after": "d32839eab0a9bd31196f4f2659ee0b52f4ff806c8f6aeaf8fa86bb31b0f68792",
+  "adapter_unchanged": true,
+  "source_edits_pending": false,
+  "preserved_receipts": {
+    "ablation-cli-06/amendment.json": {
+      "before": "b8a9bf45fb82a323ad37a5028782b5513f026ea41bdf00f9c59e7cfed7655713",
+      "after": "b8a9bf45fb82a323ad37a5028782b5513f026ea41bdf00f9c59e7cfed7655713",
+      "unchanged": true
+    },
+    "ablation-cli-06/payload-diagnostic.json": {
+      "before": "efab6aae9fc0f170c59085170551b02c53b2bac3d11b800763d4ee73795ce763",
+      "after": "efab6aae9fc0f170c59085170551b02c53b2bac3d11b800763d4ee73795ce763",
+      "unchanged": true
+    },
+    "ablation-cli-06/validation.json": {
+      "before": "b643a7c4cee52922bcdf90c11e11c93c597c86dc35ec3447ffafc394904d5178",
+      "after": "b643a7c4cee52922bcdf90c11e11c93c597c86dc35ec3447ffafc394904d5178",
+      "unchanged": true
+    },
+    "ablation-cli-07/blocker.json": {
+      "before": "887b8927fa4bfd11babc994ee78a4c10523b21657d18fe187bdb11cd7681c1ad",
+      "after": "887b8927fa4bfd11babc994ee78a4c10523b21657d18fe187bdb11cd7681c1ad",
+      "unchanged": true
+    },
+    "ablation-cli-07/capture-plan06.json": {
+      "before": "867ae292ac96c463f5ef9bb4c26be48786b97bef621b051047a7f4c66b6416b9",
+      "after": "867ae292ac96c463f5ef9bb4c26be48786b97bef621b051047a7f4c66b6416b9",
+      "unchanged": true
+    },
+    "ablation-cli-07/capture_exact06.py": {
+      "before": "f80cc93b5def9e6e52123f2108878add8d98baf881c7bda70de1d2f4dc1628c8",
+      "after": "f80cc93b5def9e6e52123f2108878add8d98baf881c7bda70de1d2f4dc1628c8",
+      "unchanged": true
+    },
+    "ablation-cli-07/preregistration.json": {
+      "before": "181ec660c3975c6e8d622e79a07338ab1019bc0c6ada12552a140e06f275e652",
+      "after": "181ec660c3975c6e8d622e79a07338ab1019bc0c6ada12552a140e06f275e652",
+      "unchanged": true
+    }
+  },
+  "sanitizer_activated": false,
+  "actual_model_calls_by_this_task": 0,
+  "forwarded_requests": 0,
+  "auth_mounted": false,
+  "request_headers_retained": false,
+  "production_online_and_evaluation_gates_changed": false,
+  "additional_attempts_made": false
+}

@@ -1,0 +1,43 @@
+{
+  "toolchain": "go version go1.26.3 linux/amd64\n",
+  "source_sha256": {
+    "pkg/runtime/memory/buffer.go": "16c6eee373f9fc1ccffeb50024e338562f5bc88cae462ef9a5b4a4cfa38570a2",
+    "pkg/runtime/config/config.go": "5c80b9d80286a8310384a4630c828cc8a4e5c8cdaf9ae30f2fd818b177932099",
+    "pkg/runtime/config/history.go": "9273bf13623fe0e5d0d4055aa18dde0907adc0f453e154469d8c858de2539d03",
+    "pkg/runtime/security/token.go": "5b90fd0c109fa7a564ee0f27efb4c524ea15b64d7a864ccf70ece6d1e09d8261",
+    "pkg/runtime/memory/slab.go": "81e330c11c7a68e930f1968b1945fa97a40158fb828fa310495eea97d5f1117d",
+    "pkg/runtime/scheduler/scheduler.go": "d45cebdbc3d38b7e788b516ac9e8ad92c8db8c4549209ab1faac7fe69d747b5a"
+  },
+  "results": {
+    "evaluation-integrity": {
+      "code": 0,
+      "seconds": 0.3065629960037768,
+      "stdout": "",
+      "stderr": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.006s\n\nOK\n"
+    },
+    "contracts": {
+      "code": 0,
+      "seconds": 2.099741299985908,
+      "stdout": "contracts passed: stdlib-only, no new formatting debt, 4686 public declarations preserved, no unreferenced private function candidates, root context budget\n",
+      "stderr": ""
+    },
+    "vet": {
+      "code": 0,
+      "seconds": 38.57920097198803,
+      "stdout": "",
+      "stderr": ""
+    },
+    "build": {
+      "code": 0,
+      "seconds": 2.5419940690044314,
+      "stdout": "",
+      "stderr": ""
+    },
+    "race": {
+      "code": 0,
+      "seconds": 139.44408619205933,
+      "stdout": "?   \tgithub.com/fabric/fabric-runtime/cmd/fabricd\t[no test files]\nok  \tgithub.com/fabric/fabric-runtime/pkg/runtime\t1.211s\nok  \tgithub.com/fabric/fabric-runtime/pkg/runtime/acceleration\t1.026s\nok  \tgithub.com/fabric/fabric-runtime/pkg/runtime/api\t21.224s\nok  \tgithub.com/fabric/fabric-runtime/pkg/runtime/automation\t1.043s\nok  \tgithub.com/fabric/fabric-runtime/pkg/runtime/capabilities\t1.019s\nok  \tgithub.com/fabric/fabric-runtime/pkg/runtime/config\t1.024s\nok  \tgithub.com/fabric/fabric-runtime/pkg/runtime/control\t1.023s\nok  \tgithub.com/fabric/fabric-runtime/pkg/runtime/core\t1.035s\nok  \tgithub.com/fabric/fabric-runtime/pkg/runtime/deploy\t1.037s\nok  \tgithub.com/fabric/fabric-runtime/pkg/runtime/distributed\t4.113s\nok  \tgithub.com/fabric/fabric-runtime/pkg/runtime/errors\t1.017s\nok  \tgithub.com/fabric/fabric-runtime/pkg/runtime/genome\t1.035s\nok  \tgithub.com/fabric/fabric-runtime/pkg/runtime/hardware\t1.034s\nok  \tgithub.com/fabric/fabric-runtime/pkg/runtime/hotspot\t1.072s\nok  \tgithub.com/fabric/fabric-runtime/pkg/runtime/icee\t1.039s\nok  \tgithub.com/fabric/fabric-runtime/pkg/runtime/knowledge\t1.016s\nok  \tgithub.com/fabric/fabric-runtime/pkg/runtime/knowledge/conflict\t1.018s\nok  \tgithub.com/fabric/fabric-runtime/pkg/runtime/knowledge/decision\t1.017s\nok  \tgithub.com/fabric/fabric-runtime/pkg/runtime/knowledge/experience\t1.017s\nok  \tgithub.com/fabric/fabric-runtime/pkg/runtime/knowledge/policy\t1.017s\nok  \tgithub.com/fabric/fabric-runtime/pkg/runtime/knowledge/rule\t1.020s\nok  \tgithub.com/fabric/fabric-runtime/pkg/runtime/knowledge/store\t1.044s\nok  \tgithub.com/fabric/fabric-runtime/pkg/runtime/memory\t1.167s\nok  \tgithub.com/fabric/fabric-runtime/pkg/runtime/observability\t1.047s\nok  \tgithub.com/fabric/fabric-runtime/pkg/runtime/optimize\t1.024s\nok  \tgithub.com/fabric/fabric-runtime/pkg/runtime/optimize/adapt\t1.114s\nok  \tgithub.com/fabric/fabric-runtime/pkg/runtime/optimize/cpu\t1.059s\nok  \tgithub.com/fabric/fabric-runtime/pkg/runtime/optimize/io\t1.018s\nok  \tgithub.com/fabric/fabric-runtime/pkg/runtime/optimize/memory\t1.018s\nok  \tgithub.com/fabric/fabric-runtime/pkg/runtime/optimize/resource\t1.017s\nok  \tgithub.com/fabric/fabric-runtime/pkg/runtime/optimize/task\t1.051s\nok  \tgithub.com/fabric/fabric-runtime/pkg/runtime/orchestration\t1.140s\nok  \tgithub.com/fabric/fabric-runtime/pkg/runtime/orchestrator\t2.139s\nok  \tgithub.com/fabric/fabric-runtime/pkg/runtime/platform\t1.059s\nok  \tgithub.com/fabric/fabric-runtime/pkg/runtime/plugin\t1.133s\nok  \tgithub.com/fabric/fabric-runtime/pkg/runtime/resilience\t6.005s\nok  \tgithub.com/fabric/fabric-runtime/pkg/runtime/router\t1.025s\nok  \tgithub.com/fabric/fabric-runtime/pkg/runtime/scheduler\t6.731s\nok  \tgithub.com/fabric/fabric-runtime/pkg/runtime/security\t2.784s\nok  \tgithub.com/fabric/fabric-runtime/pkg/runtime/transport\t1.368s\nok  \tgithub.com/fabric/fabric-runtime/pkg/runtime/transport/future\t1.020s\nok  \tgithub.com/fabric/fabric-runtime/pkg/runtime/transport/http11\t1.024s\nok  \tgithub.com/fabric/fabric-runtime/pkg/runtime/transport/socks5\t1.020s\nok  \tgithub.com/fabric/fabric-runtime/pkg/runtime/transport/tcp\t1.026s\nok  \tgithub.com/fabric/fabric-runtime/pkg/runtime/transport/tls\t1.025s\nok  \tgithub.com/fabric/fabric-runtime/pkg/runtime/transport/udp\t1.021s\nok  \tgithub.com/fabric/fabric-runtime/pkg/runtime/transport/uds\t1.018s\nok  \tgithub.com/fabric/fabric-runtime/pkg/runtime/tunnel\t1.117s\nok  \tgithub.com/fabric/fabric-runtime/pkg/runtime/twin\t1.023s\nok  \tgithub.com/fabric/fabric-runtime/tools/contracts\t1.137s\n",
+      "stderr": ""
+    }
+  }
+}

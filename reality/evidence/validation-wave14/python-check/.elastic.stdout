@@ -1,0 +1,15 @@
+{"path": "artifacts/reality/task-python-check.json", "mode": "python-check", "exit_code": 0, "hostname": "studio-yooounknown-node-04-281381-ecc8-64c8fbf49f-9f2m2", "started_at": 1796676113.8546743, "ended_at": 1796676162.7306237}
+
+{"path": "artifacts/reality/task-build-lab.json", "mode": "build-lab", "exit_code": 0, "hostname": "studio-yooounknown-node-04-281381-ecc8-64c8fbf49f-9f2m2", "started_at": 1796676162.681035, "ended_at": 1796676162.6821299}
+
+
+{"path": "artifacts/reality/task-build-lab.json", "mode": "build-lab", "exit_code": 1, "hostname": "studio-yooounknown-node-04-281381-ecc8-64c8fbf49f-9f2m2", "started_at": 1796676162.6838224, "ended_at": 1796676162.6844401}
+
+
+{"path": "artifacts/reality/task-partition.json", "mode": "partition", "exit_code": 1, "hostname": "studio-yooounknown-node-04-281381-ecc8-64c8fbf49f-9f2m2", "started_at": 1796676162.6859956, "ended_at": 1796676162.68629}
+example/p1
+example/p0
+
+FAIL example/p0
+
+

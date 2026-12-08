@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "date": "2026-12-07T18:18:21.582Z",
+  "file": "C:/Users/Unkno/.local/bin/ms-offload.ps1",
+  "before_sha256": "36afa97007454f5127c0b3985100686b71e28bef888e4021521c31ba724540a7",
+  "after_sha256": "a227f5d04071525b36ddba24d2e19aa17744ad5ade1105092530f138cce09957",
+  "backup": ".audit-work/ms-offload-before-nosync.ps1",
+  "change": "Add explicit -NoSync switch for collecting already-staged remote evidence without uploading stale local manifests or full source trees. Default synchronization remains enabled; no remote deletion.",
+  "verification": {
+    "exit_code": 0,
+    "evidence": [
+      {
+        "target": "artifacts/reality/validation-wave10/batch.stdout",
+        "bytes": 327822,
+        "sha256": "1667e27d472e7351a57eb0ebb68d7fdea8302184757ef1758db22fc180b120cf"
+      },
+      {
+        "target": "artifacts/reality/validation-wave10/batch.stderr",
+        "bytes": 369,
+        "sha256": "c9818e4eecae8624f8fe43d4716474af0fcc81d9123d0233c99c60c1e73e1b96"
+      },
+      {
+        "target": "reality/evidence/ablation-cli-08/exact06-raw-capture.json",
+        "bytes": 34268,
+        "sha256": "749856501401616f5bed9421bfd80e5e54d599adb5473fc65582b0bfe9dfeb15"
+      }
+    ],
+    "outbound_sync_banner_present": false,
+    "tar_warning_lines": 0
+  },
+  "performance_claim": null
+}

@@ -1,0 +1,25 @@
+{"path": "artifacts/reality/task-packages.json", "mode": "packages", "exit_code": 1, "hostname": "studio-yooounknown-node-01-281372-4c7a-6665548455-bttlx", "started_at": 1796673260.6777673, "ended_at": 1796673274.0265367}
+{"t":"2026-12-08T03:54:32.625118985+08:00","l":"INFO","c":"hc01","m":"observability platform (OTDP) initialized"}
+{"t":"2026-12-08T03:54:32.62517833+08:00","l":"INFO","c":"hc01","m":"cross-subsystem data flows wired"}
+{"t":"2026-12-08T03:54:32.645864614+08:00","l":"INFO","c":"hc01","m":"observability platform (OTDP) initialized"}
+{"t":"2026-12-08T03:54:32.645924457+08:00","l":"INFO","c":"hc01","m":"cross-subsystem data flows wired"}
+{"t":"2026-12-08T03:54:32.668942037+08:00","l":"INFO","c":"hc01","m":"observability platform (OTDP) initialized"}
+{"t":"2026-12-08T03:54:32.6689944+08:00","l":"INFO","c":"hc01","m":"cross-subsystem data flows wired"}
+--- FAIL: TestConfigHistoricalPropertiesHC01ChangedPreviewRollback (0.06s)
+    --- FAIL: TestConfigHistoricalPropertiesHC01ChangedPreviewRollback/dotted (0.02s)
+        config_historical_properties_test.go:118: config.rollback: response=<nil> error=[ERR_MGMT_INTERNAL] rollback to 1 not fully implemented — use Reload() with saved values
+    --- FAIL: TestConfigHistoricalPropertiesHC01ChangedPreviewRollback/case (0.02s)
+        config_historical_properties_test.go:118: config.rollback: response=<nil> error=[ERR_MGMT_INTERNAL] rollback to 1 not fully implemented — use Reload() with saved values
+    --- FAIL: TestConfigHistoricalPropertiesHC01ChangedPreviewRollback/unicode (0.02s)
+        config_historical_properties_test.go:118: config.rollback: response=<nil> error=[ERR_MGMT_INTERNAL] rollback to 1 not fully implemented — use Reload() with saved values
+{"t":"2026-12-08T03:54:32.694854269+08:00","l":"INFO","c":"hc01","m":"observability platform (OTDP) initialized"}
+{"t":"2026-12-08T03:54:32.694948393+08:00","l":"INFO","c":"hc01","m":"cross-subsystem data flows wired"}
+--- FAIL: TestConfigHistoricalPropertiesHC01DeniedInvalidPreserveState (0.04s)
+    config_historical_properties_test.go:217: authorized rollback failed: 500 {"error":"[ERR_MGMT_INTERNAL] rollback to 1 not fully implemented — use Reload() with saved values","status":"error"}
+2026/12/08 03:54:32 http: TLS handshake error from 127.0.0.1:58158: remote error: tls: bad certificate
+2026/12/08 03:54:32 http: TLS handshake error from 127.0.0.1:58164: remote error: tls: bad certificate
+2026/12/08 03:54:32 http: TLS handshake error from 127.0.0.1:58166: client sent an HTTP request to an HTTPS server
+FAIL
+FAIL	github.com/fabric/fabric-runtime/pkg/runtime/control	1.438s
+FAIL
+

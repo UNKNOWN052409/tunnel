@@ -1,0 +1,895 @@
+{
+  "schema": 1,
+  "history_commits": 6,
+  "source": "docs/report.md (original)",
+  "scope": "98 finding headings from report; historical status labels are not proof of correctness and include non-code work",
+  "findings": [
+    {
+      "id": "FCTR-001",
+      "line": 26,
+      "status": "OPEN",
+      "description": "The plugin system in Phase 1 uses in-process Go plugin loading (`plugin.Open`) on Linux and subprocess RPC on Windows. The in-process path provides zero isolation — a crashing plugin takes down the entire runtime. On Windows, the Go `plugin` package does not s",
+      "existing_tests": [],
+      "property": null,
+      "verification_status": "not claimed fixed"
+    },
+    {
+      "id": "FCTR-002",
+      "line": 40,
+      "status": "FIXED",
+      "description": "The scheduler's `currentWorker()` method always returns `nil` (line 296). This means all tasks are pushed to the global queue, defeating the purpose of local queues and work-stealing. The local queues exist but are never populated in the fast path.",
+      "existing_tests": [],
+      "property": null,
+      "verification_status": "historical claim; property coverage not established"
+    },
+    {
+      "id": "FCTR-003",
+      "line": 56,
+      "status": "RESOLVED",
+      "description": "The event loop abstraction (EventDriver interface) is clean, but the platform-specific implementations are all stubs. `noopDriver` is used for all platforms in Phase 1. The real epoll/kqueue/IOCP implementations were not written. This means the event loop is n",
+      "existing_tests": [],
+      "property": null,
+      "verification_status": "historical claim; property coverage not established"
+    },
+    {
+      "id": "FCTR-004",
+      "line": 70,
+      "status": "MITIGATED",
+      "description": "All task submissions go to the global queue (FCTR-002 issue). The global queue uses a single `sync.Mutex`. Under high load (>100,000 tasks/sec), mutex contention will be measurable as workers queue up to pop tasks. Priority queue operations (`heap.Push`/`heap.",
+      "existing_tests": [],
+      "property": null,
+      "verification_status": "not claimed fixed"
+    },
+    {
+      "id": "FCTR-005",
+      "line": 85,
+      "status": "FIXED",
+      "description": "The slab allocator's `Free()` method does not actually return memory to the free list. It takes the pointer but does nothing (commented: \"For simplicity, we don't handle cross-page pointer lookup in this impl.\"). This means slab-allocated memory is never reuse",
+      "existing_tests": [
+        "pkg/runtime/memory/buffer_test.go"
+      ],
+      "property": "pkg/runtime/memory/buffer_properties_test.go:FuzzSlabLiveAllocationsNeverAlias",
+      "verification_status": "original multipage alias and tiny-page panic reproduced; property seeds, full race suite and bounded fuzz pass after repair"
+    },
+    {
+      "id": "FCTR-006",
+      "line": 101,
+      "status": "FIXED",
+      "description": "The core `Runtime.Shutdown` method does not enforce shutdown deadlines. If a plugin's `Stop()` hangs, the runtime blocks indefinitely. The signal handler sets a 30s timeout for the entire shutdown, but the timeout wraps `Shutdown()` which has no internal deadl",
+      "existing_tests": [],
+      "property": null,
+      "verification_status": "historical claim; property coverage not established"
+    },
+    {
+      "id": "FCTR-007",
+      "line": 126,
+      "status": "RESOLVED",
+      "description": "The metrics labels in `observability/metrics.go` allow arbitrary string values without cardinality limits. A component could emit metric label values like `error_code=\"unexpected database error on connection pool overflow at 2024-...\"`, creating unbounded card",
+      "existing_tests": [],
+      "property": null,
+      "verification_status": "counterexample: policy is advisory; DefaultLimit 1 still admits two metric series; hard bound not established"
+    },
+    {
+      "id": "FCTR-008",
+      "line": 140,
+      "status": "RESOLVED",
+      "description": "The worker park signal channel has buffer size 1. A worker can miss a wake-up signal if: (a) a signal is sent while the worker is already running (not parked), and (b) the worker goes to park after the signal has been consumed. This is a classic \"lost wake-up\"",
+      "existing_tests": [],
+      "property": "pkg/runtime/scheduler/scheduler_properties_test.go:TestQueuedWorkCannotLoseWakeupBeforePark + FuzzSchedulerAcceptedTasksExecute",
+      "verification_status": "historical resolved claim disproved by 240 deterministic original-code interleavings; repaired registration, full race suite and bounded fuzz pass"
+    },
+    {
+      "id": "FCTR-009",
+      "line": 154,
+      "status": "OPEN",
+      "description": "Every `Submit()` creates a new `Task` struct via `&Task{...}`. This is a heap allocation. At high throughput (~1M tasks/sec), this adds GC pressure. The slab allocator exists but is not used for Task allocation.",
+      "existing_tests": [],
+      "property": null,
+      "verification_status": "not claimed fixed"
+    },
+    {
+      "id": "FCTR-010",
+      "line": 168,
+      "status": "OPEN",
+      "description": "The plugin system defines capability whitelisting in the architecture but does not enforce it in the implementation. The `Host` interface has `RegisterCapability` but no enforcement mechanism. Any plugin can declare any capability.",
+      "existing_tests": [],
+      "property": null,
+      "verification_status": "not claimed fixed"
+    },
+    {
+      "id": "FCTR-011",
+      "line": 297,
+      "status": "OPEN",
+      "description": "The UTL does not integrate with Phase 1's event loop abstraction. All transports use Go's built-in `net.Conn` directly. While this works correctly (Go netpoller is production-grade), it means the event loop driver (epoll/kqueue/IOCP) is bypassed entirely. The ",
+      "existing_tests": [],
+      "property": null,
+      "verification_status": "not claimed fixed"
+    },
+    {
+      "id": "FCTR-012",
+      "line": 311,
+      "status": "OPEN",
+      "description": "The TLS transport accepts configuration via `tls.Config` directly. TLS certificate provisioning, rotation, and validation are left entirely to the caller. There is no automated certificate lifecycle (auto-renewal, CA pinning, revocation checking). The mutual T",
+      "existing_tests": [],
+      "property": null,
+      "verification_status": "not claimed fixed"
+    },
+    {
+      "id": "FCTR-013",
+      "line": 325,
+      "status": "RESOLVED",
+      "description": "The HTTP/1.1 transport creates an `http.Client` with `MaxIdleConns: 100` and `IdleConnTimeout: 90s`. Long-lived idle connections are not actively monitored or torn down by the transport manager. If the transport is shut down, idle connections in the `http.Tran",
+      "existing_tests": [],
+      "property": null,
+      "verification_status": "historical claim; property coverage not established"
+    },
+    {
+      "id": "FCTR-014",
+      "line": 339,
+      "status": "OPEN",
+      "description": "The SOCKS5 transport only implements CONNECT mode. BIND (for passive connections, used by FTP) and UDP ASSOCIATE (for UDP tunneling, used by DNS) return `ErrUnsupportedCapability`. While CONNECT covers >95% of SOCKS5 use cases, BIND and UDP ASSOCIATE are requi",
+      "existing_tests": [],
+      "property": null,
+      "verification_status": "not claimed fixed"
+    },
+    {
+      "id": "FCTR-015",
+      "line": 353,
+      "status": "OPEN",
+      "description": "Transports expose a `Health()` method but do not expose per-connection metrics (bytes transferred, connection count, error rate, latency percentiles). The metrics registry from Phase 1 (`observability.MetricsRegistry`) is not wired into any transport.",
+      "existing_tests": [],
+      "property": null,
+      "verification_status": "not claimed fixed"
+    },
+    {
+      "id": "FCTR-016",
+      "line": 367,
+      "status": "OPEN",
+      "description": "The UDP transport's `listener.Accept()` returns connections that share the listener's underlying `*net.UDPConn`. Read operations on an accepted connection call `ReadFromUDP` on the shared socket, which may receive datagrams intended for other clients. The `acc",
+      "existing_tests": [],
+      "property": null,
+      "verification_status": "not claimed fixed"
+    },
+    {
+      "id": "FCTR-017",
+      "line": 517,
+      "status": "OPEN",
+      "description": "The ChannelMultiplexer uses a single goroutine for reading frames from the underlying transport connection. All frame dispatch happens sequentially in this goroutine. If a channel's `readBuf.Write` blocks (which it doesn't in the current implementation, but co",
+      "existing_tests": [],
+      "property": null,
+      "verification_status": "not claimed fixed"
+    },
+    {
+      "id": "FCTR-018",
+      "line": 531,
+      "status": "OPEN",
+      "description": "When a tunnel reconnects, data that was in-flight during the disconnection is lost. The current implementation does not buffer unacknowledged writes or provide any retry mechanism. This means applications using the tunnel must tolerate data loss on network int",
+      "existing_tests": [],
+      "property": null,
+      "verification_status": "not claimed fixed"
+    },
+    {
+      "id": "FCTR-019",
+      "line": 545,
+      "status": "RESOLVED",
+      "description": "The `bytesBuffer` used for channel read buffering grows without bound. If a channel's consumer reads slowly, the buffer accumulates data until memory is exhausted. There is no high-water mark, backpressure trigger, or drop policy.",
+      "existing_tests": [],
+      "property": null,
+      "verification_status": "historical claim; property coverage not established"
+    },
+    {
+      "id": "FCTR-020",
+      "line": 559,
+      "status": "OPEN",
+      "description": "The authenticator interfaces exist (PSKAuthenticator, TokenAuthenticator) and the lifecycle state machine includes Authenticating and Negotiating states, but the ClientTunnel and ServerTunnel do not perform a full challenge-response exchange. Authentication is",
+      "existing_tests": [],
+      "property": null,
+      "verification_status": "not claimed fixed"
+    },
+    {
+      "id": "FCTR-021",
+      "line": 573,
+      "status": "OPEN",
+      "description": "The `NegotiationMessage` type and the `NegotiationState` lifecycle state are defined, but no actual capability negotiation messages are exchanged over the wire. The tunnel transitions through Negotiating state without sending or receiving any negotiation paylo",
+      "existing_tests": [],
+      "property": null,
+      "verification_status": "not claimed fixed"
+    },
+    {
+      "id": "FCTR-022",
+      "line": 587,
+      "status": "OPEN",
+      "description": "The channel ID is 1 byte, limiting to 255 data channels (+1 control channel) per multiplexer. This is sufficient for a single tunnel between two peers but may be insufficient for mesh routing where a single tunnel carries traffic for thousands of peers.",
+      "existing_tests": [],
+      "property": null,
+      "verification_status": "not claimed fixed"
+    },
+    {
+      "id": "FCTR-023",
+      "line": 601,
+      "status": "OPEN",
+      "description": "The SessionManager supports idle timeout (`defaultIdleTimeout: 300s`) but does not run a background goroutine to reap expired sessions. Sessions expire only when explicitly closed or when the tunnel closes.",
+      "existing_tests": [],
+      "property": null,
+      "verification_status": "not claimed fixed"
+    },
+    {
+      "id": "FCTR-002",
+      "line": 717,
+      "status": "",
+      "description": " — RESOLVED",
+      "existing_tests": [],
+      "property": null,
+      "verification_status": "not claimed fixed"
+    },
+    {
+      "id": "FCTR-020",
+      "line": 724,
+      "status": "",
+      "description": " — RESOLVED",
+      "existing_tests": [],
+      "property": null,
+      "verification_status": "not claimed fixed"
+    },
+    {
+      "id": "FCTR-021",
+      "line": 731,
+      "status": "",
+      "description": " — RESOLVED",
+      "existing_tests": [],
+      "property": null,
+      "verification_status": "not claimed fixed"
+    },
+    {
+      "id": "FCTR-023",
+      "line": 738,
+      "status": "",
+      "description": " — RESOLVED",
+      "existing_tests": [],
+      "property": null,
+      "verification_status": "not claimed fixed"
+    },
+    {
+      "id": "FCTR-003",
+      "line": 747,
+      "status": "",
+      "description": " — RESOLVED",
+      "existing_tests": [],
+      "property": null,
+      "verification_status": "not claimed fixed"
+    },
+    {
+      "id": "FCTR-007",
+      "line": 754,
+      "status": "",
+      "description": " — RESOLVED",
+      "existing_tests": [],
+      "property": null,
+      "verification_status": "counterexample: policy is advisory; DefaultLimit 1 still admits two metric series; hard bound not established"
+    },
+    {
+      "id": "FCTR-008",
+      "line": 761,
+      "status": "",
+      "description": " — RESOLVED",
+      "existing_tests": [],
+      "property": "pkg/runtime/scheduler/scheduler_properties_test.go:TestQueuedWorkCannotLoseWakeupBeforePark + FuzzSchedulerAcceptedTasksExecute",
+      "verification_status": "historical resolved claim disproved by 240 deterministic original-code interleavings; repaired registration, full race suite and bounded fuzz pass"
+    },
+    {
+      "id": "FCTR-013",
+      "line": 768,
+      "status": "",
+      "description": " — RESOLVED",
+      "existing_tests": [],
+      "property": null,
+      "verification_status": "not claimed fixed"
+    },
+    {
+      "id": "FCTR-019",
+      "line": 775,
+      "status": "",
+      "description": " — RESOLVED",
+      "existing_tests": [],
+      "property": null,
+      "verification_status": "not claimed fixed"
+    },
+    {
+      "id": "FCTR-024",
+      "line": 861,
+      "status": "RESOLVED (all methods refactored to release locks before trace)",
+      "description": "Multiple subsystems (PathManager, FallbackEngine) hold a write lock while calling `traceEvent`, which tries to acquire a read lock. On Go's `sync.RWMutex`, this causes a deadlock because the mutex is NOT reentrant. This was caught during testing and fixed (Cre",
+      "existing_tests": [],
+      "property": null,
+      "verification_status": "historical claim; property coverage not established"
+    },
+    {
+      "id": "FCTR-025",
+      "line": 875,
+      "status": "OPEN",
+      "description": "The `byCap` index in RouteRegistry is updated on register/update/unregister but is a simple `map[string]map[RouteID]struct{}`. Lookup by capability requires iterating all route IDs with that capability. For large registries (>10K routes), this is O(N) per capa",
+      "existing_tests": [],
+      "property": null,
+      "verification_status": "not claimed fixed"
+    },
+    {
+      "id": "FCTR-026",
+      "line": 889,
+      "status": "OPEN",
+      "description": "All routes, paths, and relay registrations are in-memory only. A runtime restart loses all routing state. There is no snapshot/restore mechanism, no persistence layer, and no route recovery on restart.",
+      "existing_tests": [],
+      "property": null,
+      "verification_status": "not claimed fixed"
+    },
+    {
+      "id": "FCTR-027",
+      "line": 903,
+      "status": "OPEN",
+      "description": "The `TraceCallback` function is called synchronously during routing decisions. If the callback is slow (e.g., writing to a network socket or database), it blocks the routing decision for all concurrent callers.",
+      "existing_tests": [],
+      "property": null,
+      "verification_status": "not claimed fixed"
+    },
+    {
+      "id": "FCTR-028",
+      "line": 917,
+      "status": "OPEN",
+      "description": "The `PathManager.Stop()` method stops the cleanup goroutine but does not explicitly drain or close active paths. Active paths that were created through `RoutingEngine` may hold references to sessions that are still open.",
+      "existing_tests": [],
+      "property": null,
+      "verification_status": "not claimed fixed"
+    },
+    {
+      "id": "FCTR-047",
+      "line": 1237,
+      "status": "OPEN",
+      "description": "RecoveryExecutor.real action handlers depend on hooks (RecoveryActionHooks) set externally by the ResilienceManager. While this decouples executor from registries, it means 8 of 14 action types default to no-op unless the integrator explicitly wires them. Unwi",
+      "existing_tests": [],
+      "property": null,
+      "verification_status": "not claimed fixed"
+    },
+    {
+      "id": "FCTR-048",
+      "line": 1249,
+      "status": "OPEN",
+      "description": "The new detectors (ResourceExhaustion, Deadlock, Starvation, SlowResponse) are wired into MultiDetector but their failure reports use the generic `generateID()` and `onFailure` callbacks. There is no dedicated health score or circuit breaker integration for re",
+      "existing_tests": [],
+      "property": null,
+      "verification_status": "not claimed fixed"
+    },
+    {
+      "id": "FCTR-049",
+      "line": 1261,
+      "status": "OPEN",
+      "description": "The ModeAwareHealthMonitor.UpdateInterval() changes the probe interval based on system mode, but it directly accesses `m.monitor.mu` from outside the monitor. This breaks encapsulation and may race with the monitor's internal ticker reset.",
+      "existing_tests": [],
+      "property": null,
+      "verification_status": "not claimed fixed"
+    },
+    {
+      "id": "FCTR-050",
+      "line": 1273,
+      "status": "OPEN — DEFERRED",
+      "description": "The SecurityConfig has `HealthSpoofingProtection: false` by default and no implementation is wired. Any component can report arbitrary health status without validation. This is a known security gap deferred from the initial implementation.",
+      "existing_tests": [],
+      "property": null,
+      "verification_status": "not claimed fixed"
+    },
+    {
+      "id": "FCTR-051",
+      "line": 1285,
+      "status": "OPEN",
+      "description": "The ResourceExhaustionDetector uses Go runtime metrics (ReadMemStats, NumGoroutine) which are cross-platform, but it cannot detect OS-level resource pressure on Windows (no rlimit equivalent). File descriptor pressure detection is disabled by default (`FDPress",
+      "existing_tests": [],
+      "property": null,
+      "verification_status": "not claimed fixed"
+    },
+    {
+      "id": "FCTR-052",
+      "line": 1297,
+      "status": "OPEN",
+      "description": "Multiple tests in the resilience package use `time.Sleep` for synchronization (e.g., waiting for detector ticks, heartbeat intervals, quarantine expiry). These are inherently flaky on loaded CI systems.",
+      "existing_tests": [],
+      "property": null,
+      "verification_status": "not claimed fixed"
+    },
+    {
+      "id": "FCTR-053",
+      "line": 1309,
+      "status": "OPEN",
+      "description": "The RecoveryLoopDetector tracks recovery loops per component with a sliding window of attempts. However, it does not distinguish between different failure types for the same component. A component that fails with TRANSIENT errors 5 times and CONFIG_ERROR error",
+      "existing_tests": [],
+      "property": null,
+      "verification_status": "not claimed fixed"
+    },
+    {
+      "id": "FCTR-054",
+      "line": 1321,
+      "status": "OPEN",
+      "description": "The SHFRE generates failure/recovery events but does not register metrics with the runtime's MetricsRegistry. Currently, observability relies on querying HistoryStore stats, which is poll-based and not integrated with the observability framework's push-based m",
+      "existing_tests": [],
+      "property": null,
+      "verification_status": "not claimed fixed"
+    },
+    {
+      "id": "FCTR-055",
+      "line": 1367,
+      "status": "OPEN",
+      "description": "The execution graph uses a pull-based parallel set computation where each set is determined by topological in-degree. This means all nodes in a set must complete before the next set can begin. True dataflow execution (node-level readiness) would allow earlier ",
+      "existing_tests": [],
+      "property": null,
+      "verification_status": "not claimed fixed"
+    },
+    {
+      "id": "FCTR-056",
+      "line": 1379,
+      "status": "OPEN",
+      "description": "The WorkflowEngine creates a ContextManager internally but also exposes it via GetContextManager(). External callers can modify execution contexts while the engine is executing a workflow, potentially causing state inconsistency. The engine stores ExecutionCon",
+      "existing_tests": [],
+      "property": null,
+      "verification_status": "not claimed fixed"
+    },
+    {
+      "id": "FCTR-057",
+      "line": 1391,
+      "status": "OPEN",
+      "description": "The workflow engine submits each node task to the scheduler, which adds goroutine scheduling overhead. For workflows with many small, fast nodes (sub-millisecond execution), the scheduler overhead dominates the execution time.",
+      "existing_tests": [],
+      "property": null,
+      "verification_status": "not claimed fixed"
+    },
+    {
+      "id": "FCTR-058",
+      "line": 1403,
+      "status": "OPEN",
+      "description": "The WorkflowEngine exposes no event channels or callbacks for lifecycle events (node started, node completed, workflow started, workflow completed). Consumers must poll GetHistory() to detect state changes.",
+      "existing_tests": [],
+      "property": null,
+      "verification_status": "not claimed fixed"
+    },
+    {
+      "id": "FCTR-059",
+      "line": 1415,
+      "status": "OPEN",
+      "description": "WorkflowDefinition has a `Version` field but it is not enforced or used by the engine. Multiple versions of the same workflow cannot be registered simultaneously without overwriting. There is no migration or compatibility checking between versions.",
+      "existing_tests": [],
+      "property": null,
+      "verification_status": "not claimed fixed"
+    },
+    {
+      "id": "FCTR-060",
+      "line": 1427,
+      "status": "OPEN",
+      "description": "The ExecutionGuard tracks rollbacks per workflow ID but not per caller or per execution. A malicious caller could trigger rollbacks across multiple workflow IDs to bypass the per-workflow limit.",
+      "existing_tests": [],
+      "property": null,
+      "verification_status": "not claimed fixed"
+    },
+    {
+      "id": "FCTR-061",
+      "line": 1439,
+      "status": "OPEN",
+      "description": "The workflow engine tests pass `nil` for the scheduler parameter, which causes the engine to execute node functions inline without scheduler submission. This means the scheduler integration path is untested.",
+      "existing_tests": [],
+      "property": null,
+      "verification_status": "not claimed fixed"
+    },
+    {
+      "id": "FCTR-062",
+      "line": 1485,
+      "status": "FIXED",
+      "description": "`executeTaskFn` used `scheduler.Submit()` which is asynchronous — it queues the task and returns a `*Task` pointer immediately without blocking until execution finishes. This meant `executeNode` would report `NodeSucceeded` before the function even started run",
+      "existing_tests": [],
+      "property": null,
+      "verification_status": "historical claim; property coverage not established"
+    },
+    {
+      "id": "FCTR-063",
+      "line": 1495,
+      "status": "FIXED",
+      "description": "`Node.MaxRetries` field existed but was never used. When a node failed, it was never retried.",
+      "existing_tests": [],
+      "property": null,
+      "verification_status": "historical claim; property coverage not established"
+    },
+    {
+      "id": "FCTR-064",
+      "line": 1505,
+      "status": "FIXED",
+      "description": "`WorkflowConfig.EnableRecovery` existed but was never checked. The workflow engine had no path to attempt recovery when a node failed.",
+      "existing_tests": [],
+      "property": null,
+      "verification_status": "historical claim; property coverage not established"
+    },
+    {
+      "id": "FCTR-065",
+      "line": 1515,
+      "status": "FIXED",
+      "description": "The original prompt specified Routes, Buffers, and Queues as tracked resource types, but only Memory, Connections, Sessions, Workers, and Concurrency were implemented.",
+      "existing_tests": [],
+      "property": null,
+      "verification_status": "historical claim; property coverage not established"
+    },
+    {
+      "id": "FCTR-066",
+      "line": 1525,
+      "status": "FIXED",
+      "description": "The workflow engine had no event channels. Consumers had to poll `GetHistory()` to detect state changes. No streaming updates for long-running workflows.",
+      "existing_tests": [],
+      "property": null,
+      "verification_status": "historical claim; property coverage not established"
+    },
+    {
+      "id": "FCTR-067",
+      "line": 1535,
+      "status": "FIXED",
+      "description": "`RecordRollback` was keyed only by `WorkflowID` with no caller tracking. A compromised component could roll back many different workflows without hitting any single limit.",
+      "existing_tests": [],
+      "property": null,
+      "verification_status": "historical claim; property coverage not established"
+    },
+    {
+      "id": "FCTR-068",
+      "line": 1545,
+      "status": "FIXED",
+      "description": "The original prompt required policy verification before every execution. No KPDE integration existed.",
+      "existing_tests": [],
+      "property": null,
+      "verification_status": "historical claim; property coverage not established"
+    },
+    {
+      "id": "FCTR-069",
+      "line": 1555,
+      "status": "FIXED",
+      "description": "The workflow engine had no way to verify that a node's function came from a trusted source. An attacker could inject arbitrary functions into the execution graph.",
+      "existing_tests": [],
+      "property": null,
+      "verification_status": "historical claim; property coverage not established"
+    },
+    {
+      "id": "FCTR-070",
+      "line": 1632,
+      "status": "FIXED",
+      "description": "DCFE originally implemented custom coordination without leader election. A lightweight Bully-style leader election (`leader.go`) has been added.",
+      "existing_tests": [],
+      "property": null,
+      "verification_status": "historical claim; property coverage not established"
+    },
+    {
+      "id": "FCTR-071",
+      "line": 1645,
+      "status": "FIXED",
+      "description": "The membership manager originally used O(n) heartbeat checking (iterate ALL nodes every tick). SWIM-style random sampling (`membership_swim.go`) has been added.",
+      "existing_tests": [],
+      "property": null,
+      "verification_status": "historical claim; property coverage not established"
+    },
+    {
+      "id": "FCTR-072",
+      "line": 1658,
+      "status": "FIXED",
+      "description": "The original trust store used a static pre-shared secret (`TrustToken`) with no rotation mechanism. A `SessionManager` with automatic HMAC key rotation (`session.go`) has been added.",
+      "existing_tests": [],
+      "property": null,
+      "verification_status": "historical claim; property coverage not established"
+    },
+    {
+      "id": "FCTR-074",
+      "line": 1671,
+      "status": "FIXED",
+      "description": "Multiple O(n) patterns were identified. The critical one — heartbeat checking — has been addressed with SWIM sampling. Other O(n) patterns (List(), Discover(), performFullSync()) remain partially O(n) but are bounded by cluster size and called less frequently.",
+      "existing_tests": [],
+      "property": null,
+      "verification_status": "historical claim; property coverage not established"
+    },
+    {
+      "id": "FCTR-075",
+      "line": 1684,
+      "status": "FIXED",
+      "description": "The original DCFE used only `InProcessSyncTransport` (in-process channels). A full TCP network transport (`tcp_transport.go`) has been implemented.",
+      "existing_tests": [],
+      "property": null,
+      "verification_status": "historical claim; property coverage not established"
+    },
+    {
+      "id": "FCTR-073",
+      "line": 1705,
+      "status": "",
+      "description": " (OPEN — State Reconciliation Weakness)",
+      "existing_tests": [],
+      "property": null,
+      "verification_status": "not claimed fixed"
+    },
+    {
+      "id": "FCTR-076",
+      "line": 1709,
+      "status": "OPEN",
+      "description": "The DCFE observability helper exposes methods but does not integrate with the runtime's metrics registry (`observability.MetricsRegistry`). There are no counters for sync operations, no gauges for cluster size, no histograms for latency.",
+      "existing_tests": [],
+      "property": null,
+      "verification_status": "not claimed fixed"
+    },
+    {
+      "id": "FCTR-083",
+      "line": 1925,
+      "status": "OPEN",
+      "description": "Sharded queue shard count is fixed at runtime.NumCPU. Under dynamic workload changes (e.g., CPU scaling), the shard count cannot adapt without scheduler restart.",
+      "existing_tests": [],
+      "property": null,
+      "verification_status": "not claimed fixed"
+    },
+    {
+      "id": "FCTR-084",
+      "line": 1935,
+      "status": "OPEN",
+      "description": "EventBus drops events for slow subscribers silently. While drop counters exist (`dropped` field), there is no mechanism to alert operators when drops exceed a threshold.",
+      "existing_tests": [],
+      "property": null,
+      "verification_status": "not claimed fixed"
+    },
+    {
+      "id": "FCTR-085",
+      "line": 1945,
+      "status": "OPEN",
+      "description": "Observability package and metrics collector lack benchmark tests for hot-path overhead.",
+      "existing_tests": [],
+      "property": null,
+      "verification_status": "not claimed fixed"
+    },
+    {
+      "id": "FCTR-086",
+      "line": 1955,
+      "status": "OPEN",
+      "description": "Route persistence (`Save`/`Load`) uses gob encoding. gob is Go-specific, not interoperable, and has no version migration story. A change to `Route` struct fields breaks loading of old snapshots.",
+      "existing_tests": [],
+      "property": null,
+      "verification_status": "not claimed fixed"
+    },
+    {
+      "id": "FCTR-087",
+      "line": 1965,
+      "status": "OPEN",
+      "description": "ServiceRegistry stores all instances in-memory with no persistence. A runtime restart loses all registered services.",
+      "existing_tests": [],
+      "property": null,
+      "verification_status": "not claimed fixed"
+    },
+    {
+      "id": "FCTR-088",
+      "line": 1975,
+      "status": "OPEN",
+      "description": "MeshGateway.Info() exposes cluster information (node count, active nodes, capabilities) with no access control. In a multi-tenant deployment, this leaks operational data.",
+      "existing_tests": [],
+      "property": null,
+      "verification_status": "not claimed fixed"
+    },
+    {
+      "id": "FCTR-098",
+      "line": 2102,
+      "status": "OPEN",
+      "description": "Private key material is stored in Go heap with no memory locking (`mlock`) or explicit zeroing after use. Keys survive in memory after GC and can be recovered from core dumps or `/proc/pid/mem`.",
+      "existing_tests": [],
+      "property": null,
+      "verification_status": "not claimed fixed"
+    },
+    {
+      "id": "FCTR-099",
+      "line": 2112,
+      "status": "OPEN",
+      "description": "Audit log is in-memory only. Process crash or restart loses all events. No persistent storage, no offload, no external SIEM integration.",
+      "existing_tests": [],
+      "property": null,
+      "verification_status": "not claimed fixed"
+    },
+    {
+      "id": "FCTR-100",
+      "line": 2122,
+      "status": "OPEN",
+      "description": "`PluginVerifier.VerifySignature()` is a stub that does not perform actual cryptographic signature verification; it reads the file and computes an HMAC but performs no asymmetric signature check.",
+      "existing_tests": [],
+      "property": null,
+      "verification_status": "not claimed fixed"
+    },
+    {
+      "id": "FCTR-101",
+      "line": 2132,
+      "status": "OPEN",
+      "description": "`ConfigProtector.Seal()` uses XOR-based obfuscation with the sealing key, not authenticated encryption. While HMAC is appended for integrity, the XOR layer is trivially reversible if the key is known.",
+      "existing_tests": [],
+      "property": null,
+      "verification_status": "not claimed fixed"
+    },
+    {
+      "id": "FCTR-102",
+      "line": 2142,
+      "status": "OPEN",
+      "description": "No security metrics integration with the Phase 10 MetricsCollector. Authentication failures, authorization denials, and audit events are not exposed as metrics counters.",
+      "existing_tests": [],
+      "property": null,
+      "verification_status": "not claimed fixed"
+    },
+    {
+      "id": "FCTR-110",
+      "line": 2247,
+      "status": "OPEN",
+      "description": "Plugin binary origin verification is not implemented. The PluginVerifier in Phase 11's security/pluginsec.go computes an HMAC but does not perform asymmetric signature verification against a trusted signer's public key.",
+      "existing_tests": [],
+      "property": null,
+      "verification_status": "not claimed fixed"
+    },
+    {
+      "id": "FCTR-111",
+      "line": 2257,
+      "status": "OPEN",
+      "description": "SDK MetricsProvider has no production backend. The noopMetrics implementation discards all metric data.",
+      "existing_tests": [],
+      "property": null,
+      "verification_status": "not claimed fixed"
+    },
+    {
+      "id": "FCTR-112",
+      "line": 2267,
+      "status": "OPEN",
+      "description": "ResourceManager tracks memory/connections/CPU via atomic counters, but cannot enforce actual OS-level resource limits without cgroups or job objects.",
+      "existing_tests": [],
+      "property": null,
+      "verification_status": "not claimed fixed"
+    },
+    {
+      "id": "T-015",
+      "line": 2279,
+      "status": "",
+      "description": "A plugin depends on a compromised library or capability, gaining unauthorized system access.",
+      "existing_tests": [],
+      "property": null,
+      "verification_status": "not claimed fixed"
+    },
+    {
+      "id": "T-016",
+      "line": 2286,
+      "status": "",
+      "description": "A plugin allocates memory/connections beyond its limits, starving other plugins or the runtime.",
+      "existing_tests": [],
+      "property": null,
+      "verification_status": "not claimed fixed"
+    },
+    {
+      "id": "T-017",
+      "line": 2293,
+      "status": "",
+      "description": "A plugin publishes events at high frequency, causing subscriber channels to drop events.",
+      "existing_tests": [],
+      "property": null,
+      "verification_status": "not claimed fixed"
+    },
+    {
+      "id": "FCTR-120",
+      "line": 2393,
+      "status": "OPEN",
+      "description": "Management API authentication requires a valid ZTEngine token, but there is no API key management for programmatic access. The CLI has no built-in `login` or `token` command.",
+      "existing_tests": [],
+      "property": null,
+      "verification_status": "not claimed fixed"
+    },
+    {
+      "id": "FCTR-121",
+      "line": 2403,
+      "status": "OPEN",
+      "description": "Config history is in-memory only. A runtime restart loses all config version history.",
+      "existing_tests": [],
+      "property": null,
+      "verification_status": "not claimed fixed"
+    },
+    {
+      "id": "FCTR-122",
+      "line": 2413,
+      "status": "OPEN",
+      "description": "The CronScheduler supports only simple @every, @daily, @hourly patterns. No standard cron expression parsing (e.g., `*/5 * * * *`).",
+      "existing_tests": [],
+      "property": null,
+      "verification_status": "not claimed fixed"
+    },
+    {
+      "id": "T-018",
+      "line": 2425,
+      "status": "",
+      "description": "An authenticated user with limited permissions issues management commands that affect runtime stability (e.g., shutdown, config rollback, plugin stop).",
+      "existing_tests": [],
+      "property": null,
+      "verification_status": "not claimed fixed"
+    },
+    {
+      "id": "T-019",
+      "line": 2432,
+      "status": "",
+      "description": "A CLI command parameter contains shell metacharacters that are improperly escaped, leading to command injection.",
+      "existing_tests": [],
+      "property": null,
+      "verification_status": "not claimed fixed"
+    },
+    {
+      "id": "T-020",
+      "line": 2439,
+      "status": "",
+      "description": "A workflow step executes a task from an untrusted source, introducing malicious behavior.",
+      "existing_tests": [],
+      "property": null,
+      "verification_status": "not claimed fixed"
+    },
+    {
+      "id": "FCTR-149",
+      "line": 2947,
+      "status": "RESOLVED",
+      "description": "19 essential release documentation files did not exist before Phase 18. Missing: README.md, CONTRIBUTING.md, SECURITY.md, SUPPORT.md, ROADMAP.md, CHANGELOG.md, VERSION, MIGRATION_GUIDE.md, UPGRADE_GUIDE.md, DOWNGRADE_GUIDE.md, OPERATIONS_RUNBOOK.md, INCIDENT_R",
+      "existing_tests": [],
+      "property": null,
+      "verification_status": "historical claim; property coverage not established"
+    },
+    {
+      "id": "FCTR-150",
+      "line": 2961,
+      "status": "RESOLVED",
+      "description": "No operational documentation existed before Phase 18. No runbooks, no incident response procedures, no disaster recovery procedures, no monitoring setup documentation, no configuration guide. Despite the codebase implementing comprehensive operational features",
+      "existing_tests": [],
+      "property": null,
+      "verification_status": "historical claim; property coverage not established"
+    },
+    {
+      "id": "FCTR-151",
+      "line": 2975,
+      "status": "RESOLVED",
+      "description": "No benchmark plan existed before Phase 18. The MASTER_PROMPT repeatedly references Phase 19 (Benchmarking) but no documented methodology, metrics, scenarios, hardware configurations, or success criteria existed.",
+      "existing_tests": [],
+      "property": null,
+      "verification_status": "historical claim; property coverage not established"
+    },
+    {
+      "id": "FCTR-152",
+      "line": 2989,
+      "status": "RESOLVED",
+      "description": "No release governance policies existed before Phase 18. No defined version policy, release approval process, hotfix/patch/LTS/deprecation policies, or emergency release process.",
+      "existing_tests": [],
+      "property": null,
+      "verification_status": "historical claim; property coverage not established"
+    },
+    {
+      "id": "FCTR-153",
+      "line": 3003,
+      "status": "OPEN",
+      "description": "No LICENSE file exists in the project root. No Go source files contain license headers or SPDX identifiers. The licensing status of the project is ambiguous.",
+      "existing_tests": [],
+      "property": null,
+      "verification_status": "not claimed fixed"
+    },
+    {
+      "id": "FCTR-154",
+      "line": 3017,
+      "status": "OPEN",
+      "description": "The configuration manager loads TOML files but does not validate schema. Unknown keys are silently ignored. Missing required keys return zero values (0, \"\", false). A typo in fabric.toml causes silent misconfiguration.",
+      "existing_tests": [],
+      "property": null,
+      "verification_status": "not claimed fixed"
+    },
+    {
+      "id": "FCTR-155",
+      "line": 3031,
+      "status": "OPEN",
+      "description": "The control plane REST API (when enabled via `-a` flag) has no rate limiting. An attacker or misconfigured client can flood the API server with requests, causing denial of service. No built-in DoS protection exists.",
+      "existing_tests": [],
+      "property": null,
+      "verification_status": "not claimed fixed"
+    },
+    {
+      "id": "FCTR-156",
+      "line": 3045,
+      "status": "RESOLVED — trivially, as no external dependencies exist",
+      "description": "No `go.sum` file exists in the project root. Build reproducibility and dependency integrity cannot be verified.",
+      "existing_tests": [],
+      "property": "tools/contracts/main.go:stdlib-only",
+      "verification_status": "stdlib-only module guard passed; no broader historical behavior claim"
+    }
+  ],
+  "unique_finding_ids": 89,
+  "historical_fixed_or_resolved_headings": 27,
+  "historical_fixed_or_resolved_unique_ids": 27
+}

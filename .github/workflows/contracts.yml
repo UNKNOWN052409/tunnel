@@ -1,0 +1,26 @@
+name: contracts
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  contracts:
+    # The project requires its own cluster rather than hosted shell execution.
+    runs-on: [self-hosted, Windows, ms-cluster]
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Python syntax before toolchain or task dispatch
+        shell: pwsh
+        run: ms-offload "python3 tools/audit/run.py syntax"
+      - name: Build, compatibility, lint, property seeds and races on the cluster
+        shell: pwsh
+        run: ms-offload "python3 tools/audit/run.py check"
+      - name: Single-affinity scheduler properties when supported
+        shell: pwsh
+        run: ms-offload "python3 tools/audit/run.py scheduler-affinity"
+      - name: Bounded property stress on the cluster
+        shell: pwsh
+        run: ms-offload "python3 tools/audit/run.py fuzz"

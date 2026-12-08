@@ -1,0 +1,13 @@
+{
+  "pid": 2522458,
+  "at": 1796672334.2073145,
+  "source_digest": "d0665f859937bb2d978c98fb4ada31370c691cc9bd65e32b43694b2b468fd001",
+  "pins": {
+    "tools/reality/ablation_campaign.py": "d228343837b922e31b8275ab86f8e7fd2a7338886f68de1643ba082c767af493",
+    "tools/reality/test_ablation_campaign.py": "b6644ee505aa67a5f7332b1e314e5a3e0763b5a3e17fd84856e3f409636404f6",
+    "tools/reality/elastic.py": "727d6063ec0a361f1697434126947e35a7ecd89a7ab1c24c6df013dc7ea315ca"
+  },
+  "model_calls_authorized": false,
+  "task_count": 1,
+  "previous_attempt": "campaign11 missing required elastic.py pin dependency; no assertion falsified"
+}

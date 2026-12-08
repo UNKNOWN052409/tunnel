@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "date": "2026-12-07T12:53:30.598Z",
+  "change": "Exclude local public evidence mirror from outbound source synchronization; preserved source inputs and explicit frozen catalog copied to .reality-input.",
+  "files": [
+    "C:/Users/Unkno/.local/bin/ms-offload.ps1"
+  ],
+  "before_sha256": "20e5a84fa51a83c2d06c302971e447ee706e733149fd3f4cc69223f1d3d69a62",
+  "after_sha256": "36afa97007454f5127c0b3985100686b71e28bef888e4021521c31ba724540a7",
+  "excluded_raw_file_bytes": {
+    "bytes": 105624704,
+    "files": 467
+  },
+  "raw_bytes_are_not_compressed_or_measured_transfer_time": true,
+  "remote_evidence_preserved": true,
+  "backup": ".audit-work/ms-offload-before-evidence-exclusion.ps1",
+  "catalog_sha256": "aabf1ceb93aac6537e214f9c55786e8e70ae25f07316b8f7361114152c02c13f",
+  "warning": "No transfer speedup claimed without timing. Remote evidence remains under artifacts/reality; imported mirror is read locally."
+}

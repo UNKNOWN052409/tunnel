@@ -1,0 +1,88 @@
+{
+  "total": 10,
+  "ok": 6,
+  "failed": 4,
+  "containers_used": 10,
+  "results": [
+    {
+      "id": "job-000",
+      "node": "vps-head",
+      "exit": 1,
+      "attempts": 1,
+      "resumed_from_step": "0",
+      "output": "{\"kind\": \"native_receipt\", \"task\": \"transport\", \"wave\": \"wave-ee15f5c677ef4b519cd3f51cb62b372d\", \"source_digest\": \"e9f2f004d02e991e62708e92d5d0c903a95504523b21416d9be3d5f7cb095aa4\", \"runner_digest\": \"85650f295ccb9e0169dea59477756ae84f304d65d54f79f099db0a7914f799d7\", \"hostname\": \"vps-5a8c6940\", \"exit_code\": 1, \"state_dir\": \"/tmp/fabric-elastic/wave-ee15f5c677ef4b519cd3f51cb62b372d/transport-bf7870e0c81046f9be45c7c992a7ff57\", \"report_digest\": \"1b7102cef724fc041ccc558b7ad150f1675311e2a7f57def5d839bb725ac5083\", \"bundle_digest\": \"50fddef7b0a6682e06e9b7a522ce8fd22683a27c86a2c9f782427960c53ad20e\", \"bundle_bytes\": 58177}\n[artifact bundle separately stored]\n"
+    },
+    {
+      "id": "job-001",
+      "node": "node-01",
+      "exit": 1,
+      "attempts": 1,
+      "resumed_from_step": "0",
+      "output": "{\"kind\": \"native_receipt\", \"task\": \"forward\", \"wave\": \"wave-ee15f5c677ef4b519cd3f51cb62b372d\", \"source_digest\": \"e9f2f004d02e991e62708e92d5d0c903a95504523b21416d9be3d5f7cb095aa4\", \"runner_digest\": \"85650f295ccb9e0169dea59477756ae84f304d65d54f79f099db0a7914f799d7\", \"hostname\": \"studio-meowghost-web-terminal-281284-36f6-5fb8c7c89c-nd4j6\", \"exit_code\": 1, \"state_dir\": \"/tmp/fabric-elastic/wave-ee15f5c677ef4b519cd3f51cb62b372d/forward-d149ea51a8b44288a08170e397a064ac\", \"report_digest\": \"3bc7e09887df2be97206038d4cad0efa058bb9ee1720c6fe7714219d1cac3826\", \"bundle_digest\": \"b14ff0052c784d219508ffdb593d4e9159b02ffb42b7f2d7db3a96a3382a7fa9\", \"bundle_bytes\": 58251}\n[artifact bundle separately stored]\n"
+    },
+    {
+      "id": "job-002",
+      "node": "node-16",
+      "exit": 0,
+      "attempts": 1,
+      "resumed_from_step": "0",
+      "output": "{\"kind\": \"native_receipt\", \"task\": \"vet\", \"wave\": \"wave-ee15f5c677ef4b519cd3f51cb62b372d\", \"source_digest\": \"e9f2f004d02e991e62708e92d5d0c903a95504523b21416d9be3d5f7cb095aa4\", \"runner_digest\": \"85650f295ccb9e0169dea59477756ae84f304d65d54f79f099db0a7914f799d7\", \"hostname\": \"studio-unknown1927-unkn-node-2-281629-885a-79d5c6f559-28h2d\", \"exit_code\": 0, \"state_dir\": \"/tmp/fabric-elastic/wave-ee15f5c677ef4b519cd3f51cb62b372d/vet-1229e27b83694619b34b9add7defc583\", \"report_digest\": \"1aeae8503efb81a9aa62bec58788d4701842b55ed21aa4d13e9ab47bb0e1905b\", \"bundle_digest\": \"e5eac138236e9b5356a8a10335d95e8968d89a461be5c2267574aedba796e65f\", \"bundle_bytes\": 58219}\n[artifact bundle separately stored]\n"
+    },
+    {
+      "id": "job-003",
+      "node": "node-04",
+      "exit": 0,
+      "attempts": 1,
+      "resumed_from_step": "0",
+      "output": "{\"kind\": \"native_receipt\", \"task\": \"build-lab\", \"wave\": \"wave-ee15f5c677ef4b519cd3f51cb62b372d\", \"source_digest\": \"e9f2f004d02e991e62708e92d5d0c903a95504523b21416d9be3d5f7cb095aa4\", \"runner_digest\": \"85650f295ccb9e0169dea59477756ae84f304d65d54f79f099db0a7914f799d7\", \"hostname\": \"studio-meowghost-web-terminal-4-281384-3d1e-594bb55b45-m86xz\", \"exit_code\": 0, \"state_dir\": \"/tmp/fabric-elastic/wave-ee15f5c677ef4b519cd3f51cb62b372d/build-lab-f34bc39263f04b348ce0af45cea215f1\", \"report_digest\": \"96be2705340a850d7f86c5a4c05a060bc354da7958c5a38218a5693cdadad3d3\", \"bundle_digest\": \"7f8abfb72e2c7ef7b6c1d8557e500964be8c8e10c356cecbcc82df275fd55ef0\", \"bundle_bytes\": 15145197}\n[artifact bundle separately stored]\n"
+    },
+    {
+      "id": "job-004",
+      "node": "node-12",
+      "exit": 0,
+      "attempts": 1,
+      "resumed_from_step": "0",
+      "output": "{\"kind\": \"native_receipt\", \"task\": \"build-forward\", \"wave\": \"wave-ee15f5c677ef4b519cd3f51cb62b372d\", \"source_digest\": \"e9f2f004d02e991e62708e92d5d0c903a95504523b21416d9be3d5f7cb095aa4\", \"runner_digest\": \"85650f295ccb9e0169dea59477756ae84f304d65d54f79f099db0a7914f799d7\", \"hostname\": \"studio-yooounknown-node-03-281380-460d-69dd7cb69d-j56dv\", \"exit_code\": 0, \"state_dir\": \"/tmp/fabric-elastic/wave-ee15f5c677ef4b519cd3f51cb62b372d/build-forward-f5e4284d0f8640aaa40e08f43e61c719\", \"report_digest\": \"283b1680ad0c8073ab03d8434d238df0858026358016085e4eb294dfe194b92e\", \"bundle_digest\": \"393561ec5f57665938a8dde6a1669e18cdf49b0ac504240dcba41fe7d350013d\", \"bundle_bytes\": 7649533}\n[artifact bundle separately stored]\n"
+    },
+    {
+      "id": "job-005",
+      "node": "node-18",
+      "exit": 1,
+      "attempts": 1,
+      "resumed_from_step": "0",
+      "output": "{\"kind\": \"native_receipt\", \"task\": \"regression-0\", \"wave\": \"wave-ee15f5c677ef4b519cd3f51cb62b372d\", \"source_digest\": \"e9f2f004d02e991e62708e92d5d0c903a95504523b21416d9be3d5f7cb095aa4\", \"runner_digest\": \"85650f295ccb9e0169dea59477756ae84f304d65d54f79f099db0a7914f799d7\", \"hostname\": \"studio-unknown1927-unkn-node-4-281631-2399-6dc7dcd567-2hd5n\", \"exit_code\": 1, \"state_dir\": \"/tmp/fabric-elastic/wave-ee15f5c677ef4b519cd3f51cb62b372d/regression-0-c864df1b782f44b583c2846564f3ff77\", \"report_digest\": \"6ab119c61576bd740944c2993c98802a171cb4dd58d025705cd2c30b3c9933b3\", \"bundle_digest\": \"09ac7a288b2927168ac0ef6b662a3cf8f46248c9f5dc5d0e7e8569cc83340f3e\", \"bundle_bytes\": 58290}\n[artifact bundle separately stored]\n"
+    },
+    {
+      "id": "job-006",
+      "node": "node-15",
+      "exit": 0,
+      "attempts": 1,
+      "resumed_from_step": "0",
+      "output": "{\"kind\": \"native_receipt\", \"task\": \"regression-1\", \"wave\": \"wave-ee15f5c677ef4b519cd3f51cb62b372d\", \"source_digest\": \"e9f2f004d02e991e62708e92d5d0c903a95504523b21416d9be3d5f7cb095aa4\", \"runner_digest\": \"85650f295ccb9e0169dea59477756ae84f304d65d54f79f099db0a7914f799d7\", \"hostname\": \"studio-unknown1927-unkn-node-281628-4f99-8665f66856-wzdf6\", \"exit_code\": 0, \"state_dir\": \"/tmp/fabric-elastic/wave-ee15f5c677ef4b519cd3f51cb62b372d/regression-1-3ccb3cf8a3944bad93788625965236fa\", \"report_digest\": \"4852816618223e460c4f1fd056fddbd21ecee178248d38365a0da38400cebe2b\", \"bundle_digest\": \"8ecc9a4ed3cb1875f49eaa39e5d4f2a25ef744d6685a0bee515acc8aed0b34c2\", \"bundle_bytes\": 58278}\n[artifact bundle separately stored]\n"
+    },
+    {
+      "id": "job-007",
+      "node": "node-05",
+      "exit": 1,
+      "attempts": 1,
+      "resumed_from_step": "0",
+      "output": "{\"kind\": \"native_receipt\", \"task\": \"regression-2\", \"wave\": \"wave-ee15f5c677ef4b519cd3f51cb62b372d\", \"source_digest\": \"e9f2f004d02e991e62708e92d5d0c903a95504523b21416d9be3d5f7cb095aa4\", \"runner_digest\": \"85650f295ccb9e0169dea59477756ae84f304d65d54f79f099db0a7914f799d7\", \"hostname\": \"studio-dracmac-d-01-281385-42be-694c85cf56-57lsm\", \"exit_code\": 1, \"state_dir\": \"/tmp/fabric-elastic/wave-ee15f5c677ef4b519cd3f51cb62b372d/regression-2-a534709c132542d5b91005187a6a743d\", \"report_digest\": \"5501429820606013dcadf17b218a9215bf54a51f08aac6c83d8086b8cff7e34b\", \"bundle_digest\": \"1d0c709431d30f81cd6d09fad8bfb38212dad0aed128256242a6ca5b448e75f1\", \"bundle_bytes\": 58262}\n[artifact bundle separately stored]\n"
+    },
+    {
+      "id": "job-008",
+      "node": "node-06",
+      "exit": 0,
+      "attempts": 1,
+      "resumed_from_step": "0",
+      "output": "{\"kind\": \"native_receipt\", \"task\": \"regression-3\", \"wave\": \"wave-ee15f5c677ef4b519cd3f51cb62b372d\", \"source_digest\": \"e9f2f004d02e991e62708e92d5d0c903a95504523b21416d9be3d5f7cb095aa4\", \"runner_digest\": \"85650f295ccb9e0169dea59477756ae84f304d65d54f79f099db0a7914f799d7\", \"hostname\": \"studio-dracmac-d-02-281386-29af-9bd545bf9-p9zr6\", \"exit_code\": 0, \"state_dir\": \"/tmp/fabric-elastic/wave-ee15f5c677ef4b519cd3f51cb62b372d/regression-3-981a1506a4d84858be45f7e92e867e76\", \"report_digest\": \"31eaac43e47facdf15429f24b2fdaeabeca932629e070419302acfb6c5c9f6bc\", \"bundle_digest\": \"98b1ca3fa7b8bbef808b2d731ff52f886dae52d5fb8405b2bb2438ba3fa9f131\", \"bundle_bytes\": 58250}\n[artifact bundle separately stored]\n"
+    },
+    {
+      "id": "job-009",
+      "node": "node-10",
+      "exit": 0,
+      "attempts": 1,
+      "resumed_from_step": "0",
+      "output": "{\"kind\": \"native_receipt\", \"task\": \"regression-4\", \"wave\": \"wave-ee15f5c677ef4b519cd3f51cb62b372d\", \"source_digest\": \"e9f2f004d02e991e62708e92d5d0c903a95504523b21416d9be3d5f7cb095aa4\", \"runner_digest\": \"85650f295ccb9e0169dea59477756ae84f304d65d54f79f099db0a7914f799d7\", \"hostname\": \"studio-yooounknown-node-01-281372-4c7a-6665548455-bttlx\", \"exit_code\": 0, \"state_dir\": \"/tmp/fabric-elastic/wave-ee15f5c677ef4b519cd3f51cb62b372d/regression-4-d58d495c8b2f4230ba1a2f0d6ce0a729\", \"report_digest\": \"cf3b72d388f8f56ef8373548a3c0961837337d6043c0d48c1d08ac9930a60dcf\", \"bundle_digest\": \"60df9e14958e5c97641716f56c40077ff6729884632b0b021d1ebcc3f32eecab\", \"bundle_bytes\": 58274}\n[artifact bundle separately stored]\n"
+    }
+  ]
+}

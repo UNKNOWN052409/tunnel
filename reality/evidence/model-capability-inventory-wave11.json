@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "started_at": 1796671001.8606765,
+  "ended_at": 1796671004.6801496,
+  "registered_workers": 20,
+  "registry_diagnostics": [],
+  "probe_sha256": "51810cbf0a9bbb14044c6633ebc80f004c927da84343d75711a96039e5ee4628",
+  "credential_contents_read": false,
+  "credentials_copied": false,
+  "model_calls": 0,
+  "rows": [
+    {
+      "worker": "vps-head",
+      "hostname": "vps-5a8c6940",
+      "cli_candidates": [
+        "/root/.codex/packages/standalone/releases/0.174.0-x86_64-unknown-linux-musl/bin/codex",
+        "/usr/local/bin/codex"
+      ],
+      "existing_auth_store_present": true,
+      "existing_auth_store_readable": true,
+      "credential_contents_read": false,
+      "credentials_copied": false,
+      "go_available": true,
+      "namespace_tool_present": true,
+      "affinity_cpus": 12,
+      "validation_status": "capability_inventory_only_no_model_calls"
+    },
+    {
+      "worker": "ms-mw-01.tail42abc9.ts.net",
+      "error": "probe_exit_1"
+    },
+    {
+      "worker": "ms-mw-2.tail42abc9.ts.net",
+      "error": "probe_exit_1"
+    },
+    {
+      "worker": "ms-mw-3.tail42abc9.ts.net",
+      "error": "probe_exit_1"
+    },
+    {
+      "worker": "ms-mw-4.tail42abc9.ts.net",
+      "error": "probe_exit_1"
+    },
+    {
+      "worker": "ms-dm-01.tail42abc9.ts.net",
+      "error": "probe_exit_1"
+    },
+    {
+      "worker": "ms-dm-02.tail42abc9.ts.net",
+      "error": "probe_exit_1"
+    },
+    {
+      "worker": "ms-dm-03.tail42abc9.ts.net",
+      "error": "probe_exit_1"
+    },
+    {
+      "worker": "ms-dm-04.tail42abc9.ts.net",
+      "error": "probe_exit_1"
+    },
+    {
+      "worker": "ms-dm-05.tail42abc9.ts.net",
+      "error": "probe_exit_1"
+    },
+    {
+      "worker": "ms-yo-node-01.tail42abc9.ts.net",
+      "error": "probe_exit_1"
+    },
+    {
+      "worker": "ms-yo-node-02.tail42abc9.ts.net",
+      "error": "probe_exit_1"
+    },
+    {
+      "worker": "ms-node-03.tail42abc9.ts.net",
+      "error": "probe_exit_1"
+    },
+    {
+      "worker": "ms-node-04.tail42abc9.ts.net",
+      "error": "probe_exit_1"
+    },
+    {
+      "worker": "ms-mw-fastghost.tail42abc9.ts.net",
+      "error": "probe_exit_1"
+    },
+    {
+      "worker": "ms-unkn-node.tail42abc9.ts.net",
+      "error": "probe_exit_1"
+    },
+    {
+      "worker": "ms-unkn-node-2.tail42abc9.ts.net",
+      "error": "probe_exit_1"
+    },
+    {
+      "worker": "ms-unkn-node-3.tail42abc9.ts.net",
+      "error": "probe_exit_1"
+    },
+    {
+      "worker": "ms-unkn-node-4.tail42abc9.ts.net",
+      "error": "probe_exit_1"
+    },
+    {
+      "worker": "ms-unkn-node-5.tail42abc9.ts.net",
+      "error": "probe_exit_1"
+    }
+  ]
+}

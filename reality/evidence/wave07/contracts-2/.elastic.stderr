@@ -1,0 +1,8 @@
+public API changed: pkg/runtime/observability/recorder.go:PerformanceSample
+public API changed: pkg/runtime/observability/recorder.go:PerformanceSnapshot
+public API changed: pkg/runtime/tunnel/client.go:*ClientTunnel.Listen
+public API changed: pkg/runtime/tunnel/client.go:*ServerTunnel.Dial
+public API changed: pkg/runtime/tunnel/client.go:NewClientTunnel
+public API changed: pkg/runtime/tunnel/client.go:NewServerTunnel
+exit status 1
+

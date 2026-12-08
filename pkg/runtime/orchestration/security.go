@@ -123,36 +123,35 @@ func (g *ExecutionGuard) RecordRollback(workflowID WorkflowID, caller string) er
 
 	now := time.Now()
 
-	// Check per-workflow limit
+	// Validate both budgets before committing either debit or window reset.
 	tracker, ok := g.rollbacks[workflowID]
 	if !ok || now.After(tracker.resetAt) {
-		g.rollbacks[workflowID] = &workflowRollbackTracker{
-			count:   1,
+		tracker = &workflowRollbackTracker{
 			resetAt: now.Add(g.cfg.RollbackRateWindow),
 		}
-	} else {
-		tracker.count++
-		if tracker.count > g.cfg.MaxRollbacksPerWorkflow {
-			return fmt.Errorf("%w: workflow %s exceeded rollback limit (%d per %v)",
-				ErrExecutionNotPermitted, workflowID, g.cfg.MaxRollbacksPerWorkflow, g.cfg.RollbackRateWindow)
+	} else if tracker.count >= g.cfg.MaxRollbacksPerWorkflow {
+		return fmt.Errorf("%w: workflow %s exceeded rollback limit (%d per %v)",
+			ErrExecutionNotPermitted, workflowID, g.cfg.MaxRollbacksPerWorkflow, g.cfg.RollbackRateWindow)
+	}
+
+	var ct *callerRollbackTracker
+	if caller != "" && g.cfg.MaxRollbacksPerCaller > 0 {
+		ct, ok = g.callerRollbacks[caller]
+		if !ok || now.After(ct.resetAt) {
+			ct = &callerRollbackTracker{
+				resetAt: now.Add(g.cfg.RollbackRateWindow),
+			}
+		} else if ct.count >= g.cfg.MaxRollbacksPerCaller {
+			return fmt.Errorf("%w: caller %s exceeded global rollback limit (%d per %v)",
+				ErrExecutionNotPermitted, caller, g.cfg.MaxRollbacksPerCaller, g.cfg.RollbackRateWindow)
 		}
 	}
 
-	// Check per-caller limit
-	if caller != "" && g.cfg.MaxRollbacksPerCaller > 0 {
-		ct, ok := g.callerRollbacks[caller]
-		if !ok || now.After(ct.resetAt) {
-			g.callerRollbacks[caller] = &callerRollbackTracker{
-				count:   1,
-				resetAt: now.Add(g.cfg.RollbackRateWindow),
-			}
-		} else {
-			ct.count++
-			if ct.count > g.cfg.MaxRollbacksPerCaller {
-				return fmt.Errorf("%w: caller %s exceeded global rollback limit (%d per %v)",
-					ErrExecutionNotPermitted, caller, g.cfg.MaxRollbacksPerCaller, g.cfg.RollbackRateWindow)
-			}
-		}
+	tracker.count++
+	g.rollbacks[workflowID] = tracker
+	if ct != nil {
+		ct.count++
+		g.callerRollbacks[caller] = ct
 	}
 
 	return nil

@@ -1,0 +1,94 @@
+test_contracts_require_checked_in_policy_inputs (test_control.BuildInputs.test_contracts_require_checked_in_policy_inputs) ... ok
+test_helper_is_required_when_build_lab_is_dispatched (test_control.BuildInputs.test_helper_is_required_when_build_lab_is_dispatched) ... ok
+test_other_work_does_not_implicitly_require_helper (test_control.BuildInputs.test_other_work_does_not_implicitly_require_helper) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.000s
+
+OK
+
+test_aggregation_exposes_failed_and_missing_samples (fabric_forward_boundary_tests.Boundaries.test_aggregation_exposes_failed_and_missing_samples) ... ok
+test_cancelled_exchange_never_opens_connection (fabric_forward_boundary_tests.Boundaries.test_cancelled_exchange_never_opens_connection) ... ok
+test_cli_uses_verified_name_and_secret_file_only (fabric_forward_boundary_tests.Boundaries.test_cli_uses_verified_name_and_secret_file_only) ... ok
+test_combined_child_cpu_cannot_claim_separate_fabric_ssh_attribution (fabric_forward_boundary_tests.Boundaries.test_combined_child_cpu_cannot_claim_separate_fabric_ssh_attribution) ... ok
+test_echo_admission_rejects_third_held_stream (fabric_forward_boundary_tests.Boundaries.test_echo_admission_rejects_third_held_stream) ... ok
+test_echo_counters_survive_listener_close (fabric_forward_boundary_tests.Boundaries.test_echo_counters_survive_listener_close) ... ok
+test_endpoint_boundaries (fabric_forward_boundary_tests.Boundaries.test_endpoint_boundaries) ... ok
+test_integrity_negative_controls (fabric_forward_boundary_tests.Boundaries.test_integrity_negative_controls) ... ok
+test_live_partial_line_is_not_a_fabricated_snapshot (fabric_forward_boundary_tests.Boundaries.test_live_partial_line_is_not_a_fabricated_snapshot) ... ok
+test_nearest_rank_does_not_invent_tail_samples (fabric_forward_boundary_tests.Boundaries.test_nearest_rank_does_not_invent_tail_samples) ... ok
+test_payload_bounds_and_reproducibility (fabric_forward_boundary_tests.Boundaries.test_payload_bounds_and_reproducibility) ... ok
+test_pki_client_auth_is_explicit_and_only_for_head (fabric_forward_boundary_tests.Boundaries.test_pki_client_auth_is_explicit_and_only_for_head) ... ok
+test_plan_has_five_paired_replicates_per_route_and_size (fabric_forward_boundary_tests.Boundaries.test_plan_has_five_paired_replicates_per_route_and_size) ... ok
+test_real_extra_reply_falsifies_success (fabric_forward_boundary_tests.Boundaries.test_real_extra_reply_falsifies_success) ... ok
+test_real_loopback_full_eof_and_half_close (fabric_forward_boundary_tests.Boundaries.test_real_loopback_full_eof_and_half_close) ... ok
+test_real_truncated_reply_falsifies_success (fabric_forward_boundary_tests.Boundaries.test_real_truncated_reply_falsifies_success) ... ok
+test_remote_container_without_tail_interface_only_eligible_via_ssh (fabric_forward_boundary_tests.Boundaries.test_remote_container_without_tail_interface_only_eligible_via_ssh) ... ok
+test_restarted_epoch_cannot_reuse_old_ready_record (fabric_forward_boundary_tests.Boundaries.test_restarted_epoch_cannot_reuse_old_ready_record) ... ok
+test_snapshot_counter_negative_controls (fabric_forward_boundary_tests.Boundaries.test_snapshot_counter_negative_controls) ... ok
+test_snapshot_privacy_and_schema (fabric_forward_boundary_tests.Boundaries.test_snapshot_privacy_and_schema) ... ok
+test_ssh_has_exact_fixed_loopback_forwards_and_strict_trust (fabric_forward_boundary_tests.Boundaries.test_ssh_has_exact_fixed_loopback_forwards_and_strict_trust) ... ok
+test_ssh_rejects_arbitrary_destinations_and_alias_injection (fabric_forward_boundary_tests.Boundaries.test_ssh_rejects_arbitrary_destinations_and_alias_injection) ... ok
+test_stager_rejects_path_injection_duplicates_and_oversize (fabric_forward_boundary_tests.Boundaries.test_stager_rejects_path_injection_duplicates_and_oversize) ... ok
+test_tailscale_bind_requires_observed_address_class (fabric_forward_boundary_tests.Boundaries.test_tailscale_bind_requires_observed_address_class) ... ok
+test_verified_build_pins_detect_stale_binary_and_source (fabric_forward_boundary_tests.Boundaries.test_verified_build_pins_detect_stale_binary_and_source) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 0.446s
+
+OK
+
+test_forward_argv_is_strict_pinned_and_loopback_only (__main__.self_test.<locals>.Boundaries.test_forward_argv_is_strict_pinned_and_loopback_only) ... ok
+test_forward_client_server_names_match_endpoint_order (__main__.self_test.<locals>.Boundaries.test_forward_client_server_names_match_endpoint_order) ... ok
+test_forward_eligibility_requires_real_tail_ssh_peer_and_identity (__main__.self_test.<locals>.Boundaries.test_forward_eligibility_requires_real_tail_ssh_peer_and_identity) ... ok
+test_forward_origins_deduplicate_actual_host_identity (__main__.self_test.<locals>.Boundaries.test_forward_origins_deduplicate_actual_host_identity) ... ok
+test_forward_pki_keeps_observed_tail_sans (__main__.self_test.<locals>.Boundaries.test_forward_pki_keeps_observed_tail_sans) ... ok
+test_forward_readiness_checks_tail_name_over_loopback (__main__.self_test.<locals>.Boundaries.test_forward_readiness_checks_tail_name_over_loopback) ... ok
+test_forward_server_binding_requires_explicit_transport (__main__.self_test.<locals>.Boundaries.test_forward_server_binding_requires_explicit_transport) ... ok
+test_forward_transport_is_explicit_exact_loopback_only (__main__.self_test.<locals>.Boundaries.test_forward_transport_is_explicit_exact_loopback_only) ... ok
+test_full_object_cannot_pass_without_actual_body_bytes (__main__.self_test.<locals>.Boundaries.test_full_object_cannot_pass_without_actual_body_bytes) ... ok
+test_owned_root_fences (__main__.self_test.<locals>.Boundaries.test_owned_root_fences) ... ok
+test_percentiles_and_atomic_checkpoint (__main__.self_test.<locals>.Boundaries.test_percentiles_and_atomic_checkpoint) ... ok
+test_pid_reuse_fence_without_signals (__main__.self_test.<locals>.Boundaries.test_pid_reuse_fence_without_signals) ... ok
+test_probe_stager_syntax (__main__.self_test.<locals>.Boundaries.test_probe_stager_syntax) ... ok
+test_registry_union_revocation_and_port (__main__.self_test.<locals>.Boundaries.test_registry_union_revocation_and_port) ... ok
+test_ssh_alias_and_strict_policy (__main__.self_test.<locals>.Boundaries.test_ssh_alias_and_strict_policy) ... ok
+test_tail_only_ports (__main__.self_test.<locals>.Boundaries.test_tail_only_ports) ... ok
+test_typed_processes_reject_shell_and_public_bind (__main__.self_test.<locals>.Boundaries.test_typed_processes_reject_shell_and_public_bind) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.033s
+
+OK
+
+test_all_five_samples_retained_including_slow_success (test_compare.ComparisonTests.test_all_five_samples_retained_including_slow_success) ... ok
+test_body_limit_cannot_hide_one_outlier_behind_median (test_compare.ComparisonTests.test_body_limit_cannot_hide_one_outlier_behind_median) ... ok
+test_checkpoint_fatal_is_required_and_normal_fatal_is_rejected (test_compare.ComparisonTests.test_checkpoint_fatal_is_required_and_normal_fatal_is_rejected) ... ok
+test_cli_missing_input_emits_blocked_JSON_and_nonzero_without_samples (test_compare.ComparisonTests.test_cli_missing_input_emits_blocked_JSON_and_nonzero_without_samples) ... ok
+test_complete_contract_and_scope_are_deterministic_without_changing_inputs (test_compare.ComparisonTests.test_complete_contract_and_scope_are_deterministic_without_changing_inputs) ... ok
+test_corrupt_raw_checksum_cannot_be_overridden_by_summary (test_compare.ComparisonTests.test_corrupt_raw_checksum_cannot_be_overridden_by_summary) ... ok
+test_duplicate_attempt_and_unindexed_task_are_failed_not_selected_away (test_compare.ComparisonTests.test_duplicate_attempt_and_unindexed_task_are_failed_not_selected_away) ... ok
+test_exact_integer_threshold_boundaries_without_float_rounding (test_compare.ComparisonTests.test_exact_integer_threshold_boundaries_without_float_rounding) ... ok
+test_exact_query_oracle_tampering_and_raw_copy_mismatch_fail (test_compare.ComparisonTests.test_exact_query_oracle_tampering_and_raw_copy_mismatch_fail) ... ok
+test_explicit_synthetic_fixture_anywhere_never_becomes_measured_evidence (test_compare.ComparisonTests.test_explicit_synthetic_fixture_anywhere_never_becomes_measured_evidence) ... ok
+test_forward_loopback_does_not_prove_remote_origin_by_itself (test_compare.ComparisonTests.test_forward_loopback_does_not_prove_remote_origin_by_itself) ... ok
+test_full_transfer_cannot_masquerade_as_query_savings (test_compare.ComparisonTests.test_full_transfer_cannot_masquerade_as_query_savings) ... ok
+test_local_control_cannot_replace_slower_remote_pipeline (test_compare.ComparisonTests.test_local_control_cannot_replace_slower_remote_pipeline) ... ok
+test_malformed_nested_data_fails_closed_without_inventing_samples (test_compare.ComparisonTests.test_malformed_nested_data_fails_closed_without_inventing_samples) ... ok
+test_missing_and_failed_security_or_unknown_build_provenance_block_winners (test_compare.ComparisonTests.test_missing_and_failed_security_or_unknown_build_provenance_block_winners) ... ok
+test_missing_malformed_duplicate_keys_nonfinite_and_synthetic_reports (test_compare.ComparisonTests.test_missing_malformed_duplicate_keys_nonfinite_and_synthetic_reports) ... ok
+test_missing_replication_or_any_recovery_control_is_not_filled_in (test_compare.ComparisonTests.test_missing_replication_or_any_recovery_control_is_not_filled_in) ... ok
+test_natural_chunk_retry_or_failed_tls_or_wrong_workload_blocks (test_compare.ComparisonTests.test_natural_chunk_retry_or_failed_tls_or_wrong_workload_blocks) ... ok
+test_no_winner_retains_H1_with_verified_complete_evidence (test_compare.ComparisonTests.test_no_winner_retains_H1_with_verified_complete_evidence) ... ok
+test_preregistration_cannot_relax_threshold_or_replication (test_compare.ComparisonTests.test_preregistration_cannot_relax_threshold_or_replication) ... ok
+test_process_cpu_growth_is_not_a_process_identity_change (test_compare.ComparisonTests.test_process_cpu_growth_is_not_a_process_identity_change) ... ok
+test_raw_path_traversal_and_truncated_stream_fail_closed (test_compare.ComparisonTests.test_raw_path_traversal_and_truncated_stream_fail_closed) ... ok
+test_recovery_retry_and_checkpoint_are_required_separately_from_natural_samples (test_compare.ComparisonTests.test_recovery_retry_and_checkpoint_are_required_separately_from_natural_samples) ... ok
+test_run_process_seed_order_and_application_provenance_must_match (test_compare.ComparisonTests.test_run_process_seed_order_and_application_provenance_must_match) ... ok
+test_direct_remote_and_local_baseline_are_separate_scopes (test_compare.DirectTransportTests.test_direct_remote_and_local_baseline_are_separate_scopes) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 36.121s
+
+OK
+

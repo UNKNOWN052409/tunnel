@@ -323,15 +323,6 @@ func NewAuthenticatedTransport(inner SyncTransport, sessions *SessionManager, se
 	}
 }
 
-// authenticatePeer issues a token and adds it to the header mechanism.
-// Since our SyncTransport interface doesn't carry headers, we use a
-// pre-authentication handshake pattern: the caller must authenticate
-// before making sync requests. This is simplified — in production, the
-// token would be embedded in the wire protocol header.
-func (at *AuthenticatedTransport) authenticatePeer(peerID NodeID, peerName string) (*SessionToken, error) {
-	return at.sessions.IssueToken(peerID, peerName)
-}
-
 func (at *AuthenticatedTransport) RequestFullSync(peerID NodeID, scope SyncScope) (*SyncBatch, error) {
 	// In a full implementation, the token would be passed via the transport.
 	// For now, we rely on the TCP transport's own connection-level auth.

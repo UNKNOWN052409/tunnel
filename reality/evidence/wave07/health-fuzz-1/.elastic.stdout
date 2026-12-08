@@ -1,0 +1,13 @@
+{"path": "artifacts/reality/task-health-fuzz.json", "mode": "health-fuzz", "exit_code": 0, "hostname": "studio-meowghost-web-terminal-281284-36f6-5fb8c7c89c-nd4j6", "started_at": 1796646386.3528838, "ended_at": 1796646439.1530015}
+fuzz: elapsed: 0s, gathering baseline coverage: 0/3 completed
+fuzz: elapsed: 0s, gathering baseline coverage: 3/3 completed, now fuzzing with 2 workers
+fuzz: elapsed: 3s, execs: 12653 (4210/sec), new interesting: 27 (total: 30)
+fuzz: elapsed: 6s, execs: 26958 (4772/sec), new interesting: 35 (total: 38)
+fuzz: elapsed: 9s, execs: 66407 (13093/sec), new interesting: 48 (total: 51)
+fuzz: elapsed: 12s, execs: 93335 (9007/sec), new interesting: 51 (total: 54)
+fuzz: elapsed: 15s, execs: 125210 (10627/sec), new interesting: 56 (total: 59)
+fuzz: elapsed: 18s, execs: 160228 (11687/sec), new interesting: 57 (total: 60)
+fuzz: elapsed: 20s, execs: 187391 (13235/sec), new interesting: 58 (total: 61)
+PASS
+ok  	github.com/fabric/fabric-runtime/pkg/runtime/observability	20.060s
+

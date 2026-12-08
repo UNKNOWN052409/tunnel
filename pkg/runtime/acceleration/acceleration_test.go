@@ -1,6 +1,8 @@
 package acceleration
 
 import (
+	"bytes"
+	"errors"
 	"testing"
 )
 
@@ -9,10 +11,13 @@ func TestNewAccelerationManager(t *testing.T) {
 	if am == nil {
 		t.Fatal("NewAccelerationManager returned nil")
 	}
-	// Should have registered all default accelerators
-	avail := am.AvailableAccelerators()
-	if len(avail) == 0 {
-		t.Log("No accelerators available on this platform (expected in CI/VM)")
+	for _, name := range []string{"simd_vector", "kernel_bypass", "zero_copy", "nic_offload", "async_io"} {
+		if am.Get(name) == nil {
+			t.Errorf("detector %q was not registered", name)
+		}
+	}
+	if got := am.AvailableAccelerators(); len(got) != 0 {
+		t.Errorf("unprovisioned hardware executors reported available: %v", got)
 	}
 }
 
@@ -34,9 +39,9 @@ func TestAcceleratorRegistration(t *testing.T) {
 
 	// Register a custom accelerator
 	custom := &mockAccelerator{
-		name:    "test_accel",
-		avail:   true,
-		desc:    "Test accelerator",
+		name:  "test_accel",
+		avail: true,
+		desc:  "Test accelerator",
 	}
 	am.Register(custom)
 
@@ -84,59 +89,47 @@ func TestAcceleratorFallback(t *testing.T) {
 
 func TestAcceleratorExecute(t *testing.T) {
 	am := NewAccelerationManager()
-
 	input := []byte("hello world")
-	_, _, err := am.Execute("nonexistent", input, nil)
-	if err == nil {
-		t.Error("Execute should return error for nonexistent accelerator")
+	if _, _, err := am.Execute("nonexistent", input, nil); err == nil {
+		t.Error("Execute should reject an unregistered accelerator")
 	}
 
-	// Execute available accelerator
-	accels := am.AvailableAccelerators()
-	for _, acc := range accels {
-		executor, result, err := am.Execute(acc.Name(), input, nil)
-		if err != nil {
-			t.Logf("Execute %s failed: %v", acc.Name(), err)
-			continue
+	executor, result, err := am.Execute("zero_copy", input, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if executor != am.Get("zero_copy").Fallback() {
+		t.Fatalf("reported executor %v, want the actual software fallback", executor)
+	}
+	if !bytes.Equal(result, input) {
+		t.Errorf("software copy = %q, want %q", result, input)
+	}
+	for _, name := range []string{"simd_vector", "kernel_bypass", "nic_offload", "async_io"} {
+		executor, result, err := am.Execute(name, input, nil)
+		assertUnsupportedExecution(t, name, result, err)
+		if executor != nil {
+			t.Errorf("%s reported executor %v without an executable path", name, executor)
 		}
-		if executor == nil {
-			t.Errorf("Execute %s returned nil executor", acc.Name())
-		}
-		if len(result) == 0 {
-			t.Errorf("Execute %s returned empty result", acc.Name())
-		}
-		break
 	}
 }
 
 func TestAcceleratorEnableDisable(t *testing.T) {
 	am := NewAccelerationManager()
-
-	// Find a real accelerator
-	accels := am.AvailableAccelerators()
-	if len(accels) == 0 {
-		t.Skip("No accelerators available")
-	}
-
-	name := accels[0].Name()
+	const name = "test_enabled_executor"
+	am.Register(&mockAccelerator{name: name, avail: true})
 	if !am.IsEnabled(name) {
-		t.Errorf("%s should be enabled by default", name)
+		t.Error("registered executor should be enabled by default")
 	}
-
 	am.Enable(name, false)
 	if am.IsEnabled(name) {
-		t.Errorf("%s should be disabled", name)
+		t.Error("executor should be disabled")
 	}
-
-	// BestAccelerator should return nil when disabled
-	best := am.BestAccelerator(name)
-	if best != nil {
-		t.Log("BestAccelerator returned a fallback (expected if fallback exists)")
+	if best := am.BestAccelerator(name); best != nil {
+		t.Errorf("disabled executor was selected: %v", best)
 	}
-
 	am.Enable(name, true)
 	if !am.IsEnabled(name) {
-		t.Errorf("%s should be re-enabled", name)
+		t.Error("executor should be re-enabled")
 	}
 }
 
@@ -161,19 +154,13 @@ func TestSIMDVectorAccelerator(t *testing.T) {
 	if acc.Name() != "simd_vector" {
 		t.Errorf("Name = %q, want %q", acc.Name(), "simd_vector")
 	}
-
+	if acc.Available() {
+		t.Error("detector hints must not imply an operational executor")
+	}
 	result, err := acc.Execute([]byte("test"), nil)
-	if err != nil {
-		t.Errorf("Execute failed: %v", err)
-	}
-	if string(result) != "test" {
-		t.Errorf("Result = %q, want %q", string(result), "test")
-	}
-
-	// Fallback should exist
-	fb := acc.Fallback()
-	if fb == nil {
-		t.Error("SIMD should have a fallback")
+	assertUnsupportedExecution(t, acc.Name(), result, err)
+	if acc.Fallback() == nil {
+		t.Error("fallback metadata should remain available")
 	}
 }
 
@@ -185,13 +172,13 @@ func TestKernelBypassAccelerator(t *testing.T) {
 	if acc.Name() != "kernel_bypass" {
 		t.Errorf("Name = %q, want %q", acc.Name(), "kernel_bypass")
 	}
-
-	result, err := acc.Execute([]byte("test"), nil)
-	if err != nil {
-		t.Errorf("Execute failed: %v", err)
+	if acc.Available() {
+		t.Error("detector hints must not imply an operational executor")
 	}
-	if string(result) != "test" {
-		t.Errorf("Result = %q, want %q", string(result), "test")
+	result, err := acc.Execute([]byte("test"), nil)
+	assertUnsupportedExecution(t, acc.Name(), result, err)
+	if acc.Fallback() == nil {
+		t.Error("fallback metadata should remain available")
 	}
 }
 
@@ -203,9 +190,13 @@ func TestZeroCopyAccelerator(t *testing.T) {
 	if acc.Name() != "zero_copy" {
 		t.Errorf("Name = %q, want %q", acc.Name(), "zero_copy")
 	}
-	fb := acc.Fallback()
-	if fb == nil {
-		t.Error("ZeroCopy should have a fallback")
+	if acc.Available() {
+		t.Error("detector hints must not imply an operational executor")
+	}
+	result, err := acc.Execute([]byte("test"), nil)
+	assertUnsupportedExecution(t, acc.Name(), result, err)
+	if acc.Fallback() == nil {
+		t.Error("fallback metadata should remain available")
 	}
 }
 
@@ -214,7 +205,17 @@ func TestNICOffloadAccelerator(t *testing.T) {
 	if acc == nil {
 		t.Fatal("DetectNICOffload returned nil")
 	}
-	_ = acc
+	if acc.Name() != "nic_offload" {
+		t.Errorf("Name = %q, want %q", acc.Name(), "nic_offload")
+	}
+	if acc.Available() {
+		t.Error("detector hints must not imply an operational executor")
+	}
+	result, err := acc.Execute([]byte("test"), nil)
+	assertUnsupportedExecution(t, acc.Name(), result, err)
+	if acc.Fallback() == nil {
+		t.Error("fallback metadata should remain available")
+	}
 }
 
 func TestAsyncIOAccelerator(t *testing.T) {
@@ -222,41 +223,47 @@ func TestAsyncIOAccelerator(t *testing.T) {
 	if acc == nil {
 		t.Fatal("DetectAsyncIO returned nil")
 	}
-	fb := acc.Fallback()
-	if fb == nil {
-		t.Error("AsyncIO should have a fallback")
+	if acc.Name() != "async_io" {
+		t.Errorf("Name = %q, want %q", acc.Name(), "async_io")
+	}
+	if acc.Available() {
+		t.Error("detector hints must not imply an operational executor")
+	}
+	result, err := acc.Execute([]byte("test"), nil)
+	assertUnsupportedExecution(t, acc.Name(), result, err)
+	if acc.Fallback() == nil {
+		t.Error("fallback metadata should remain available")
 	}
 }
 
 func TestSoftwareFallbacks(t *testing.T) {
-	// All software fallbacks should be available (they always return true)
 	accels := []Accelerator{
-		&softwareVectorAccelerator{},
-		&softwareSocketAccelerator{},
-		&softwareCopyAccelerator{},
-		&softwareOffloadAccelerator{},
-		&goroutineAsyncIOAccelerator{},
+		&softwareVectorAccelerator{}, &softwareSocketAccelerator{}, &softwareCopyAccelerator{},
+		&softwareOffloadAccelerator{}, &goroutineAsyncIOAccelerator{},
 	}
 	for _, acc := range accels {
-		if !acc.Available() {
-			t.Errorf("%s should always be available", acc.Name())
-		}
-		result, err := acc.Execute([]byte("test"), nil)
-		if err != nil {
-			t.Errorf("%s.Execute failed: %v", acc.Name(), err)
-		}
-		if string(result) != "test" {
-			t.Errorf("%s result = %q, want %q", acc.Name(), string(result), "test")
-		}
+		t.Run(acc.Name(), func(t *testing.T) {
+			result, err := acc.Execute([]byte("test"), nil)
+			if _, copying := acc.(*softwareCopyAccelerator); copying {
+				if !acc.Available() || err != nil || string(result) != "test" {
+					t.Fatalf("software copy: available=%v result=%q err=%v", acc.Available(), result, err)
+				}
+				return
+			}
+			if acc.Available() {
+				t.Error("unimplemented software operation reported available")
+			}
+			assertUnsupportedExecution(t, acc.Name(), result, err)
+		})
 	}
 }
 
 func TestParseVersion(t *testing.T) {
 	tests := []struct {
-		input       string
-		wantMajor   int
-		wantMinor   int
-		wantPatch   int
+		input     string
+		wantMajor int
+		wantMinor int
+		wantPatch int
 	}{
 		{"5.15.0-generic", 5, 15, 0},
 		{"4.18.0-100.el8", 4, 18, 0},
@@ -278,19 +285,36 @@ func TestParseVersion(t *testing.T) {
 // ──────────────────────────────────────────────
 
 type mockAccelerator struct {
-	name        string
-	avail       bool
-	desc        string
-	fb          Accelerator
+	name  string
+	avail bool
+	desc  string
+	fb    Accelerator
 }
 
-func (m *mockAccelerator) Name() string                                  { return m.name }
-func (m *mockAccelerator) Available() bool                                { return m.avail }
-func (m *mockAccelerator) Fallback() Accelerator                          { return m.fb }
-func (m *mockAccelerator) Description() string                            { return m.desc }
+func (m *mockAccelerator) Name() string          { return m.name }
+func (m *mockAccelerator) Available() bool       { return m.avail }
+func (m *mockAccelerator) Fallback() Accelerator { return m.fb }
+func (m *mockAccelerator) Description() string   { return m.desc }
 func (m *mockAccelerator) Execute(input []byte, opts map[string]interface{}) ([]byte, error) {
 	if !m.avail && m.fb != nil {
 		return m.fb.Execute(input, opts)
 	}
 	return append([]byte{}, input...), nil
+}
+
+func assertUnsupportedExecution(t *testing.T, name string, result []byte, err error) {
+	t.Helper()
+	if result != nil {
+		t.Errorf("%s returned a result for an unsupported operation: %x", name, result)
+	}
+	if !errors.Is(err, ErrUnsupported) || !errors.Is(err, errors.ErrUnsupported) {
+		t.Fatalf("%s returned %v, want typed unsupported error", name, err)
+	}
+	var unsupported *UnsupportedError
+	if !errors.As(err, &unsupported) {
+		t.Fatalf("%s error type = %T, want *UnsupportedError", name, err)
+	}
+	if unsupported.Accelerator != name || unsupported.Reason == "" {
+		t.Errorf("unsupported error lost executor/reason: %+v", unsupported)
+	}
 }

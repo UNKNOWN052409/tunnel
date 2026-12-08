@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "tool": "offloaded installed gofmt",
+  "files": [
+    {
+      "path": "pkg/runtime/api/runtime.go",
+      "before": "133a5b2f9b1c75fb3db44e17b746e317af99646fe4f3450b5c8a4e98b4c32d36",
+      "sha256": "133a5b2f9b1c75fb3db44e17b746e317af99646fe4f3450b5c8a4e98b4c32d36"
+    },
+    {
+      "path": "pkg/runtime/config/config.go",
+      "before": "729e3041bc8f966e392da3459a1109ce4b9c34a83e70da9bf7e9c332625290f1",
+      "sha256": "729e3041bc8f966e392da3459a1109ce4b9c34a83e70da9bf7e9c332625290f1"
+    },
+    {
+      "path": "pkg/runtime/config/history.go",
+      "before": "66cf119e95026d78359fff91cf5c4c6b7f3a8504ce04d8ea2292a27b2bbb7271",
+      "sha256": "66cf119e95026d78359fff91cf5c4c6b7f3a8504ce04d8ea2292a27b2bbb7271"
+    },
+    {
+      "path": "pkg/runtime/scheduler/scheduler.go",
+      "before": "6bf4400fcd4c76a10bfc9515d9d1ca9a9f68bcb3952154cf1337a02db1167486",
+      "sha256": "6bf4400fcd4c76a10bfc9515d9d1ca9a9f68bcb3952154cf1337a02db1167486"
+    },
+    {
+      "path": "pkg/runtime/config/section_loading_regression_test.go",
+      "before": "16e0815acc0f4dc4bb2b35a940ca2ee4ae72bb328c140d1204a01a11e9a6a4d9",
+      "sha256": "16e0815acc0f4dc4bb2b35a940ca2ee4ae72bb328c140d1204a01a11e9a6a4d9"
+    },
+    {
+      "path": "pkg/runtime/api/scheduler_configuration_regression_test.go",
+      "before": "5efa6a3888a555a47dda647d22a16c555325ea58b3fc248eb3aa3ea662ebae86",
+      "sha256": "5efa6a3888a555a47dda647d22a16c555325ea58b3fc248eb3aa3ea662ebae86"
+    },
+    {
+      "path": "pkg/runtime/scheduler/startup_configuration_regression_test.go",
+      "before": "7d6cbe375c1e5a9c251ad62d800d9b6ae15920948ec9fb4097a8b6e25f99f091",
+      "sha256": "7d6cbe375c1e5a9c251ad62d800d9b6ae15920948ec9fb4097a8b6e25f99f091"
+    },
+    {
+      "path": "pkg/runtime/control/config_historical_properties_test.go",
+      "before": "ebcac00259c53f82507c7b015d624640a3a7fbd607a25846afc9e541b83198b3",
+      "sha256": "aaa90c563cf7f477b81dace2f33f17ebc7ab9970746a025886a349343ecd8ad8"
+    },
+    {
+      "path": "pkg/runtime/config/rollback_regression_test.go",
+      "before": "e0929d4213c9f1dcd68050077c6732fce6996c0b9c8dd36044c1c8e9c99e3316",
+      "sha256": "e0929d4213c9f1dcd68050077c6732fce6996c0b9c8dd36044c1c8e9c99e3316"
+    }
+  ],
+  "changes": [
+    {
+      "path": "pkg/runtime/control/config_historical_properties_test.go",
+      "before": "ebcac00259c53f82507c7b015d624640a3a7fbd607a25846afc9e541b83198b3",
+      "after": "aaa90c563cf7f477b81dace2f33f17ebc7ab9970746a025886a349343ecd8ad8"
+    }
+  ]
+}

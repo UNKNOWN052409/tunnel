@@ -1,7 +1,9 @@
 package distributed
 
 import (
-	"net"
+	"errors"
+	"fmt"
+	"sync/atomic"
 	"testing"
 	"time"
 )
@@ -335,370 +337,227 @@ func TestPickOneRandom(t *testing.T) {
 }
 
 // ──────────────────────────────────────────────
-// TCP Transport Tests (loopback)
+// Unsupported TCP Federation and In-Process Transport Tests
 // ──────────────────────────────────────────────
 
-func TestTCPTransportCreateAndStop(t *testing.T) {
-	cfg := DefaultConfig()
-	cfg.SyncTimeout = 5 * time.Second
-
-	// Listen on random port
-	tt, err := NewTCPTransport(cfg, "127.0.0.1:0")
-	if err != nil {
-		t.Fatalf("create tcp transport: %v", err)
+func TestTCPTransportConstructionUnsupported(t *testing.T) {
+	for _, test := range []struct {
+		name    string
+		address string
+		mtls    bool
+	}{
+		{"listener", "127.0.0.1:0", false},
+		{"dial_only", "", false},
+		{"configured_tls_is_not_implemented", "127.0.0.1:0", true},
+	} {
+		t.Run(test.name, func(t *testing.T) {
+			cfg := DefaultConfig()
+			cfg.EnableMutualTLS = test.mtls
+			transport, err := NewTCPTransport(cfg, test.address)
+			if transport != nil {
+				transport.Stop()
+				t.Fatal("unsupported constructor returned a transport")
+			}
+			if !errors.Is(err, errors.ErrUnsupported) {
+				t.Fatalf("want ErrUnsupported before any listener or dial setup, got %v", err)
+			}
+		})
 	}
-	if tt.LocalAddr() == "" {
-		t.Fatal("expected non-empty local address")
-	}
-
-	// Should be able to register a handler
-	tt.Register("test-node", nil)
-
-	// Stats should be available
-	stats := tt.Stats()
-	if _, ok := stats["connects"]; !ok {
-		t.Fatal("expected connects metric")
-	}
-
-	tt.Stop()
-	t.Logf("TCP transport on %s created and stopped", tt.LocalAddr())
 }
 
-func TestTCPTransportConnectAndExchange(t *testing.T) {
-	// Create two TCP transports and exchange a full sync
-	serverCfg := DefaultConfig()
-	serverCfg.SyncTimeout = 5 * time.Second
-
-	clientCfg := DefaultConfig()
-	clientCfg.SyncTimeout = 5 * time.Second
-
-	// Server (listener)
-	server, err := NewTCPTransport(serverCfg, "127.0.0.1:0")
-	if err != nil {
-		t.Fatalf("create server tcp: %v", err)
-	}
-	defer server.Stop()
-
-	// Create a sync engine for the server
-	selfID := GenerateNodeID("server")
-	reg := NewNodeRegistry(serverCfg, selfID)
-	_ = reg.Register(NewNodeInfo(selfID, "server", server.LocalAddr(), NewCapabilitySet(), NodeMetadata{}))
-	_ = reg.UpdateState(selfID, NodeActive, "")
-	ms := NewMetadataStore()
-	cs := NewClusterState("test")
-	se := NewSyncEngine(reg, ms, cs, server, serverCfg)
-	server.Register(selfID, se)
-
-	// Client (no listener)
-	client, err := NewTCPTransport(clientCfg, "")
-	if err != nil {
-		t.Fatalf("create client tcp: %v", err)
-	}
-	defer client.Stop()
-
-	// Set address resolver for client to find server
-	serverAddr := server.LocalAddr()
-	client.SetAddrResolver(func(peerID NodeID) (string, bool) {
-		if peerID == selfID {
-			return serverAddr, true
+func requireUnsupportedTCPStats(t *testing.T, transport *TCPTransport) {
+	t.Helper()
+	stats := transport.Stats()
+	for _, name := range []string{"connects", "disconnects", "sends", "recvs", "errors"} {
+		value, exists := stats[name]
+		if !exists || value != 0 {
+			t.Fatalf("unsupported transport metric %s=%d present=%t", name, value, exists)
 		}
-		return "", false
+	}
+	if transport.LocalAddr() != "" {
+		t.Fatalf("unsupported transport exposes a listener: %q", transport.LocalAddr())
+	}
+}
+
+func TestTCPTransportOperationsUnsupported(t *testing.T) {
+	transport := &TCPTransport{}
+	var resolutions atomic.Int64
+	transport.SetAddrResolver(func(NodeID) (string, bool) {
+		resolutions.Add(1)
+		return "not-an-endpoint", true
 	})
-
-	// Try a full sync request
-	batch, err := client.RequestFullSync(selfID, SyncCapabilities|SyncNodeMetadata)
-	if err != nil {
-		t.Fatalf("full sync request: %v", err)
+	for _, test := range []struct {
+		name    string
+		request func() (*SyncBatch, error)
+	}{
+		{"full", func() (*SyncBatch, error) { return transport.RequestFullSync("peer", SyncCapabilities) }},
+		{"delta", func() (*SyncBatch, error) {
+			return transport.RequestDeltaSync("peer", SyncCapabilities, NewVersionVector())
+		}},
+		{"delta_nil_versions", func() (*SyncBatch, error) { return transport.RequestDeltaSync("peer", SyncCapabilities, nil) }},
+		{"push", func() (*SyncBatch, error) { return nil, transport.SendSyncBatch("peer", &SyncBatch{Complete: true}) }},
+		{"push_nil", func() (*SyncBatch, error) { return nil, transport.SendSyncBatch("peer", nil) }},
+	} {
+		t.Run(test.name, func(t *testing.T) {
+			batch, err := test.request()
+			if batch != nil || !errors.Is(err, errors.ErrUnsupported) {
+				t.Fatalf("unsupported operation returned batch=%v err=%v", batch, err)
+			}
+		})
 	}
-	if batch == nil {
-		t.Fatal("expected non-nil batch")
+	if resolutions.Load() != 0 {
+		t.Fatalf("unsupported operations performed %d address resolutions", resolutions.Load())
 	}
-	t.Logf("received batch with %d entries, scope=%d", len(batch.Entries), batch.Scope)
+	requireUnsupportedTCPStats(t, transport)
 }
 
-func TestTCPTransportDeltaSync(t *testing.T) {
-	serverCfg := DefaultConfig()
-	serverCfg.SyncTimeout = 5 * time.Second
-	cfg2 := DefaultConfig()
-	cfg2.SyncTimeout = 5 * time.Second
-
-	server, err := NewTCPTransport(serverCfg, "127.0.0.1:0")
-	if err != nil {
-		t.Fatalf("create server: %v", err)
-	}
-	defer server.Stop()
-
-	selfID := GenerateNodeID("server")
-	reg := NewNodeRegistry(serverCfg, selfID)
-	_ = reg.Register(NewNodeInfo(selfID, "server", server.LocalAddr(), NewCapabilitySet(), NodeMetadata{}))
-	_ = reg.UpdateState(selfID, NodeActive, "")
-	ms := NewMetadataStore()
-	cs := NewClusterState("test")
-	se := NewSyncEngine(reg, ms, cs, server, serverCfg)
-	server.Register(selfID, se)
-
-	client, err := NewTCPTransport(cfg2, "")
-	if err != nil {
-		t.Fatalf("create client: %v", err)
-	}
-	defer client.Stop()
-
-	serverAddr := server.LocalAddr()
-	client.SetAddrResolver(func(peerID NodeID) (string, bool) {
-		if peerID == selfID {
-			return serverAddr, true
-		}
-		return "", false
+func TestTCPTransportConcurrentUnsupported(t *testing.T) {
+	transport := &TCPTransport{}
+	var resolutions atomic.Int64
+	transport.SetAddrResolver(func(NodeID) (string, bool) {
+		resolutions.Add(1)
+		return "not-an-endpoint", true
 	})
-
-	vv := NewVersionVector()
-	batch, err := client.RequestDeltaSync(selfID, SyncCapabilities|SyncNodeMetadata, vv)
-	if err != nil {
-		t.Fatalf("delta sync request: %v", err)
-	}
-	if batch == nil {
-		t.Fatal("expected non-nil batch")
-	}
-	t.Logf("delta batch with %d entries", len(batch.Entries))
-}
-
-func TestTCPTransportSendBatch(t *testing.T) {
-	serverCfg := DefaultConfig()
-	serverCfg.SyncTimeout = 5 * time.Second
-	cfg2 := DefaultConfig()
-	cfg2.SyncTimeout = 5 * time.Second
-
-	server, err := NewTCPTransport(serverCfg, "127.0.0.1:0")
-	if err != nil {
-		t.Fatalf("create server: %v", err)
-	}
-	defer server.Stop()
-
-	selfID := GenerateNodeID("server")
-	reg := NewNodeRegistry(serverCfg, selfID)
-	_ = reg.Register(NewNodeInfo(selfID, "server", server.LocalAddr(), NewCapabilitySet(), NodeMetadata{}))
-	_ = reg.UpdateState(selfID, NodeActive, "")
-	ms := NewMetadataStore()
-	cs := NewClusterState("test")
-	se := NewSyncEngine(reg, ms, cs, server, serverCfg)
-	server.Register(selfID, se)
-
-	client, err := NewTCPTransport(cfg2, "")
-	if err != nil {
-		t.Fatalf("create client: %v", err)
-	}
-	defer client.Stop()
-
-	serverAddr := server.LocalAddr()
-	client.SetAddrResolver(func(peerID NodeID) (string, bool) {
-		if peerID == selfID {
-			return serverAddr, true
-		}
-		return "", false
-	})
-
-	// Create a batch and send it to the server
-	batch := &SyncBatch{
-		Entries: []SyncEntry{
-			{
-				Key:   "test-key",
-				Value: "test-value",
-				NodeID: GenerateNodeID("sender"),
-			},
-		},
-		Scope:  SyncCapabilities,
-		BatchID: "test-batch-001",
-		NodeID:  selfID,
-	}
-
-	err = client.SendSyncBatch(selfID, batch)
-	if err != nil {
-		t.Fatalf("send sync batch: %v", err)
-	}
-}
-
-func TestTCPTransportStats(t *testing.T) {
-	cfg := DefaultConfig()
-	cfg.SyncTimeout = 5 * time.Second
-
-	tt, err := NewTCPTransport(cfg, "127.0.0.1:0")
-	if err != nil {
-		t.Fatalf("create: %v", err)
-	}
-	defer tt.Stop()
-
-	stats := tt.Stats()
-	required := []string{"connects", "disconnects", "sends", "recvs", "errors"}
-	for _, k := range required {
-		if _, ok := stats[k]; !ok {
-			t.Fatalf("missing stat: %s", k)
-		}
-	}
-}
-
-// ──────────────────────────────────────────────
-// Integration: Leader + Session + TCP
-// ──────────────────────────────────────────────
-
-func TestLeaderElectionViaTCP(t *testing.T) {
-	// Create two nodes connected via TCP to test leader election
-	cfg1 := DefaultConfig()
-	cfg1.SyncTimeout = 5 * time.Second
-	cfg1.HeartbeatInterval = 100 * time.Millisecond
-
-	cfg2 := DefaultConfig()
-	cfg2.SyncTimeout = 5 * time.Second
-	cfg2.HeartbeatInterval = 100 * time.Millisecond
-
-	// Node 1 as server
-	id1 := GenerateNodeID("node1")
-	reg1 := NewNodeRegistry(cfg1, id1)
-	_ = reg1.Register(NewNodeInfo(id1, "node1", "127.0.0.1:0", NewCapabilitySet(), NodeMetadata{}))
-	_ = reg1.UpdateState(id1, NodeActive, "")
-
-	// Start TCP on node1
-	tt1, err := NewTCPTransport(cfg1, "127.0.0.1:0")
-	if err != nil {
-		t.Fatalf("create transport 1: %v", err)
-	}
-	defer tt1.Stop()
-
-	ms1 := NewMetadataStore()
-	cs1 := NewClusterState("test")
-	se1 := NewSyncEngine(reg1, ms1, cs1, tt1, cfg1)
-	tt1.Register(id1, se1)
-	mem1 := NewMembershipManager(reg1, cfg1)
-	leader1 := NewLeaderElection(id1, reg1, mem1, se1, 100)
-	leader1.Start()
-	defer leader1.Stop()
-
-	// Node 2 (client)
-	id2 := GenerateNodeID("node2")
-	reg2 := NewNodeRegistry(cfg2, id2)
-	_ = reg2.Register(NewNodeInfo(id2, "node2", "", NewCapabilitySet(), NodeMetadata{}))
-	_ = reg2.UpdateState(id2, NodeActive, "")
-
-	tt2, err := NewTCPTransport(cfg2, "")
-	if err != nil {
-		t.Fatalf("create transport 2: %v", err)
-	}
-	defer tt2.Stop()
-
-	// Tell node2's registry that node1 exists
-	_ = reg2.Register(NewNodeInfo(id1, "node1", tt1.LocalAddr(), NewCapabilitySet(), NodeMetadata{}))
-	_ = reg2.UpdateState(id1, NodeActive, "")
-
-	ms2 := NewMetadataStore()
-	cs2 := NewClusterState("test")
-	se2 := NewSyncEngine(reg2, ms2, cs2, tt2, cfg2)
-
-	tt2.SetAddrResolver(func(peerID NodeID) (string, bool) {
-		if peerID == id1 {
-			return tt1.LocalAddr(), true
-		}
-		return "", false
-	})
-
-	mem2 := NewMembershipManager(reg2, cfg2)
-	leader2 := NewLeaderElection(id2, reg2, mem2, se2, 50)
-	leader2.Start()
-	defer leader2.Stop()
-
-	time.Sleep(500 * time.Millisecond)
-
-	t.Logf("node1 leader: %s (isLeader=%v)", leader1.Leader(), leader1.IsLeader())
-	t.Logf("node2 leader: %s (isLeader=%v)", leader2.Leader(), leader2.IsLeader())
-	t.Logf("node1 priorities: %v", leader1.AllPriorities())
-}
-
-// ──────────────────────────────────────────────
-// TCP Connection Pool Tests
-// ──────────────────────────────────────────────
-
-func TestTCPTransportConnectionPool(t *testing.T) {
-	cfg := DefaultConfig()
-	cfg.SyncTimeout = 5 * time.Second
-
-	server, err := NewTCPTransport(cfg, "127.0.0.1:0")
-	if err != nil {
-		t.Fatalf("create server: %v", err)
-	}
-	defer server.Stop()
-
-	selfID := GenerateNodeID("server")
-	reg := NewNodeRegistry(cfg, selfID)
-	_ = reg.Register(NewNodeInfo(selfID, "server", server.LocalAddr(), NewCapabilitySet(), NodeMetadata{}))
-	_ = reg.UpdateState(selfID, NodeActive, "")
-	ms := NewMetadataStore()
-	cs := NewClusterState("test")
-	se := NewSyncEngine(reg, ms, cs, server, cfg)
-	server.Register(selfID, se)
-
-	// Stress the pool with parallel requests
-	done := make(chan error, 10)
-	for i := 0; i < 10; i++ {
-		go func(i int) {
-			client, err := NewTCPTransport(cfg, "")
-			if err != nil {
-				done <- err
+	const workers = 12
+	start := make(chan struct{})
+	results := make(chan error, workers)
+	for i := 0; i < workers; i++ {
+		go func(index int) {
+			<-start
+			var batch *SyncBatch
+			var err error
+			switch index % 3 {
+			case 0:
+				batch, err = transport.RequestFullSync("peer", SyncCapabilities)
+			case 1:
+				batch, err = transport.RequestDeltaSync("peer", SyncCapabilities, NewVersionVector())
+			case 2:
+				err = transport.SendSyncBatch("peer", &SyncBatch{Complete: true})
+			}
+			if batch != nil || !errors.Is(err, errors.ErrUnsupported) {
+				results <- fmt.Errorf("operation %d: batch=%v err=%v", index, batch, err)
 				return
 			}
-			defer client.Stop()
-
-			client.SetAddrResolver(func(peerID NodeID) (string, bool) {
-				if peerID == selfID {
-					return server.LocalAddr(), true
-				}
-				return "", false
-			})
-
-			batch, err := client.RequestFullSync(selfID, SyncCapabilities)
-			if err != nil {
-				done <- err
-				return
-			}
-			if batch == nil {
-				done <- nil // don't fail on nil
-				return
-			}
-			done <- nil
+			results <- nil
 		}(i)
 	}
-
-	for i := 0; i < 10; i++ {
-		err := <-done
-		if err != nil {
-			t.Fatalf("parallel request %d: %v", i, err)
+	close(start)
+	timeout := time.NewTimer(5 * time.Second)
+	defer timeout.Stop()
+	for i := 0; i < workers; i++ {
+		select {
+		case err := <-results:
+			if err != nil {
+				t.Error(err)
+			}
+		case <-timeout.C:
+			t.Fatal("concurrent unsupported operations did not return")
 		}
+	}
+	if resolutions.Load() != 0 {
+		t.Fatalf("unsupported operations resolved peers %d times", resolutions.Load())
+	}
+	requireUnsupportedTCPStats(t, transport)
+}
+
+func TestInProcessTransportConcurrentCompleteSync(t *testing.T) {
+	transport := NewInProcessSyncTransport()
+	source := newContainmentSyncFixture(t, "source", 8, 2, transport)
+	receiver := newContainmentSyncFixture(t, "receiver", 8, 0, transport)
+	addContainmentSyncNode(t, receiver.registry, "source", 0)
+	transport.Register("source", source)
+	const requests = 12
+	start := make(chan struct{})
+	results := make(chan error, requests)
+	for i := 0; i < requests; i++ {
+		go func(index int) {
+			<-start
+			results <- receiver.SyncWithPeer("source", SyncCapabilities, index%2 == 1)
+		}(i)
+	}
+	close(start)
+	timeout := time.NewTimer(5 * time.Second)
+	defer timeout.Stop()
+	for i := 0; i < requests; i++ {
+		select {
+		case err := <-results:
+			if err != nil {
+				t.Error(err)
+			}
+		case <-timeout.C:
+			t.Fatal("concurrent in-process sync did not return")
+		}
+	}
+	node, exists := receiver.registry.Get("source")
+	if !exists || node.Capabilities == nil || node.Capabilities.Count() != 2 {
+		t.Fatalf("in-process transport lost source capabilities: %+v", node)
+	}
+	for i := 0; i < 2; i++ {
+		name := fmt.Sprintf("cap-%02d", i)
+		capability, exists := node.Capabilities.Get(name)
+		if !exists || capability.Version != "1.0.0" {
+			t.Fatalf("missing or changed capability %s: %+v", name, capability)
+		}
+	}
+	if receiver.SyncCount() != requests || receiver.SyncErrors() != 0 || receiver.LastSyncTime().IsZero() {
+		t.Fatalf("incorrect actual sync counters: completed=%d errors=%d last=%s", receiver.SyncCount(), receiver.SyncErrors(), receiver.LastSyncTime())
 	}
 }
 
-// ──────────────────────────────────────────────
-// TCP Transport Error Handling
-// ──────────────────────────────────────────────
-
-func TestTCPTransportConnectionRefused(t *testing.T) {
-	cfg := DefaultConfig()
-	cfg.SyncTimeout = 2 * time.Second
-
-	// Find an unused port
-	ln, _ := net.Listen("tcp", "127.0.0.1:0")
-	addr := ln.Addr().String()
-	ln.Close() // immediately close so connect fails
-
-	client, err := NewTCPTransport(cfg, "")
-	if err != nil {
-		t.Fatalf("create client: %v", err)
+func TestInProcessTransportUnknownPeer(t *testing.T) {
+	transport := NewInProcessSyncTransport()
+	source := newContainmentSyncFixture(t, "source", 8, 0, transport)
+	transport.Register("source", source)
+	transport.Unregister("source")
+	before := snapshotContainmentSync(t, source)
+	full, fullErr := transport.RequestFullSync("source", SyncCapabilities)
+	delta, deltaErr := transport.RequestDeltaSync("source", SyncCapabilities, NewVersionVector())
+	pushErr := transport.SendSyncBatch("source", &SyncBatch{Complete: true})
+	if full != nil || delta != nil {
+		t.Fatal("unknown peer returned sync data")
 	}
-	defer client.Stop()
-
-	client.SetAddrResolver(func(peerID NodeID) (string, bool) {
-		return addr, true
-	})
-
-	_, err = client.RequestFullSync("nonexistent", SyncCapabilities)
-	if err == nil {
-		t.Fatal("expected error for connection refused, got nil")
+	for _, err := range []error{fullErr, deltaErr, pushErr} {
+		var missing *DCFError
+		if !errors.As(err, &missing) || missing.Code != ErrNodeNotFound {
+			t.Fatalf("want missing-peer error, got %v", err)
+		}
 	}
-	t.Logf("expected error: %v", err)
+	requireContainmentSyncUnchanged(t, source, before)
+}
+
+func TestInProcessTransportControlEnvelopesUnsupported(t *testing.T) {
+	transport := NewInProcessSyncTransport()
+	receiver := newContainmentSyncFixture(t, "receiver", 8, 0, transport)
+	transport.Register("receiver", receiver)
+	before := snapshotContainmentSync(t, receiver)
+	// These envelopes contain no state or implemented control-message handler.
+	// Delivery to the sync receiver must not become a successful control ack.
+	for _, test := range []struct {
+		name  string
+		batch SyncBatch
+	}{
+		{"join", SyncBatch{Scope: SyncCapabilities, BatchID: "join-source", NodeID: "source"}},
+		{"campaign", SyncBatch{Scope: SyncCapabilities, BatchID: "leader-campaign-source", NodeID: "source"}},
+		{"federation", SyncBatch{Scope: SyncCapabilities, BatchID: "federation-id", NodeID: "source", Epoch: 1}},
+	} {
+		t.Run(test.name, func(t *testing.T) {
+			if err := transport.SendSyncBatch("receiver", &test.batch); !errors.Is(err, errors.ErrUnsupported) {
+				t.Fatalf("unsupported control envelope acknowledged as sync: %v", err)
+			}
+			requireContainmentSyncUnchanged(t, receiver, before)
+		})
+	}
+	// An empty capability snapshot generated for an empty source is complete.
+	// This is a real state sync, not a flag added to a control announcement.
+	source := newContainmentSyncFixture(t, "source", 8, 0, transport)
+	batch, err := source.GenerateFullSync(SyncCapabilities)
+	if err != nil || batch == nil || !batch.Complete || len(batch.Entries) != 0 {
+		t.Fatalf("empty complete capability snapshot: batch=%v err=%v", batch, err)
+	}
+	if err := transport.SendSyncBatch("receiver", batch); err != nil {
+		t.Fatal(err)
+	}
+	if receiver.SyncCount() != before.Count+1 || receiver.LastSyncTime().IsZero() {
+		t.Fatal("valid empty capability snapshot did not complete")
+	}
 }

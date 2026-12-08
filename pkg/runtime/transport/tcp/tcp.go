@@ -4,6 +4,7 @@ package tcp
 import (
 	"context"
 	"net"
+	"sync"
 	"time"
 
 	"github.com/fabric/fabric-runtime/pkg/runtime/transport"
@@ -60,7 +61,7 @@ func (t *Transport) Listen(ctx context.Context, address string) (transport.Liste
 	if err != nil {
 		return nil, err
 	}
-	return &listener{ln: ln, keepAlive: t.keepAlive}, nil
+	return &listener{ln: ln, keepAlive: t.keepAlive, gate: make(chan struct{}, 1), done: make(chan struct{})}, nil
 }
 
 func (t *Transport) Info() transport.TransportInfo {
@@ -88,28 +89,56 @@ func (t *Transport) Capabilities() transport.TransportCapabilities {
 }
 
 func (t *Transport) Health(ctx context.Context) transport.TransportHealth {
-	// TCP transport health is passive — check if we can dial localhost
-	ctx, cancel := context.WithTimeout(ctx, 2*time.Second)
-	defer cancel()
-	conn, err := net.DialTimeout("tcp", "127.0.0.1:0", 1*time.Second)
-	if err == nil {
-		conn.Close()
-		return transport.TransportHealth{Alive: true}
+	if err := ctx.Err(); err != nil {
+		return transport.TransportHealth{Error: err.Error()}
 	}
-	// "connection refused" on 127.0.0.1:0 means the TCP stack is up
-	return transport.TransportHealth{Alive: true, Latency: 0}
+	return transport.TransportHealth{Alive: true, Error: "passive TCP configuration readiness; endpoint health not probed"}
 }
 
 // listener wraps net.Listener to return transport.Conn.
 type listener struct {
 	ln        net.Listener
 	keepAlive time.Duration
+	gate      chan struct{}
+	done      chan struct{}
+	closeOnce sync.Once
 }
 
 func (l *listener) Accept(ctx context.Context) (transport.Conn, error) {
+	if err := ctx.Err(); err != nil {
+		return nil, err
+	}
+	select {
+	case l.gate <- struct{}{}:
+		defer func() { <-l.gate }()
+	case <-ctx.Done():
+		return nil, ctx.Err()
+	case <-l.done:
+		return nil, net.ErrClosed
+	}
+	if err := ctx.Err(); err != nil {
+		return nil, err
+	}
+	dl := l.ln.(*net.TCPListener)
+	interrupted := make(chan struct{})
+	stop := context.AfterFunc(ctx, func() { dl.SetDeadline(time.Now()); close(interrupted) })
 	conn, err := l.ln.Accept()
+	if !stop() {
+		<-interrupted
+	}
+	resetErr := dl.SetDeadline(time.Time{})
+	if ctx.Err() != nil {
+		if conn != nil {
+			conn.Close()
+		}
+		return nil, ctx.Err()
+	}
 	if err != nil {
 		return nil, err
+	}
+	if resetErr != nil {
+		conn.Close()
+		return nil, resetErr
 	}
 	if tc, ok := conn.(*net.TCPConn); ok && l.keepAlive > 0 {
 		tc.SetKeepAlive(true)
@@ -118,7 +147,11 @@ func (l *listener) Accept(ctx context.Context) (transport.Conn, error) {
 	return &transport.ConnWrapper{Conn: conn}, nil
 }
 
-func (l *listener) Close() error { return l.ln.Close() }
+func (l *listener) Close() error {
+	var err error
+	l.closeOnce.Do(func() { close(l.done); err = l.ln.Close() })
+	return err
+}
 
 func (l *listener) Addr() net.Addr { return l.ln.Addr() }
 

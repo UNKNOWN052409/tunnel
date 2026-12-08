@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "kind": "source-pinned-native-validation",
+  "source_digest": "4066c1be7bbfc503940ee393dfe4e78a4aa7a8aab7e337c9bd1083558a949255",
+  "wave": "wave-b0ff7cedf0c4478191ad8a6e94b847a5",
+  "source_file_count": 384,
+  "source_bytes": 4980858,
+  "staged_registered_workers": 20,
+  "staged_successfully": 20,
+  "native_tasks": 4,
+  "successful_tasks": 4,
+  "failed_tasks": 0,
+  "distinct_workers": 4,
+  "peak_receipt_interval_overlap": 4,
+  "concurrency_limit": "HEAD receipt overlap includes transport delay; not CPU utilization or a count of model agents",
+  "batch_finished": {
+    "exit_code": 0,
+    "started_at": 1796669561.3573942,
+    "ended_at": 1796669613.448866,
+    "hostname": "vps-5a8c6940",
+    "wave": "wave-b0ff7cedf0c4478191ad8a6e94b847a5",
+    "source_digest": "4066c1be7bbfc503940ee393dfe4e78a4aa7a8aab7e337c9bd1083558a949255"
+  },
+  "checks": {
+    "lab": {
+      "status": "pass",
+      "receipt": "reality/evidence/validation-wave11/lab-race/artifacts/reality/task-lab.json",
+      "sha256": "5dfb0ba004567e126f24439925f167b707c7e097ee199a0ad3395fd724984ee3",
+      "command": [
+        "/tmp/fabric-audit-tools/go/bin/go",
+        "test",
+        "-race",
+        "-p",
+        "2",
+        "-count=1",
+        "-timeout=180s",
+        "./internal/realitylab",
+        "./cmd/fabric-lab"
+      ],
+      "output": "ok  \tgithub.com/fabric/fabric-runtime/internal/realitylab\t26.297s\n?   \tgithub.com/fabric/fabric-runtime/cmd/fabric-lab\t[no test files]\n",
+      "scope": "unfiltered uncached race: internal/realitylab and fabric-lab CLI"
+    },
+    "build": {
+      "status": "pass",
+      "receipt": "reality/evidence/validation-wave11/build-lab/artifacts/reality/task-build-lab.json",
+      "sha256": "ac422d6206d5493fbedcece00b9bbe5d3c4d82b8981cb080560516391596d4a5",
+      "lab_sha256": "83081aef51bb37a39392cd3d482fc6b6168aa309f4626ab1c6925ca9a1da5de8",
+      "pki_sha256": "72ed26a7e1e145811ce4975b0c75537bfaddf0b4fe6b8389afeb87cc9e98eaaa"
+    },
+    "python": {
+      "status": "pass",
+      "receipt": "reality/evidence/validation-wave11/python-discovery/artifacts/reality/task-python-check.json",
+      "sha256": "ed679dcbcbc091d2123c0a2460cc5ee99ab9e22a0e0407c0aa2c80d0ab94efbb",
+      "audit_tests": 4,
+      "reality_tests": 163
+    },
+    "historical_hmac": {
+      "status": "killed",
+      "receipt": "reality/evidence/validation-wave11/hmac-historical-mutation/artifacts/reality/task-mutation-plugin-hmac-discarded-result.json",
+      "sha256": "202720a09f84cf2d5e04176cfac71caa29b501da6174c4c34323d93e12567a24",
+      "fixed": "pass",
+      "mutant": "targeted_failure",
+      "assertion_test": "TestHistoricalPluginSignatureAuthenticatesFileBytes/key=0/bytes=0",
+      "matching_assertions": [
+        "    pluginsec_test.go:247: modified plugin tag byte 0 bit 0 accepted\n"
+      ],
+      "parent_source_unchanged": true
+    }
+  },
+  "protected_user_test_sha256": "5a5ec066bc78874a4c539e34ecb070b2a24b879e9311f9cf53d18ba356fb8f14",
+  "full_repository_suite_green": false,
+  "limitations": [
+    "Four protected legacy hotspot tests remain red; this batch did not rerun or change them.",
+    "09 architecture failures remain immutable. Fresh11 cohort currently in progress.",
+    "Adapter09 self-tests are separate from the 167 Python discovery tests; upcoming10 not evaluated in this batch.",
+    "No new architecture winner or instruction-effect score from this validation."
+  ]
+}

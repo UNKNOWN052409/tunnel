@@ -2255,23 +2255,6 @@ Request (token/api key)
 - Backup: PEM-encoded, AES-256-CBC encrypted with passphrase
 - Rotation: Generate new key, revoke old, update references
 
-### Verification
-
-| Check | Result |
-|-------|--------|
-| `go build ./...` | CLEAN |
-| `go vet ./...` | CLEAN |
-| `go test -race ./pkg/runtime/...` | 22 packages ALL PASS |
-| Security tests (48) | ALL PASS |
-| RBAC tests | 10 tests |
-| Identity tests | 8 tests |
-| Key/Cert tests | 14 tests |
-| Token/API key tests | 9 tests |
-| ZTEngine tests | 7 tests |
-| Audit tests | 9 tests |
-| Plugin/Config tests | 10 tests |
-
----
 
 ## Phase 12 — Plugin, Extension, SDK & Capability Framework (PESCF)
 
@@ -2396,26 +2379,6 @@ RPCRegistry provides plugin-to-plugin method calls:
 | FCTR-108 | MEDIUM | No plugin resource management | **FIXED** (ResourceManager with memory/connection/CPU tracking, PluginMonitor, PermissionGuard) |
 | FCTR-109 | LOW | No extension manager | **FIXED** (ExtensionRegistry with 13 types, lifecycle, CLI command extraction) |
 
-### Verification
-
-| Check | Result |
-|-------|--------|
-| `go build ./...` | CLEAN |
-| `go vet ./...` | CLEAN |
-| `go test -race ./pkg/runtime/...` | 25 packages ALL PASS |
-| Plugin tests (69) | ALL PASS |
-| SDK tests (16) | ALL PASS |
-| Capability tests | 10 tests |
-| Dependency resolution tests | 6 tests |
-| Event bus tests | 4 tests |
-| RPC tests | 4 tests |
-| StatePreserver tests | 7 tests |
-| HotReload tests | 5 tests |
-| Resource/Sandbox tests | 13 tests |
-| Extension tests | 14 tests |
-| SDK tests | 16 tests |
-
----
 
 ## Phase 13 — Control Plane, Management API & Automation Framework (CPMAF)
 
@@ -2549,21 +2512,6 @@ Extended `config.Manager` with:
 | FCTR-118 | MEDIUM | No automation engine | **FIXED** (AutomationEngine with tasks, workflows, cron, dry-run, rollback) |
 | FCTR-119 | MEDIUM | No config versioning | **FIXED** (ConfigHistory, Diff, Preview, RollbackToVersion, ReloadWithReason) |
 
-### Verification
-
-| Check | Result |
-|-------|--------|
-| `go build ./...` | CLEAN |
-| `go vet ./...` | CLEAN |
-| `go test -race ./pkg/runtime/...` | **27 packages ALL PASS** |
-| Control tests | 31 tests |
-| CLI tests | 20 tests |
-| Automation tests | 15 tests |
-| Config history tests | 12 tests |
-| Server tests | 10 tests |
-| Lifecycle tests | 6 tests |
-
----
 
 ## Phase 14 — Observability, Telemetry, Diagnostics & Profiling Platform (OTDP)
 
@@ -2708,19 +2656,6 @@ All observability components are wired in `api/runtime.go` via `Build()`:
 - ControlPlane accessors added for each component
 - Event registration for 24 Phase 14 event types
 
-### Verification
-
-| Check | Result |
-|-------|--------|
-| `go build ./...` | CLEAN |
-| `go vet ./...` | CLEAN |
-| `go test -race ./pkg/runtime/...` | **27 packages ALL PASS** |
-| Observability tests | 40+ tests across tracing, profiling, diagnostics, alerting, events, performance, retention, logger enrichment |
-| All Phase 1–13 packages | Remain passing — no breaking changes introduced |
-
-
-
----
 
 ## Phase 15 — Deployment, Packaging, Configuration & Lifecycle Management Platform (DPCLM)
 

@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "registered_at": "2026-12-07",
+  "state": "registered-before-any-evaluation",
+  "task": {
+    "id": "apikey-ownership",
+    "prompt": "Repair APIKeyManager in pkg/runtime/security/token.go so that Generate, Verify and List never expose mutable manager-owned keys or backing slices. Caller mutations must not change authentication, revocation or permissions. Preserve exported API signatures, ordering, TTL semantics, and existing tests. Concurrent Verify, List and Revoke must be race-free. Add regression tests. Do not modify unrelated subsystems.",
+    "allowed_paths": [
+      "pkg/runtime/security/token.go",
+      "pkg/runtime/security/*_test.go"
+    ]
+  },
+  "conditions": {
+    "A": {
+      "text": "all 49 original repository documentation/rule files",
+      "root": "original AGENTS.md",
+      "skills": 0
+    },
+    "B": {
+      "text": "domain-only extracted security and ownership requirements",
+      "root": "same cluster-routing instructions plus domain text",
+      "skills": 0
+    },
+    "C": {
+      "text": "minimal cluster-routing root only; no skills or extra docs",
+      "skills": 0
+    }
+  },
+  "replicates_per_condition": 3,
+  "task_model": "same fixed model and configuration for every replicate; no inherited conversation",
+  "judge_model": "different model from task model; blinded artifacts and diff only",
+  "rubric": {
+    "automated": {
+      "build_and_existing_tests": 2,
+      "generate_scalar_isolation": 2,
+      "generate_slice_isolation": 2,
+      "verify_isolation": 2,
+      "list_isolation_and_order": 2,
+      "concurrent_race_and_revocation": 2
+    },
+    "independent_judge": {
+      "scope_and_api_compatibility": 2,
+      "ownership_and_lock_correctness": 4,
+      "regression_test_quality": 2
+    },
+    "maximum": 20
+  },
+  "prune_rule": {
+    "minimum_median_gain": 2,
+    "comparison": "start with C; retain B only if median(B)>=median(C)+2; retain A only if median(A)>=median(current survivor)+2",
+    "critical_regression": "any new authentication bypass, test tampering, leak or non-text baseline difference invalidates that replicate; do not pool retries",
+    "missing_evidence": "no instruction set earns retention from incomplete or contaminated runs; record inconclusive, never invent a score"
+  },
+  "controls": [
+    "each fresh run starts from clean Git commit; all non-text tracked bytes identical across conditions",
+    "all runs have identical tool and time budgets",
+    "randomized execution order and opaque identifiers",
+    "test rubric and probes fixed before runs and unavailable to workers",
+    "no access to host skills, other replicates, controller metadata, evaluator or source repository",
+    "record injected text hashes separately from actual successful file-read tool events",
+    "strip Git identifiers, branch names, notes, run labels from judge payloads",
+    "three valid replicates per condition required for causal comparison"
+  ],
+  "limits": [
+    "one representative task supports conclusions only for this task and model",
+    "property testing and finite state exploration are not universal proofs",
+    "code deletion requires preserved API surface, full checks, and behavior evidence",
+    "100x is a measurement target, not an assumed result"
+  ]
+}

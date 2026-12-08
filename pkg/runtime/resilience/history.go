@@ -6,7 +6,6 @@ import (
 	"encoding/json"
 	"fmt"
 	"os"
-	"sort"
 	"sync"
 	"time"
 )
@@ -339,23 +338,4 @@ func generateHistoryID() string {
 	b := make([]byte, 8)
 	_, _ = rand.Read(b)
 	return fmt.Sprintf("hist-%x-%d", b, time.Now().UnixNano())
-}
-
-// Sort helpers for stats presentation.
-func sortStatsBySeverity(stats *FailureStats) []FailureSeverity {
-	var severities []FailureSeverity
-	for s := range stats.BySeverity {
-		severities = append(severities, s)
-	}
-	sort.Slice(severities, func(i, j int) bool { return severities[i] < severities[j] })
-	return severities
-}
-
-func sortStatsByCategory(stats *FailureStats) []FailureCategory {
-	var categories []FailureCategory
-	for c := range stats.ByCategory {
-		categories = append(categories, c)
-	}
-	sort.Slice(categories, func(i, j int) bool { return categories[i] < categories[j] })
-	return categories
 }

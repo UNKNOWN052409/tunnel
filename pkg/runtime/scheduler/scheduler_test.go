@@ -33,9 +33,9 @@ func TestSubmitAndExecuteTask(t *testing.T) {
 	}
 	defer s.Stop(ctx)
 
-	var executed atomic.Int64
+	executed := make(chan struct{}, 1)
 	task, err := s.Submit(ctx, core.PriorityNormal, func(ctx context.Context) error {
-		executed.Add(1)
+		executed <- struct{}{}
 		return nil
 	})
 	if err != nil {
@@ -45,11 +45,10 @@ func TestSubmitAndExecuteTask(t *testing.T) {
 		t.Fatal("Submit returned nil task")
 	}
 
-	// Wait for execution
-	time.Sleep(500 * time.Millisecond)
-
-	if executed.Load() == 0 {
-		t.Fatal("Task was not executed")
+	select {
+	case <-executed:
+	case <-ctx.Done():
+		t.Fatal("Task was not executed before the context deadline")
 	}
 }
 

@@ -1,0 +1,26 @@
+{
+  "config_schema_type": {
+    "code": 1,
+    "seconds": 0.7449732749955729,
+    "stdout": "--- FAIL: TestCandidateInvariant (0.00s)\n    candidate_invariant_test.go:7: counterexample: declared integer field accepted a string\nFAIL\nFAIL\tgithub.com/fabric/fabric-runtime/pkg/runtime/config\t0.003s\nFAIL\n",
+    "stderr": "",
+    "classification": "counterexample",
+    "reproducer": "package config\nimport(\"reflect\";\"testing\")\nfunc TestCandidateInvariant(t *testing.T) {\n m:=NewManager(\"\")\n m.sources=[]ConfigSource{DefaultSource{Defaults:map[string]interface{}{\"service.workers\":\"not an integer\"}}}\n if err:=m.RegisterSchema(ConfigSchema{Component:\"service\",Fields:map[string]FieldSchema{\"workers\":{Type:reflect.Int,Required:true}}});err!=nil {t.Fatal(err)}\n if err:=m.Init();err==nil {t.Fatal(\"counterexample: declared integer field accepted a string\")}\n}"
+  },
+  "config_close_idempotent": {
+    "code": 1,
+    "seconds": 0.6816757359774783,
+    "stdout": "--- FAIL: TestCandidateInvariant (0.00s)\npanic: close of closed channel [recovered, repanicked]\n\ngoroutine 20 [running]:\ntesting.tRunner.func1.2({0x5ec280, 0x63b400})\n\t/tmp/fabric-audit-tools/go/src/testing/testing.go:1974 +0x232\ntesting.tRunner.func1()\n\t/tmp/fabric-audit-tools/go/src/testing/testing.go:1977 +0x349\npanic({0x5ec280?, 0x63b400?})\n\t/tmp/fabric-audit-tools/go/src/runtime/panic.go:860 +0x13a\ngithub.com/fabric/fabric-runtime/pkg/runtime/config.(*Manager).Close(...)\n\t/tmp/fabric-invariants-r7vlra9j/pkg/runtime/config/config.go:430\ngithub.com/fabric/fabric-runtime/pkg/runtime/config.TestCandidateInvariant(0x22d5445ec248?)\n\t/tmp/fabric-invariants-r7vlra9j/pkg/runtime/config/candidate_invariant_test.go:4 +0x33\ntesting.tRunner(0x22d5445ec248, 0x639220)\n\t/tmp/fabric-audit-tools/go/src/testing/testing.go:2036 +0xea\ncreated by testing.(*T).Run in goroutine 1\n\t/tmp/fabric-audit-tools/go/src/testing/testing.go:2101 +0x4c5\nFAIL\tgithub.com/fabric/fabric-runtime/pkg/runtime/config\t0.005s\nFAIL\n",
+    "stderr": "",
+    "classification": "counterexample",
+    "reproducer": "package config\nimport \"testing\"\nfunc TestCandidateInvariant(t *testing.T) {\n m:=NewManager(\"\");m.Close();m.Close()\n}"
+  },
+  "metrics_cardinality_bound": {
+    "code": 1,
+    "seconds": 2.2540296430233866,
+    "stdout": "--- FAIL: TestCandidateInvariant (0.00s)\n    candidate_invariant_test.go:8: counterexample: cardinality limit 1 admitted two series\nFAIL\nFAIL\tgithub.com/fabric/fabric-runtime/pkg/runtime/observability\t0.003s\nFAIL\n",
+    "stderr": "",
+    "classification": "counterexample",
+    "reproducer": "package observability\nimport \"testing\"\nfunc TestCandidateInvariant(t *testing.T) {\n r:=NewMetricsRegistryWithPolicy(LabelCardinalityPolicy{DefaultLimit:1})\n d:=MetricDescriptor{Name:\"bounded\"}\n r.NewCounter(d,MetricLabel{Name:\"id\",Value:\"one\"})\n r.NewCounter(d,MetricLabel{Name:\"id\",Value:\"two\"})\n if len(r.counters)>1 {t.Fatal(\"counterexample: cardinality limit 1 admitted two series\")}\n}"
+  }
+}

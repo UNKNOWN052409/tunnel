@@ -1,0 +1,11 @@
+{
+  "pid": 2516806,
+  "at": 1796672108.1863477,
+  "source_digest": "72581fb9e427b5b14fb9eaa82235829e2c9749df05db0a48e333d1355ef6bf26",
+  "pins": {
+    "tools/reality/ablation_campaign.py": "d228343837b922e31b8275ab86f8e7fd2a7338886f68de1643ba082c767af493",
+    "tools/reality/test_ablation_campaign.py": "b6644ee505aa67a5f7332b1e314e5a3e0763b5a3e17fd84856e3f409636404f6"
+  },
+  "model_calls_authorized": false,
+  "task_count": 1
+}

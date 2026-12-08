@@ -1,0 +1,4 @@
+[
+  "pkg/runtime/distributed/sync.go",
+  "pkg/runtime/distributed/sync_completion_properties_test.go"
+]

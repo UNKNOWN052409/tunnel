@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "source_digest": "816d03e71aa496bb9ee62646628396ffeb32a7fe432b4c1d37fdd3b3dce64ef6",
+  "objects": [
+    {
+      "path": "reality/evidence/regression-red12/section-loading-before-fix/native/artifacts/reality/native/wave-6f3626c0904c4188b2b4de0e7b13c504/section-loading-before-fix/objects/3fcb9c605869fea2536fd931d37285f112edcfe85031080213182ae86bda7895",
+      "bytes": 51200,
+      "sha256": "3fcb9c605869fea2536fd931d37285f112edcfe85031080213182ae86bda7895"
+    },
+    {
+      "path": "reality/evidence/regression-red12/section-loading-before-fix/native/artifacts/reality/native/wave-6f3626c0904c4188b2b4de0e7b13c504/section-loading-before-fix/objects/affc5afe3f16d283450241b9cffd7f2c1a89ab3fbe0a7e2a205517082b153970",
+      "bytes": 499,
+      "sha256": "affc5afe3f16d283450241b9cffd7f2c1a89ab3fbe0a7e2a205517082b153970"
+    },
+    {
+      "path": "reality/evidence/regression-red12/section-loading-before-fix/native/artifacts/reality/native/wave-6f3626c0904c4188b2b4de0e7b13c504/section-loading-before-fix/report.json",
+      "bytes": 1921,
+      "sha256": "e63b9285e94fced7c2f82cb5cdd375f5c97be178673f2efb9b01c43947944ab9"
+    },
+    {
+      "path": "reality/evidence/regression-red12/section-loading-before-fix/.elastic.stdout",
+      "bytes": 2830,
+      "sha256": "bde3cacac2a82f76e15d5e10e79c914ee0334bd70896f0880ef79bec0a92e9ba"
+    },
+    {
+      "path": "reality/evidence/regression-red12/section-loading-before-fix/.elastic.stderr",
+      "bytes": 1,
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    {
+      "path": "reality/evidence/regression-red12/section-loading-before-fix/artifacts/reality/task-packages.json",
+      "bytes": 40770,
+      "sha256": "8c0676ed079210a2066b567b650a6a7f79acd293d058c17d3aa459e59e368a4f"
+    },
+    {
+      "path": "reality/evidence/regression-red12/control-history-before-fix/native/artifacts/reality/native/wave-6f3626c0904c4188b2b4de0e7b13c504/control-history-before-fix/objects/d3cb7be55f881c158780326f14176536455259ed4509b0831dbaf188a16f4df4",
+      "bytes": 51200,
+      "sha256": "d3cb7be55f881c158780326f14176536455259ed4509b0831dbaf188a16f4df4"
+    },
+    {
+      "path": "reality/evidence/regression-red12/control-history-before-fix/native/artifacts/reality/native/wave-6f3626c0904c4188b2b4de0e7b13c504/control-history-before-fix/objects/e28ac210890763d9a546640f8d1e6e63459d59b94d209a05079ff7589b982269",
+      "bytes": 500,
+      "sha256": "e28ac210890763d9a546640f8d1e6e63459d59b94d209a05079ff7589b982269"
+    },
+    {
+      "path": "reality/evidence/regression-red12/control-history-before-fix/native/artifacts/reality/native/wave-6f3626c0904c4188b2b4de0e7b13c504/control-history-before-fix/report.json",
+      "bytes": 1987,
+      "sha256": "0560c5de1f0f21daaad217de7692e330e79751923dac5805bcef2298fedd06a9"
+    },
+    {
+      "path": "reality/evidence/regression-red12/control-history-before-fix/.elastic.stdout",
+      "bytes": 2638,
+      "sha256": "abf391254bcdaaf7097dfb78aafe37837673fd20cffcb5d8dfbe1b502ce6daef"
+    },
+    {
+      "path": "reality/evidence/regression-red12/control-history-before-fix/.elastic.stderr",
+      "bytes": 1,
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    {
+      "path": "reality/evidence/regression-red12/control-history-before-fix/artifacts/reality/task-packages.json",
+      "bytes": 40664,
+      "sha256": "65c2266f694264ddc9d9bd779f18e2b8482deb32d5c96db8a2b64bdea3807a83"
+    }
+  ]
+}

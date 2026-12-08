@@ -3,6 +3,7 @@ package control
 import (
 	"context"
 	"fmt"
+	"math"
 	"os"
 	"runtime"
 	"sync"
@@ -38,8 +39,9 @@ type ControlPlane struct {
 	eventBus   *observability.EventBus
 	startTime  time.Time
 
-	mu   sync.Mutex
-	done chan struct{}
+	mu       sync.Mutex
+	done     chan struct{}
+	stopOnce sync.Once
 }
 
 // NewControlPlane creates a Control Plane wrapping a FabricRuntime.
@@ -172,17 +174,24 @@ func (cp *ControlPlane) Start() error {
 
 // Stop deactivates the control plane.
 func (cp *ControlPlane) Stop() error {
-	cp.setState(StateStopped)
-	cp.health.Stop()
-	close(cp.done)
-
-	_ = cp.audit.Append(security.AuditEvent{
-		Type:     security.AuditAuthorization,
-		Action:   "control.stop",
-		Resource: "control-plane",
-		Result:   "success",
-		Detail:   "Control Plane stopped",
-		Source:   "control",
+	cp.stopOnce.Do(func() {
+		cp.setState(StateStopped)
+		if cp.health != nil {
+			cp.health.Stop()
+		}
+		if cp.done != nil {
+			close(cp.done)
+		}
+		if cp.audit != nil {
+			_ = cp.audit.Append(security.AuditEvent{
+				Type:     security.AuditAuthorization,
+				Action:   "control.stop",
+				Resource: "control-plane",
+				Result:   "success",
+				Detail:   "Control Plane stopped",
+				Source:   "control",
+			})
+		}
 	})
 	return nil
 }
@@ -479,15 +488,21 @@ func (cp *ControlPlane) handleConfigPreview(ctx context.Context, req *Management
 }
 
 func (cp *ControlPlane) handleConfigRollback(ctx context.Context, req *ManagementRequest) (*ManagementResponse, error) {
-	version := uint64(0)
-	if req.Payload != nil {
-		if m, ok := req.Payload.(map[string]interface{}); ok {
-			if v, ok := m["version"]; ok {
-				version = uint64(v.(float64))
-			}
-		}
+	if err := ctx.Err(); err != nil {
+		return nil, err
 	}
-	err := cp.runtime.Config().RollbackToVersion(version)
+	if req == nil {
+		return nil, NewManagementError(ErrManagementValidation, "version is required")
+	}
+	payload, ok := req.Payload.(map[string]interface{})
+	if !ok {
+		return nil, NewManagementError(ErrManagementValidation, "version is required")
+	}
+	value, ok := payload["version"].(float64)
+	if !ok || math.IsNaN(value) || value < 1 || value > (1<<53)-1 || value != math.Trunc(value) {
+		return nil, NewManagementError(ErrManagementValidation, "version must be a positive exact JSON integer")
+	}
+	err := cp.runtime.Config().RollbackToVersion(uint64(value))
 	if err != nil {
 		return nil, NewManagementError(ErrManagementInternal, err.Error())
 	}
@@ -514,7 +529,7 @@ func (cp *ControlPlane) handleConfigExport(ctx context.Context, req *ManagementR
 }
 
 func (cp *ControlPlane) handleConfigImport(ctx context.Context, req *ManagementRequest) (*ManagementResponse, error) {
-	return &ManagementResponse{Status: "ok", Payload: map[string]string{"note": "config import recorded — use reload to apply"}}, nil
+	return nil, NewManagementError(ErrManagementNotImplemented, "config.import is not implemented — no configuration was imported")
 }
 
 // ──────────────────────────────────────────────
@@ -536,7 +551,7 @@ func (cp *ControlPlane) handlePluginList(ctx context.Context, req *ManagementReq
 	plugins := make([]map[string]interface{}, 0, len(entries))
 	for _, e := range entries {
 		plugins = append(plugins, map[string]interface{}{
-			"name":  e.Name(),
+			"name":   e.Name(),
 			"is_dir": e.IsDir(),
 		})
 	}
@@ -785,28 +800,25 @@ func pluginCount(fr *api.FabricRuntime) int {
 	return len(entries)
 }
 
-// WrapZTEngine wraps the ZTEngine for handler authentication.
+// WrapZTEngine wraps the ZTEngine for handler authentication and command authorization.
 func WrapZTEngine(zt *security.ZTEngine) Middleware {
 	return func(next HandlerFunc) HandlerFunc {
 		return func(ctx context.Context, req *ManagementRequest) (*ManagementResponse, error) {
-			tokenStr := ""
-			if tok, ok := ctx.Value("token").(string); ok {
-				tokenStr = tok
+			if ctx == nil || req == nil || next == nil {
+				return nil, NewManagementError(ErrManagementValidation, "request, context and handler required")
 			}
-
-			result, err := zt.VerifyRequest(tokenStr, security.ActionExecute, security.Resource("control"), nil)
+			token, _ := ctx.Value(security.ContextKeyToken).(string)
+			if token == "" {
+				// Retain the legacy caller context while preferring the typed key.
+				token, _ = ctx.Value("token").(string)
+			}
+			ctx, identity, err := authorizeControlRequest(ctx, zt, token, req.Command)
 			if err != nil {
-				return nil, NewManagementError(ErrManagementAuth, "authentication failed: "+err.Error())
+				return nil, err
 			}
-			if result == nil || result.Decision != "allow" {
-				return nil, NewManagementError(ErrManagementForbidden, "access denied")
-			}
-
-			// Set identity in context
-			if result.Identity != nil {
-				ctx = security.WithIdentity(ctx, result.Identity)
-			}
-			return next(ctx, req)
+			verified := *req
+			verified.Identity = string(identity.ID)
+			return next(ctx, &verified)
 		}
 	}
 }

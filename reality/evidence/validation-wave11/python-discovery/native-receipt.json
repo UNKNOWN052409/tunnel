@@ -1,0 +1,13 @@
+{
+  "kind": "native_receipt",
+  "task": "python-discovery",
+  "wave": "wave-b0ff7cedf0c4478191ad8a6e94b847a5",
+  "source_digest": "4066c1be7bbfc503940ee393dfe4e78a4aa7a8aab7e337c9bd1083558a949255",
+  "runner_digest": "727d6063ec0a361f1697434126947e35a7ecd89a7ab1c24c6df013dc7ea315ca",
+  "hostname": "studio-dracmac-d-01-281385-42be-694c85cf56-57lsm",
+  "exit_code": 0,
+  "state_dir": "/tmp/fabric-elastic/wave-b0ff7cedf0c4478191ad8a6e94b847a5/python-discovery-d1b4fa129d2a4fcfa586c4e9cdf7bad2",
+  "report_digest": "13e1c90ff5454ed218a97f3d99ffdd6269c7afa61fa4bf3e14ad85aed33198f1",
+  "bundle_digest": "1f269b1c4a671830563cdff622ea77d52f16f16bc3b2481598b0dd77378a1e1e",
+  "bundle_bytes": 140206
+}

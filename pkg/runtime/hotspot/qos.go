@@ -89,8 +89,17 @@ func (qm *QoSManager) ScoreInterface(qos QoSClass, health *InterfaceHealth, poli
 	qm.mu.RLock()
 	defer qm.mu.RUnlock()
 
-	score := &InterfaceScore{
-		InterfaceID: health.InterfaceID,
+	score := &InterfaceScore{Status: interfaceSensorStatus(health)}
+	if health != nil {
+		score.InterfaceID = health.InterfaceID
+	}
+	if score.Status != SensorObserved {
+		score.Reasons = []string{"health_unobserved"}
+		return score
+	}
+	if !health.Alive {
+		score.Reasons = []string{"interface_down"}
+		return score
 	}
 
 	// Score each dimension (0.0 = bad, 1.0 = good)
@@ -108,7 +117,7 @@ func (qm *QoSManager) ScoreInterface(qos QoSClass, health *InterfaceHealth, poli
 		score.Cost = 1.0
 	}
 
-	score.Power = 1.0 // default; will be overridden by power awareness
+	// Interface health carries no power measurement; do not award a default bonus.
 
 	// Apply policy fit
 	score.PolicyFit = qm.scorePolicyFit(health, policy)
@@ -281,7 +290,7 @@ func (qm *QoSManager) ScoreOverlay(os *OverlaySession, ifaceHealth map[Interface
 	os.mu.RUnlock()
 
 	for _, health := range ifaceHealth {
-		if health == nil || !health.Alive {
+		if interfaceSensorStatus(health) != SensorObserved || !health.Alive {
 			continue
 		}
 		score := qm.ScoreInterface(qos, health, policy)
@@ -323,7 +332,7 @@ func (ars *AdaptiveRouteSelector) SelectBestInterface(os *OverlaySession, policy
 	hm.mu.RLock()
 	ifaceHealth := make(map[InterfaceID]*InterfaceHealth, len(hm.ifaceHealth))
 	for ifID, h := range hm.ifaceHealth {
-		if h != nil && h.Alive {
+		if interfaceSensorStatus(h) == SensorObserved && h.Alive {
 			ifaceHealth[ifID] = h
 		}
 	}
@@ -370,14 +379,14 @@ func (ars *AdaptiveRouteSelector) SelectBestInterface(os *OverlaySession, policy
 		}
 
 		// Apply thermal throttling — if thermal is critical, deprioritize high-power interfaces
-		if thermal.Level >= ThermalWarning {
+		if thermal.Status == SensorObserved && thermal.Error == "" && thermal.Level >= ThermalWarning {
 			if ifaceType == InterfaceMobileHotspot || ifaceType == InterfaceUSBTethering {
 				s.Total *= 0.5 // significantly deprioritize on thermal warning
 			}
 		}
 
 		// Apply power awareness — on battery, prefer low-power interfaces
-		if power.Source == PowerBattery && power.BatteryLevel < 30 {
+		if power.Status == SensorObserved && power.Error == "" && power.Source == PowerBattery && power.BatteryLevel < 30 {
 			if ifaceType == InterfaceWiFi || ifaceType == InterfaceEthernet {
 				s.Total *= 1.2 // boost wired/wifi on low battery
 			}

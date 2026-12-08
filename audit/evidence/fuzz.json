@@ -1,0 +1,67 @@
+{
+  "toolchain": "go version go1.26.3 linux/amd64\n",
+  "source_sha256": {
+    "pkg/runtime/memory/buffer.go": "16c6eee373f9fc1ccffeb50024e338562f5bc88cae462ef9a5b4a4cfa38570a2",
+    "pkg/runtime/config/config.go": "5c80b9d80286a8310384a4630c828cc8a4e5c8cdaf9ae30f2fd818b177932099",
+    "pkg/runtime/config/history.go": "9273bf13623fe0e5d0d4055aa18dde0907adc0f453e154469d8c858de2539d03",
+    "pkg/runtime/security/token.go": "5b90fd0c109fa7a564ee0f27efb4c524ea15b64d7a864ccf70ece6d1e09d8261",
+    "pkg/runtime/memory/slab.go": "81e330c11c7a68e930f1968b1945fa97a40158fb828fa310495eea97d5f1117d",
+    "pkg/runtime/scheduler/scheduler.go": "d45cebdbc3d38b7e788b516ac9e8ad92c8db8c4549209ab1faac7fe69d747b5a"
+  },
+  "results": {
+    "FuzzBufferCursor": {
+      "code": 0,
+      "seconds": 31.62701753200963,
+      "stdout": "fuzz: elapsed: 0s, gathering baseline coverage: 0/6 completed\nfuzz: elapsed: 0s, gathering baseline coverage: 6/6 completed, now fuzzing with 2 workers\nfuzz: elapsed: 3s, execs: 109089 (36356/sec), new interesting: 2 (total: 8)\nfuzz: elapsed: 5s, execs: 194325 (40959/sec), new interesting: 2 (total: 8)\nPASS\nok  \tgithub.com/fabric/fabric-runtime/pkg/runtime/memory\t5.085s\n",
+      "stderr": ""
+    },
+    "FuzzBufferGrowPreservesData": {
+      "code": 0,
+      "seconds": 5.473490564967506,
+      "stdout": "fuzz: elapsed: 0s, gathering baseline coverage: 0/2 completed\nfuzz: elapsed: 0s, gathering baseline coverage: 2/2 completed, now fuzzing with 2 workers\nfuzz: elapsed: 3s, execs: 113157 (37658/sec), new interesting: 2 (total: 4)\nfuzz: elapsed: 5s, execs: 196643 (40166/sec), new interesting: 2 (total: 4)\nPASS\nok  \tgithub.com/fabric/fabric-runtime/pkg/runtime/memory\t5.087s\n",
+      "stderr": ""
+    },
+    "FuzzBufferPoolCapacityAndReset": {
+      "code": 0,
+      "seconds": 6.452876819996163,
+      "stdout": "fuzz: elapsed: 0s, gathering baseline coverage: 0/6 completed\nfuzz: elapsed: 0s, gathering baseline coverage: 6/6 completed, now fuzzing with 2 workers\nfuzz: elapsed: 3s, execs: 12863 (4276/sec), new interesting: 1 (total: 7)\nfuzz: elapsed: 6s, execs: 12863 (0/sec), new interesting: 1 (total: 7)\nfuzz: elapsed: 6s, execs: 12863 (0/sec), new interesting: 1 (total: 7)\nPASS\nok  \tgithub.com/fabric/fabric-runtime/pkg/runtime/memory\t6.052s\n",
+      "stderr": ""
+    },
+    "FuzzSlabLiveAllocationsNeverAlias": {
+      "code": 0,
+      "seconds": 5.53319307800848,
+      "stdout": "fuzz: elapsed: 0s, gathering baseline coverage: 0/2 completed\nfuzz: elapsed: 0s, gathering baseline coverage: 2/2 completed, now fuzzing with 2 workers\nfuzz: elapsed: 3s, execs: 54132 (18019/sec), new interesting: 25 (total: 27)\nfuzz: elapsed: 5s, execs: 84241 (14806/sec), new interesting: 25 (total: 27)\nPASS\nok  \tgithub.com/fabric/fabric-runtime/pkg/runtime/memory\t5.041s\n",
+      "stderr": ""
+    },
+    "FuzzConfigIntegerParsing": {
+      "code": 0,
+      "seconds": 9.384515226003714,
+      "stdout": "fuzz: elapsed: 0s, gathering baseline coverage: 0/9 completed\nfuzz: elapsed: 0s, gathering baseline coverage: 9/9 completed, now fuzzing with 2 workers\nfuzz: elapsed: 3s, execs: 79103 (26200/sec), new interesting: 41 (total: 50)\nfuzz: elapsed: 5s, execs: 131171 (25050/sec), new interesting: 44 (total: 53)\nPASS\nok  \tgithub.com/fabric/fabric-runtime/pkg/runtime/config\t5.109s\n",
+      "stderr": ""
+    },
+    "FuzzConfigDiffTypedSymmetry": {
+      "code": 0,
+      "seconds": 5.527226827922277,
+      "stdout": "fuzz: elapsed: 0s, gathering baseline coverage: 0/2 completed\nfuzz: elapsed: 0s, gathering baseline coverage: 2/2 completed, now fuzzing with 2 workers\nfuzz: elapsed: 3s, execs: 46714 (15568/sec), new interesting: 2 (total: 4)\nfuzz: elapsed: 5s, execs: 83729 (17911/sec), new interesting: 3 (total: 5)\nPASS\nok  \tgithub.com/fabric/fabric-runtime/pkg/runtime/config\t5.074s\n",
+      "stderr": ""
+    },
+    "FuzzConfigHistoryBoundedMonotonic": {
+      "code": 0,
+      "seconds": 5.446343824034557,
+      "stdout": "fuzz: elapsed: 0s, gathering baseline coverage: 0/2 completed\nfuzz: elapsed: 0s, gathering baseline coverage: 2/2 completed, now fuzzing with 2 workers\nfuzz: elapsed: 3s, execs: 51589 (17171/sec), new interesting: 19 (total: 21)\nfuzz: elapsed: 5s, execs: 79645 (13702/sec), new interesting: 19 (total: 21)\nPASS\nok  \tgithub.com/fabric/fabric-runtime/pkg/runtime/config\t5.056s\n",
+      "stderr": ""
+    },
+    "FuzzAPIKeyOwnership": {
+      "code": 0,
+      "seconds": 26.550627981079742,
+      "stdout": "fuzz: elapsed: 0s, gathering baseline coverage: 0/3 completed\nfuzz: elapsed: 0s, gathering baseline coverage: 3/3 completed, now fuzzing with 2 workers\nfuzz: elapsed: 3s, execs: 35391 (11784/sec), new interesting: 3 (total: 6)\nfuzz: elapsed: 5s, execs: 61955 (12774/sec), new interesting: 3 (total: 6)\nPASS\nok  \tgithub.com/fabric/fabric-runtime/pkg/runtime/security\t5.088s\n",
+      "stderr": ""
+    },
+    "FuzzSchedulerAcceptedTasksExecute": {
+      "code": 0,
+      "seconds": 6.542758218944073,
+      "stdout": "fuzz: elapsed: 0s, gathering baseline coverage: 0/2 completed\nfuzz: elapsed: 0s, gathering baseline coverage: 2/2 completed, now fuzzing with 2 workers\nfuzz: elapsed: 3s, execs: 3594 (1195/sec), new interesting: 102 (total: 104)\nfuzz: elapsed: 5s, execs: 6543 (1421/sec), new interesting: 107 (total: 109)\nPASS\nok  \tgithub.com/fabric/fabric-runtime/pkg/runtime/scheduler\t5.087s\n",
+      "stderr": ""
+    }
+  }
+}

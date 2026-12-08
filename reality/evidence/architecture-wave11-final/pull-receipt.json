@@ -1,0 +1,417 @@
+{
+  "schema": 1,
+  "objects": [
+    {
+      "path": "reality/evidence/architecture-wave11-final/report.json",
+      "bytes": 1176604,
+      "sha256": "a81a3a9a0a7cd8e4a379745e2c9fdc656b7dc1e894009bfc66088af11c519992"
+    },
+    {
+      "path": "reality/evidence/architecture-wave11-final/decision.json",
+      "bytes": 936,
+      "sha256": "5df696df6605a679a13f5160634d8290801c8fab9d83cdc4ca5680a4713c1f29"
+    },
+    {
+      "path": "reality/evidence/architecture-wave11-final/timing-amendment.json",
+      "bytes": 10027,
+      "sha256": "d213cc18247939c4ca2a9a7192259945dbffb61b15302930d8ed2cfe9a19f83a"
+    },
+    {
+      "path": "reality/evidence/architecture-wave11-final/build-receipt.json",
+      "bytes": 38563,
+      "sha256": "ac422d6206d5493fbedcece00b9bbe5d3c4d82b8981cb080560516391596d4a5"
+    },
+    {
+      "path": "reality/evidence/architecture-wave11-final/race-receipt.json",
+      "bytes": 37971,
+      "sha256": "5dfb0ba004567e126f24439925f167b707c7e097ee199a0ad3395fd724984ee3"
+    },
+    {
+      "path": "reality/evidence/architecture-wave11-final/base-preregistration.json",
+      "bytes": 3403,
+      "sha256": "85ff1ef8fde21538e6a9eebe0e1beabf7a610786d09b1a3b91aa9ad2047e9521"
+    },
+    {
+      "path": "reality/evidence/architecture-wave11-final/source-inventory.json",
+      "bytes": 2607,
+      "sha256": "a7f0a4bedca70216b628f9ee907b4a631eaf6bf3098b760a8a5ad0b979a0858e"
+    },
+    {
+      "path": "reality/evidence/architecture-wave11-final/tasks/baseline-full-r01-H1-eedd8f0a624446bc.json",
+      "bytes": 43903,
+      "sha256": "508171fa0d38d3d28549c56b89eb75e69e7b09945f5b53af55d382ede78f33d2"
+    },
+    {
+      "path": "reality/evidence/architecture-wave11-final/tasks/baseline-full-r01-H2-47965d7fc54a4dc5.json",
+      "bytes": 311417,
+      "sha256": "df80799b7d7c816dd57251e0ad63b13fee58403c308b191b9ef7374205b0e293"
+    },
+    {
+      "path": "reality/evidence/architecture-wave11-final/tasks/baseline-full-r01-H3-6b8383ae4a854196.json",
+      "bytes": 43916,
+      "sha256": "a75df0093706367e20f7aea0d4d61e1619198593565b065638c9716f1bdceddb"
+    },
+    {
+      "path": "reality/evidence/architecture-wave11-final/tasks/baseline-full-r02-H1-55b58370b040429c.json",
+      "bytes": 43870,
+      "sha256": "f8e4fe784d6448433527b03c3b22cf5d36fde3461995c5ecbeac358311e6fba8"
+    },
+    {
+      "path": "reality/evidence/architecture-wave11-final/tasks/baseline-full-r02-H2-1ba18a908fc44946.json",
+      "bytes": 311454,
+      "sha256": "f1a45941336c376b7f851a3e9273be1880dbc23f1287abcd3c26055d39ed8e19"
+    },
+    {
+      "path": "reality/evidence/architecture-wave11-final/tasks/baseline-full-r02-H3-fbea4b8825734473.json",
+      "bytes": 43902,
+      "sha256": "7d0c2a19c5e54d8eb028aef1a23d6225a14124f9fd03522df075911c138b2f06"
+    },
+    {
+      "path": "reality/evidence/architecture-wave11-final/tasks/baseline-full-r03-H1-dbe4db03642d4ce3.json",
+      "bytes": 43867,
+      "sha256": "1f06ac3b18c0d8681d7c654743003dc1e588607c1e499b73cf3c6cdaa85eccd5"
+    },
+    {
+      "path": "reality/evidence/architecture-wave11-final/tasks/baseline-full-r03-H2-cac6f956e877451a.json",
+      "bytes": 311483,
+      "sha256": "002be523f5f5766670d8e1e631c910fb06dd3bb0e5a78590425013b12635458c"
+    },
+    {
+      "path": "reality/evidence/architecture-wave11-final/tasks/baseline-full-r03-H3-91be888aa5bd439b.json",
+      "bytes": 43905,
+      "sha256": "075204eca152a6eb0e822a1712ca919d05f6b62063b63e746455a15e064488a7"
+    },
+    {
+      "path": "reality/evidence/architecture-wave11-final/tasks/baseline-full-r04-H1-bd530f1306494306.json",
+      "bytes": 43873,
+      "sha256": "d5d63c6177a9d3f8021a7f8584a23b9cd9215f162c6944dde78d87ed19975a42"
+    },
+    {
+      "path": "reality/evidence/architecture-wave11-final/tasks/baseline-full-r04-H2-80438f07d8484d3c.json",
+      "bytes": 311522,
+      "sha256": "be1d7d708f9676fb64e231363420cc99d13126d4b28328f52f6be1160feffa5c"
+    },
+    {
+      "path": "reality/evidence/architecture-wave11-final/tasks/baseline-full-r04-H3-b76bb565246f4807.json",
+      "bytes": 43929,
+      "sha256": "b0ced05bad54e8d9ded8f458efff4ddae98772bfcebe153c21bcaea15f7d2b8c"
+    },
+    {
+      "path": "reality/evidence/architecture-wave11-final/tasks/baseline-full-r05-H1-614653bf5baf4beb.json",
+      "bytes": 43917,
+      "sha256": "0a532968b82faa944a7786ecdc344bc06002a990fa55457200e68d6e855116e3"
+    },
+    {
+      "path": "reality/evidence/architecture-wave11-final/tasks/baseline-full-r05-H2-14ceabf2770445ff.json",
+      "bytes": 311457,
+      "sha256": "b90f347d059bbcc659d2eee3b088a06bf88b3df9c71e32d3772f9bc17da7fbe8"
+    },
+    {
+      "path": "reality/evidence/architecture-wave11-final/tasks/baseline-full-r05-H3-e9500568f2c54584.json",
+      "bytes": 43902,
+      "sha256": "4c1983f9260b96d429209fcc864c621754905db2426d1c070650d693cf106a8a"
+    },
+    {
+      "path": "reality/evidence/architecture-wave11-final/tasks/baseline-query-r01-H1-183945ed58994a29.json",
+      "bytes": 45708,
+      "sha256": "273d86b082f80437ea91e91ac4c25d070b40a72016161fb86d318c5fbb4913f2"
+    },
+    {
+      "path": "reality/evidence/architecture-wave11-final/tasks/baseline-query-r01-H2-27c3b9dc806f4757.json",
+      "bytes": 313259,
+      "sha256": "91e771e135f6c33534b2366b33f9b447df96cb15c0e93c2f12b1caf153a10b59"
+    },
+    {
+      "path": "reality/evidence/architecture-wave11-final/tasks/baseline-query-r01-H3-864d1df44ea04a00.json",
+      "bytes": 45692,
+      "sha256": "4ff52da37d06f1e9c8142fd659f58416e6f1f19ae3e69a0f77bb4e1b967008fa"
+    },
+    {
+      "path": "reality/evidence/architecture-wave11-final/tasks/baseline-query-r02-H1-f0479ae68f604d8e.json",
+      "bytes": 45708,
+      "sha256": "cf778b9570114568553ee8a67f488e87e6a94582c7821050d677afb74968c29d"
+    },
+    {
+      "path": "reality/evidence/architecture-wave11-final/tasks/baseline-query-r02-H2-599501e84cd94ff6.json",
+      "bytes": 313215,
+      "sha256": "4d2916a88e6e9f386d676889db9bf17225874b993a519a139048d029a464d5fb"
+    },
+    {
+      "path": "reality/evidence/architecture-wave11-final/tasks/baseline-query-r02-H3-321b7c9a118e4e98.json",
+      "bytes": 45687,
+      "sha256": "2cb95f09147d9dc4f60fbb1c3a49eca3c8477cd25ccf970043bbeb29d58cd562"
+    },
+    {
+      "path": "reality/evidence/architecture-wave11-final/tasks/baseline-query-r03-H1-75c96ca638e140d2.json",
+      "bytes": 45718,
+      "sha256": "291ef61c36c1eadb684b4359493193213997a443e9917f9f32e5f764ad9f1dda"
+    },
+    {
+      "path": "reality/evidence/architecture-wave11-final/tasks/baseline-query-r03-H2-6515d5ab649344be.json",
+      "bytes": 313304,
+      "sha256": "da39766937baf8de32350e58b78cca66082cb4b9e6aeab2d6fcefb7b5fbd7ddd"
+    },
+    {
+      "path": "reality/evidence/architecture-wave11-final/tasks/baseline-query-r03-H3-638e7fc37bb84226.json",
+      "bytes": 45690,
+      "sha256": "49c711a88553ea3d384ac1254883bcecc656b11fe0339b2a123346f0dd7e2928"
+    },
+    {
+      "path": "reality/evidence/architecture-wave11-final/tasks/baseline-query-r04-H1-ec6683f8e9034740.json",
+      "bytes": 45679,
+      "sha256": "12537b0dfbb66a7496fe387781289e42dc17899115ba430dff747e7d305400f3"
+    },
+    {
+      "path": "reality/evidence/architecture-wave11-final/tasks/baseline-query-r04-H2-1004fb2108aa4373.json",
+      "bytes": 313228,
+      "sha256": "b6db3f0d4878f781d22f7b2675453bc07dd78d71fe1bcd26560257c5f348c34e"
+    },
+    {
+      "path": "reality/evidence/architecture-wave11-final/tasks/baseline-query-r04-H3-4352708d87ad4fbf.json",
+      "bytes": 45687,
+      "sha256": "9728413ed2c3281c6597aeb96de34cb3ab6abc69fd522f5b40c2f1a961ec764f"
+    },
+    {
+      "path": "reality/evidence/architecture-wave11-final/tasks/baseline-query-r05-H1-99c670fa3c3f42c7.json",
+      "bytes": 45704,
+      "sha256": "c72e7165472a12090b4973bec382002a7d422b6f0dd39f1ea5f8a53ae073d21c"
+    },
+    {
+      "path": "reality/evidence/architecture-wave11-final/tasks/baseline-query-r05-H2-a252fe1057ab4773.json",
+      "bytes": 313259,
+      "sha256": "6e460b4c548eeccb0f616236cbf0a5db86e83945a88cd36fc0c8355734d91040"
+    },
+    {
+      "path": "reality/evidence/architecture-wave11-final/tasks/baseline-query-r05-H3-96ea273b42b142cb.json",
+      "bytes": 45695,
+      "sha256": "659ec695467a7d1606db28d8e803cb902c9e863bffa5e1938f72889023567273"
+    },
+    {
+      "path": "reality/evidence/architecture-wave11-final/tasks/network-full-r01-H1-9ace7af28c144f1a.json",
+      "bytes": 45450,
+      "sha256": "6aa93b1796ccf3737c3744122b76f7d13aab2acad267782eb39e19769bb07cd7"
+    },
+    {
+      "path": "reality/evidence/architecture-wave11-final/tasks/network-full-r01-H2-d036afcf17874509.json",
+      "bytes": 313799,
+      "sha256": "2fd329f11ae7ebd3196b19858160f12605f4a158b96e6d1e08b0cb608e57269c"
+    },
+    {
+      "path": "reality/evidence/architecture-wave11-final/tasks/network-full-r01-H3-f6ce6267e6794be3.json",
+      "bytes": 45491,
+      "sha256": "4079813f22c1bfd0807eded4c7946be283012034b0348e379508a8fe0c0cc4e4"
+    },
+    {
+      "path": "reality/evidence/architecture-wave11-final/tasks/network-full-r02-H1-6e02434c8e8f4689.json",
+      "bytes": 45464,
+      "sha256": "8abe2ab0a7a657b6d978d85e99ce4a860417e97b28b75e7ae88fc357d4eee629"
+    },
+    {
+      "path": "reality/evidence/architecture-wave11-final/tasks/network-full-r02-H2-e1d415b950494e10.json",
+      "bytes": 263936,
+      "sha256": "d94b99aea8c05ad415d3e22c84608fea440e13322e69e4253b123d8c74809350"
+    },
+    {
+      "path": "reality/evidence/architecture-wave11-final/tasks/network-full-r02-H3-73cadc6604024e21.json",
+      "bytes": 45482,
+      "sha256": "7e512fcc3306d64d45d80bdabfbd6f78659ce15ff05e8e335f4d69c08613869f"
+    },
+    {
+      "path": "reality/evidence/architecture-wave11-final/tasks/network-full-r03-H1-c89b9e5647ca40c0.json",
+      "bytes": 45315,
+      "sha256": "cfcd28e793c5b4f9ae44d0810547bbe0453650f6ac2ea8a9881749c246aa5b43"
+    },
+    {
+      "path": "reality/evidence/architecture-wave11-final/tasks/network-full-r03-H2-016792b934f946ba.json",
+      "bytes": 80131,
+      "sha256": "3a37ced113d6ba60620e676989f67b4cf56c1fb9a9128fa76ebaa79e089906eb"
+    },
+    {
+      "path": "reality/evidence/architecture-wave11-final/tasks/network-full-r03-H3-1e99ed25e0d74131.json",
+      "bytes": 45393,
+      "sha256": "869f2ecc72ed3a21c54a0deae009853054da05eece9184d0994c46ea9c9a182b"
+    },
+    {
+      "path": "reality/evidence/architecture-wave11-final/tasks/network-full-r04-H1-4892ff05070b49d6.json",
+      "bytes": 45458,
+      "sha256": "ec7e24afbac781b15b8f2c9877a3c9c46ef7f99599656d15323f6767507bb55e"
+    },
+    {
+      "path": "reality/evidence/architecture-wave11-final/tasks/network-full-r04-H2-e8ac794cfb854d2c.json",
+      "bytes": 64297,
+      "sha256": "451bb536402f23f981c39d0b5d65a305dd7083a43d79f76f8a477069dbc139b7"
+    },
+    {
+      "path": "reality/evidence/architecture-wave11-final/tasks/network-full-r04-H3-8ab4f07aa339400a.json",
+      "bytes": 45330,
+      "sha256": "942e9cc23aabea0dfce33c1eb69dbac95cb906924b1303a30f6dbddfacf608c1"
+    },
+    {
+      "path": "reality/evidence/architecture-wave11-final/tasks/network-full-r05-H1-4b05261fe8784c3d.json",
+      "bytes": 45491,
+      "sha256": "3ee8b7c4a3ac1278446a617002f2874fb2a7d9651d52cd60e13953fc4f7ab659"
+    },
+    {
+      "path": "reality/evidence/architecture-wave11-final/tasks/network-full-r05-H2-fd6632d075df4591.json",
+      "bytes": 313814,
+      "sha256": "2784f325e6e2bf829875c66c2990c89f0e324c12bc77980e5b6f838e7212bde5"
+    },
+    {
+      "path": "reality/evidence/architecture-wave11-final/tasks/network-full-r05-H3-cb74827c7117487d.json",
+      "bytes": 45478,
+      "sha256": "6f9a3ed6328718b792218775e922435ada4f07bcfaca09b8164ceccff98862d4"
+    },
+    {
+      "path": "reality/evidence/architecture-wave11-final/tasks/network-query-r01-H1-4b61aedcc81147ad.json",
+      "bytes": 46218,
+      "sha256": "7416200ba24927acbd650db05a441f3a05191132faf964358ed3968f3bd2d04a"
+    },
+    {
+      "path": "reality/evidence/architecture-wave11-final/tasks/network-query-r01-H2-785c8f5f71f14c4e.json",
+      "bytes": 315551,
+      "sha256": "4fa43275c97ef8b25524dea05267bf74245524b50c564a9e1e6a902cc84008aa"
+    },
+    {
+      "path": "reality/evidence/architecture-wave11-final/tasks/network-query-r01-H3-af8fcc267a5f4794.json",
+      "bytes": 47264,
+      "sha256": "f531bf08e968e2d16f3e0e1e974fe2ed8449e92bb12e5f618bf97a791ab59b8f"
+    },
+    {
+      "path": "reality/evidence/architecture-wave11-final/tasks/network-query-r02-H1-e6964adebff74fa3.json",
+      "bytes": 47298,
+      "sha256": "7579f46e40bc19625ac222ce972fb45bfc8ac59223ed6edda53fa9f892d3b467"
+    },
+    {
+      "path": "reality/evidence/architecture-wave11-final/tasks/network-query-r02-H2-c4f06bea23ee4e13.json",
+      "bytes": 315617,
+      "sha256": "125cafdd45c019c359640069d7ba2c1f10dd8b2acd85e5470e2ac1e2371545a2"
+    },
+    {
+      "path": "reality/evidence/architecture-wave11-final/tasks/network-query-r02-H3-6ff84074ffd24d73.json",
+      "bytes": 47258,
+      "sha256": "484a990867a7bebb1583ceefc49a23ceb3611e2743bdb1450a139b9ac7354299"
+    },
+    {
+      "path": "reality/evidence/architecture-wave11-final/tasks/network-query-r03-H1-f0d64860123b407d.json",
+      "bytes": 46167,
+      "sha256": "b6d05025a4e2cd64072b1c2c2b1bc68a4858e3b4da6411f20d23c35fb60fa578"
+    },
+    {
+      "path": "reality/evidence/architecture-wave11-final/tasks/network-query-r03-H2-1262e835c9a94f33.json",
+      "bytes": 127485,
+      "sha256": "ece134b6246534441202614b7e30a54940217906642540ada74da6d23566cfa3"
+    },
+    {
+      "path": "reality/evidence/architecture-wave11-final/tasks/network-query-r03-H3-23571ccc54d746b3.json",
+      "bytes": 47182,
+      "sha256": "1a1df5ed4058df2420ba67ca256e4a386d57594aa6944b9d95e596ef2a5740bc"
+    },
+    {
+      "path": "reality/evidence/architecture-wave11-final/tasks/network-query-r04-H1-6695f2e4f21d4b8a.json",
+      "bytes": 17063,
+      "sha256": "0e8a1d74f9d8613485b9c2786c43fbd32b764c551792c1b123bfde4c21bd37cf"
+    },
+    {
+      "path": "reality/evidence/architecture-wave11-final/tasks/network-query-r04-H2-35a306d0e2e94ff5.json",
+      "bytes": 326479,
+      "sha256": "c365f2c315f9ab36ad9cb0e704e8907682b1342d84ccb31bb98a2b15d60c17ba"
+    },
+    {
+      "path": "reality/evidence/architecture-wave11-final/tasks/network-query-r04-H3-783bd73af1c143e6.json",
+      "bytes": 47272,
+      "sha256": "5f906203b6c52bc926cd4bbad24a2e3bad8feefbbb478adcf41fbb9be8fb4490"
+    },
+    {
+      "path": "reality/evidence/architecture-wave11-final/tasks/network-query-r05-H1-bcabe94415e74b44.json",
+      "bytes": 47292,
+      "sha256": "0f61a9b0a21831256293075f146692d37530ec5a743dc9a0572f728b5ad12b03"
+    },
+    {
+      "path": "reality/evidence/architecture-wave11-final/tasks/network-query-r05-H2-476aa478d6d34c0b.json",
+      "bytes": 315569,
+      "sha256": "fb2f8e6c5f90920e8fa9d4b41528253adb365a12a46b0afd815914ea9411681a"
+    },
+    {
+      "path": "reality/evidence/architecture-wave11-final/tasks/network-query-r05-H3-9e9c983ce7314b8e.json",
+      "bytes": 47267,
+      "sha256": "8fbe4735db55e755bced9677f0c045b69df9495f538b7f8273bf462035f27f07"
+    },
+    {
+      "path": "reality/evidence/architecture-wave11-final/tasks/recovery-checkpoint-H2-70e9b98ac64f4e10.json",
+      "bytes": 60226,
+      "sha256": "a12373f3df3ad7f29c585dd83923be9ff72f6b9570c0fd106447db5fffd355c6"
+    },
+    {
+      "path": "reality/evidence/architecture-wave11-final/tasks/recovery-drop-H2-8d11b35d28eb4d26.json",
+      "bytes": 318181,
+      "sha256": "33c3f38c1fce318264255bf3855288a100d90f3d7528da58eedcd37f8fe7b224"
+    },
+    {
+      "path": "reality/evidence/architecture-wave11-final/tasks/recovery-resume-H2-e883e8389fc941cf.json",
+      "bytes": 297054,
+      "sha256": "32893e408c739253f7a02c9d775b3717ad204e35e3a230735aabfcecd33bb4a1"
+    },
+    {
+      "path": "reality/evidence/architecture-wave11-final/tasks/recovery-timeout-H2-bd240584bae44a4a.json",
+      "bytes": 317705,
+      "sha256": "5aaac802d3f8a1a19e8cb93d2021ad57dd828f3a72c22ae8b8ab36de3248a539"
+    },
+    {
+      "path": "reality/evidence/architecture-wave11-final/controller/launch.json",
+      "bytes": 790,
+      "sha256": "234ff30236253b7e4bdb59efb389273e69d30a822eec5224a6632b9139e0ce08"
+    },
+    {
+      "path": "reality/evidence/architecture-wave11-final/controller/finished.json",
+      "bytes": 648,
+      "sha256": "8c04a654ca38f3b773a9e7e292419627487a1054db76d72c98ef10772b19736d"
+    },
+    {
+      "path": "reality/evidence/architecture-wave11-final/controller/driver.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "reality/evidence/architecture-wave11-final/controller/cohort.stdout",
+      "bytes": 1111,
+      "sha256": "905ec0e2ec4c22643249cca7a950fd6c53a736ee49e9155ce1dbb929fe7b00b0"
+    },
+    {
+      "path": "reality/evidence/architecture-wave11-final/controller/cohort.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "reality/evidence/campaign-selftest11/launch.json",
+      "bytes": 431,
+      "sha256": "ea3bfe21290cfe12c4d67b1004923eeff4e37f73faac262d4704710001391712"
+    },
+    {
+      "path": "reality/evidence/campaign-selftest11/report.json",
+      "bytes": 1737,
+      "sha256": "d89c11eb04ec25954b969f74af079bfd8aa380c1e86ff8849f6ca816b609c9c4"
+    },
+    {
+      "path": "reality/evidence/campaign-selftest11/controller.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "reality/evidence/campaign-selftest11/controller.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "reality/evidence/campaign-selftest11/objects/abfdaa1a7d6693b78ec02c795fc6b45d46bb1f211b295e748fd3c1814b443ea1",
+      "bytes": 500,
+      "sha256": "abfdaa1a7d6693b78ec02c795fc6b45d46bb1f211b295e748fd3c1814b443ea1"
+    },
+    {
+      "path": "reality/evidence/campaign-selftest11/objects/6ddfb7a91956a6337a2c1cee221fbfbbe1df161fb4d496533b80cecbaacd4902",
+      "bytes": 10240,
+      "sha256": "6ddfb7a91956a6337a2c1cee221fbfbbe1df161fb4d496533b80cecbaacd4902"
+    }
+  ],
+  "all_hashes_verified": true,
+  "read_private_files": false
+}

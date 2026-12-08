@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "status": "blocked_external_authentication",
+  "adapter_sha256": "6e3907e295696680439d577c3d30421476a635914534d79611d9a2b167ba2c19",
+  "amendment_sha256": "6d65cc7028a5f5459cdcdbd60533b3f07fdfcf65f489a5a779f3617cfea8f96a",
+  "capability_sha256": "743e02ca9283acb9ed2fa3ceed265ead7329bdd1287d60a21591ae3f6f281bb7",
+  "self_tests": {
+    "passed": 44,
+    "receipt": "reality/evidence/ablation-cli-11/runtime/self-test-execution.json"
+  },
+  "offline_check": {
+    "status": "offline_passed_inference_unverified",
+    "roles": [
+      "worker",
+      "judge"
+    ],
+    "receipt": "reality/evidence/ablation-cli-11/runtime/offline-check.json"
+  },
+  "roles": {
+    "judge": {
+      "blocker": "CLI inference did not satisfy request/response boundary",
+      "completed_model_responses": 0,
+      "provider_dispatch_attempts": 1,
+      "status": "blocked",
+      "status_codes": [
+        401
+      ]
+    },
+    "worker": {
+      "blocker": "CLI inference did not satisfy request/response boundary",
+      "completed_model_responses": 0,
+      "provider_dispatch_attempts": 1,
+      "status": "blocked",
+      "status_codes": [
+        401
+      ]
+    }
+  },
+  "provider_dispatch_attempts": 2,
+  "completed_model_responses": 0,
+  "worker_evaluations": 0,
+  "blinded_judge_evaluations": 0,
+  "valid_scored_replicates": 0,
+  "retention_decision": "inconclusive; no deletion from unrun ablation",
+  "automatic_retries": 0,
+  "credential_file_contents_read_by_controller": 0,
+  "provider_error_body_read": false,
+  "configured_models_are_not_observed_served_identity": true,
+  "continuation_requirement": "Existing authorized provider authentication must become usable before a new preregistered capability/campaign; no route or credential fallback attempted.",
+  "stop_rule": "401/403/429 external diagnostic blocker: stop inference attempts",
+  "prior_evidence_05_through_10": "preserved"
+}

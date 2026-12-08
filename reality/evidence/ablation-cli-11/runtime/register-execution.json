@@ -1,0 +1,31 @@
+{
+  "phase": "register",
+  "argv": [
+    "/usr/bin/python3",
+    "/root/projects/network-tunnel-latest/tools/reality/ablation_cli.py",
+    "register",
+    "--root",
+    "/root/projects/network-tunnel-latest",
+    "--state",
+    "/root/projects/network-tunnel-latest/artifacts/reality/ablation-cli-11",
+    "--codex",
+    "/root/.codex/packages/standalone/releases/0.174.0-x86_64-unknown-linux-musl/bin/codex",
+    "--go",
+    "/tmp/fabric-audit-tools/go/bin/go",
+    "--native-tools-policy",
+    "exact06-goal-catalog-09",
+    "--catalog",
+    "/root/projects/network-tunnel-latest/reality/evidence/cli-model-catalog.json",
+    "--worker-model",
+    "gpt-5.6-luna",
+    "--judge-model",
+    "gpt-6-luna",
+    "--effort",
+    "high"
+  ],
+  "exit_code": 0,
+  "started_at": 1796671391.4042788,
+  "ended_at": 1796671392.4905016,
+  "stdout_sha256": "1c10e787d7e0f133fe5d85dc9534616c70131c2b402aeaf98bdf8a958ff95baa",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

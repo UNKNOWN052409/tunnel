@@ -1,0 +1,55 @@
+{
+  "results": [
+    {
+      "args": [
+        "self-test"
+      ],
+      "code": 0,
+      "stdout": "",
+      "stderr": "......................\n----------------------------------------------------------------------\nRan 22 tests in 0.078s\n\nOK\n"
+    },
+    {
+      "args": [
+        "register",
+        "--state",
+        "/root/projects/network-tunnel-latest/artifacts/reality/ablation-cli-04",
+        "--catalog",
+        ".reality-input/cli-model-catalog.json",
+        "--worker-model",
+        "gpt-5.6-luna",
+        "--judge-model",
+        "gpt-6-luna",
+        "--effort",
+        "high"
+      ],
+      "code": 0,
+      "stdout": "{\"actual_model_calls\": 0, \"adapter_sha256\": \"af90ef4079bab1d6ea96f20dadbe2324af75be8376d276d445c4af5b3ac37359\", \"amendment_sha256\": \"77f1553e30276349f81b16464da8c0245f3e4552e13e600b6afadf1ad8c3dc49\", \"runs\": [{\"condition\": \"C\", \"id\": \"7da1f21f8f5d1311d68c71f9\", \"replicate\": 1}, {\"condition\": \"A\", \"id\": \"81d5f1093b995e1cce9fa22f\", \"replicate\": 1}, {\"condition\": \"B\", \"id\": \"4eb80f73a196e4447c34edb9\", \"replicate\": 3}, {\"condition\": \"A\", \"id\": \"e82e6a771b2494724ef5824f\", \"replicate\": 3}, {\"condition\": \"A\", \"id\": \"0a6a304eef554e5db89817f6\", \"replicate\": 2}, {\"condition\": \"C\", \"id\": \"d036341d0a7ec2f59d31172f\", \"replicate\": 3}, {\"condition\": \"B\", \"id\": \"7f7a19071808d01d0c1549c0\", \"replicate\": 2}, {\"condition\": \"C\", \"id\": \"b516dfc511d18f6b53598a3e\", \"replicate\": 2}, {\"condition\": \"B\", \"id\": \"682a830a9503dae2a4519332\", \"replicate\": 1}], \"status\": \"registered_before_inference\", \"worker_evaluations\": 0}\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "check",
+        "--state",
+        "/root/projects/network-tunnel-latest/artifacts/reality/ablation-cli-04",
+        "--amendment-sha",
+        "77f1553e30276349f81b16464da8c0245f3e4552e13e600b6afadf1ad8c3dc49"
+      ],
+      "code": 0,
+      "stdout": "{\"actual_model_calls\": 0, \"receipt_sha256\": \"1aadc11112b117709f42b513bbc67dead9865d4a7ac229c0d16ef20532e62c72\", \"status\": \"offline_passed_inference_unverified\"}\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "capability",
+        "--state",
+        "/root/projects/network-tunnel-latest/artifacts/reality/ablation-cli-04",
+        "--amendment-sha",
+        "77f1553e30276349f81b16464da8c0245f3e4552e13e600b6afadf1ad8c3dc49",
+        "--allow-inference"
+      ],
+      "code": 2,
+      "stdout": "{\"blocker\": \"CLI inference did not satisfy request/response boundary\", \"capability_sha256\": \"9d2a8476e08998098bb15904c59a56d4be4b672feda5b1d6f783aa2d1f5187cd\", \"completed_model_responses\": 0, \"provider_dispatch_attempts\": 0, \"status\": \"blocked\", \"worker_evaluations\": 0}\n",
+      "stderr": ""
+    }
+  ]
+}

@@ -1,8 +1,10 @@
 package resilience
 
 import (
-	"context"
+	"errors"
 	"fmt"
+	"sort"
+	"strings"
 	"sync"
 	"time"
 
@@ -12,16 +14,14 @@ import (
 	"github.com/fabric/fabric-runtime/pkg/runtime/tunnel"
 )
 
-// RecoveryActionInjector holds references to runtime components needed for
-// real recovery action execution. Create one via NewRecoveryActionInjector
-// and pass to RecoveryExecutor via SetActionInjector.
+// RecoveryActionInjector exposes the recovery operations implemented by its
+// components. A component reference alone does not provide a lifecycle action.
 type RecoveryActionInjector struct {
 	mu     sync.RWMutex
 	router *router.RoutingEngine
 	tm     *transport.Manager
 	tunnel *tunnel.Manager
 	sched  *scheduler.Scheduler
-
 }
 
 // NewRecoveryActionInjector creates an injector with the given component refs.
@@ -63,139 +63,167 @@ func (inj *RecoveryActionInjector) SetScheduler(sched *scheduler.Scheduler) {
 	inj.sched = sched
 }
 
-// ReplaceRelay searches for an alternative relay and activates it.
-// Returns the new relay ID on success.
+type recoveryActionUnsupportedError struct {
+	action string
+	target string
+	reason string
+}
+
+func (e *recoveryActionUnsupportedError) Error() string {
+	return fmt.Sprintf("%s target %q: %s: %v", e.action, e.target, e.reason, errors.ErrUnsupported)
+}
+
+func (e *recoveryActionUnsupportedError) Unwrap() error {
+	return errors.ErrUnsupported
+}
+
+func unsupportedRecoveryAction(action, target, reason string) error {
+	return &recoveryActionUnsupportedError{action: action, target: target, reason: reason}
+}
+
+func validateRecoveryTarget(action, target string) error {
+	if strings.TrimSpace(target) == "" {
+		return fmt.Errorf("%s: target must not be empty", action)
+	}
+	return nil
+}
+
+func (inj *RecoveryActionInjector) recoveryRouter(action, target string) (*router.RoutingEngine, error) {
+	if err := validateRecoveryTarget(action, target); err != nil {
+		return nil, err
+	}
+	if inj == nil {
+		return nil, unsupportedRecoveryAction(action, target, "router not available")
+	}
+	inj.mu.RLock()
+	rt := inj.router
+	inj.mu.RUnlock()
+	if rt == nil {
+		return nil, unsupportedRecoveryAction(action, target, "router not available")
+	}
+	return rt, nil
+}
+
+// ReplaceRelay preserves the route-priority operation of this legacy API:
+// currentRelayID identifies a route, and an active alternative gets priority 100.
+// Success records a routing metadata update, not a live relay replacement.
 func (inj *RecoveryActionInjector) ReplaceRelay(currentRelayID string) (string, error) {
-	inj.mu.RLock()
-	defer inj.mu.RUnlock()
-	if inj.router == nil {
-		return "", fmt.Errorf("router not available for ReplaceRelay")
-	}
-	// Find an alternative route that can serve as relay
-	routes := inj.router.ListRoutes(nil)
-	for _, r := range routes {
-		if string(r.ID) != currentRelayID {
-			inj.router.SetRoutePriority(string(r.ID), 100) // boost priority for new relay
-			return string(r.ID), nil
-		}
-	}
-	return "", fmt.Errorf("no alternative relay found for %s", currentRelayID)
+	return inj.prioritizeAlternative("ReplaceRelay", currentRelayID, 100)
 }
 
-// ReplaceRoute activates an alternative route.
-// Returns the new route ID on success.
+// ReplaceRoute sets an active alternative route's priority to 100. Success
+// records the metadata update; it does not establish or validate a connection.
 func (inj *RecoveryActionInjector) ReplaceRoute(routeID string) (string, error) {
-	inj.mu.RLock()
-	defer inj.mu.RUnlock()
-	if inj.router == nil {
-		return "", fmt.Errorf("router not available for ReplaceRoute")
-	}
-	routes := inj.router.ListRoutes(nil)
-	for _, r := range routes {
-		if string(r.ID) != routeID {
-			inj.router.SetRoutePriority(string(r.ID), 100)
-			return string(r.ID), nil
-		}
-	}
-	return "", fmt.Errorf("no alternative route found for %s", routeID)
+	return inj.prioritizeAlternative("ReplaceRoute", routeID, 100)
 }
 
-// Reconnect re-establishes a connection.
+func (inj *RecoveryActionInjector) prioritizeAlternative(action, target string, priority int) (string, error) {
+	rt, err := inj.recoveryRouter(action, target)
+	if err != nil {
+		return "", err
+	}
+	if _, ok := rt.GetRoute(router.RouteID(target)); !ok {
+		return "", fmt.Errorf("%s target %q: %w", action, target, router.ErrRouteNotFound)
+	}
+	routes := rt.ListRoutes(nil)
+	sort.Slice(routes, func(i, j int) bool { return routes[i].ID < routes[j].ID })
+	for _, r := range routes {
+		if string(r.ID) == target || r.State != router.RouteActive {
+			continue
+		}
+		if err := rt.SetRoutePriority(string(r.ID), priority); err != nil {
+			return "", fmt.Errorf("%s alternative %q: %w", action, r.ID, err)
+		}
+		return string(r.ID), nil
+	}
+	return "", fmt.Errorf("%s target %q: %w", action, target, router.ErrNoRouteAvailable)
+}
+
+// Reconnect requires a connection handle, dial/authentication inputs and a
+// caller context, none of which are supplied by this API.
 func (inj *RecoveryActionInjector) Reconnect(target string) error {
-	// Reconnect requires transport-level re-establishment.
-	// Without a live transport manager, this cannot proceed.
-	if inj.tm == nil {
-		return fmt.Errorf("transport manager not available for Reconnect")
+	if err := validateRecoveryTarget("Reconnect", target); err != nil {
+		return err
 	}
-	return nil
+	return unsupportedRecoveryAction("Reconnect", target, "no scoped connection reconnect operation")
 }
 
-// Restart restarts a component via the scheduler if available.
+// Restart requires an owned component lifecycle operation. The scheduler
+// reference cannot restart an arbitrary named component.
 func (inj *RecoveryActionInjector) Restart(component string) error {
-	if inj.sched == nil {
-		return fmt.Errorf("scheduler not available for Restart")
+	if err := validateRecoveryTarget("Restart", component); err != nil {
+		return err
 	}
-	return nil
+	return unsupportedRecoveryAction("Restart", component, "no scoped component restart operation")
 }
 
-// ReloadPlugin reloads a plugin by name.
+// ReloadPlugin reports that no plugin reload operation is wired to this API.
 func (inj *RecoveryActionInjector) ReloadPlugin(name string) error {
-	// Plugin reload requires scheduler or plugin registry
-	return fmt.Errorf("plugin reload not yet supported via injector")
+	if err := validateRecoveryTarget("ReloadPlugin", name); err != nil {
+		return err
+	}
+	return unsupportedRecoveryAction("ReloadPlugin", name, "no plugin reload operation")
 }
 
-// ReloadConfig reloads the runtime configuration.
+// ReloadConfig reports that no configuration reload operation is wired here.
 func (inj *RecoveryActionInjector) ReloadConfig() error {
-	// Config reload requires the config subsystem
-	return fmt.Errorf("config reload not yet supported via injector")
+	return unsupportedRecoveryAction("ReloadConfig", "", "no configuration reload operation")
 }
 
-// ReplaceTransport selects an alternative transport and activates it.
-// Returns the new transport name on success.
+// ReplaceTransport reports unsupported activation. Choosing a registry name
+// cannot switch or authenticate an existing connection.
 func (inj *RecoveryActionInjector) ReplaceTransport(currentTransport string) (string, error) {
-	inj.mu.RLock()
-	defer inj.mu.RUnlock()
-	if inj.tm == nil {
-		return "", fmt.Errorf("transport manager not available for ReplaceTransport")
+	if err := validateRecoveryTarget("ReplaceTransport", currentTransport); err != nil {
+		return "", err
 	}
-	// Get available transports and pick a different one
-	transports := inj.tm.Registry().List()
-	for _, t := range transports {
-		if t.Name != currentTransport {
-			return t.Name, nil
-		}
-	}
-	return "", fmt.Errorf("no alternative transport found for %s", currentTransport)
+	return "", unsupportedRecoveryAction("ReplaceTransport", currentTransport, "no scoped transport activation operation")
 }
 
-// Fallback activates a fallback route for the given component.
-// Returns the fallback route ID on success.
+// Fallback sets an active alternative route's priority to 50. component must
+// identify a registered route; success records only the metadata update.
 func (inj *RecoveryActionInjector) Fallback(component string) (string, error) {
-	inj.mu.RLock()
-	defer inj.mu.RUnlock()
-	if inj.router == nil {
-		return "", fmt.Errorf("router not available for Fallback")
-	}
-	routes := inj.router.ListRoutes(nil)
-	for _, r := range routes {
-		if string(r.ID) != component {
-			inj.router.SetRoutePriority(string(r.ID), 50)
-			return string(r.ID), nil
-		}
-	}
-	return "", fmt.Errorf("no fallback route for %s", component)
+	return inj.prioritizeAlternative("Fallback", component, 50)
 }
 
-// Isolate applies an isolation level to a target component.
+// Isolate supports hard isolation of a registered route by blocking new route
+// selections. It does not stop a component or terminate established streams.
 func (inj *RecoveryActionInjector) Isolate(target string, level IsolationLevel, reason string) error {
-	inj.mu.RLock()
-	defer inj.mu.RUnlock()
-	if inj.router != nil {
-		inj.router.BlockRoute(target)
+	rt, err := inj.recoveryRouter("Isolate", target)
+	if err != nil {
+		return err
+	}
+	if level < IsolationNone || level > IsolationTerminate {
+		return fmt.Errorf("Isolate target %q: invalid isolation level %d", target, level)
+	}
+	if level != IsolationHard {
+		return unsupportedRecoveryAction("Isolate", target, "only hard route isolation is implemented")
+	}
+	if err := rt.BlockRoute(target); err != nil {
+		return fmt.Errorf("Isolate target %q: %w", target, err)
 	}
 	return nil
 }
 
-// GracefulShutdown performs a controlled shutdown of a component.
+// GracefulShutdown cannot drain a named component through the global scheduler.
+// This API has neither a scoped lifecycle handle nor the caller's context.
 func (inj *RecoveryActionInjector) GracefulShutdown(component string, timeout time.Duration) error {
-	inj.mu.RLock()
-	defer inj.mu.RUnlock()
-	if inj.sched != nil {
-		ctx, cancel := context.WithTimeout(context.Background(), timeout)
-		defer cancel()
-		_ = inj.sched.Drain(ctx)
+	if err := validateRecoveryTarget("GracefulShutdown", component); err != nil {
+		return err
 	}
-	return nil
+	if timeout <= 0 {
+		return fmt.Errorf("GracefulShutdown target %q: timeout must be positive", component)
+	}
+	return unsupportedRecoveryAction("GracefulShutdown", component, "no scoped component drain operation")
 }
 
-// SafeTermination force-terminates a component with resource cleanup.
+// SafeTermination cannot terminate a named component through the global
+// scheduler. It never stops unrelated runtime work.
 func (inj *RecoveryActionInjector) SafeTermination(component string, timeout time.Duration) error {
-	inj.mu.RLock()
-	defer inj.mu.RUnlock()
-	if inj.sched != nil {
-		ctx, cancel := context.WithTimeout(context.Background(), timeout)
-		defer cancel()
-		_ = inj.sched.Stop(ctx)
+	if err := validateRecoveryTarget("SafeTermination", component); err != nil {
+		return err
 	}
-	return nil
+	if timeout <= 0 {
+		return fmt.Errorf("SafeTermination target %q: timeout must be positive", component)
+	}
+	return unsupportedRecoveryAction("SafeTermination", component, "no scoped component termination operation")
 }

@@ -1,0 +1,9 @@
+usage: ablation_cli.py [-h] [--root ROOT] [--state STATE] [--catalog CATALOG]
+                       [--worker-model WORKER_MODEL]
+                       [--judge-model JUDGE_MODEL] [--effort {high}]
+                       [--upstream UPSTREAM] [--amendment-sha AMENDMENT_SHA]
+                       [--capability-sha CAPABILITY_SHA] [--id ID]
+                       [--codex CODEX] [--cli-root CLI_ROOT] [--go GO]
+                       [--auth-home AUTH_HOME] [--allow-inference]
+                       {register,check,capability,worker,judge,scorecard,self-test}
+ablation_cli.py: error: the following arguments are required: mode

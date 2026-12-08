@@ -1,0 +1,33 @@
+{
+  "commits": [
+    {
+      "sha": "998b7aa462d23c1fe056ac0927ae528cde3c4e05",
+      "subject": "Initial commit: fabric-runtime network tunnel project"
+    },
+    {
+      "sha": "bc708b2da07838d8ff6b764a9dfe0d5eb0f54d4e",
+      "subject": "Move documentation into docs/ so code is visible at repo root"
+    },
+    {
+      "sha": "9896c4103089319590b3627ace34e5435db5466d",
+      "subject": "Phase 18.7.1 — Runtime Orchestrator"
+    },
+    {
+      "sha": "abd85c6312d8652263f8b90554c7466e78005a6c",
+      "subject": "Clean up 69 unused-import workarounds and add tests for 14 previously untested packages"
+    },
+    {
+      "sha": "4c0d825006615273d4c44ac52f37c853fabafa12",
+      "subject": "Address remaining रफ-पट्टी items and add deep cross-subsystem integration tests"
+    },
+    {
+      "sha": "1badc40a05221ba1b1c1a116c5bd74594a576e06",
+      "subject": "auto: backup 2026-10-03 15:45"
+    }
+  ],
+  "finding_headings": 98,
+  "historical_fixed_or_resolved": 27,
+  "limits": "Six available commits and report status labels cannot establish every historical bug. Includes non-code process/documentation findings.",
+  "unique_finding_ids": 89,
+  "historical_fixed_or_resolved_unique_ids": 27
+}

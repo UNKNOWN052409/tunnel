@@ -1,0 +1,5 @@
+{"path": "artifacts/reality/task-security.json", "mode": "security", "exit_code": 0, "hostname": "studio-dracmac-d-02-281386-29af-9bd545bf9-p9zr6", "started_at": 1796643304.0718064, "ended_at": 1796643324.6023278}
+ok  	github.com/fabric/fabric-runtime/pkg/runtime/security	7.477s
+ok  	github.com/fabric/fabric-runtime/pkg/runtime/control	2.456s
+ok  	github.com/fabric/fabric-runtime/cmd/fabricd	1.087s
+

@@ -1,0 +1,261 @@
+[
+  {
+    "id": "transport",
+    "code": 1,
+    "seconds": 64.66216696391348,
+    "results": [
+      {
+        "code": 1,
+        "stdout": "ok  \tgithub.com/fabric/fabric-runtime/pkg/runtime/transport\t1.530s\nok  \tgithub.com/fabric/fabric-runtime/pkg/runtime/transport/future\t1.038s\n--- FAIL: TestCONNECTRejectsInvalidResponsesWithoutDraining (0.10s)\n    --- FAIL: TestCONNECTRejectsInvalidResponsesWithoutDraining/bad_header (0.00s)\n        connect_test.go:397: invalid response returned a tunnel\nFAIL\nFAIL\tgithub.com/fabric/fabric-runtime/pkg/runtime/transport/http11\t1.431s\nok  \tgithub.com/fabric/fabric-runtime/pkg/runtime/transport/socks5\t1.031s\nok  \tgithub.com/fabric/fabric-runtime/pkg/runtime/transport/tcp\t1.062s\nok  \tgithub.com/fabric/fabric-runtime/pkg/runtime/transport/tls\t1.670s\nok  \tgithub.com/fabric/fabric-runtime/pkg/runtime/transport/udp\t1.543s\nok  \tgithub.com/fabric/fabric-runtime/pkg/runtime/transport/uds\t1.036s\nok  \tgithub.com/fabric/fabric-runtime/pkg/runtime/tunnel\t1.544s\nFAIL\n",
+        "stderr": ""
+      }
+    ],
+    "tarKeys": [
+      ".elastic.stdout",
+      ".elastic.stderr",
+      "artifacts/reality/task-transport.json"
+    ]
+  },
+  {
+    "id": "forward",
+    "code": 0,
+    "seconds": 8.072296401951462,
+    "results": [
+      {
+        "code": 0,
+        "stdout": "ok  \tgithub.com/fabric/fabric-runtime/pkg/runtime/forward\t4.824s\n?   \tgithub.com/fabric/fabric-runtime/cmd/fabric\t[no test files]\n",
+        "stderr": ""
+      }
+    ],
+    "tarKeys": [
+      ".elastic.stdout",
+      ".elastic.stderr",
+      "artifacts/reality/task-forward.json"
+    ]
+  },
+  {
+    "id": "build-forward",
+    "code": 0,
+    "seconds": 29.996481796028093,
+    "results": [
+      {
+        "code": 0,
+        "stdout": "",
+        "stderr": ""
+      }
+    ],
+    "tarKeys": [
+      ".elastic.stdout",
+      ".elastic.stderr",
+      "artifacts/reality/task-build-forward.json",
+      "artifacts/reality/fabric"
+    ]
+  },
+  {
+    "id": "regression-0",
+    "code": 1,
+    "seconds": 24.03872307499114,
+    "results": [
+      {
+        "code": 1,
+        "stdout": "ok  \tgithub.com/fabric/fabric-runtime/pkg/runtime\t1.169s\nok  \tgithub.com/fabric/fabric-runtime/pkg/runtime/core\t1.011s\nok  \tgithub.com/fabric/fabric-runtime/pkg/runtime/hardware\t1.020s\nok  \tgithub.com/fabric/fabric-runtime/pkg/runtime/knowledge/decision\t1.015s\nok  \tgithub.com/fabric/fabric-runtime/pkg/runtime/memory\t1.118s\nok  \tgithub.com/fabric/fabric-runtime/pkg/runtime/optimize/io\t1.012s\nok  \tgithub.com/fabric/fabric-runtime/pkg/runtime/orchestrator\t2.122s\n--- FAIL: TestSubmitAndExecuteTask (0.01s)\npanic: runtime error: integer divide by zero [recovered, repanicked]\n\ngoroutine 250 [running]:\ntesting.tRunner.func1.2({0x6f1cc0, 0x91d800})\n\t/tmp/fabric-audit-tools/go/src/testing/testing.go:1974 +0x419\ntesting.tRunner.func1()\n\t/tmp/fabric-audit-tools/go/src/testing/testing.go:1977 +0x67f\npanic({0x6f1cc0?, 0x91d800?})\n\t/tmp/fabric-audit-tools/go/src/runtime/panic.go:860 +0x13a\ngithub.com/fabric/fabric-runtime/pkg/runtime/scheduler.(*ShardedQueue).shardFor(...)\n\t/tmp/fabric-elastic/8dc57f29538d0d086cbceda4/11a0e7bd4b76406bbcaa6a2641a318e5-283179ne/pkg/runtime/scheduler/sharded_queue.go:81\ngithub.com/fabric/fabric-runtime/pkg/runtime/scheduler.(*ShardedQueue).Push(0xc0001eb200, 0xc0001feb40)\n\t/tmp/fabric-elastic/8dc57f29538d0d086cbceda4/11a0e7bd4b76406bbcaa6a2641a318e5-283179ne/pkg/runtime/scheduler/sharded_queue.go:90 +0x17c\ngithub.com/fabric/fabric-runtime/pkg/runtime/scheduler.(*Scheduler).pushGlobal(0xc0001edb20, 0xc0001feb40)\n\t/tmp/fabric-elastic/8dc57f29538d0d086cbceda4/11a0e7bd4b76406bbcaa6a2641a318e5-283179ne/pkg/runtime/scheduler/scheduler.go:413 +0x48\ngithub.com/fabric/fabric-runtime/pkg/runtime/scheduler.(*Scheduler).Submit(0xc0001edb20, {0x746ed0, 0xc0000601c0}, 0x0, 0xc00021c1b0)\n\t/tmp/fabric-elastic/8dc57f29538d0d086cbceda4/11a0e7bd4b76406bbcaa6a2641a318e5-283179ne/pkg/runtime/scheduler/scheduler.go:261 +0x3f8\ngithub.com/fabric/fabric-runtime/pkg/runtime/scheduler.TestSubmitAndExecuteTask(0xc000228b48)\n\t/tmp/fabric-elastic/8dc57f29538d0d086cbceda4/11a0e7bd4b76406bbcaa6a2641a318e5-283179ne/pkg/runtime/scheduler/scheduler_test.go:37 +0x368\ntesting.tRunner(0xc000228b48, 0x741350)\n\t/tmp/fabric-audit-tools/go/src/testing/testing.go:2036 +0x21d\ncreated by testing.(*T).Run in goroutine 1\n\t/tmp/fabric-audit-tools/go/src/testing/testing.go:2101 +0xb13\nFAIL\tgithub.com/fabric/fabric-runtime/pkg/runtime/scheduler\t3.019s\nFAIL\n",
+        "stderr": ""
+      }
+    ],
+    "tarKeys": [
+      ".elastic.stdout",
+      ".elastic.stderr",
+      "artifacts/reality/task-packages.json"
+    ]
+  },
+  {
+    "id": "regression-2",
+    "code": 0,
+    "seconds": 25.22743069799617,
+    "results": [
+      {
+        "code": 0,
+        "stdout": "ok  \tgithub.com/fabric/fabric-runtime/pkg/runtime/automation\t1.042s\nok  \tgithub.com/fabric/fabric-runtime/pkg/runtime/distributed\t3.717s\nok  \tgithub.com/fabric/fabric-runtime/pkg/runtime/icee\t1.030s\nok  \tgithub.com/fabric/fabric-runtime/pkg/runtime/knowledge/policy\t1.016s\nok  \tgithub.com/fabric/fabric-runtime/pkg/runtime/optimize\t1.016s\nok  \tgithub.com/fabric/fabric-runtime/pkg/runtime/optimize/resource\t1.015s\nok  \tgithub.com/fabric/fabric-runtime/pkg/runtime/plugin\t1.122s\nok  \tgithub.com/fabric/fabric-runtime/tools/contracts\t1.095s\n",
+        "stderr": ""
+      }
+    ],
+    "tarKeys": [
+      ".elastic.stdout",
+      ".elastic.stderr",
+      "artifacts/reality/task-packages.json"
+    ]
+  },
+  {
+    "id": "security",
+    "code": 0,
+    "seconds": 6.318549140007235,
+    "results": [
+      {
+        "code": 0,
+        "stdout": "ok  \tgithub.com/fabric/fabric-runtime/pkg/runtime/security\t4.238s\n",
+        "stderr": ""
+      }
+    ],
+    "tarKeys": [
+      ".elastic.stdout",
+      ".elastic.stderr",
+      "artifacts/reality/task-packages.json"
+    ]
+  },
+  {
+    "id": "invariants",
+    "code": 0,
+    "seconds": 8.489090644055977,
+    "results": [
+      {
+        "code": 0,
+        "stdout": "",
+        "stderr": "tyTests.test_snapshot_cannot_substitute_a_different_model_file) ... ok\ntest_source_changed_between_captures_invalidates_receipt (test_invariants.EvidenceIntegrityTests.test_source_changed_between_captures_invalidates_receipt) ... ok\ntest_state_budget_exhaustion_cannot_be_called_model_proof (test_invariants.EvidenceIntegrityTests.test_state_budget_exhaustion_cannot_be_called_model_proof) ... ok\ntest_unexpected_model_error_is_json_failure_instead_of_fake_receipt_success (test_invariants.EvidenceIntegrityTests.test_unexpected_model_error_is_json_failure_instead_of_fake_receipt_success) ... ok\ntest_witness_replay_rejects_fabricated_states_and_actions (test_invariants.EvidenceIntegrityTests.test_witness_replay_rejects_fabricated_states_and_actions) ... ok\ntest_all_stale_frame_kinds_are_exercised_for_each_window (test_invariants.GenerationFalsificationTests.test_all_stale_frame_kinds_are_exercised_for_each_window) ... ok\ntest_matching_generation_frames_really_apply_instead_of_dropping_everything (test_invariants.GenerationFalsificationTests.test_matching_generation_frames_really_apply_instead_of_dropping_everything) ... ok\ntest_missing_tag_is_falsified_separately_for_credit_data_fin_and_reset (test_invariants.GenerationFalsificationTests.test_missing_tag_is_falsified_separately_for_credit_data_fin_and_reset) ... ok\ntest_forged_in_range_credit_is_a_counterexample_to_unconditional_conservation (test_invariants.GuardProbeTests.test_forged_in_range_credit_is_a_counterexample_to_unconditional_conservation) ... ok\ntest_invalid_current_generation_frames_do_not_leave_active_bad_counters (test_invariants.GuardProbeTests.test_invalid_current_generation_frames_do_not_leave_active_bad_counters) ... ok\ntest_cancel_without_wake_is_falsified_for_each_actual_wait_class (test_invariants.QueueAndWakeFalsificationTests.test_cancel_without_wake_is_falsified_for_each_actual_wait_class) ... ok\ntest_closed_waiters_have_a_bounded_completion_schedule (test_invariants.QueueAndWakeFalsificationTests.test_closed_waiters_have_a_bounded_completion_schedule) ... ok\ntest_missing_capacity_guard_produces_a_concrete_overflow (test_invariants.QueueAndWakeFalsificationTests.test_missing_capacity_guard_produces_a_concrete_overflow) ... ok\ntest_queue_saturation_and_close_have_exhaustive_graphs (test_invariants.QueueAndWakeFalsificationTests.test_queue_saturation_and_close_have_exhaustive_graphs) ... ok\n\n----------------------------------------------------------------------\nRan 24 tests in 4.336s\n\nOK\n"
+      },
+      {
+        "code": 0,
+        "stdout": "ration\",\"classification\":\"guard-policy counterexample, not a trace of the honest-peer model or an executed Go probe\",\"guard_accepts\":true,\"injected_current_generation_CRD\":1,\"partition_after\":9,\"window\":8},\"window\":8},{\"amounts_checked\":[0,1,2,3,4,5,6,7,8,9,2147483647,2147483648,4294967295],\"counterexample\":{\"after\":-1,\"amount\":1,\"before\":0,\"connection_active\":true,\"kind\":\"DATA\",\"violation\":\"active_credit_bounds\"},\"counterexamples_by_violation\":{\"active_credit_bounds\":{\"after\":-1,\"amount\":1,\"before\":0,\"connection_active\":true,\"kind\":\"DATA\",\"violation\":\"active_credit_bounds\"}},\"counts\":{\"active\":153,\"cases\":234,\"rejected\":81},\"exhaustive\":true,\"model\":\"wire_guard_probe\",\"mutation\":\"missing_data_guard\",\"status\":\"counterexample\",\"unconditional_conservation_counterexample\":{\"after\":{\"pending_credits\":0,\"queued_DATA\":8,\"receiver_buffer\":0,\"sender_credit\":1},\"before\":{\"pending_credits\":0,\"queued_DATA\":8,\"receiver_buffer\":0,\"sender_credit\":0},\"claim_refuted\":\"conservation without protocol-conforming credit generation\",\"classification\":\"guard-policy counterexample, not a trace of the honest-peer model or an executed Go probe\",\"guard_accepts\":true,\"injected_current_generation_CRD\":1,\"partition_after\":9,\"window\":8},\"window\":8}]},\"schema_version\":1,\"scope\":{\"claim\":\"bounded_MODEL_proof_only; no Go-program equivalence proof\",\"credit\":{\"abstraction\":\"Unit-byte frames; one outstanding writer reservation and reader credit reservation. Tokens are indistinguishable.\",\"active\":\"A negotiated, open direction before FIN/RST/shutdown, with protocol-conforming peers.\",\"equation\":\"sender_credit + queued_DATA + receiver_buffer + pending_credits = advertised_window\",\"not_proved\":\"Arbitrary chunk sizes, byte contents/order, Go atomic interleavings, locks, FIN draining and abort accounting.\",\"peer_assumption\":\"Authenticated peers can still forge in-range CRD. Conservation assumes honest credit production; range checks alone do not prove it.\",\"pending_credits\":\"credit_reserved + credit_queue + wire_credit; includes consumed bytes blocked before CRD enqueue\",\"queued_DATA\":\"reserved + data_queue + wire_data; includes a writer blocked before enqueue and a frame in flight\",\"receiver_equation\":\"receiver_credit + receiver_buffer = advertised_window\"},\"decomposition\":\"Credit, generation isolation and queue/wakeup graphs are separate; their composition is not proved.\",\"excluded\":[\"64-bit generation exhaustion, SYN/ACK negotiation, concurrent ID allocation and generation-array indexing\",\"Go memory model/data races, mutex ordering, OS/TLS/network behavior and session lifecycle composition\",\"Exact frame-size arithmetic, allocation behavior, hardware faults and real deadline duration\",\"Unbounded windows/capacities, arbitrary executions beyond these finite graphs, or scaling proof to Go queue capacity 256\"],\"generations\":\"One recycled ID, generations 1 then 2, at most one delayed frame of each CRD/DATA/FIN/RST kind; old-frame production is abstracted, not composed with the credit graph. Adversarial delayed delivery overapproximates wire ordering.\",\"path_counting\":\"Cycles permit infinitely many walks. Counts are reachable states, examined edges and one shortest discovery path per state, not all execution walks.\",\"queue\":\"Finite data/control frame queues, one in-flight frame per credit-model direction. Capacity guards and saturated-reset shutdown are modeled; not Go heap/RSS or goroutine bounds.\",\"wakeup\":\"Close/cancel makes every represented waiter completion enabled. At most two scheduled completion steps suffice (one reader and one mutex-serialized writer/flush), assuming the scheduler runs them; no wall-clock or universal fairness proof.\"},\"source_binding\":{\"after\":{\"pkg/runtime/tunnel/channel.go\":{\"bytes\":23595,\"sha256\":\"d9709450f7fe7cae4bc1b129caaca24b0bcc57b48e6da39fae57d9508bf843a4\"},\"pkg/runtime/tunnel/stream_properties_test.go\":{\"bytes\":8955,\"sha256\":\"5c1ca34a8d0a1f454ec2d2f23b955004a743a8bfd6d8582fc8be2180b766d54d\"},\"tools/reality/invariants.py\":{\"bytes\":36650,\"sha256\":\"260e11e71167d5510df8ab27f6ab4cef8113c22d52299f3041c8f594eb17ad88\"},\"tools/reality/test_invariants.py\":{\"bytes\":20030,\"sha256\":\"cf387854d48ecc000bfec92db7ef6d5bde2bfd2189e2e0d7ab3f01487b8e41ca\"}},\"before\":{\"pkg/runtime/tunnel/channel.go\":{\"bytes\":23595,\"sha256\":\"d9709450f7fe7cae4bc1b129caaca24b0bcc57b48e6da39fae57d9508bf843a4\"},\"pkg/runtime/tunnel/stream_properties_test.go\":{\"bytes\":8955,\"sha256\":\"5c1ca34a8d0a1f454ec2d2f23b955004a743a8bfd6d8582fc8be2180b766d54d\"},\"tools/reality/invariants.py\":{\"bytes\":36650,\"sha256\":\"260e11e71167d5510df8ab27f6ab4cef8113c22d52299f3041c8f594eb17ad88\"},\"tools/reality/test_invariants.py\":{\"bytes\":20030,\"sha256\":\"cf387854d48ecc000bfec92db7ef6d5bde2bfd2189e2e0d7ab3f01487b8e41ca\"}},\"executing_model_matches_snapshot\":true,\"executing_model_sha256\":\"260e11e71167d5510df8ab27f6ab4cef8113c22d52299f3041c8f594eb17ad88\",\"expected_channel_sha256\":null,\"expected_matches\":true,\"matches_authoring_snapshot\":{\"pkg/runtime/tunnel/channel.go\":false,\"pkg/runtime/tunnel/stream_properties_test.go\":false},\"meaning\":\"Hashes bind this receipt to source bytes, not Go/model equivalence. Before/after captures cannot exclude transient changes between reads.\",\"reviewed_authoring_snapshot\":{\"pkg/runtime/tunnel/channel.go\":\"ea9e5321393a7d8733c985c5bbc77036d13dd5937df645415487a1e07235945b\",\"pkg/runtime/tunnel/stream_properties_test.go\":\"fd368bfbb8fc12cb997e6adfbe1d852c950b2b35b742aa48e42cff0fd3d95ff0\"},\"unchanged_at_capture_points\":true},\"status\":\"bounded_MODEL_pass\"}\n",
+        "stderr": ""
+      }
+    ],
+    "tarKeys": [
+      ".elastic.stdout",
+      ".elastic.stderr",
+      "artifacts/reality/task-invariants.json"
+    ]
+  },
+  {
+    "id": "tunnel-stress",
+    "code": 0,
+    "seconds": 11.780129139006021,
+    "results": [
+      {
+        "code": 0,
+        "stdout": "ok  \tgithub.com/fabric/fabric-runtime/pkg/runtime/tunnel\t9.107s\n",
+        "stderr": ""
+      }
+    ],
+    "tarKeys": [
+      ".elastic.stdout",
+      ".elastic.stderr",
+      "artifacts/reality/task-tunnel-stress.json"
+    ]
+  },
+  {
+    "id": "security-fuzz",
+    "code": 1,
+    "seconds": 44.824451980006415,
+    "results": [
+      {
+        "code": 1,
+        "stdout": "--- FAIL: FuzzZTEngineRequestIsolation (0.00s)\n    truncate /tmp/fuzz-355129915: file too large\nFAIL\nexit status 1\nFAIL\tgithub.com/fabric/fabric-runtime/pkg/runtime/security\t0.004s\n",
+        "stderr": ""
+      }
+    ],
+    "tarKeys": [
+      ".elastic.stdout",
+      ".elastic.stderr",
+      "artifacts/reality/task-security-fuzz.json"
+    ]
+  },
+  {
+    "id": "api",
+    "code": 0,
+    "seconds": 15.346839749996434,
+    "results": [
+      {
+        "code": 0,
+        "stdout": "ok  \tgithub.com/fabric/fabric-runtime/pkg/runtime/api\t2.936s\n",
+        "stderr": ""
+      }
+    ],
+    "tarKeys": [
+      ".elastic.stdout",
+      ".elastic.stderr",
+      "artifacts/reality/task-api.json"
+    ]
+  },
+  {
+    "id": "vet",
+    "code": 0,
+    "seconds": 15.106108448002487,
+    "results": [
+      {
+        "code": 0,
+        "stdout": "",
+        "stderr": ""
+      }
+    ],
+    "tarKeys": [
+      ".elastic.stdout",
+      ".elastic.stderr",
+      "artifacts/reality/task-vet.json"
+    ]
+  },
+  {
+    "id": "mutation-flush-priority",
+    "code": 0,
+    "seconds": 63.61256043706089,
+    "results": [
+      {
+        "code": 0,
+        "stdout": "",
+        "stderr": "test_anchors_fail_closed_and_do_not_change_parent (__main__.SelfTests.test_anchors_fail_closed_and_do_not_change_parent) ... ok\ntest_baseline_requires_named_pass (__main__.SelfTests.test_baseline_requires_named_pass) ... ok\ntest_digest_binds_paths_and_contents (__main__.SelfTests.test_digest_binds_paths_and_contents) ... ok\ntest_expected_assertion_kills_only_named_test (__main__.SelfTests.test_expected_assertion_kills_only_named_test) ... ok\ntest_panics_timeouts_build_errors_are_not_kills (__main__.SelfTests.test_panics_timeouts_build_errors_are_not_kills) ... ok\ntest_snapshot_rejects_symlinks_and_embedded_inputs (__main__.SelfTests.test_snapshot_rejects_symlinks_and_embedded_inputs) ... ok\ntest_source_copy_and_security_omission (__main__.SelfTests.test_source_copy_and_security_omission) ... ok\ntest_subtest_message_and_failure_are_both_required (__main__.SelfTests.test_subtest_message_and_failure_are_both_required) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.009s\n\nOK\n"
+      },
+      {
+        "code": 0,
+        "stdout": "\"path\": \"pkg/runtime/transport/transport.go\",\n      \"sha256\": \"6957ddd363a1bec7cc7708af9f416e722ffe8d596b5e56aabcf7ade5178b371d\"\n    },\n    {\n      \"bytes\": 13594,\n      \"path\": \"pkg/runtime/transport/transport_test.go\",\n      \"sha256\": \"c82d8f89acf2e2a383dd2fb6f267f6bbfdf00aa792e0da92d317f17897054aa3\"\n    },\n    {\n      \"bytes\": 23742,\n      \"path\": \"pkg/runtime/transport/udp/reality_test.go\",\n      \"sha256\": \"4a72f5fea3ae5ba317d34e648542ced41877b251b4a06787b0a8ffd7bf488376\"\n    },\n    {\n      \"bytes\": 13422,\n      \"path\": \"pkg/runtime/transport/udp/udp.go\",\n      \"sha256\": \"1b789e62b2f1d3773bd7d1b7943fa5e0087be02baea8a81b00233c26bd8f7d4b\"\n    },\n    {\n      \"bytes\": 1535,\n      \"path\": \"pkg/runtime/transport/udp/udp_test.go\",\n      \"sha256\": \"82fc8448dff0464157a1b0987fda359da8aa2d4f053eb2b5101fb50f2e3a69f2\"\n    },\n    {\n      \"bytes\": 2589,\n      \"path\": \"pkg/runtime/transport/uds/uds.go\",\n      \"sha256\": \"8973e36ee5481408d517867c1b0b5e28e1a60e8120fb7b0da10e2a7124f1aaa8\"\n    },\n    {\n      \"bytes\": 1588,\n      \"path\": \"pkg/runtime/transport/uds/uds_test.go\",\n      \"sha256\": \"a1416cdf7c74d6312899832c1a4a9c484754a7c67c99bb169338c3c68c6764bd\"\n    },\n    {\n      \"bytes\": 23595,\n      \"path\": \"pkg/runtime/tunnel/channel.go\",\n      \"sha256\": \"d9709450f7fe7cae4bc1b129caaca24b0bcc57b48e6da39fae57d9508bf843a4\"\n    },\n    {\n      \"bytes\": 20254,\n      \"path\": \"pkg/runtime/tunnel/client.go\",\n      \"sha256\": \"67250efd40dcfee1b63d69e20e3a1d9d70387b551d0b260c58892ee18ece2ac4\"\n    },\n    {\n      \"bytes\": 773,\n      \"path\": \"pkg/runtime/tunnel/identity_policy_test.go\",\n      \"sha256\": \"9fa14b242c3080dc805a4213aff455c44ec65042a7251a539d0fa6d836eb0499\"\n    },\n    {\n      \"bytes\": 6256,\n      \"path\": \"pkg/runtime/tunnel/lifecycle.go\",\n      \"sha256\": \"78d8cd9d15aca2e11faef58df0c416be2ac4509fe7dd16067dd74e58798d8a5e\"\n    },\n    {\n      \"bytes\": 4333,\n      \"path\": \"pkg/runtime/tunnel/reality_test.go\",\n      \"sha256\": \"5346bed8c4db7a0da6502564236aac80012a136123f59537abee6812df7a81b3\"\n    },\n    {\n      \"bytes\": 4735,\n      \"path\": \"pkg/runtime/tunnel/registry.go\",\n      \"sha256\": \"4304e2a0a08c88ff2dab31003c0d30b21fc7b0d5c220ef97c0c380f285009ad0\"\n    },\n    {\n      \"bytes\": 7576,\n      \"path\": \"pkg/runtime/tunnel/reliability.go\",\n      \"sha256\": \"f977b31ff654e874b8875147895e02ea109736ade0db86226579604f8dc2ba38\"\n    },\n    {\n      \"bytes\": 13169,\n      \"path\": \"pkg/runtime/tunnel/session.go\",\n      \"sha256\": \"c7e370d06cc21c80daa4612e291a7b8d208d74f65cc2be0a6fda47be79618299\"\n    },\n    {\n      \"bytes\": 4881,\n      \"path\": \"pkg/runtime/tunnel/session_lifecycle_test.go\",\n      \"sha256\": \"d98679f3b8333bf329e3346070811d1c4bdb7d873cdaf16b27c638bf580d4e88\"\n    },\n    {\n      \"bytes\": 19048,\n      \"path\": \"pkg/runtime/tunnel/session_properties_test.go\",\n      \"sha256\": \"c3df34faf4b35854e04e5a172f5424ee7494332fecc38f9aa67c2d1187e3991d\"\n    },\n    {\n      \"bytes\": 8955,\n      \"path\": \"pkg/runtime/tunnel/stream_properties_test.go\",\n      \"sha256\": \"5c1ca34a8d0a1f454ec2d2f23b955004a743a8bfd6d8582fc8be2180b766d54d\"\n    },\n    {\n      \"bytes\": 9749,\n      \"path\": \"pkg/runtime/tunnel/tunnel.go\",\n      \"sha256\": \"53fd96eb34f7e3cea25065b55422e89c99d36f8284b2b18fa363f621734142e0\"\n    },\n    {\n      \"bytes\": 14447,\n      \"path\": \"pkg/runtime/tunnel/tunnel_test.go\",\n      \"sha256\": \"a4ac3ce949121499e154516437a2ce14b0fa13ae037e6db408b77e46422987fe\"\n    },\n    {\n      \"bytes\": 22354,\n      \"path\": \"pkg/runtime/twin/core_types.go\",\n      \"sha256\": \"1c481dffaef22ae911ec0b4b7c3fd8bd0931107d0888f1fbc60114cff142a67e\"\n    },\n    {\n      \"bytes\": 860,\n      \"path\": \"pkg/runtime/twin/doc.go\",\n      \"sha256\": \"fa3d52cf59a2c66bba6a5e65ba725c7d63041880acb0e5d6cb81c188462cbd26\"\n    },\n    {\n      \"bytes\": 9168,\n      \"path\": \"pkg/runtime/twin/graph.go\",\n      \"sha256\": \"30332eac4be6b320b5f8f7e24e6f0ecaf9f41603a1f37afaa57ea289dccee3eb\"\n    },\n    {\n      \"bytes\": 7129,\n      \"path\": \"pkg/runtime/twin/history.go\",\n      \"sha256\": \"1f4ee3e01b5ff307aa9b1b4b202d316072be27a95119f1daa93b55357cc8d07c\"\n    },\n    {\n      \"bytes\": 12320,\n      \"path\": \"pkg/runtime/twin/models.go\",\n      \"sha256\": \"048155657475022c30f6c99af9409da34af01a11a0e001340fffac8aa0acf534\"\n    },\n    {\n      \"bytes\": 12878,\n      \"path\": \"pkg/runtime/twin/prediction.go\",\n      \"sha256\": \"d76669496a1754c0dddaa9177f1b36f1c80c444ce90de69f773ea57113d82945\"\n    },\n    {\n      \"bytes\": 6895,\n      \"path\": \"pkg/runtime/twin/simulation.go\",\n      \"sha256\": \"cf9624d1a835075fd5fb313062deb6705741b114e74af6f0d92359f758692bc6\"\n    },\n    {\n      \"bytes\": 31320,\n      \"path\": \"pkg/runtime/twin/twin_test.go\",\n      \"sha256\": \"80d17946813677ae1147ffd9e96592652dd3111819f9e06c4f884b0cf9169304\"\n    }\n  ],\n  \"source_root\": \"/tmp/fabric-elastic/ac380415d0ec43de7d5d0b66/71ee3887dee746a3a46e8a7121c204ed-nl7yncnz\",\n  \"started_unix_ns\": 1796640590853967789,\n  \"test_processes_started\": 2,\n  \"tool\": \"regression_mutations\",\n  \"tool_sha256\": \"db853dab7e1b1f3a5fb642d9a416a4759a1fbeec14a971be6ddfaeb24c90ca19\",\n  \"toolchain\": {\n    \"argv\": [\n      \"/tmp/fabric-audit-tools/go/bin/go\",\n      \"version\"\n    ],\n    \"captured_log_bytes\": 32,\n    \"captured_log_sha256\": \"8ccf388c477b87cd5032fe803a73f16df6ed23ec5e3fcfea99800136c2d18bb7\",\n    \"cwd\": \"/tmp/fabric-regressions-kwmfnlu5\",\n    \"elapsed_seconds\": 0.009241306106559932,\n    \"ended_unix_ns\": 1796640591086705730,\n    \"log\": \"go version go1.26.3 linux/amd64\\n\",\n    \"pid\": 416540,\n    \"returncode\": 0,\n    \"started_unix_ns\": 1796640591077462961,\n    \"stop_reason\": null\n  }\n}\n",
+        "stderr": ""
+      }
+    ],
+    "tarKeys": [
+      ".elastic.stdout",
+      ".elastic.stderr",
+      "artifacts/reality/task-mutation-flush-priority.json"
+    ]
+  },
+  {
+    "id": "mutation-registry-encryption",
+    "code": 1,
+    "seconds": 0.822903391032014,
+    "results": [
+      {
+        "code": 0,
+        "stdout": "",
+        "stderr": "test_anchors_fail_closed_and_do_not_change_parent (__main__.SelfTests.test_anchors_fail_closed_and_do_not_change_parent) ... ok\ntest_baseline_requires_named_pass (__main__.SelfTests.test_baseline_requires_named_pass) ... ok\ntest_digest_binds_paths_and_contents (__main__.SelfTests.test_digest_binds_paths_and_contents) ... ok\ntest_expected_assertion_kills_only_named_test (__main__.SelfTests.test_expected_assertion_kills_only_named_test) ... ok\ntest_panics_timeouts_build_errors_are_not_kills (__main__.SelfTests.test_panics_timeouts_build_errors_are_not_kills) ... ok\ntest_snapshot_rejects_symlinks_and_embedded_inputs (__main__.SelfTests.test_snapshot_rejects_symlinks_and_embedded_inputs) ... ok\ntest_source_copy_and_security_omission (__main__.SelfTests.test_source_copy_and_security_omission) ... ok\ntest_subtest_message_and_failure_are_both_required (__main__.SelfTests.test_subtest_message_and_failure_are_both_required) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.008s\n\nOK\n"
+      },
+      {
+        "code": 2,
+        "stdout": "  \"path\": \"pkg/runtime/transport/tls/reality_test.go\",\n      \"sha256\": \"ca1947fef3e893c88c608a40541d86e865981b1f0766048c56923a8670872abb\"\n    },\n    {\n      \"bytes\": 7384,\n      \"path\": \"pkg/runtime/transport/tls/tls.go\",\n      \"sha256\": \"023ea20776bf64f2c404accc1d274c28feb9839335c31ecffb5e859f91e745df\"\n    },\n    {\n      \"bytes\": 1000,\n      \"path\": \"pkg/runtime/transport/tls/tls_test.go\",\n      \"sha256\": \"8093ecd7de905d4da803c7e26e32bcac698b0c64bc672e2487193e3a9bd8d87d\"\n    },\n    {\n      \"bytes\": 5537,\n      \"path\": \"pkg/runtime/transport/transport.go\",\n      \"sha256\": \"6957ddd363a1bec7cc7708af9f416e722ffe8d596b5e56aabcf7ade5178b371d\"\n    },\n    {\n      \"bytes\": 13594,\n      \"path\": \"pkg/runtime/transport/transport_test.go\",\n      \"sha256\": \"c82d8f89acf2e2a383dd2fb6f267f6bbfdf00aa792e0da92d317f17897054aa3\"\n    },\n    {\n      \"bytes\": 23742,\n      \"path\": \"pkg/runtime/transport/udp/reality_test.go\",\n      \"sha256\": \"4a72f5fea3ae5ba317d34e648542ced41877b251b4a06787b0a8ffd7bf488376\"\n    },\n    {\n      \"bytes\": 13422,\n      \"path\": \"pkg/runtime/transport/udp/udp.go\",\n      \"sha256\": \"1b789e62b2f1d3773bd7d1b7943fa5e0087be02baea8a81b00233c26bd8f7d4b\"\n    },\n    {\n      \"bytes\": 1535,\n      \"path\": \"pkg/runtime/transport/udp/udp_test.go\",\n      \"sha256\": \"82fc8448dff0464157a1b0987fda359da8aa2d4f053eb2b5101fb50f2e3a69f2\"\n    },\n    {\n      \"bytes\": 2589,\n      \"path\": \"pkg/runtime/transport/uds/uds.go\",\n      \"sha256\": \"8973e36ee5481408d517867c1b0b5e28e1a60e8120fb7b0da10e2a7124f1aaa8\"\n    },\n    {\n      \"bytes\": 1588,\n      \"path\": \"pkg/runtime/transport/uds/uds_test.go\",\n      \"sha256\": \"a1416cdf7c74d6312899832c1a4a9c484754a7c67c99bb169338c3c68c6764bd\"\n    },\n    {\n      \"bytes\": 23595,\n      \"path\": \"pkg/runtime/tunnel/channel.go\",\n      \"sha256\": \"d9709450f7fe7cae4bc1b129caaca24b0bcc57b48e6da39fae57d9508bf843a4\"\n    },\n    {\n      \"bytes\": 20254,\n      \"path\": \"pkg/runtime/tunnel/client.go\",\n      \"sha256\": \"67250efd40dcfee1b63d69e20e3a1d9d70387b551d0b260c58892ee18ece2ac4\"\n    },\n    {\n      \"bytes\": 773,\n      \"path\": \"pkg/runtime/tunnel/identity_policy_test.go\",\n      \"sha256\": \"9fa14b242c3080dc805a4213aff455c44ec65042a7251a539d0fa6d836eb0499\"\n    },\n    {\n      \"bytes\": 6256,\n      \"path\": \"pkg/runtime/tunnel/lifecycle.go\",\n      \"sha256\": \"78d8cd9d15aca2e11faef58df0c416be2ac4509fe7dd16067dd74e58798d8a5e\"\n    },\n    {\n      \"bytes\": 4333,\n      \"path\": \"pkg/runtime/tunnel/reality_test.go\",\n      \"sha256\": \"5346bed8c4db7a0da6502564236aac80012a136123f59537abee6812df7a81b3\"\n    },\n    {\n      \"bytes\": 4735,\n      \"path\": \"pkg/runtime/tunnel/registry.go\",\n      \"sha256\": \"4304e2a0a08c88ff2dab31003c0d30b21fc7b0d5c220ef97c0c380f285009ad0\"\n    },\n    {\n      \"bytes\": 7576,\n      \"path\": \"pkg/runtime/tunnel/reliability.go\",\n      \"sha256\": \"f977b31ff654e874b8875147895e02ea109736ade0db86226579604f8dc2ba38\"\n    },\n    {\n      \"bytes\": 13169,\n      \"path\": \"pkg/runtime/tunnel/session.go\",\n      \"sha256\": \"c7e370d06cc21c80daa4612e291a7b8d208d74f65cc2be0a6fda47be79618299\"\n    },\n    {\n      \"bytes\": 4881,\n      \"path\": \"pkg/runtime/tunnel/session_lifecycle_test.go\",\n      \"sha256\": \"d98679f3b8333bf329e3346070811d1c4bdb7d873cdaf16b27c638bf580d4e88\"\n    },\n    {\n      \"bytes\": 19048,\n      \"path\": \"pkg/runtime/tunnel/session_properties_test.go\",\n      \"sha256\": \"c3df34faf4b35854e04e5a172f5424ee7494332fecc38f9aa67c2d1187e3991d\"\n    },\n    {\n      \"bytes\": 8955,\n      \"path\": \"pkg/runtime/tunnel/stream_properties_test.go\",\n      \"sha256\": \"5c1ca34a8d0a1f454ec2d2f23b955004a743a8bfd6d8582fc8be2180b766d54d\"\n    },\n    {\n      \"bytes\": 9749,\n      \"path\": \"pkg/runtime/tunnel/tunnel.go\",\n      \"sha256\": \"53fd96eb34f7e3cea25065b55422e89c99d36f8284b2b18fa363f621734142e0\"\n    },\n    {\n      \"bytes\": 14447,\n      \"path\": \"pkg/runtime/tunnel/tunnel_test.go\",\n      \"sha256\": \"a4ac3ce949121499e154516437a2ce14b0fa13ae037e6db408b77e46422987fe\"\n    },\n    {\n      \"bytes\": 22354,\n      \"path\": \"pkg/runtime/twin/core_types.go\",\n      \"sha256\": \"1c481dffaef22ae911ec0b4b7c3fd8bd0931107d0888f1fbc60114cff142a67e\"\n    },\n    {\n      \"bytes\": 860,\n      \"path\": \"pkg/runtime/twin/doc.go\",\n      \"sha256\": \"fa3d52cf59a2c66bba6a5e65ba725c7d63041880acb0e5d6cb81c188462cbd26\"\n    },\n    {\n      \"bytes\": 9168,\n      \"path\": \"pkg/runtime/twin/graph.go\",\n      \"sha256\": \"30332eac4be6b320b5f8f7e24e6f0ecaf9f41603a1f37afaa57ea289dccee3eb\"\n    },\n    {\n      \"bytes\": 7129,\n      \"path\": \"pkg/runtime/twin/history.go\",\n      \"sha256\": \"1f4ee3e01b5ff307aa9b1b4b202d316072be27a95119f1daa93b55357cc8d07c\"\n    },\n    {\n      \"bytes\": 12320,\n      \"path\": \"pkg/runtime/twin/models.go\",\n      \"sha256\": \"048155657475022c30f6c99af9409da34af01a11a0e001340fffac8aa0acf534\"\n    },\n    {\n      \"bytes\": 12878,\n      \"path\": \"pkg/runtime/twin/prediction.go\",\n      \"sha256\": \"d76669496a1754c0dddaa9177f1b36f1c80c444ce90de69f773ea57113d82945\"\n    },\n    {\n      \"bytes\": 6895,\n      \"path\": \"pkg/runtime/twin/simulation.go\",\n      \"sha256\": \"cf9624d1a835075fd5fb313062deb6705741b114e74af6f0d92359f758692bc6\"\n    },\n    {\n      \"bytes\": 31320,\n      \"path\": \"pkg/runtime/twin/twin_test.go\",\n      \"sha256\": \"80d17946813677ae1147ffd9e96592652dd3111819f9e06c4f884b0cf9169304\"\n    }\n  ],\n  \"source_root\": \"/tmp/fabric-elastic/06915dda0a4c2cc42d9ae2b4/0cb4838bbc754739a4e33e1aaf93b419-jpxndeaw\",\n  \"started_unix_ns\": 1796640590865261090,\n  \"test_processes_started\": 0,\n  \"tool\": \"regression_mutations\",\n  \"tool_sha256\": \"db853dab7e1b1f3a5fb642d9a416a4759a1fbeec14a971be6ddfaeb24c90ca19\"\n}\n",
+        "stderr": ""
+      }
+    ],
+    "tarKeys": [
+      ".elastic.stdout",
+      ".elastic.stderr",
+      "artifacts/reality/task-mutation-registry-encryption.json"
+    ]
+  },
+  {
+    "id": "mutation-api-telemetry",
+    "code": 1,
+    "seconds": 0.8243680919986218,
+    "results": [
+      {
+        "code": 0,
+        "stdout": "",
+        "stderr": "test_anchors_fail_closed_and_do_not_change_parent (__main__.SelfTests.test_anchors_fail_closed_and_do_not_change_parent) ... ok\ntest_baseline_requires_named_pass (__main__.SelfTests.test_baseline_requires_named_pass) ... ok\ntest_digest_binds_paths_and_contents (__main__.SelfTests.test_digest_binds_paths_and_contents) ... ok\ntest_expected_assertion_kills_only_named_test (__main__.SelfTests.test_expected_assertion_kills_only_named_test) ... ok\ntest_panics_timeouts_build_errors_are_not_kills (__main__.SelfTests.test_panics_timeouts_build_errors_are_not_kills) ... ok\ntest_snapshot_rejects_symlinks_and_embedded_inputs (__main__.SelfTests.test_snapshot_rejects_symlinks_and_embedded_inputs) ... ok\ntest_source_copy_and_security_omission (__main__.SelfTests.test_source_copy_and_security_omission) ... ok\ntest_subtest_message_and_failure_are_both_required (__main__.SelfTests.test_subtest_message_and_failure_are_both_required) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.010s\n\nOK\n"
+      },
+      {
+        "code": 2,
+        "stdout": "  \"path\": \"pkg/runtime/transport/tls/reality_test.go\",\n      \"sha256\": \"ca1947fef3e893c88c608a40541d86e865981b1f0766048c56923a8670872abb\"\n    },\n    {\n      \"bytes\": 7384,\n      \"path\": \"pkg/runtime/transport/tls/tls.go\",\n      \"sha256\": \"023ea20776bf64f2c404accc1d274c28feb9839335c31ecffb5e859f91e745df\"\n    },\n    {\n      \"bytes\": 1000,\n      \"path\": \"pkg/runtime/transport/tls/tls_test.go\",\n      \"sha256\": \"8093ecd7de905d4da803c7e26e32bcac698b0c64bc672e2487193e3a9bd8d87d\"\n    },\n    {\n      \"bytes\": 5537,\n      \"path\": \"pkg/runtime/transport/transport.go\",\n      \"sha256\": \"6957ddd363a1bec7cc7708af9f416e722ffe8d596b5e56aabcf7ade5178b371d\"\n    },\n    {\n      \"bytes\": 13594,\n      \"path\": \"pkg/runtime/transport/transport_test.go\",\n      \"sha256\": \"c82d8f89acf2e2a383dd2fb6f267f6bbfdf00aa792e0da92d317f17897054aa3\"\n    },\n    {\n      \"bytes\": 23742,\n      \"path\": \"pkg/runtime/transport/udp/reality_test.go\",\n      \"sha256\": \"4a72f5fea3ae5ba317d34e648542ced41877b251b4a06787b0a8ffd7bf488376\"\n    },\n    {\n      \"bytes\": 13422,\n      \"path\": \"pkg/runtime/transport/udp/udp.go\",\n      \"sha256\": \"1b789e62b2f1d3773bd7d1b7943fa5e0087be02baea8a81b00233c26bd8f7d4b\"\n    },\n    {\n      \"bytes\": 1535,\n      \"path\": \"pkg/runtime/transport/udp/udp_test.go\",\n      \"sha256\": \"82fc8448dff0464157a1b0987fda359da8aa2d4f053eb2b5101fb50f2e3a69f2\"\n    },\n    {\n      \"bytes\": 2589,\n      \"path\": \"pkg/runtime/transport/uds/uds.go\",\n      \"sha256\": \"8973e36ee5481408d517867c1b0b5e28e1a60e8120fb7b0da10e2a7124f1aaa8\"\n    },\n    {\n      \"bytes\": 1588,\n      \"path\": \"pkg/runtime/transport/uds/uds_test.go\",\n      \"sha256\": \"a1416cdf7c74d6312899832c1a4a9c484754a7c67c99bb169338c3c68c6764bd\"\n    },\n    {\n      \"bytes\": 23595,\n      \"path\": \"pkg/runtime/tunnel/channel.go\",\n      \"sha256\": \"d9709450f7fe7cae4bc1b129caaca24b0bcc57b48e6da39fae57d9508bf843a4\"\n    },\n    {\n      \"bytes\": 20254,\n      \"path\": \"pkg/runtime/tunnel/client.go\",\n      \"sha256\": \"67250efd40dcfee1b63d69e20e3a1d9d70387b551d0b260c58892ee18ece2ac4\"\n    },\n    {\n      \"bytes\": 773,\n      \"path\": \"pkg/runtime/tunnel/identity_policy_test.go\",\n      \"sha256\": \"9fa14b242c3080dc805a4213aff455c44ec65042a7251a539d0fa6d836eb0499\"\n    },\n    {\n      \"bytes\": 6256,\n      \"path\": \"pkg/runtime/tunnel/lifecycle.go\",\n      \"sha256\": \"78d8cd9d15aca2e11faef58df0c416be2ac4509fe7dd16067dd74e58798d8a5e\"\n    },\n    {\n      \"bytes\": 4333,\n      \"path\": \"pkg/runtime/tunnel/reality_test.go\",\n      \"sha256\": \"5346bed8c4db7a0da6502564236aac80012a136123f59537abee6812df7a81b3\"\n    },\n    {\n      \"bytes\": 4735,\n      \"path\": \"pkg/runtime/tunnel/registry.go\",\n      \"sha256\": \"4304e2a0a08c88ff2dab31003c0d30b21fc7b0d5c220ef97c0c380f285009ad0\"\n    },\n    {\n      \"bytes\": 7576,\n      \"path\": \"pkg/runtime/tunnel/reliability.go\",\n      \"sha256\": \"f977b31ff654e874b8875147895e02ea109736ade0db86226579604f8dc2ba38\"\n    },\n    {\n      \"bytes\": 13169,\n      \"path\": \"pkg/runtime/tunnel/session.go\",\n      \"sha256\": \"c7e370d06cc21c80daa4612e291a7b8d208d74f65cc2be0a6fda47be79618299\"\n    },\n    {\n      \"bytes\": 4881,\n      \"path\": \"pkg/runtime/tunnel/session_lifecycle_test.go\",\n      \"sha256\": \"d98679f3b8333bf329e3346070811d1c4bdb7d873cdaf16b27c638bf580d4e88\"\n    },\n    {\n      \"bytes\": 19048,\n      \"path\": \"pkg/runtime/tunnel/session_properties_test.go\",\n      \"sha256\": \"c3df34faf4b35854e04e5a172f5424ee7494332fecc38f9aa67c2d1187e3991d\"\n    },\n    {\n      \"bytes\": 8955,\n      \"path\": \"pkg/runtime/tunnel/stream_properties_test.go\",\n      \"sha256\": \"5c1ca34a8d0a1f454ec2d2f23b955004a743a8bfd6d8582fc8be2180b766d54d\"\n    },\n    {\n      \"bytes\": 9749,\n      \"path\": \"pkg/runtime/tunnel/tunnel.go\",\n      \"sha256\": \"53fd96eb34f7e3cea25065b55422e89c99d36f8284b2b18fa363f621734142e0\"\n    },\n    {\n      \"bytes\": 14447,\n      \"path\": \"pkg/runtime/tunnel/tunnel_test.go\",\n      \"sha256\": \"a4ac3ce949121499e154516437a2ce14b0fa13ae037e6db408b77e46422987fe\"\n    },\n    {\n      \"bytes\": 22354,\n      \"path\": \"pkg/runtime/twin/core_types.go\",\n      \"sha256\": \"1c481dffaef22ae911ec0b4b7c3fd8bd0931107d0888f1fbc60114cff142a67e\"\n    },\n    {\n      \"bytes\": 860,\n      \"path\": \"pkg/runtime/twin/doc.go\",\n      \"sha256\": \"fa3d52cf59a2c66bba6a5e65ba725c7d63041880acb0e5d6cb81c188462cbd26\"\n    },\n    {\n      \"bytes\": 9168,\n      \"path\": \"pkg/runtime/twin/graph.go\",\n      \"sha256\": \"30332eac4be6b320b5f8f7e24e6f0ecaf9f41603a1f37afaa57ea289dccee3eb\"\n    },\n    {\n      \"bytes\": 7129,\n      \"path\": \"pkg/runtime/twin/history.go\",\n      \"sha256\": \"1f4ee3e01b5ff307aa9b1b4b202d316072be27a95119f1daa93b55357cc8d07c\"\n    },\n    {\n      \"bytes\": 12320,\n      \"path\": \"pkg/runtime/twin/models.go\",\n      \"sha256\": \"048155657475022c30f6c99af9409da34af01a11a0e001340fffac8aa0acf534\"\n    },\n    {\n      \"bytes\": 12878,\n      \"path\": \"pkg/runtime/twin/prediction.go\",\n      \"sha256\": \"d76669496a1754c0dddaa9177f1b36f1c80c444ce90de69f773ea57113d82945\"\n    },\n    {\n      \"bytes\": 6895,\n      \"path\": \"pkg/runtime/twin/simulation.go\",\n      \"sha256\": \"cf9624d1a835075fd5fb313062deb6705741b114e74af6f0d92359f758692bc6\"\n    },\n    {\n      \"bytes\": 31320,\n      \"path\": \"pkg/runtime/twin/twin_test.go\",\n      \"sha256\": \"80d17946813677ae1147ffd9e96592652dd3111819f9e06c4f884b0cf9169304\"\n    }\n  ],\n  \"source_root\": \"/tmp/fabric-elastic/55481be3ec2d8cb7aa7967ec/34bc386f59694f98a2552711569668ae-0evbyjbb\",\n  \"started_unix_ns\": 1796640590818361652,\n  \"test_processes_started\": 0,\n  \"tool\": \"regression_mutations\",\n  \"tool_sha256\": \"db853dab7e1b1f3a5fb642d9a416a4759a1fbeec14a971be6ddfaeb24c90ca19\"\n}\n",
+        "stderr": ""
+      }
+    ],
+    "tarKeys": [
+      ".elastic.stdout",
+      ".elastic.stderr",
+      "artifacts/reality/task-mutation-api-telemetry.json"
+    ]
+  }
+]

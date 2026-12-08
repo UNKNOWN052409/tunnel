@@ -222,7 +222,7 @@ func (p *IdentityProvider) Generate(typ IdentityType, name string, publicKey []b
 		Name:        name,
 		Version:     1,
 		Status:      IdentityActive,
-		PublicKey:   publicKey,
+		PublicKey:   append([]byte(nil), publicKey...),
 		IssuerID:    issuer,
 		Created:     now,
 		Rotated:     now,
@@ -233,11 +233,12 @@ func (p *IdentityProvider) Generate(typ IdentityType, name string, publicKey []b
 		identity.Expires = now.Add(ttl)
 	}
 
+	result := identity.Clone()
 	p.mu.Lock()
 	p.identities[id] = identity
 	p.mu.Unlock()
 
-	return identity.Clone(), nil
+	return result, nil
 }
 
 // Rotate rotates the identity: increments version, updates public key and expiration.
@@ -341,14 +342,19 @@ func (p *IdentityProvider) Verify(id IdentityID, proof []byte) bool {
 
 	// Pluggable verifier
 	verifier, hasVerifier := p.verifiers[identity.Type]
+	identity = identity.Clone()
+	version := identity.Version
 	p.mu.RUnlock()
 
-	if hasVerifier && verifier != nil {
-		return verifier(identity, proof)
+	if hasVerifier && verifier != nil && !verifier(identity, proof) {
+		return false
 	}
 
-	// Default: just check status and expiry
-	return true
+	// A verifier runs without the provider lock and may overlap revocation or rotation.
+	p.mu.RLock()
+	defer p.mu.RUnlock()
+	current := p.identities[id]
+	return current != nil && current.Version == version && current.IsValid()
 }
 
 // List returns all identities, optionally filtered by type.

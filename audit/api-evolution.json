@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "baseline_sha256": "a802375f5489cee4dde3c8d521929f238e34756ca45dfd02ccd3f9e9ccd78516",
+  "evolutions": [
+    {
+      "symbol": "pkg/runtime/observability/recorder.go:PerformanceSample",
+      "kind": "additive_struct_fields",
+      "before_sha256": "12346b4d1e50ab0aab81b85b63cf0e851c66ef9a7461f0bc8053751f671708cd",
+      "after_sha256": "61ebdc36eb56d0b47cd57318c58f1527f674fbdc1aecf7cf9cb6054ddb6aebc1",
+      "reason": "Persist recorder interval timestamps, observed throughput and bounded measured latency with explicit provenance and unavailable CPU status.",
+      "compatibility_impact": "All baseline exported fields, field types, JSON tags and relative field order are retained. This adds exported fields and JSON properties. External unkeyed struct literals can fail to compile; strict JSON consumers, reflection and struct layout assumptions may also be affected. Universal source or wire compatibility is not claimed. The added LatencyHistogram slice also makes PerformanceSample non-comparable, affecting ==/!= and map-key uses."
+    },
+    {
+      "symbol": "pkg/runtime/observability/recorder.go:PerformanceSnapshot",
+      "kind": "additive_struct_fields",
+      "before_sha256": "8e5b09cd423dfc4a4f1694eb04fb3973a2014ca0692a658ad3d2bd65449d9e9a",
+      "after_sha256": "e68cef31b89598f6ad3176bc5326b42cd9b216b702967e0ab933af2dc61a4d4c",
+      "reason": "Expose CPU measurement status and source so the retained CPU value is not presented as a hardware measurement when unknown.",
+      "compatibility_impact": "All baseline exported fields, field types, JSON tags and relative field order are retained. This adds exported fields and JSON properties. External unkeyed struct literals can fail to compile; strict JSON consumers, reflection and struct layout assumptions may also be affected. Universal source or wire compatibility is not claimed."
+    },
+    {
+      "symbol": "pkg/runtime/hotspot/core_types.go:InterfaceHealth",
+      "kind": "additive_struct_fields",
+      "before_sha256": "7cc253058ee97cfbab3c78fcf2b1181af70d30439d4402031c494b0b212d5ca1",
+      "after_sha256": "003f21ff2bd019fb2034d1bd178e67ce8300b0c8890e32882b1fbb6874b03fe8",
+      "reason": "Add explicit sensor observation status and provider provenance so unobserved, unsupported, and failed interface health cannot masquerade as complete measured reachability or QoS, while valid measured zero values remain representable.",
+      "compatibility_impact": "All baseline exported fields, field types, JSON tags and relative field order are retained. This adds exported fields and JSON properties. External unkeyed struct literals can fail to compile; strict JSON consumers, reflection and struct layout assumptions may also be affected. Universal source or wire compatibility is not claimed. Omitted or invalid status is now unknown and excludes health from QoS scoring, selection, migration and recovery decisions, even when legacy callers set Alive. Callers must explicitly mark actual complete health observations SensorObserved. A bandwidth-only observation does not establish complete interface health."
+    },
+    {
+      "symbol": "pkg/runtime/hotspot/core_types.go:OverlayHealth",
+      "kind": "additive_struct_fields",
+      "before_sha256": "e65fce11e0083d7d0535f746c48b1c65e9a3bdbd4a818fa02857885ead3c32e6",
+      "after_sha256": "a1d64011f149a34e18c119cdb81e0c13ea348b7207b51167ebf1110d2a4738fc",
+      "reason": "Expose active interface sensor status and provenance separately from score availability so an overlay report does not present missing measurements or an unavailable score as observed telemetry.",
+      "compatibility_impact": "All baseline exported fields, field types, JSON tags and relative field order are retained. This adds exported fields and JSON properties. External unkeyed struct literals can fail to compile; strict JSON consumers, reflection and struct layout assumptions may also be affected. Universal source or wire compatibility is not claimed. Consumers must interpret Status and ScoreStatus before treating the retained numeric health and score fields as measurements; zero can represent unavailable data. CheckedAt reports the underlying observation timestamp instead of implying that a health read performed a new probe."
+    },
+    {
+      "symbol": "pkg/runtime/hotspot/core_types.go:InterfaceScore",
+      "kind": "additive_struct_fields",
+      "before_sha256": "bbf2d0553afb370edbdfdec5cfe0d72b3025fbba3b9ae7771027e5e8f824549d",
+      "after_sha256": "d790f2d547e6203665317a0b0453935d24a4f39476abe6eb61321fdb7b64d738",
+      "reason": "Carry sensor status in QoS scoring results so a zero score caused by missing, unsupported or failed health can be distinguished from the result of an actual observation, including an observed down interface.",
+      "compatibility_impact": "All baseline exported fields, field types, JSON tags and relative field order are retained. This adds exported fields and JSON properties. External unkeyed struct literals can fail to compile; strict JSON consumers, reflection and struct layout assumptions may also be affected. Universal source or wire compatibility is not claimed. Legacy health inputs without explicit SensorObserved now produce unknown status and no measured score. Consumers must check Status before treating the retained score fields as observed health evidence. InterfaceScore was already non-comparable because its retained Reasons field is a slice."
+    },
+    {
+      "symbol": "pkg/runtime/hotspot/estimator.go:ThermalState",
+      "kind": "additive_struct_fields",
+      "before_sha256": "c1dc40ca973654d1c1a6a05b06d35acbf430f03090f118acef1234a8108b5a6b",
+      "after_sha256": "fdee7141552fc0bf6f35ca6e6abf0b7b788f0ff3398c0d10e03b1bae5b306b6b",
+      "reason": "Expose thermal observation status, provider provenance, observation timestamp and error while preserving the original thermal fields; the software fallback explicitly reports unsupported rather than inventing a normal temperature.",
+      "compatibility_impact": "All baseline exported fields, field types, JSON tags and relative field order are retained. This adds exported fields and JSON properties. External unkeyed struct literals can fail to compile; strict JSON consumers, reflection and struct layout assumptions may also be affected. Universal source or wire compatibility is not claimed. Thermal providers and callers must explicitly set SensorObserved for measurements used by thermal routing policy; omitted status is unknown and no longer certifies legacy Level or TempCelsius values. The software fallback now returns errors.ErrUnsupported with unsupported status instead of a successful fabricated reading."
+    },
+    {
+      "symbol": "pkg/runtime/hotspot/estimator.go:PowerState",
+      "kind": "additive_struct_fields",
+      "before_sha256": "e284b046cc77e0c17cef0667ca7f46a89ca95d172053aa0807437f0741693ccf",
+      "after_sha256": "74168be1ba83878b921e111254fb9aa0a9b1276584dae07747cb6a8635c4ccc5",
+      "reason": "Expose power observation status, provider provenance, observation timestamp and error without changing the existing Source PowerSource field or source JSON tag; the software fallback reports unsupported with PowerUnknown instead of inventing AC power or battery capacity.",
+      "compatibility_impact": "All baseline exported fields, field types, JSON tags and relative field order are retained. This adds exported fields and JSON properties. External unkeyed struct literals can fail to compile; strict JSON consumers, reflection and struct layout assumptions may also be affected. Universal source or wire compatibility is not claimed. SourceName identifies the provider separately from the retained Source power-supply enum. Power providers and callers must explicitly set SensorObserved for measurements used by power-aware routing; omitted status is unknown. The software fallback now returns errors.ErrUnsupported with unsupported status and PowerUnknown instead of successful fabricated power data."
+    }
+  ]
+}

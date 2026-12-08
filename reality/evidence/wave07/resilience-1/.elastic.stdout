@@ -1,0 +1,12 @@
+{"path": "artifacts/reality/task-packages.json", "mode": "packages", "exit_code": 1, "hostname": "vps-5a8c6940", "started_at": 1796646377.750093, "ended_at": 1796646390.8097928}
+--- FAIL: TestRecoveryActionRouteMetadataScope (0.06s)
+    --- FAIL: TestRecoveryActionRouteMetadataScope/ReplaceRoute/state=active/priority=-1 (0.00s)
+        actions_properties_test.go:193: active alternative not updated: value="", err=ReplaceRoute target "current": router: no route available satisfying requirements
+    --- FAIL: TestRecoveryActionRouteMetadataScope/ReplaceRelay/state=active/priority=-1 (0.00s)
+        actions_properties_test.go:193: active alternative not updated: value="", err=ReplaceRelay target "current": router: no route available satisfying requirements
+    --- FAIL: TestRecoveryActionRouteMetadataScope/Fallback/state=active/priority=-1 (0.00s)
+        actions_properties_test.go:193: active alternative not updated: value="", err=Fallback target "current": router: no route available satisfying requirements
+FAIL
+FAIL	github.com/fabric/fabric-runtime/pkg/runtime/resilience	5.130s
+FAIL
+
