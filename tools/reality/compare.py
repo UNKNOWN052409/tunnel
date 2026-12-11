@@ -655,8 +655,8 @@ WAVE09_TIMING = {
     "recovery_setup_timeout_seconds": 1,
     "recovery_server_delay_seconds": 3,
 }
-CURRENT_AMENDMENT_ID = "wave11-independent-discovery"
-CURRENT_TIMING = {
+WAVE11_AMENDMENT_ID = "wave11-independent-discovery"
+WAVE11_TIMING = {
     **{k: v for k, v in WAVE09_TIMING.items() if k != "recovery_setup_timeout_seconds"},
     "setup_timeout_scope": "TCP dial, TLS handshake, and response-header wait",
     "recovery_setup_timeout_seconds": 15,
@@ -665,12 +665,18 @@ CURRENT_TIMING = {
     "recovery_setup_timeout_scope": "manifest discovery including TLS and metadata bodies",
     "recovery_request_timeout_scope": "data TCP dial, TLS handshake, and response-header wait",
 }
-CURRENT_SNAPSHOT_EXTRA = (
+CURRENT_AMENDMENT_ID = "chunk-attempt-budget-v1"
+CURRENT_TIMING = {**WAVE11_TIMING,
+    "chunk_attempt_timeout_seconds": 15,
+    "chunk_attempt_timeout_scope": "total per H2 chunk attempt including connection setup and response body; not idle progress; shorter body/caller deadlines win",
+}
+WAVE11_SNAPSHOT_EXTRA = (
     "tools/reality/cohort.py", "tools/reality/cohort_current.py",
     "tools/reality/compare.py", "tools/reality/test_compare.py",
     "tools/reality/test_cohort_current.py", "tools/reality/task.py", "tools/reality/test_task.py",
     "reality/preregistered-architectures.json",
 )
+CURRENT_SNAPSHOT_EXTRA = (*WAVE11_SNAPSHOT_EXTRA, "tools/reality/test_network_setup_timeout.py")
 CURRENT_PIN_FIELDS = {
     "base_preregistration_sha256", "source_inventory_sha256", "binary_source_files",
     "binary_source_sha256", "executable_sha256", "pki_helper_sha256",
@@ -691,7 +697,7 @@ CURRENT_NETWORK_SCOPE = {
 }
 
 
-def compiled_client_timeout_defaults(source, root=None):
+def compiled_client_timeout_defaults(source, root=None, *, include_chunk=True):
     """Extract actual ClientConfig defaults from the build-pinned client.go.
 
     SetupTimeout's zero value inherits RequestTimeout; this is distinct from
@@ -709,7 +715,7 @@ def compiled_client_timeout_defaults(source, root=None):
     text = raw.decode("utf-8")
     code = re.sub(r'/\*.*?\*/|//[^\n]*', lambda m: re.sub(r'[^\n]', ' ', m[0]), text, flags=re.S)
     defaults = {}
-    for field in ("RequestTimeout", "BodyTimeout"):
+    for field in (("RequestTimeout", "BodyTimeout", "ChunkTimeout") if include_chunk else ("RequestTimeout", "BodyTimeout")):
         pattern = (r'if\s+(?P<var>[A-Za-z_]\w*)\.' + field + r'\s*==\s*0\s*\{\s*'
                    r'(?P=var)\.' + field + r'\s*=\s*(?P<expression>(?P<n>[1-9][0-9]*)\s*\*\s*time\.(?P<unit>Second|Minute))\s*;?\s*\}')
         matches = list(re.finditer(pattern, code))
@@ -727,6 +733,22 @@ def compiled_client_timeout_defaults(source, root=None):
         "effective_default_seconds": defaults["RequestTimeout"]["seconds"], "source_path": name,
         "source_sha256": items[0]["sha256"], "line": text.count("\n", 0, match.start("expression")) + 1,
         "expression": text[match.start("expression"):match.end("expression")]}
+    if include_chunk:
+        cli_name = "cmd/fabric-lab/main.go"
+        cli_items = [f for f in source["files"] if f["path"] == cli_name]
+        need(len(cli_items) == 1, "chunk CLI default source missing/duplicate")
+        cli_path = (ROOT if root is None else Path(root)) / cli_name
+        cli_info = cli_path.lstat()
+        need(stat.S_ISREG(cli_info.st_mode) and not cli_path.is_symlink() and 0 < cli_info.st_size <= (8 << 20),
+             "chunk CLI default source linked/oversized")
+        cli_raw = cli_path.read_bytes()
+        need(len(cli_raw) == cli_items[0]["bytes"] and digest(cli_raw) == cli_items[0]["sha256"],
+             "chunk CLI source differs from frozen inventory")
+        cli_code = re.sub(r'/\*.*?\*/|//[^\n]*', '', cli_raw.decode("utf-8"), flags=re.S)
+        need(len(re.findall(r'chunkTimeout\s*:=\s*f\.Duration\(\s*"chunk-timeout"\s*,\s*15\s*\*\s*time\.Second\s*,', cli_code)) == 1 and
+             len(re.findall(r'ChunkTimeout\s*:\s*\*chunkTimeout\b', cli_code)) == 1,
+             "chunk CLI must default to 15s and pass the flag into ClientConfig")
+        defaults["ChunkTimeoutCLI"] = {"seconds": 15, "source_path": cli_name, "source_sha256": cli_items[0]["sha256"]}
     return defaults
 
 
@@ -736,13 +758,17 @@ def _current_amendment_ok(value, report, prereg_checksum):
     need(isinstance(pins, dict) and set(pins) == CURRENT_PIN_FIELDS, "unknown/missing wave11 pin fields")
     need(pins["current_cohort_driver_sha256"] == _safe_source_file_sha("tools/reality/cohort_current.py") and
          pins["decision_rules_sha256"] == digest(canonical(RULES)), "wave11 driver/rules binding mismatch")
-    expected_defaults = compiled_client_timeout_defaults(report["source"])
+    chunk_budget = value["amendment_id"] == CURRENT_AMENDMENT_ID
+    expected_defaults = compiled_client_timeout_defaults(report["source"], include_chunk=chunk_budget)
     need(equal(value.get("compiled_client_defaults"), expected_defaults) and
          expected_defaults["SetupTimeout"]["configured_zero_seconds"] == 0 and
          expected_defaults["SetupTimeout"]["inherits"] == "RequestTimeout" and
          expected_defaults["SetupTimeout"]["effective_default_seconds"] == 15 and
          expected_defaults["RequestTimeout"]["seconds"] == 15 and expected_defaults["BodyTimeout"]["seconds"] == 180,
          "wave11 compiled setup/data defaults are missing, stale or unsupported")
+    if chunk_budget:
+        need(expected_defaults["ChunkTimeout"]["seconds"] == 15 and expected_defaults["ChunkTimeoutCLI"]["seconds"] == 15,
+             "compiled chunk-attempt/CLI default differs from 15s")
     snapshot = value.get("snapshot")
     need(isinstance(snapshot, dict) and set(snapshot) == {"path", "files", "sha256"} and
          isinstance(snapshot["path"], str) and bool(snapshot["path"]), "wave11 frozen snapshot receipt missing")
@@ -753,7 +779,7 @@ def _current_amendment_ok(value, report, prereg_checksum):
          "wave11 snapshot inventory is not canonical/unique")
     by_path = {f["path"]: f for f in files}
     source_by_path = {f["path"]: f for f in report["source"]["files"]}
-    need(set(by_path) == set(source_by_path) | set(CURRENT_SNAPSHOT_EXTRA), "wave11 frozen snapshot coverage mismatch")
+    need(set(by_path) == set(source_by_path) | set(CURRENT_SNAPSHOT_EXTRA if chunk_budget else WAVE11_SNAPSHOT_EXTRA), "wave11 frozen snapshot coverage mismatch")
     for name, entry in by_path.items():
         integer(entry["bytes"], 1, 8 << 20); sha256(entry["sha256"])
         if name in source_by_path:
@@ -776,8 +802,9 @@ def _current_amendment_ok(value, report, prereg_checksum):
 def timing_amendment_ok(value, checksum, report, plan, prereg_checksum, build_checksum, security_checksum):
     need(type(value.get("schema_version")) is int and value["schema_version"] == 1 and
          value.get("kind") == "fabric-architecture-timing-amendment" and
-         value.get("amendment_id") in ("wave09-deadline-split", CURRENT_AMENDMENT_ID), "unrecognized timing amendment")
-    current = value["amendment_id"] == CURRENT_AMENDMENT_ID
+         value.get("amendment_id") in ("wave09-deadline-split", WAVE11_AMENDMENT_ID, CURRENT_AMENDMENT_ID), "unrecognized timing amendment")
+    current = value["amendment_id"] in (WAVE11_AMENDMENT_ID, CURRENT_AMENDMENT_ID)
+    chunk_budget = value["amendment_id"] == CURRENT_AMENDMENT_ID
     registered = timestamp(value.get("registered_at"))
     need(registered <= timestamp(report.get("started_at")) <= timestamp(plan.get("registered_at")),
          "timing amendment was registered after experiment start/plan")
@@ -790,7 +817,7 @@ def timing_amendment_ok(value, checksum, report, plan, prereg_checksum, build_ch
          "recovery_tasks": 4, "replicates_per_condition": 5, "dataset_bytes": SIZE, "seed": SEED}),
          "timing amendment changed the registered task cohort")
     timing = value.get("timing")
-    need(equal(timing, CURRENT_TIMING if current else WAVE09_TIMING),
+    need(equal(timing, CURRENT_TIMING if chunk_budget else (WAVE11_TIMING if current else WAVE09_TIMING)),
          "timing amendment has unexpected timeout ownership/budget")
     need(report.get("data_transport") == "ssh-forward" and report.get("inputs", {}).get("request_timeout_seconds") == 15 and
          report.get("inputs", {}).get("run_timeout_seconds") == 180 and
@@ -818,8 +845,41 @@ def timing_amendment_ok(value, checksum, report, plan, prereg_checksum, build_ch
          pins.get("cohort_driver_sha256") == _safe_source_file_sha("tools/reality/cohort.py"),
          "registered experiment code SHA changed")
     need(report.get("inputs", {}).get("timing_policy") == timing, "timing policy absent from preregistered task fingerprint")
+    if chunk_budget:
+        need(type(report["inputs"].get("chunk_timeout_seconds")) is int and report["inputs"]["chunk_timeout_seconds"] == 15,
+             "explicit chunk budget absent/changed in task input fingerprint")
     if current:
         _current_amendment_ok(value, report, prereg_checksum)
+
+
+def check_chunk_command(record, task, seconds):
+    """Bind current task timing to the captured argv and observed /proc command."""
+    need(type(seconds) is int and seconds == 15, "current cohort requires total chunk-attempt15")
+    timing = {"request_timeout": "1s" if task.get("control") == "timeout" else "15s", "chunk_timeout": "15s"}
+    if task.get("control") == "timeout":
+        timing["setup_timeout"] = "15s"
+    need(equal(record.get("client_timeout_spec"), timing) and
+         record.get("client_timeout_sha256") == digest(canonical(timing)), "task timeout fingerprint differs from registration")
+    raw = record["raw"]
+    spec, command = raw.get("spec"), raw.get("command")
+    need(isinstance(spec, dict) and all(spec.get(k) == v for k, v in timing.items()) and
+         ("setup_timeout" in spec) == ("setup_timeout" in timing), "captured task timing differs from registration")
+    need(isinstance(command, dict), "captured client command missing")
+    argv = command.get("argv")
+    need(isinstance(argv, list) and len(argv) >= 2 and Path(argv[0]).name == "fabric-lab" and argv[1] == "run" and
+         all(isinstance(a, str) and a and "\0" not in a for a in argv), "invalid captured client argv")
+    checksum = digest(b"\0".join(a.encode("utf-8") for a in argv) + b"\0")
+    need(command.get("sha256") == checksum == raw["pid"].get("command_sha256"),
+         "captured argv differs from observed client command")
+    for flag, value in (("--chunk-timeout", "15s"), ("--request-timeout", timing["request_timeout"]),
+                        ("--run-timeout", "180s"), ("--attempts", "3"), ("--concurrency", "4"),
+                        ("--hypothesis", task["hypothesis"]), ("--workload", task["workload"]), ("--seed", str(task["seed"]))):
+        positions = [i for i, a in enumerate(argv) if a == flag or a.startswith(flag + "=")]
+        need(len(positions) == 1 and argv[positions[0]:positions[0] + 2] == [flag, value],
+             "missing/changed/duplicate client flag: " + flag)
+    setup_positions = [i for i, a in enumerate(argv) if a == "--setup-timeout" or a.startswith("--setup-timeout=")]
+    need((len(setup_positions) == 1 and argv[setup_positions[0]:setup_positions[0] + 2] == ["--setup-timeout", "15s"])
+         if "setup_timeout" in timing else not setup_positions, "changed discovery timeout override")
 
 
 def median5(samples, field):
@@ -939,7 +999,7 @@ def _compare(report_file, preregistered=None, *, security_report=None, build_rec
         output["errors"] = sorted(errors, key=canonical)
         return output
     plan, tasks = planned
-    if report.get("timing_amendment_sha256") is not None or timing_amendment is not None:
+    if report.get("timing_amendment_sha256") is not None or timing_amendment is not None or "chunk_timeout_seconds" in inputs:
         output["gates"]["timing_amendment"] = False
         def check_timing_amendment():
             need(timing_amendment is not None, "report declares a timing amendment but its sidecar was not supplied")
@@ -947,7 +1007,7 @@ def _compare(report_file, preregistered=None, *, security_report=None, build_rec
             need("preregistration_sha256" in output, "base preregistration did not validate")
             timing_amendment_ok(amendment, checksum, report, plan, output["preregistration_sha256"],
                                 output.get("build_receipt_sha256"), output.get("security_report_sha256"))
-            if amendment.get("amendment_id") == CURRENT_AMENDMENT_ID:
+            if amendment.get("amendment_id") in (WAVE11_AMENDMENT_ID, CURRENT_AMENDMENT_ID):
                 current_build, _ = read_json(build_receipt)
                 current_race, _ = read_json(security_report)
                 need(current_build.get("mode") == "build-lab" and current_race.get("mode") == "lab" and
@@ -1001,6 +1061,8 @@ def _compare(report_file, preregistered=None, *, security_report=None, build_rec
             task = tasks[task_id]
             need(topology["phase"] == task["phase"], "task was measured in wrong topology phase")
             need(timestamp(record["orchestrator_started_at"]) >= timestamp(plan["registered_at"]), "task predates preregistration")
+            if "chunk_timeout_seconds" in inputs:
+                check_chunk_command(record, task, inputs.get("chunk_timeout_seconds"))
             sample = check_raw(record, task, topology, expected)
             sample["raw_task_sha256"] = checksum
             records[task_id] = record

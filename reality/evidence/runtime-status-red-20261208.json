@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-08",
+  "kind": "negative_validation_receipt",
+  "scope": "Bound control-plane reports actual runtime lifecycle",
+  "execution": "ms-offload",
+  "worker": "node-10",
+  "command": "/tmp/fabric-audit-tools/go/bin/go test -race -count=1 -timeout=90s -run TestBoundControlStatusTracksRuntimeLifecycle ./pkg/runtime/control",
+  "exit_code": 1,
+  "offload_total_seconds": 116.4,
+  "sync_seconds": 6.641,
+  "package_seconds": 0.052,
+  "source": [
+    {
+      "path": "pkg/runtime/api/runtime.go",
+      "bytes": 52812,
+      "sha256": "133a5b2f9b1c75fb3db44e17b746e317af99646fe4f3450b5c8a4e98b4c32d36"
+    },
+    {
+      "path": "pkg/runtime/control/control.go",
+      "bytes": 31431,
+      "sha256": "3155b8494e04a24d7c5d2b9eac01c874a098cdf8f8c5a1dd0a4f2967fdf54b3b"
+    },
+    {
+      "path": "pkg/runtime/control/server.go",
+      "bytes": 9667,
+      "sha256": "b93f052f3db889cb347c3027b91fdce850b086f44198b5f595a593579df70276"
+    },
+    {
+      "path": "pkg/runtime/control/runtime_status_test.go",
+      "bytes": 2310,
+      "sha256": "4279af56c6852703aa3b6d712dbd941d845bff979f247137808f659d2d7462a6"
+    }
+  ],
+  "observations": [
+    {
+      "stage": "created",
+      "health_status": 200,
+      "expected_health_status": 503,
+      "runtime_state": "RUNNING",
+      "expected_runtime_state": "CREATED",
+      "scheduler_state": "\u0002"
+    },
+    {
+      "stage": "running",
+      "scheduler_state": "\u0002",
+      "expected_scheduler_state": "RUNNING"
+    },
+    {
+      "stage": "control-paused",
+      "runtime_state": "PAUSED",
+      "expected_runtime_state": "RUNNING"
+    },
+    {
+      "stage": "stopped-with-control-running",
+      "health_status": 200,
+      "expected_health_status": 503,
+      "runtime_state": "RUNNING",
+      "expected_runtime_state": "STOPPED",
+      "scheduler_state": "\u0002"
+    }
+  ],
+  "qualification": "Executed real FabricRuntime Build/Init/Shutdown and actual HTTP health router in httptest; not a cross-host network measurement."
+}

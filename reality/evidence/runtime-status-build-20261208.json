@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-08",
+  "kind": "validation_receipt",
+  "worker": "node-19",
+  "execution": "ms-offload",
+  "command": "/tmp/fabric-audit-tools/go/bin/gofmt -w pkg/runtime/api/runtime.go pkg/runtime/control/control.go pkg/runtime/control/server.go pkg/runtime/control/runtime_status_test.go && /tmp/fabric-audit-tools/go/bin/go test -race -count=1 -timeout=180s ./pkg/runtime/control ./pkg/runtime/api ./cmd/fabricd",
+  "exit_code": 1,
+  "total_seconds": 127.812,
+  "sync_seconds": 5.83,
+  "packages": [
+    {
+      "path": "./pkg/runtime/api",
+      "result": "passed",
+      "seconds": 3.536
+    },
+    {
+      "path": "./pkg/runtime/control",
+      "result": "build_failed",
+      "reason": "unused core import"
+    },
+    {
+      "path": "./cmd/fabricd",
+      "result": "build_failed",
+      "reason": "dependent control package failed"
+    }
+  ],
+  "followup": "Remove unused import and rerun control + fabricd packages; API source unchanged after its pass."
+}

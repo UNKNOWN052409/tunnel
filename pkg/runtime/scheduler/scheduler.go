@@ -294,30 +294,22 @@ func (s *Scheduler) Submit(ctx context.Context, priority core.Priority, fn func(
 
 // SubmitAndWait submits a task and blocks until it completes.
 func (s *Scheduler) SubmitAndWait(ctx context.Context, priority core.Priority, fn func(context.Context) error) error {
-	task, err := s.Submit(ctx, priority, fn)
+	completed := make(chan error, 1)
+	_, err := s.Submit(ctx, priority, func(taskCtx context.Context) error {
+		err := fn(taskCtx)
+		// Buffer the result so a canceled waiter cannot block its worker.
+		completed <- err
+		return err
+	})
 	if err != nil {
 		return err
 	}
 
-	ticker := time.NewTicker(10 * time.Millisecond)
-	defer ticker.Stop()
-
-	for {
-		select {
-		case <-ctx.Done():
-			return ctx.Err()
-		case <-ticker.C:
-			switch task.State {
-			case TaskCompleted:
-				return task.result
-			case TaskFailed:
-				return task.result
-			case TaskCancelled:
-				return errors.New(errors.ErrTaskCancelled, errors.SeverityError, "task cancelled")
-			case TaskTimedOut:
-				return errors.New(errors.ErrTaskDeadline, errors.SeverityError, "task deadline exceeded")
-			}
-		}
+	select {
+	case <-ctx.Done():
+		return ctx.Err()
+	case err := <-completed:
+		return err
 	}
 }
 

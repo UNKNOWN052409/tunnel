@@ -38,6 +38,27 @@ def sample(clock, identity="node", cpu=2, memory=1024):
                 cpu_pressure=0.0, memory_pressure=0.0, pids_available=100)
 
 
+class ImmediateExecutor:
+    """Complete fixture calls inline using the same Future contract, without threads."""
+
+    def __init__(self, **kwargs):
+        pass
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *exc):
+        return False
+
+    def submit(self, function, *args):
+        future = elastic.concurrent.futures.Future()
+        try:
+            future.set_result(function(*args))
+        except BaseException as exc:
+            future.set_exception(exc)  # Future.result() must still propagate cancellation/errors.
+        return future
+
+
 class ElasticTests(unittest.TestCase):
     def test_per_file_limit_is_explicit_and_independent_of_export_budget(self):
         value = manifest()
@@ -226,6 +247,171 @@ class ElasticTests(unittest.TestCase):
         store.expire()
         self.assertEqual(store.states()["dependent"], "blocked")
         self.assertEqual(store.ready(), ["independent"])
+
+    @staticmethod
+    def controller_archive(name, data):
+        output = io.BytesIO()
+        with tarfile.open(fileobj=output, mode="w", format=tarfile.USTAR_FORMAT) as archive:
+            item = tarfile.TarInfo(name)
+            item.size = len(data)
+            archive.addfile(item, io.BytesIO(data))
+        return output.getvalue()
+
+    def controller_input_fixture(self, name):
+        state = self.root / name
+        state.mkdir()
+        source = self.controller_archive("input.go", b"package fixture\n")
+        value = manifest(("parent-a", []), ("parent-b", []), ("before", []),
+                         ("overflow", ["parent-a", "parent-b"]),
+                         ("grandchild", ["child"]), ("child", ["overflow"]), ("after", []))
+        value["source"]["digest"] = elastic.digest(source)
+        for task in value["tasks"]:
+            task["resources"]["file_mb"] = 1  # Independent of the deliberately tiny input budget.
+        store = elastic.Store(state / "state.sqlite3", value, self.clock)
+        self.stores.append(store)
+        results, payloads = {}, {}
+        for parent in ("parent-a", "parent-b"):
+            payloads[parent] = self.controller_archive(parent + ".txt", parent.encode())
+            archive_key = elastic.put_object(state / "objects", payloads[parent])
+            result_key = elastic.put_object(state / "objects", elastic.canonical(
+                dict(archive_digest=archive_key, result_digest=archive_key, exit_code=0)))
+            lease = store.acquire(parent, "fixture", 30)
+            self.assertTrue(store.finish(lease["token"], result_key, 0))
+            results[parent] = result_key
+        store.db.close()
+        limit = len(source) + sum(map(len, payloads.values())) - 1
+        self.assertLess(len(source), limit)
+        self.assertTrue(all(len(payload) <= elastic.MAX_RESULT for payload in payloads.values()))
+        args = elastic.argparse.Namespace(state=state, max_running=2, probe_jobs=1, refresh=60,
+                                         probe_timeout=1, lease=30, max_seconds=5,
+                                         studios=state / "unused-studios.json", workers=state / "unused-workers.json",
+                                         remote_root=str(state / "unused-remote"))
+        return args, value, source, limit, results
+
+    def run_controller_fixture(self, args, value, source, limit, sessions):
+        clock, real_store = self.clock, elastic.Store
+        payload = self.controller_archive(".elastic-stdout", b"fixture complete\n")
+
+        class FixtureSession:
+            def __init__(self, worker, request, script):
+                self.request, self.messages, self.closed = request, [], False
+                sessions.append(self)
+
+            def run(self, events):
+                events.put((self.request["token"], dict(
+                    kind="finished", exit_code=0, result_digest=elastic.digest(payload),
+                    archive=elastic.base64.b64encode(payload).decode())))
+
+            def send(self, message):
+                self.messages.append(message)
+
+            def close(self):
+                self.closed = True
+
+        with mock.patch.object(elastic, "Store", side_effect=lambda file, manifest: real_store(file, manifest, clock)), \
+             mock.patch.object(elastic, "MAX_SOURCE", limit), \
+             mock.patch.object(elastic, "resource_probe", return_value=sample(clock, cpu=4, memory=4096)), \
+             mock.patch.object(elastic, "discover", return_value=({"fixture": object()}, [])), \
+             mock.patch.object(elastic, "probe_worker", return_value=sample(clock, cpu=4, memory=4096)), \
+             mock.patch.object(elastic.concurrent.futures, "ThreadPoolExecutor", ImmediateExecutor), \
+             mock.patch.object(elastic, "Session", FixtureSession), \
+             mock.patch.object(elastic.time, "time", clock), \
+             mock.patch.object(elastic.time, "monotonic", clock), \
+             mock.patch.object(elastic.time, "sleep", side_effect=clock.advance), \
+             mock.patch.object(elastic.subprocess, "Popen", side_effect=AssertionError("no fixture subprocess")), \
+             mock.patch.object(elastic.subprocess, "run", side_effect=AssertionError("no fixture subprocess")):
+            return elastic.run_controller(args, value, source)
+
+    def test_controller_dependency_input_overflow_is_terminal_and_isolates_work_across_restart(self):
+        args, value, source, limit, parents = self.controller_input_fixture("overflow")
+        sessions = []
+        self.assertEqual(self.run_controller_fixture(args, value, source, limit, sessions), 1)
+        report = json.loads((args.state / "report.json").read_text())
+        expected = {"parent-a": "done", "parent-b": "done", "before": "done", "overflow": "failed",
+                    "child": "blocked", "grandchild": "blocked", "after": "done"}
+        self.assertEqual(report["states"], expected)
+        self.assertEqual([session.request["task"]["id"] for session in sessions], ["before", "after"])
+        self.assertEqual(report["task_failures"], {
+            "overflow": "combined input byte budget exceeded (%d > %d bytes)" % (limit + 1, limit)})
+        self.assertEqual({row["task"] for row in report["attempts"]}, {"parent-a", "parent-b", "before", "after"})
+        self.assertEqual(len(report["attempts"]), 4)
+        checkpoint = elastic.Store(args.state / "state.sqlite3", value, self.clock)
+        self.stores.append(checkpoint)
+        self.assertEqual(checkpoint.db.execute("SELECT fence FROM tasks WHERE id='overflow'").fetchone()[0], 0)
+        for parent, key in parents.items():
+            self.assertEqual(checkpoint.db.execute("SELECT result FROM tasks WHERE id=?", (parent,)).fetchone()[0], key)
+        checkpoint.db.close()
+        self.assertTrue(list((args.state / "reports").iterdir()))
+
+        # A second controller really reopens SQLite. Terminal input is never read or dispatched again.
+        read_bytes = Path.read_bytes
+
+        def reject_completed_input(path):
+            if path.parent == args.state / "objects":
+                raise AssertionError("terminal task dependency was read again")
+            return read_bytes(path)
+
+        resumed_sessions = []
+        self.clock.advance(100)
+        with mock.patch.object(Path, "read_bytes", autospec=True, side_effect=reject_completed_input):
+            self.assertEqual(self.run_controller_fixture(args, value, source, limit, resumed_sessions), 1)
+        resumed = json.loads((args.state / "report.json").read_text())
+        self.assertEqual(resumed["states"], expected)
+        self.assertEqual(resumed["task_failures"], report["task_failures"])
+        self.assertEqual(resumed["attempts"], report["attempts"])
+        self.assertEqual(resumed_sessions, [])
+
+    def test_controller_dependency_preparation_errors_and_cancellation_propagate(self):
+        cases = (("metadata", ValueError, "corrupted dependency metadata"),
+                 ("archive", ValueError, "corrupted dependency object"),
+                 ("io", OSError, "fixture read failure"),
+                 ("cancel", KeyboardInterrupt, "fixture cancellation"))
+        for name, error, message in cases:
+            with self.subTest(case=name):
+                args, value, source, limit, parents = self.controller_input_fixture(name)
+                metadata_path = args.state / "objects" / parents["parent-a"]
+                if name == "metadata":
+                    metadata_path.write_bytes(b"corrupt metadata")
+                elif name == "archive":
+                    metadata = json.loads(metadata_path.read_bytes())
+                    (args.state / "objects" / metadata["archive_digest"]).write_bytes(b"corrupt archive")
+                read_bytes = Path.read_bytes
+
+                def read_dependency(path):
+                    if name in ("io", "cancel") and path == metadata_path:
+                        raise error(message)
+                    return read_bytes(path)
+
+                sessions = []
+                with mock.patch.object(Path, "read_bytes", autospec=True, side_effect=read_dependency), \
+                     self.assertRaisesRegex(error, message):
+                    self.run_controller_fixture(args, value, source, limit, sessions)
+                self.assertEqual([session.request["task"]["id"] for session in sessions], ["before"])
+                self.assertTrue(sessions[0].closed)
+                self.assertTrue(any(event["op"] == "cancel" for event in sessions[0].messages))
+                checkpoint = elastic.Store(args.state / "state.sqlite3", value, self.clock)
+                self.stores.append(checkpoint)
+                self.assertEqual(checkpoint.states()["overflow"], "pending")
+                self.assertEqual(checkpoint.report()["task_failures"], {})
+
+    def test_pending_input_failure_respects_fences_and_keeps_reason(self):
+        value = manifest(("running", []), ("bad", []), ("child", ["bad"]))
+        first = self.store(value)
+        lease = first.acquire("running", "fixture", 30)
+        # Simulate reopening a pre-fix checkpoint that lacks the additive reason table.
+        first.db.execute("DROP TABLE task_failures")
+        second = self.store(value)
+        self.assertFalse(second.fail_pending("running", "must not revoke a lease"))
+        self.assertFalse(second.fail_pending("child", "dependencies are not done"))
+        self.assertTrue(first.fail_pending("bad", "input too large"))
+        self.assertFalse(second.fail_pending("bad", "must not replace the first reason"))
+        self.assertTrue(first.finish(lease["token"], "original-result", 0))
+        self.assertFalse(second.fail_pending("running", "must not overwrite a completed result"))
+        second.expire()
+        self.assertEqual(second.states(), {"running": "done", "bad": "failed", "child": "blocked"})
+        self.assertEqual(second.report()["task_failures"], {"bad": "input too large"})
+        self.assertEqual(second.db.execute("SELECT COUNT(*) FROM attempts").fetchone()[0], 1)
+        self.assertEqual(second.db.execute("SELECT fence FROM tasks WHERE id='bad'").fetchone()[0], 0)
 
     def test_exhausted_retry_budget_is_terminal(self):
         store = self.store()
@@ -487,7 +673,8 @@ class ElasticTests(unittest.TestCase):
             receipt = dict(sample(self.clock), source_digest=request["source_digest"], runner_digest=request["runner_digest"])
             return elastic.subprocess.CompletedProcess(argv, 0, elastic.canonical(receipt))
 
-        with mock.patch.object(elastic, "discover", return_value=({"worker": elastic.Worker("registered")}, [])), \
+        workers = {name: elastic.Worker(name) for name in ("registered", "also-registered")}
+        with mock.patch.object(elastic, "discover", return_value=(workers, [])), \
              mock.patch.object(elastic, "resource_probe", return_value=sample(self.clock, memory=4096)), \
              mock.patch.object(elastic.subprocess, "run", side_effect=stage), \
              mock.patch("builtins.print"):
@@ -497,6 +684,9 @@ class ElasticTests(unittest.TestCase):
         self.assertEqual(len(receipts), 2)
         self.assertNotEqual(receipts[0]["scheduler_state"], receipts[1]["scheduler_state"])
         for receipt in receipts:
+            self.assertEqual(receipt["status"], "ready")
+            self.assertEqual(set(receipt["staged"]), set(workers))
+            self.assertTrue(all("error" not in item for item in receipt["staged"].values()))
             self.assertEqual(receipt["source_digest"], elastic.digest(source))
             command = elastic.shlex.split(receipt["head_command"].split(" && ", 1)[1])
             self.assertEqual(command[:1], ["env"])
@@ -506,7 +696,51 @@ class ElasticTests(unittest.TestCase):
             self.assertEqual(command[command.index("--timeout") + 1], "780")
             task_line = Path(receipt["tasks_file"]).read_text().strip()
             self.assertIn(receipt["runner_digest"], task_line)
-        self.assertEqual(len(seen), 2)
+        self.assertEqual(len(seen), 4)
+
+    def test_native_partial_staging_retains_all_diagnostics_without_runnable_wave(self):
+        args = elastic.argparse.Namespace(state=self.root / "waves", studios="unused", workers="unused",
+                                         remote_root="/tmp/fabric-elastic", probe_timeout=15, probe_jobs=2)
+        source, value = b"frozen source archive", manifest()
+        value["source"]["digest"] = elastic.digest(source)
+        workers = {name: elastic.Worker(name) for name in ("ready", "timeout", "ssh-failure")}
+        diagnostics = [{"registry": "fixture", "status": "invalid_entry"}]
+        seen = []
+
+        def stage(argv, **kwargs):
+            seen.append(argv[0])
+            if argv[0] == "timeout":
+                raise elastic.subprocess.TimeoutExpired(argv, kwargs["timeout"])
+            if argv[0] == "ssh-failure":
+                return elastic.subprocess.CompletedProcess(argv, 255, b"")
+            request = json.loads(kwargs["input"].split(b"\n", 1)[1])
+            receipt = dict(sample(self.clock), source_digest=request["source_digest"],
+                           runner_digest=request["runner_digest"])
+            return elastic.subprocess.CompletedProcess(argv, 0, elastic.canonical(receipt))
+
+        with mock.patch.object(elastic, "discover", return_value=(workers, diagnostics)), \
+             mock.patch.object(elastic, "resource_probe", return_value=sample(self.clock, memory=4096)), \
+             mock.patch.object(elastic, "command", side_effect=lambda worker: [worker.host]), \
+             mock.patch.object(elastic.subprocess, "run", side_effect=stage), \
+             mock.patch.object(elastic.concurrent.futures, "ThreadPoolExecutor", ImmediateExecutor), \
+             mock.patch("builtins.print") as printed:
+            self.assertEqual(elastic.prepare_batch(args, value, source), 1)
+        self.assertCountEqual(seen, workers)
+        receipts = list(args.state.glob("*/staging.json"))
+        self.assertEqual(len(receipts), 1)
+        receipt = json.loads(receipts[0].read_text())
+        self.assertEqual(json.loads(printed.call_args.args[0]), receipt)
+        self.assertEqual(receipt["status"], "blocked")
+        self.assertEqual(receipt["blocked_reason"], "staging_incomplete")
+        self.assertEqual(receipt["registry_diagnostics"], diagnostics)
+        self.assertEqual(set(receipt["staged"]), set(workers))
+        self.assertEqual(receipt["staged"]["ready"]["source_digest"], elastic.digest(source))
+        self.assertEqual(receipt["staged"]["ready"]["runner_digest"], receipt["runner_digest"])
+        self.assertEqual(receipt["staged"]["timeout"], {"error": "TimeoutExpired"})
+        self.assertEqual(receipt["staged"]["ssh-failure"], {"error": "stage_exit_255"})
+        for field in ("tasks_file", "head_command", "scheduler_state"):
+            self.assertNotIn(field, receipt)
+        self.assertEqual({entry.name for entry in receipts[0].parent.iterdir()}, {"staging.json"})
 
     def native_export_fixture(self, exit_code=0):
         value = manifest()

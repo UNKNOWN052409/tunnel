@@ -1,0 +1,1429 @@
+{
+  "schema_version": 1,
+  "kind": "continuation_properties_read_only_review",
+  "status": "historical_property_gap_identified_static_evidence",
+  "audit_date": "2026-12-08",
+  "workspace": "D:\\all project\\network tunnel-latest",
+  "scope": {
+    "started_at_utc": "2026-12-08T07:04:14.446Z",
+    "completed_review_at_utc": "2026-12-08T07:12:51.252Z",
+    "method": "Local Node filesystem reads, JSON inspection, source-text review, and SHA-1 verified inflation of existing loose Git objects; no repository program was executed.",
+    "requested": [
+      "claims/history property coverage",
+      "preserved regression mutation receipts",
+      "tools/reality/invariants.py"
+    ],
+    "local_files_read": 156,
+    "current_go_test_files_read": 141,
+    "current_go_test_roots": [
+      "pkg",
+      "internal",
+      "cmd"
+    ],
+    "orchestration_test_files_read": 10,
+    "go_test_search": {
+      "method": "Recursive enumeration of regular *_test.go files; symlinks not followed; all enumerated file bytes read and hashed. Literal ContextWithDeadline occurrence search across these files, followed by assertion review of all ten orchestration tests.",
+      "symbol": "ContextWithDeadline",
+      "matching_test_files": [],
+      "cancellation_keyword_hits": [
+        {
+          "path": "pkg/runtime/observability/health_properties_test.go",
+          "line": 183,
+          "meaning": "Unrelated parent-cancellation test for observability health; not the orchestration deadline helper."
+        }
+      ],
+      "read_errors": []
+    },
+    "historical_git_scope": "Only HC-16 before/after commit path bindings and source blobs independently verified; not a repository-wide history re-audit."
+  },
+  "execution": {
+    "shell_commands": 0,
+    "repository_python_executions": 0,
+    "go_commands": 0,
+    "builds": 0,
+    "tests_run": 0,
+    "mutation_runs": 0,
+    "cluster_jobs": 0,
+    "production_files_written": 0,
+    "existing_reports_modified": 0,
+    "new_files_written": 1
+  },
+  "findings": [
+    {
+      "id": "CONT-20261208-HC16",
+      "priority": "P2",
+      "classification": "verified_historical_repair_missing_direct_regression_property_in_inspected_scope",
+      "historical_id": "HC-16",
+      "title": "Parent cancellation and earlier parent deadline lack a direct ContextWithDeadline property",
+      "conclusion": "The historical loss of parent context was repaired, and the current helper equals the preserved repaired blob. A direct regression property for this behavior was not found in the 141 current Go test files inspected. This is a remaining coverage gap, not an assertion that the repaired helper is currently incorrect.",
+      "history_ledger": {
+        "path": "reality/history-properties.json",
+        "json_pointer": "/additional_commit_repairs/15",
+        "recorded_coverage": "uncovered",
+        "recorded_tests": []
+      },
+      "independently_verified_history": {
+        "commits": [
+          {
+            "commit": "4c0d825006615273d4c44ac52f37c853fabafa12",
+            "parents": [
+              "abd85c6312d8652263f8b90554c7466e78005a6c"
+            ],
+            "path": "pkg/runtime/orchestration/context.go",
+            "chain": [
+              {
+                "tree": "8084b43b9dcbf143a4fff5570b25f4ade4771c2b",
+                "name": "pkg",
+                "mode": "40000",
+                "sha1": "27ca7c2ad20c16174b5352f6add06a81c4baf59e"
+              },
+              {
+                "tree": "27ca7c2ad20c16174b5352f6add06a81c4baf59e",
+                "name": "runtime",
+                "mode": "40000",
+                "sha1": "5e947262d92eef15d39a18ebe7fa16e0af6ca7fc"
+              },
+              {
+                "tree": "5e947262d92eef15d39a18ebe7fa16e0af6ca7fc",
+                "name": "orchestration",
+                "mode": "40000",
+                "sha1": "805d624bd9e267edd9bc0a917642c238283d338d"
+              },
+              {
+                "tree": "805d624bd9e267edd9bc0a917642c238283d338d",
+                "name": "context.go",
+                "mode": "100644",
+                "sha1": "fe0e7d43c0013c008e2c812931e09536d436ca54"
+              }
+            ],
+            "blob_sha1": "fe0e7d43c0013c008e2c812931e09536d436ca54"
+          },
+          {
+            "commit": "1badc40a05221ba1b1c1a116c5bd74594a576e06",
+            "parents": [
+              "4c0d825006615273d4c44ac52f37c853fabafa12"
+            ],
+            "path": "pkg/runtime/orchestration/context.go",
+            "chain": [
+              {
+                "tree": "7aaade1b3b6b8d0c05b8a65a14e709ddbfecbbdb",
+                "name": "pkg",
+                "mode": "40000",
+                "sha1": "5beeccc5610e306d77c4a150ac7a6c6a19c543e4"
+              },
+              {
+                "tree": "5beeccc5610e306d77c4a150ac7a6c6a19c543e4",
+                "name": "runtime",
+                "mode": "40000",
+                "sha1": "227c8d7eeb0a9e9965ece8699d851aefb0aae07c"
+              },
+              {
+                "tree": "227c8d7eeb0a9e9965ece8699d851aefb0aae07c",
+                "name": "orchestration",
+                "mode": "40000",
+                "sha1": "bd94dce8c34a605d528b241e1416cb2b52cd8676"
+              },
+              {
+                "tree": "bd94dce8c34a605d528b241e1416cb2b52cd8676",
+                "name": "context.go",
+                "mode": "100644",
+                "sha1": "094204c87cf5c7f3f1e79c6a3cf53f1d216b117c"
+              }
+            ],
+            "blob_sha1": "094204c87cf5c7f3f1e79c6a3cf53f1d216b117c"
+          }
+        ],
+        "before": {
+          "git_blob_sha1": "fe0e7d43c0013c008e2c812931e09536d436ca54",
+          "bytes": 7599,
+          "sha256": "8f63b80df1a10a6fa719cb7c5d978bc41a2b02dfe39bb4f7a9f6d8eafe0298e0",
+          "line_start": 245,
+          "line_end": 248,
+          "excerpt": "// ContextWithDeadline returns a context.Context with the execution's deadline.\nfunc ContextWithDeadline(ctx ExecutionContext) (context.Context, context.CancelFunc) {\n\treturn context.WithDeadline(context.Background(), ctx.Deadline)\n}"
+        },
+        "after": {
+          "git_blob_sha1": "094204c87cf5c7f3f1e79c6a3cf53f1d216b117c",
+          "bytes": 7696,
+          "sha256": "d88b44cde93fa0f84cb3729d19d89ec695ffa88d5146e6ff578dfe3fbc94de14",
+          "line_start": 245,
+          "line_end": 249,
+          "excerpt": "// ContextWithDeadline returns a context.Context derived from parent with the\n// execution's deadline. Parent cancellation propagates to the returned context.\nfunc ContextWithDeadline(parent context.Context, execCtx ExecutionContext) (context.Context, context.CancelFunc) {\n\treturn context.WithDeadline(parent, execCtx.Deadline)\n}"
+        },
+        "verification": "Each loose object was inflated, its type and byte count checked, and SHA-1 recomputed over the complete Git header+NUL+body. Commit parent and tree entries were read to bind both context.go blobs."
+      },
+      "current_source": {
+        "path": "pkg/runtime/orchestration/context.go",
+        "sha256": "d88b44cde93fa0f84cb3729d19d89ec695ffa88d5146e6ff578dfe3fbc94de14",
+        "line_start": 245,
+        "line_end": 249,
+        "equals_repaired_blob": true,
+        "implementation": "return context.WithDeadline(parent, execCtx.Deadline)"
+      },
+      "coverage_evidence": {
+        "path": "pkg/runtime/orchestration/context_test.go",
+        "sha256": "ec4087691f08022152908156977f829bcbc065f9a18c36e41fca71c396dfd36d",
+        "test": "TestContextManagerChildContext",
+        "line_start": 55,
+        "line_end": 74,
+        "assertion_review": "Creates ContextManager execution records and checks ParentID metadata. It neither calls ContextWithDeadline nor asserts context cancellation, child Err, or earlier parent deadline inheritance.",
+        "all_orchestration_test_paths": [
+          "pkg/runtime/orchestration/context_test.go",
+          "pkg/runtime/orchestration/dependency_test.go",
+          "pkg/runtime/orchestration/graph_test.go",
+          "pkg/runtime/orchestration/history_test.go",
+          "pkg/runtime/orchestration/resource_test.go",
+          "pkg/runtime/orchestration/rollback_test.go",
+          "pkg/runtime/orchestration/security_historical_properties_test.go",
+          "pkg/runtime/orchestration/security_test.go",
+          "pkg/runtime/orchestration/workflow_historical_properties_test.go",
+          "pkg/runtime/orchestration/workflow_test.go"
+        ],
+        "direct_helper_references_in_141_test_files": 0
+      },
+      "missing_property": {
+        "parent_cancel": "Derive from a live cancellable parent with a future execution deadline; cancel the parent; require child Done and context.Canceled within a bounded wait.",
+        "deadline_order": "Vary which deadline is earlier and require the child deadline to equal the earlier parent/execution deadline; include an already-cancelled parent.",
+        "targeted_mutant_for_future_validation": "Keep the current function signature and replace parent with context.Background() in its context.WithDeadline call, to test behavior rather than creating a compile-only failure.",
+        "execution_status": "Recommendation only; no property or mutant was written or executed."
+      },
+      "limits": [
+        "Static absence of direct references in the stated roots is not a proof that no indirect test, external harness, generated test or out-of-tree property exists.",
+        "Existing Go tests were read, not compiled or run.",
+        "No claim is made about all historical bugs or all implicit invariants."
+      ]
+    }
+  ],
+  "claims_review": {
+    "evidence": {
+      "path": "reality/claims.jsonl",
+      "line": 79,
+      "id": "F-E006",
+      "status": "CONTRADICTED_BY_EVIDENCE",
+      "assertion": "Every historical bug and implicit invariant has been converted to a passing property test."
+    },
+    "conclusion": "The universal historical-property assertion remains unsupported; the HC-16 gap is a concrete bounded example. Source definitions, saved historical execution results, mutation detection and formal equivalence are different evidence levels.",
+    "history_overlays": [
+      {
+        "path": "reality/history-properties-wave10.json",
+        "observed_scope": "Records scheduler nested-local-publication and HMAC property evidence while explicitly retaining partial/unproved scope. Their older uncovered labels are not reused here as fresh findings."
+      },
+      {
+        "path": "reality/evidence/hc01-control-properties-20261208.json",
+        "observed_scope": "Records newer HC-01 test source and pending master validation; HC-01 is not selected as a fresh missing-property finding."
+      },
+      {
+        "path": "reality/regression-red12.json",
+        "observed_scope": "Contains source/task definitions for section-loading-before-fix and control-history-before-fix; a task definition alone is not a red test result."
+      }
+    ]
+  },
+  "preserved_mutation_receipt_review": {
+    "new_runs": 0,
+    "existing_review_path": "reality/regression-mutation-receipt-review.json",
+    "existing_review_reported_pairs": 3,
+    "cases": [
+      {
+        "case": "flush-priority",
+        "test": "TestFlushBarrierCannotOvertakeQueuedPayload",
+        "assertion_test": "TestFlushBarrierCannotOvertakeQueuedPayload",
+        "evidence": {
+          "path": "reality/evidence/native-wave-03-summary.json",
+          "sha256": "e9b018cad8a9fc644e8138d0db86ba442d225de0ba2b9b97e96f70a42cee0412",
+          "json_pointer": "/results/11/output",
+          "bundle_sha256": "15ad2c2394b867d9b8abf89f373e2935b34d807dd029b7a8719becb4ff183126",
+          "archive_member": "artifacts/reality/native/wave-ebccf68745d040d796e58fd9c2858322/mutation-flush-priority/objects/a9ec3e5cad2eabc7a16785d18d7bfd469659af1af67374b859f76c4a371d6895",
+          "archive_sha256": "a9ec3e5cad2eabc7a16785d18d7bfd469659af1af67374b859f76c4a371d6895",
+          "receipt_member": "artifacts/reality/task-mutation-flush-priority.json",
+          "receipt_sha256": "a17051830fc4fee992997eb24b0a732d424e85bb60302853a4114a5e24db52d5"
+        },
+        "fixed": {
+          "classification": "pass",
+          "returncode": 0
+        },
+        "mutant": {
+          "classification": "targeted_failure",
+          "returncode": 1
+        },
+        "scope": "Historical recorded source snapshot; no current-HEAD execution claim."
+      },
+      {
+        "case": "registry-encryption",
+        "test": "TestSelectionPriorityCannotOverrideEncryption",
+        "assertion_test": "TestSelectionPriorityCannotOverrideEncryption",
+        "evidence": {
+          "path": "reality/evidence/wave04/task-mutation-registry-encryption.json",
+          "sha256": "b68cfcc523789921e5ae8b65b525120cca47ac5dadba1229554f2cc7d2d8a3dd",
+          "runner_json_string_pointer": "/results/1/stdout"
+        },
+        "fixed": {
+          "classification": "pass",
+          "returncode": 0
+        },
+        "mutant": {
+          "classification": "targeted_failure",
+          "returncode": 1
+        },
+        "scope": "Historical recorded source snapshot; no current-HEAD execution claim."
+      },
+      {
+        "case": "api-telemetry",
+        "test": "TestRealitySchedMetricsCumulativeCountersAndGauge",
+        "assertion_test": "TestRealitySchedMetricsCumulativeCountersAndGauge/repeat_and_gauge_rise",
+        "evidence": {
+          "path": "reality/evidence/wave04/task-mutation-api-telemetry.json",
+          "sha256": "56b01f1331db6914210b0edc25b5cd5ba022971cef546baf91604c6f2713be13",
+          "runner_json_string_pointer": "/results/1/stdout"
+        },
+        "fixed": {
+          "classification": "pass",
+          "returncode": 0
+        },
+        "mutant": {
+          "classification": "targeted_failure",
+          "returncode": 1
+        },
+        "scope": "Historical recorded source snapshot; no current-HEAD execution claim."
+      }
+    ],
+    "nested_receipts_directly_read": [
+      {
+        "path": "reality/evidence/wave04/task-mutation-registry-encryption.json",
+        "exit_code": 0,
+        "cases": [
+          {
+            "case": "registry-encryption",
+            "test": "TestSelectionPriorityCannotOverrideEncryption",
+            "assertion_test": "TestSelectionPriorityCannotOverrideEncryption",
+            "fixed": {
+              "classification": "pass",
+              "returncode": 0
+            },
+            "mutant": {
+              "classification": "targeted_failure",
+              "returncode": 1,
+              "matching_assertions": [
+                "    registry_properties_test.go:58: encryption requirement lost: <nil>\n"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "path": "reality/evidence/wave04/task-mutation-api-telemetry.json",
+        "exit_code": 0,
+        "cases": [
+          {
+            "case": "api-telemetry",
+            "test": "TestRealitySchedMetricsCumulativeCountersAndGauge",
+            "assertion_test": "TestRealitySchedMetricsCumulativeCountersAndGauge/repeat_and_gauge_rise",
+            "fixed": {
+              "classification": "pass",
+              "returncode": 0
+            },
+            "mutant": {
+              "classification": "targeted_failure",
+              "returncode": 1,
+              "matching_assertions": [
+                "    reality_test.go:404: fabric_tasks_started_total = 121, want 111\n"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "flush_receipt_limit": "The native wave03 summary wrapper was read and its hash matches the preserved review. The archived inner flush receipt and archived log bytes were not decoded anew. Its fixed/mutant pair is inherited from the explicitly identified review, not newly reverified by this audit.",
+    "interpretation": "Retain existing completed evidence; do not schedule reruns. Selected nested registry/API receipts contain the expected named assertion failures rather than treating arbitrary nonzero task exits as mutant detection."
+  },
+  "invariant_tooling_review": {
+    "path": "tools/reality/invariants.py",
+    "sha256": "260e11e71167d5510df8ab27f6ab4cef8113c22d52299f3041c8f594eb17ad88",
+    "test_source": "tools/reality/test_invariants.py",
+    "test_sha256": "cf387854d48ecc000bfec92db7ef6d5bde2bfd2189e2e0d7ab3f01487b8e41ca",
+    "method": "Static inspection only; checker, model graphs and checker tests not executed.",
+    "observed_gates": [
+      {
+        "line": 357,
+        "description": "replay_witness validates recorded transitions against model transitions; not Go replay."
+      },
+      {
+        "line": 540,
+        "description": "run_models requires nonempty finite bounds, exhaustive positive graphs and replayed negative controls for its bounded-model pass."
+      },
+      {
+        "line": 578,
+        "description": "build_receipt checks before/after source hashes, expected channel hash when supplied, executing model snapshot and presence of named Go test declarations."
+      },
+      {
+        "line": 496,
+        "description": "regression_links detects function names with a text regex. It supplies presence links, not parsed assertion semantics or proof that Go tests passed."
+      }
+    ],
+    "explicit_limits": [
+      "The three model graphs are separate; composition is not proved.",
+      "Bounds and protocol-conforming peer assumptions limit credit results; forged in-range credits are explicitly outside unconditional conservation.",
+      "Source hashes bind bytes, not model-to-Go equivalence.",
+      "Before/after snapshots cannot exclude transient edits.",
+      "Go tests are required separately and explicitly not executed by the checker."
+    ],
+    "disposition": "No new enforcement correctness defect is asserted in this review. The requested actionable result is the independently verified HC-16 historical property gap."
+  },
+  "preserved_malformed_artifact": {
+    "path": "reality/history-properties-latest.json",
+    "bytes": 3453,
+    "sha256": "e0d1d0f067d8299e3261fd13c3d23e7d3294b0f5df6f14fd72bc7d352a92eaac",
+    "raw_json_valid": false,
+    "raw_parse_error": "SyntaxError: Unexpected non-whitespace character after JSON at position 3451 (line 82 column 2)",
+    "trailing_bytes_hex": "7d5c6e",
+    "trailing_literal": "Closing brace followed by literal backslash and n (0x7d 0x5c 0x6e).",
+    "unchanged_since_initial_read": true,
+    "action": "Preserved byte-for-byte. No repaired replacement or valid-JSON claim for this file was created."
+  },
+  "limitations": [
+    "This is a targeted continuation audit, not an exhaustive historical bug inventory or full semantic review of every test read.",
+    "The 141-test-file count is for pkg/internal/cmd at enumeration time; snapshots, audit copies, tools fixtures and external suites are excluded.",
+    "The read manifest records individual read times; concurrent work was not frozen and no atomic repository snapshot was taken.",
+    "Inherited execution receipts apply to their recorded source digests. Their existence does not establish passing current HEAD.",
+    "No completed tests, mutations, builds or invariant executions were rerun.",
+    "Only the new additive JSON report is authorized to be written; no source, prose, provenance, lab, harness or prior receipt is edited."
+  ],
+  "input_manifest": [
+    {
+      "path": "cmd/fabricd/main_test.go",
+      "bytes": 2361,
+      "sha256": "7414f79410b2ffd04b640802f32a8f6c8215836bc5c21f030b0dee5e081d0637",
+      "read_at_utc": "2026-12-08T07:07:58.252Z"
+    },
+    {
+      "path": "internal/realitylab/deadline_properties_test.go",
+      "bytes": 6493,
+      "sha256": "130960c5ec5fe69366262fd639a26186e09e04b95507c07ecbb8690f6ec6d076",
+      "read_at_utc": "2026-12-08T07:07:58.252Z"
+    },
+    {
+      "path": "internal/realitylab/deadline_retry_regression_test.go",
+      "bytes": 2409,
+      "sha256": "962b4d748783467d6bd5c09f23e66fee2c73497756ec0c5c8c600256da7ae415",
+      "read_at_utc": "2026-12-08T07:07:58.252Z"
+    },
+    {
+      "path": "internal/realitylab/measure_properties_test.go",
+      "bytes": 1284,
+      "sha256": "676bfbac5ff0f85e907e1aa1268f9c7404a0181f96bdec79fab8fa0b710b32d7",
+      "read_at_utc": "2026-12-08T07:07:58.252Z"
+    },
+    {
+      "path": "internal/realitylab/realitylab_test.go",
+      "bytes": 23833,
+      "sha256": "c78a805b36b60926440d62a606bc70f39d791b40391432a659453e7ca2069c40",
+      "read_at_utc": "2026-12-08T07:07:58.252Z"
+    },
+    {
+      "path": "internal/realitylab/servername_test.go",
+      "bytes": 10148,
+      "sha256": "574467b9a4a3da1792247d2be7f43ea7b3560173ec879774da0c290c4f626ff0",
+      "read_at_utc": "2026-12-08T07:07:58.252Z"
+    },
+    {
+      "path": "internal/realitylab/setup_timeout_properties_test.go",
+      "bytes": 7593,
+      "sha256": "d3dcaf6b2951dd9bd1eec3af2587d0af07d5955bf79e967885e966ca11499cc8",
+      "read_at_utc": "2026-12-08T07:07:58.252Z"
+    },
+    {
+      "path": "pkg/runtime/acceleration/acceleration_properties_test.go",
+      "bytes": 8412,
+      "sha256": "95b9245cdfe36fc7145333bf2f1091f0793cb5b3da641678011b51c7a2d07e53",
+      "read_at_utc": "2026-12-08T07:07:58.250Z"
+    },
+    {
+      "path": "pkg/runtime/acceleration/acceleration_test.go",
+      "bytes": 9256,
+      "sha256": "af89095ddf896e39f044cfd6cc09c83a7751295e0c652462fbfbd91a010aea6c",
+      "read_at_utc": "2026-12-08T07:07:58.250Z"
+    },
+    {
+      "path": "pkg/runtime/api/cross_subsystem_test.go",
+      "bytes": 19477,
+      "sha256": "ac39c9475cbacd1f5e3ed082df436fb22c70ceec74c575acb3f7032e5721ab7b",
+      "read_at_utc": "2026-12-08T07:07:58.250Z"
+    },
+    {
+      "path": "pkg/runtime/api/lifecycle_test.go",
+      "bytes": 17515,
+      "sha256": "4281e71d3f77716fcefb803e2b26f117d1d6fc5bd764349f2d5ae9c4dac4ed49",
+      "read_at_utc": "2026-12-08T07:07:58.250Z"
+    },
+    {
+      "path": "pkg/runtime/api/reality_test.go",
+      "bytes": 16855,
+      "sha256": "3eafe218b5af59908db80e55f1a1227d16196d356fb00f2bf7694ea9dc352b7e",
+      "read_at_utc": "2026-12-08T07:07:58.250Z"
+    },
+    {
+      "path": "pkg/runtime/api/recovery_test.go",
+      "bytes": 5392,
+      "sha256": "7bad55adfac56a5383f7ee91cc8bf51b4a320fc49304a146c31ac44ddbb49a90",
+      "read_at_utc": "2026-12-08T07:07:58.250Z"
+    },
+    {
+      "path": "pkg/runtime/api/runtime_test.go",
+      "bytes": 7841,
+      "sha256": "f51edd14ed5c6e19d5897a8fbeb32e79e910a3074aa2c7fe53ea71b1b5c1751a",
+      "read_at_utc": "2026-12-08T07:07:58.250Z"
+    },
+    {
+      "path": "pkg/runtime/api/scheduler_configuration_regression_test.go",
+      "bytes": 4154,
+      "sha256": "5efa6a3888a555a47dda647d22a16c555325ea58b3fc248eb3aa3ea662ebae86",
+      "read_at_utc": "2026-12-08T07:07:58.250Z"
+    },
+    {
+      "path": "pkg/runtime/api/telemetry_lifecycle_test.go",
+      "bytes": 3270,
+      "sha256": "5a5425d6bb86f32430c8ef47b030061b6b4b7c024230e442c9641970c485ed1d",
+      "read_at_utc": "2026-12-08T07:07:58.250Z"
+    },
+    {
+      "path": "pkg/runtime/automation/automation_test.go",
+      "bytes": 7124,
+      "sha256": "52c51ac0063c666fd296bdfc5576bef7291e3dbedceb525d80cf8fbbc58f20f6",
+      "read_at_utc": "2026-12-08T07:07:58.250Z"
+    },
+    {
+      "path": "pkg/runtime/capabilities/negotiation_test.go",
+      "bytes": 4216,
+      "sha256": "3705d6aa00dee76ae051ae384bf2b8f960dffeb706bec1e5d627dc7e3e99fe45",
+      "read_at_utc": "2026-12-08T07:07:58.250Z"
+    },
+    {
+      "path": "pkg/runtime/config/config_properties_test.go",
+      "bytes": 3393,
+      "sha256": "6ab70d41d80591a2fe7b1626923c67333a6574076545f80a96a220dafabb28e2",
+      "read_at_utc": "2026-12-08T07:07:58.250Z"
+    },
+    {
+      "path": "pkg/runtime/config/config_test.go",
+      "bytes": 2974,
+      "sha256": "fbe50ce1a7ae160825c83772bd09065908c2c7baf489d82d25ba3a48d5bddb37",
+      "read_at_utc": "2026-12-08T07:07:58.250Z"
+    },
+    {
+      "path": "pkg/runtime/config/diff_benchmark_test.go",
+      "bytes": 1030,
+      "sha256": "b0d9e976141c7e3aa8e808b209766891176500743852528e71fe6a0044564539",
+      "read_at_utc": "2026-12-08T07:07:58.250Z"
+    },
+    {
+      "path": "pkg/runtime/config/history_test.go",
+      "bytes": 6104,
+      "sha256": "5dcf04c091001ef29ec004f14a1dec08fa1a3f8d322f46a9e19570d53a9aea89",
+      "read_at_utc": "2026-12-08T07:07:58.250Z"
+    },
+    {
+      "path": "pkg/runtime/config/lifecycle_properties_test.go",
+      "bytes": 461,
+      "sha256": "d9a1ba2a43c94f41ba249799bb6f13c683ddc41711423ec8b326eb07b5692444",
+      "read_at_utc": "2026-12-08T07:07:58.250Z"
+    },
+    {
+      "path": "pkg/runtime/config/rollback_regression_test.go",
+      "bytes": 7452,
+      "sha256": "e0929d4213c9f1dcd68050077c6732fce6996c0b9c8dd36044c1c8e9c99e3316",
+      "read_at_utc": "2026-12-08T07:07:58.250Z"
+    },
+    {
+      "path": "pkg/runtime/config/section_loading_regression_test.go",
+      "bytes": 4224,
+      "sha256": "16e0815acc0f4dc4bb2b35a940ca2ee4ae72bb328c140d1204a01a11e9a6a4d9",
+      "read_at_utc": "2026-12-08T07:07:58.250Z"
+    },
+    {
+      "path": "pkg/runtime/control/authorization_test.go",
+      "bytes": 16116,
+      "sha256": "e9024a6d4ab7e06bf17d8b9c715eb401771fc92c5377fadc397633dec0509be6",
+      "read_at_utc": "2026-12-08T07:07:58.250Z"
+    },
+    {
+      "path": "pkg/runtime/control/config_historical_properties_test.go",
+      "bytes": 16213,
+      "sha256": "aaa90c563cf7f477b81dace2f33f17ebc7ab9970746a025886a349343ecd8ad8",
+      "read_at_utc": "2026-12-08T07:07:58.250Z"
+    },
+    {
+      "path": "pkg/runtime/control/control_test.go",
+      "bytes": 6930,
+      "sha256": "c3fbdac4bbf882ed214cad7351d788b48a89abc47a2bdaf69f75c8e142fc5927",
+      "read_at_utc": "2026-12-08T07:07:58.250Z"
+    },
+    {
+      "path": "pkg/runtime/control/lifecycle_test.go",
+      "bytes": 2810,
+      "sha256": "002b30a114e9cadc9ce463bea2ff8e56c854ac149c4d5306a8cb6c0207005ba9",
+      "read_at_utc": "2026-12-08T07:07:58.250Z"
+    },
+    {
+      "path": "pkg/runtime/control/runtime_status_test.go",
+      "bytes": 2310,
+      "sha256": "4279af56c6852703aa3b6d712dbd941d845bff979f247137808f659d2d7462a6",
+      "read_at_utc": "2026-12-08T07:07:58.250Z"
+    },
+    {
+      "path": "pkg/runtime/control/server_security_test.go",
+      "bytes": 18628,
+      "sha256": "bb4691e64dc951a6eb8073974efb0a94e27b76cc705c1cdf45cd0f783cce9f50",
+      "read_at_utc": "2026-12-08T07:07:58.250Z"
+    },
+    {
+      "path": "pkg/runtime/control/server_test.go",
+      "bytes": 6110,
+      "sha256": "b3c0caa6fb2b5c49d401a89f22b16e6b0885280e15a3a711c9101f37af971762",
+      "read_at_utc": "2026-12-08T07:07:58.250Z"
+    },
+    {
+      "path": "pkg/runtime/core/types_test.go",
+      "bytes": 3751,
+      "sha256": "751c4b678efdb78cf1e4d211023cddd14fd04c63b51da421de44eeb349d8c27a",
+      "read_at_utc": "2026-12-08T07:07:58.250Z"
+    },
+    {
+      "path": "pkg/runtime/deploy/deploy_test.go",
+      "bytes": 25923,
+      "sha256": "df09edad4686eacf690ba725ac804d87c18747a8bbce66c3ea48da8b7cd89b25",
+      "read_at_utc": "2026-12-08T07:07:58.250Z"
+    },
+    {
+      "path": "pkg/runtime/distributed/federation_test.go",
+      "bytes": 7864,
+      "sha256": "932dd61c379a44ffaffdc430ca8d57ee65740f8319ed9b3fb5a2fa687ed0066e",
+      "read_at_utc": "2026-12-08T07:07:58.250Z"
+    },
+    {
+      "path": "pkg/runtime/distributed/membership_properties_test.go",
+      "bytes": 1968,
+      "sha256": "338a57b1e43621f120ec77793293a6c5577dc12545a34052c585efcbd50f522f",
+      "read_at_utc": "2026-12-08T07:07:58.250Z"
+    },
+    {
+      "path": "pkg/runtime/distributed/membership_test.go",
+      "bytes": 7089,
+      "sha256": "d373c42008b22fd142df2f0c430f48e4463425598b66ebce0a5fae45c3263845",
+      "read_at_utc": "2026-12-08T07:07:58.250Z"
+    },
+    {
+      "path": "pkg/runtime/distributed/new_components_test.go",
+      "bytes": 17695,
+      "sha256": "77f54d75e5b5dcff648896f49281ca43f50f74b0b0809e5f6e090b94234513ae",
+      "read_at_utc": "2026-12-08T07:07:58.250Z"
+    },
+    {
+      "path": "pkg/runtime/distributed/node_test.go",
+      "bytes": 8024,
+      "sha256": "fcf95d940277bc8867fbfee551e43cbe0c710bf8d167bbd1d543e1e20678521a",
+      "read_at_utc": "2026-12-08T07:07:58.250Z"
+    },
+    {
+      "path": "pkg/runtime/distributed/sync_completion_properties_test.go",
+      "bytes": 15419,
+      "sha256": "8fcb1b5aaed0389f734e025f03c4a71450f845ad5e04f2c2b87acaef8741b102",
+      "read_at_utc": "2026-12-08T07:07:58.250Z"
+    },
+    {
+      "path": "pkg/runtime/distributed/sync_test.go",
+      "bytes": 9541,
+      "sha256": "f8cbca27ff5ca28a24429b52424308ee200a8e44ab00031764a7daf2f8e0cc22",
+      "read_at_utc": "2026-12-08T07:07:58.250Z"
+    },
+    {
+      "path": "pkg/runtime/distributed/tcp_containment_properties_test.go",
+      "bytes": 3150,
+      "sha256": "592d3493c83e6056d73e284f1b64136714c4d7a90add7bd840aa8ac034cc3b68",
+      "read_at_utc": "2026-12-08T07:07:58.250Z"
+    },
+    {
+      "path": "pkg/runtime/distributed/types_test.go",
+      "bytes": 4270,
+      "sha256": "22ad45634e12ece98822633c17dac685f093675a0d027764eaee4804e207c7d7",
+      "read_at_utc": "2026-12-08T07:07:58.250Z"
+    },
+    {
+      "path": "pkg/runtime/errors/errors_test.go",
+      "bytes": 4226,
+      "sha256": "5b341dd841baf66acb5f5669b903a17dce96b38643fdf54a427e5abe3919c166",
+      "read_at_utc": "2026-12-08T07:07:58.250Z"
+    },
+    {
+      "path": "pkg/runtime/forward/bridge_test.go",
+      "bytes": 6485,
+      "sha256": "f021695dd41b5adccfb9992dea717d2560ee33516c9b45dbb7befd6c90289dab",
+      "read_at_utc": "2026-12-08T07:07:58.250Z"
+    },
+    {
+      "path": "pkg/runtime/forward/forward_test.go",
+      "bytes": 24340,
+      "sha256": "cae5b4faa0f3a6e70c078c2f5239d0b9f81ba57920fb8914ad80c8c7951f28cb",
+      "read_at_utc": "2026-12-08T07:07:58.250Z"
+    },
+    {
+      "path": "pkg/runtime/genome/genome_test.go",
+      "bytes": 32450,
+      "sha256": "03bc819d360bedfe5e080b0fe2c9d7389c8809a264e249e022c21645a85cad82",
+      "read_at_utc": "2026-12-08T07:07:58.250Z"
+    },
+    {
+      "path": "pkg/runtime/hardware/hardware_test.go",
+      "bytes": 2770,
+      "sha256": "db0cc84f78773e320321c2a0727485f339005aa2220e9600d0e8204e28296d46",
+      "read_at_utc": "2026-12-08T07:07:58.250Z"
+    },
+    {
+      "path": "pkg/runtime/hotspot/hotspot_test.go",
+      "bytes": 34662,
+      "sha256": "d27eb5ce63d1d7533d9ccc2b20725345162f49013789464244c422869c259c0f",
+      "read_at_utc": "2026-12-08T07:07:58.250Z"
+    },
+    {
+      "path": "pkg/runtime/hotspot/sensors_properties_test.go",
+      "bytes": 15461,
+      "sha256": "b758a9db873d5160ae3643560f5da6f76dacef5129800b82c496b75c88e10a4e",
+      "read_at_utc": "2026-12-08T07:07:58.250Z"
+    },
+    {
+      "path": "pkg/runtime/icee/icee_test.go",
+      "bytes": 26371,
+      "sha256": "b0c000f9ef4ff55befcd6afc6534130aab752e278e857386a08d47c719163966",
+      "read_at_utc": "2026-12-08T07:07:58.250Z"
+    },
+    {
+      "path": "pkg/runtime/knowledge/conflict/conflict_test.go",
+      "bytes": 4091,
+      "sha256": "883bb45604b554a9f2f99462c391553f7c38e53e3ca066e65f704a2dced6b47b",
+      "read_at_utc": "2026-12-08T07:07:58.250Z"
+    },
+    {
+      "path": "pkg/runtime/knowledge/decision/decision_test.go",
+      "bytes": 4825,
+      "sha256": "d052dbc7828ed27560f29ad1d1fe7b07a14f77f7a9fa166c7e3dbde876aa45e3",
+      "read_at_utc": "2026-12-08T07:07:58.250Z"
+    },
+    {
+      "path": "pkg/runtime/knowledge/experience/experience_test.go",
+      "bytes": 3689,
+      "sha256": "70c72616bd489b02dfd246a8addb22afed43879c20631862265b30b45cdb8301",
+      "read_at_utc": "2026-12-08T07:07:58.250Z"
+    },
+    {
+      "path": "pkg/runtime/knowledge/knowledge_test.go",
+      "bytes": 1944,
+      "sha256": "a262696d21d9eac8ee776909255cf3d85ce50336e258fd808b07e81e0d7ce0b0",
+      "read_at_utc": "2026-12-08T07:07:58.250Z"
+    },
+    {
+      "path": "pkg/runtime/knowledge/policy/policy_test.go",
+      "bytes": 5068,
+      "sha256": "0f5ae4b6a366c16d63116ebcfb4f5df08dc17e095fe73be3739bc0d92f10392c",
+      "read_at_utc": "2026-12-08T07:07:58.250Z"
+    },
+    {
+      "path": "pkg/runtime/knowledge/rule/rule_test.go",
+      "bytes": 5539,
+      "sha256": "fd6a119e410aa833545435e080f7226cdccca7e6956beb42222a93a78d7c9b20",
+      "read_at_utc": "2026-12-08T07:07:58.250Z"
+    },
+    {
+      "path": "pkg/runtime/knowledge/store/store_test.go",
+      "bytes": 10885,
+      "sha256": "279abedea5b8529bbc7a13805534c378abe3b1424715912c64ff685cf4bcfcfa",
+      "read_at_utc": "2026-12-08T07:07:58.250Z"
+    },
+    {
+      "path": "pkg/runtime/memory/buffer_properties_test.go",
+      "bytes": 4524,
+      "sha256": "2e0ddcbedaec4bf91a9e74f02f63c32c30de4b0aaf5bdf46bab3ba78f359eac6",
+      "read_at_utc": "2026-12-08T07:07:58.250Z"
+    },
+    {
+      "path": "pkg/runtime/memory/buffer_test.go",
+      "bytes": 3800,
+      "sha256": "dce0b89345907edc1a1849158274c04d89c10adabb7cc23103026e04c13128d1",
+      "read_at_utc": "2026-12-08T07:07:58.250Z"
+    },
+    {
+      "path": "pkg/runtime/memory/slab_historical_properties_test.go",
+      "bytes": 3521,
+      "sha256": "333c0abd101e1780d99938804f7d46520e01c3419d7314f6c54d5d6c04328fc3",
+      "read_at_utc": "2026-12-08T07:07:58.251Z"
+    },
+    {
+      "path": "pkg/runtime/observability/health_properties_test.go",
+      "bytes": 15231,
+      "sha256": "84e78e10d30ad862c38abf478d31533d884be25d976d4fbf407873564b71d7de",
+      "read_at_utc": "2026-12-08T07:07:58.250Z"
+    },
+    {
+      "path": "pkg/runtime/observability/metrics_collector_test.go",
+      "bytes": 5154,
+      "sha256": "ec0818b82d8fc6f5facefb4d470a0a014562aa99e337f3788c116caef10a276b",
+      "read_at_utc": "2026-12-08T07:07:58.251Z"
+    },
+    {
+      "path": "pkg/runtime/observability/metrics_namespace_properties_test.go",
+      "bytes": 6908,
+      "sha256": "301eca7da1b36b0cd29a8fa5451ec7acfd1ae8f30553242dd15158b0c19f6447",
+      "read_at_utc": "2026-12-08T07:07:58.251Z"
+    },
+    {
+      "path": "pkg/runtime/observability/metrics_properties_test.go",
+      "bytes": 28689,
+      "sha256": "db3b38267e33207f3eac42e688950a936dcea396b9b55ca0135ddb9548671944",
+      "read_at_utc": "2026-12-08T07:07:58.251Z"
+    },
+    {
+      "path": "pkg/runtime/observability/observability_test.go",
+      "bytes": 24774,
+      "sha256": "2b6cf8e1fc376fc434aebbd5d817e42db9777f1a5c5cd1bc6ec8afdaf05b0c00",
+      "read_at_utc": "2026-12-08T07:07:58.251Z"
+    },
+    {
+      "path": "pkg/runtime/observability/recorder_properties_test.go",
+      "bytes": 19998,
+      "sha256": "232fc6b00504e6ca9e7f7bd9690669f7f00a1b7975ebc1b2cf374296404e007d",
+      "read_at_utc": "2026-12-08T07:07:58.251Z"
+    },
+    {
+      "path": "pkg/runtime/optimize/adapt/adapt_test.go",
+      "bytes": 5152,
+      "sha256": "9549249c48d9979b7528341ba6a5d81d8af8350f672a389087dd97f83d3cb099",
+      "read_at_utc": "2026-12-08T07:07:58.251Z"
+    },
+    {
+      "path": "pkg/runtime/optimize/cpu/cpu_test.go",
+      "bytes": 5157,
+      "sha256": "571ad4571bf1250cfe9c682d0e2c087a02bb7c960bf2e7272db447da029a8471",
+      "read_at_utc": "2026-12-08T07:07:58.251Z"
+    },
+    {
+      "path": "pkg/runtime/optimize/io/io_test.go",
+      "bytes": 6822,
+      "sha256": "9c56fc293eaacd0ba7bcd93fdbdfb8286a5a7a0ee97545b06c5a46a3eeb5e0bd",
+      "read_at_utc": "2026-12-08T07:07:58.251Z"
+    },
+    {
+      "path": "pkg/runtime/optimize/memory/memory_test.go",
+      "bytes": 5769,
+      "sha256": "b1df22eb45da54b0a886c09adde36ea0abc7664fcdc1b7d2669fbae8012ee18d",
+      "read_at_utc": "2026-12-08T07:07:58.251Z"
+    },
+    {
+      "path": "pkg/runtime/optimize/optimize_test.go",
+      "bytes": 3595,
+      "sha256": "a21f990e6306e77d957cba292699dc77aacf09b6032f85891a3f03531c03f24b",
+      "read_at_utc": "2026-12-08T07:07:58.251Z"
+    },
+    {
+      "path": "pkg/runtime/optimize/resource/resource_test.go",
+      "bytes": 2029,
+      "sha256": "91e67499ad38191927bfbdada9e698a92c97b47229f12ecd5bcb332e9f5a70ea",
+      "read_at_utc": "2026-12-08T07:07:58.251Z"
+    },
+    {
+      "path": "pkg/runtime/optimize/task/task_test.go",
+      "bytes": 5624,
+      "sha256": "6e052278a75572dd51e005c764a5f708a60a399b1304b2a77c0b62b8ba81b5da",
+      "read_at_utc": "2026-12-08T07:07:58.251Z"
+    },
+    {
+      "path": "pkg/runtime/orchestration/context_test.go",
+      "bytes": 4159,
+      "sha256": "ec4087691f08022152908156977f829bcbc065f9a18c36e41fca71c396dfd36d",
+      "read_at_utc": "2026-12-08T07:07:58.251Z"
+    },
+    {
+      "path": "pkg/runtime/orchestration/context.go",
+      "bytes": 7696,
+      "sha256": "d88b44cde93fa0f84cb3729d19d89ec695ffa88d5146e6ff578dfe3fbc94de14",
+      "read_at_utc": "2026-12-08T07:07:29.203Z"
+    },
+    {
+      "path": "pkg/runtime/orchestration/dependency_test.go",
+      "bytes": 4325,
+      "sha256": "58bb8ecc1c46c9996e3e38a6a56ce706bec94f252f7a31a0904c6720e1c7f26b",
+      "read_at_utc": "2026-12-08T07:07:58.251Z"
+    },
+    {
+      "path": "pkg/runtime/orchestration/graph_test.go",
+      "bytes": 5190,
+      "sha256": "d88e2ca99ad043a0115fe48b246509ce6023c37abc4ba33e39d0b83998f38c09",
+      "read_at_utc": "2026-12-08T07:07:58.251Z"
+    },
+    {
+      "path": "pkg/runtime/orchestration/history_test.go",
+      "bytes": 3116,
+      "sha256": "bc49f233a162b7cf6995e34e59dc5ba48b81c7fe2fc0bfd654682e06f52a425c",
+      "read_at_utc": "2026-12-08T07:07:58.251Z"
+    },
+    {
+      "path": "pkg/runtime/orchestration/resource_test.go",
+      "bytes": 3304,
+      "sha256": "e52ed78258f9a2d443ca0f641bf54cbc6869ceb55f02846aac19dd4731c2d08b",
+      "read_at_utc": "2026-12-08T07:07:58.251Z"
+    },
+    {
+      "path": "pkg/runtime/orchestration/rollback_test.go",
+      "bytes": 4155,
+      "sha256": "8753e3e5ec4f6a703a3262365b2b30a63c3f93765b0051a19b341ae1092caa28",
+      "read_at_utc": "2026-12-08T07:07:58.251Z"
+    },
+    {
+      "path": "pkg/runtime/orchestration/security_historical_properties_test.go",
+      "bytes": 12479,
+      "sha256": "be37177d19f372cff6cb75833799b70724f5e992d131ac1aa841937c3088bcba",
+      "read_at_utc": "2026-12-08T07:07:58.251Z"
+    },
+    {
+      "path": "pkg/runtime/orchestration/security_test.go",
+      "bytes": 2624,
+      "sha256": "14cbb85d8b0ff49e26e87e6adb053f0939f753f60daeba479295ff4a3662ec47",
+      "read_at_utc": "2026-12-08T07:07:58.251Z"
+    },
+    {
+      "path": "pkg/runtime/orchestration/workflow_historical_properties_test.go",
+      "bytes": 7064,
+      "sha256": "1208c6ddad69a95115bd612dee4e20a41976989a4787fa763722b33d3f71bdda",
+      "read_at_utc": "2026-12-08T07:07:58.251Z"
+    },
+    {
+      "path": "pkg/runtime/orchestration/workflow_test.go",
+      "bytes": 6326,
+      "sha256": "7fbafb7624ca0aef194018c1a7e7deda0b52f36b7e3d929694380436109b8242",
+      "read_at_utc": "2026-12-08T07:07:58.251Z"
+    },
+    {
+      "path": "pkg/runtime/orchestrator/orchestrator_test.go",
+      "bytes": 20483,
+      "sha256": "16f148c3a7189e64310105b4e5313af98aefb769249246873eb60e3b13420651",
+      "read_at_utc": "2026-12-08T07:07:58.251Z"
+    },
+    {
+      "path": "pkg/runtime/platform/platform_test.go",
+      "bytes": 7755,
+      "sha256": "f1f97016c439eb84c4aa6d614a31dc4c4a16e7dc2fd7cf08d1eb4ddd72632d04",
+      "read_at_utc": "2026-12-08T07:07:58.251Z"
+    },
+    {
+      "path": "pkg/runtime/plugin/capability_test.go",
+      "bytes": 12251,
+      "sha256": "308f33afa0a23c6d779149b0d26c7375c74ac1532ab4241a75b6c1180dd8a2ab",
+      "read_at_utc": "2026-12-08T07:07:58.251Z"
+    },
+    {
+      "path": "pkg/runtime/plugin/extension_test.go",
+      "bytes": 4955,
+      "sha256": "4c10c20fb776be71e7ac816d17d594d84a37d747f94c6090fca0df020a8bb0d0",
+      "read_at_utc": "2026-12-08T07:07:58.251Z"
+    },
+    {
+      "path": "pkg/runtime/plugin/sandbox_test.go",
+      "bytes": 10035,
+      "sha256": "5445f89b45f022c795514d8d2641d55be2837e5ff1e8bc7db36b16be7fe37929",
+      "read_at_utc": "2026-12-08T07:07:58.251Z"
+    },
+    {
+      "path": "pkg/runtime/resilience/actions_properties_test.go",
+      "bytes": 14696,
+      "sha256": "a63f805060e662831337d7d95b04707839ec33e85dd494ded913ba1df61d2d79",
+      "read_at_utc": "2026-12-08T07:07:58.251Z"
+    },
+    {
+      "path": "pkg/runtime/resilience/circuit_test.go",
+      "bytes": 4666,
+      "sha256": "1c29e44d65cef8cbd738fc5a9f35503301db11e4d4a8af3fc0e9a96909276af4",
+      "read_at_utc": "2026-12-08T07:07:58.251Z"
+    },
+    {
+      "path": "pkg/runtime/resilience/classify_test.go",
+      "bytes": 5330,
+      "sha256": "b2e1b46433f5c935ba5607009e8968edc9b3ffef546cdff81ee7556cedfdf151",
+      "read_at_utc": "2026-12-08T07:07:58.251Z"
+    },
+    {
+      "path": "pkg/runtime/resilience/detect_test.go",
+      "bytes": 8237,
+      "sha256": "661698d4483ae163680a251c5941bb073da88a6270e6fdce5e8a01ffa43a3c15",
+      "read_at_utc": "2026-12-08T07:07:58.251Z"
+    },
+    {
+      "path": "pkg/runtime/resilience/health_test.go",
+      "bytes": 6448,
+      "sha256": "eadd57fddae86107f4903ed1ba76c32207474cc60d1845a2a9250cc1ca980449",
+      "read_at_utc": "2026-12-08T07:07:58.251Z"
+    },
+    {
+      "path": "pkg/runtime/resilience/history_test.go",
+      "bytes": 7469,
+      "sha256": "86eb49e41fa3e8c1c5bc3273de2234bd71822af89b3c31ff84f7c0b07d41d4d9",
+      "read_at_utc": "2026-12-08T07:07:58.251Z"
+    },
+    {
+      "path": "pkg/runtime/resilience/isolate_test.go",
+      "bytes": 5785,
+      "sha256": "088ff3c71257bceb95af8f12801b5642443ec5dd7fe21376540c9705f8e6dd77",
+      "read_at_utc": "2026-12-08T07:07:58.251Z"
+    },
+    {
+      "path": "pkg/runtime/resilience/recover_test.go",
+      "bytes": 9207,
+      "sha256": "2f978c086293ad2633cabdbc7059129519f493f173ffa0a9b3b50b642f51c76f",
+      "read_at_utc": "2026-12-08T07:07:58.251Z"
+    },
+    {
+      "path": "pkg/runtime/resilience/resilience_ext_test.go",
+      "bytes": 20600,
+      "sha256": "94d962cc2fe47c239f0d363956e02dc72bd5be07fd2e37bb878915a990235e0c",
+      "read_at_utc": "2026-12-08T07:07:58.251Z"
+    },
+    {
+      "path": "pkg/runtime/router/failover_policy_properties_test.go",
+      "bytes": 7911,
+      "sha256": "d49efb1e821ac1a8f55a1240a712eb8dc5a61bbe077c564d9d4924df953f8700",
+      "read_at_utc": "2026-12-08T07:07:58.251Z"
+    },
+    {
+      "path": "pkg/runtime/router/router_test.go",
+      "bytes": 25298,
+      "sha256": "6c84a8b7b556451b460f962a0ba1071c4701fd5d7ec348d945420c4ea47c02f8",
+      "read_at_utc": "2026-12-08T07:07:58.251Z"
+    },
+    {
+      "path": "pkg/runtime/runtime_integration_test.go",
+      "bytes": 2971,
+      "sha256": "1a63f8342b7216f68e963f262d0721df346e1f76147a4fd1fa9d69425d765dd0",
+      "read_at_utc": "2026-12-08T07:07:58.251Z"
+    },
+    {
+      "path": "pkg/runtime/scheduler/benchmark_test.go",
+      "bytes": 7713,
+      "sha256": "7bfcb10ea92223cab2b54ddfb59cc8613da523b0f7df41521d00c12427aef0a3",
+      "read_at_utc": "2026-12-08T07:07:58.251Z"
+    },
+    {
+      "path": "pkg/runtime/scheduler/scheduler_properties_test.go",
+      "bytes": 10262,
+      "sha256": "61a725ef14f36991010b29e39ed9ac644a45433f11d95f1ea9cc3c4d31b7a4b7",
+      "read_at_utc": "2026-12-08T07:07:58.251Z"
+    },
+    {
+      "path": "pkg/runtime/scheduler/scheduler_test.go",
+      "bytes": 5735,
+      "sha256": "bfcffd67eb974d08532999b64412d958f08cd2216ad1c35f19619d669bdd66ba",
+      "read_at_utc": "2026-12-08T07:07:58.251Z"
+    },
+    {
+      "path": "pkg/runtime/scheduler/sharded_queue_properties_test.go",
+      "bytes": 8130,
+      "sha256": "f940ba6f768dc0d0dabc5e8716133676e5c43f022955cfc43de59b16f3ba50e6",
+      "read_at_utc": "2026-12-08T07:07:58.251Z"
+    },
+    {
+      "path": "pkg/runtime/scheduler/startup_configuration_regression_test.go",
+      "bytes": 4613,
+      "sha256": "7d6cbe375c1e5a9c251ad62d800d9b6ae15920948ec9fb4097a8b6e25f99f091",
+      "read_at_utc": "2026-12-08T07:07:58.251Z"
+    },
+    {
+      "path": "pkg/runtime/security/access_properties_test.go",
+      "bytes": 5088,
+      "sha256": "9e8bec7485578ad47a3dbbf3e293aa98574f3ee34a27fde397d248e024b74754",
+      "read_at_utc": "2026-12-08T07:07:58.251Z"
+    },
+    {
+      "path": "pkg/runtime/security/access_test.go",
+      "bytes": 4168,
+      "sha256": "61ad7e57243d9000276149d8238e6e9a6e8af4adf2201792d18f9296fb0bc5c2",
+      "read_at_utc": "2026-12-08T07:07:58.251Z"
+    },
+    {
+      "path": "pkg/runtime/security/audit_test.go",
+      "bytes": 3694,
+      "sha256": "7eb2440534d5ccba59edce210156b50d5d95d5bc7dbd42265b3d7ccb2567a3f0",
+      "read_at_utc": "2026-12-08T07:07:58.251Z"
+    },
+    {
+      "path": "pkg/runtime/security/authorization_properties_test.go",
+      "bytes": 16709,
+      "sha256": "5392600391bb0f3e54ae50eea806f7e2aacbcd1059def4f9e462c7fa04ed49ca",
+      "read_at_utc": "2026-12-08T07:07:58.251Z"
+    },
+    {
+      "path": "pkg/runtime/security/identity_properties_test.go",
+      "bytes": 4046,
+      "sha256": "5590d4d693c2ac17a87147978b8b762f34625e06193834b024389e102885e08b",
+      "read_at_utc": "2026-12-08T07:07:58.251Z"
+    },
+    {
+      "path": "pkg/runtime/security/identity_test.go",
+      "bytes": 3401,
+      "sha256": "705f2076ff6da0790da528cb5f09af6398925bf6ed790e2a2abf84b7d1cc712c",
+      "read_at_utc": "2026-12-08T07:07:58.251Z"
+    },
+    {
+      "path": "pkg/runtime/security/keymanager_test.go",
+      "bytes": 5016,
+      "sha256": "4a360763ad22f9ede24d94a3ce13c8d250c9e650873fc5cf5d0708554a321f10",
+      "read_at_utc": "2026-12-08T07:07:58.251Z"
+    },
+    {
+      "path": "pkg/runtime/security/pluginsec_test.go",
+      "bytes": 7814,
+      "sha256": "03bd84ddbd4e5874f5c142173a39fb01464ce93e3474e89683737a5f3ab89df1",
+      "read_at_utc": "2026-12-08T07:07:58.251Z"
+    },
+    {
+      "path": "pkg/runtime/security/token_properties_test.go",
+      "bytes": 2311,
+      "sha256": "6f96cb6454f40a5e48f30f0e4674733cbfd1f4503ae0816a0211e37adeb90dfd",
+      "read_at_utc": "2026-12-08T07:07:58.251Z"
+    },
+    {
+      "path": "pkg/runtime/security/token_test.go",
+      "bytes": 3011,
+      "sha256": "7e71dd6550b0c90cd988efc9caca6f6b6a3933857a23f92044d3e37a180e5eab",
+      "read_at_utc": "2026-12-08T07:07:58.251Z"
+    },
+    {
+      "path": "pkg/runtime/security/token_time_properties_test.go",
+      "bytes": 5069,
+      "sha256": "67f8dfa4ec661d24f495ee3084ea6788e78f9effe255f845ea643dd531c3635d",
+      "read_at_utc": "2026-12-08T07:07:58.252Z"
+    },
+    {
+      "path": "pkg/runtime/security/ztengine_test.go",
+      "bytes": 7388,
+      "sha256": "10ef621fe5bafc9a601384dc7f73d4ae518fa3425916eef0d078ec4d18d8a19d",
+      "read_at_utc": "2026-12-08T07:07:58.252Z"
+    },
+    {
+      "path": "pkg/runtime/transport/future/future_test.go",
+      "bytes": 6565,
+      "sha256": "99f5f868cf9497e09505f2e29cd8574fa06c849d5835bda9704e9f3179d6e6d5",
+      "read_at_utc": "2026-12-08T07:07:58.251Z"
+    },
+    {
+      "path": "pkg/runtime/transport/http11/conn_test.go",
+      "bytes": 3206,
+      "sha256": "67ce60d994d9e6a13c61e600c851c5598c8ffebfc8991829ae8064cff70eb351",
+      "read_at_utc": "2026-12-08T07:07:58.252Z"
+    },
+    {
+      "path": "pkg/runtime/transport/http11/connect_test.go",
+      "bytes": 24865,
+      "sha256": "c0d26d002191dad2cf0ed6a107f0b7f8daadd254ca37fcedb083c1d680ac9ea1",
+      "read_at_utc": "2026-12-08T07:07:58.251Z"
+    },
+    {
+      "path": "pkg/runtime/transport/http11/http11_test.go",
+      "bytes": 1683,
+      "sha256": "50d90c755f5c7c687b23aaa3ed9301d4ec1d309922a7060384c8eb1af2720310",
+      "read_at_utc": "2026-12-08T07:07:58.252Z"
+    },
+    {
+      "path": "pkg/runtime/transport/lifecycle_properties_test.go",
+      "bytes": 1520,
+      "sha256": "ed67b8294bf1b0cebfc2b0f5a30a120cc50cf5f43b2f7d2b5f444e8340e88038",
+      "read_at_utc": "2026-12-08T07:07:58.252Z"
+    },
+    {
+      "path": "pkg/runtime/transport/registry_properties_test.go",
+      "bytes": 2273,
+      "sha256": "97b3bd019db7fae32040c1ee919b65a46fbf5a85b1879bb48ec3d045f5bc106a",
+      "read_at_utc": "2026-12-08T07:07:58.252Z"
+    },
+    {
+      "path": "pkg/runtime/transport/socks5/socks5_test.go",
+      "bytes": 839,
+      "sha256": "364931db5b5ae0cbebc4b5dbf7d80245d409fd981d23ed958fdb08ae79e64d77",
+      "read_at_utc": "2026-12-08T07:07:58.252Z"
+    },
+    {
+      "path": "pkg/runtime/transport/tcp/reality_test.go",
+      "bytes": 1236,
+      "sha256": "7aadd9afe88c6cd2e67ed942b1080ba212e780da1dc7ba021a20f5c6496a737f",
+      "read_at_utc": "2026-12-08T07:07:58.252Z"
+    },
+    {
+      "path": "pkg/runtime/transport/tcp/tcp_test.go",
+      "bytes": 1790,
+      "sha256": "29d23cc14006be91415236d1ecf691d262076c03d03a073cae31c293fbb0bc0e",
+      "read_at_utc": "2026-12-08T07:07:58.252Z"
+    },
+    {
+      "path": "pkg/runtime/transport/tls/reality_test.go",
+      "bytes": 16981,
+      "sha256": "ca1947fef3e893c88c608a40541d86e865981b1f0766048c56923a8670872abb",
+      "read_at_utc": "2026-12-08T07:07:58.252Z"
+    },
+    {
+      "path": "pkg/runtime/transport/tls/tls_test.go",
+      "bytes": 1000,
+      "sha256": "8093ecd7de905d4da803c7e26e32bcac698b0c64bc672e2487193e3a9bd8d87d",
+      "read_at_utc": "2026-12-08T07:07:58.252Z"
+    },
+    {
+      "path": "pkg/runtime/transport/transport_test.go",
+      "bytes": 13594,
+      "sha256": "c82d8f89acf2e2a383dd2fb6f267f6bbfdf00aa792e0da92d317f17897054aa3",
+      "read_at_utc": "2026-12-08T07:07:58.252Z"
+    },
+    {
+      "path": "pkg/runtime/transport/udp/reality_test.go",
+      "bytes": 23742,
+      "sha256": "4a72f5fea3ae5ba317d34e648542ced41877b251b4a06787b0a8ffd7bf488376",
+      "read_at_utc": "2026-12-08T07:07:58.252Z"
+    },
+    {
+      "path": "pkg/runtime/transport/udp/udp_test.go",
+      "bytes": 1535,
+      "sha256": "82fc8448dff0464157a1b0987fda359da8aa2d4f053eb2b5101fb50f2e3a69f2",
+      "read_at_utc": "2026-12-08T07:07:58.252Z"
+    },
+    {
+      "path": "pkg/runtime/transport/uds/uds_test.go",
+      "bytes": 1588,
+      "sha256": "a1416cdf7c74d6312899832c1a4a9c484754a7c67c99bb169338c3c68c6764bd",
+      "read_at_utc": "2026-12-08T07:07:58.252Z"
+    },
+    {
+      "path": "pkg/runtime/tunnel/heartbeat_backpressure_test.go",
+      "bytes": 9878,
+      "sha256": "53624f3f57ccf2329477980c726f49c8bf9220d043c34fdea57851c68f74d2f3",
+      "read_at_utc": "2026-12-08T07:07:58.252Z"
+    },
+    {
+      "path": "pkg/runtime/tunnel/identity_policy_test.go",
+      "bytes": 773,
+      "sha256": "9fa14b242c3080dc805a4213aff455c44ec65042a7251a539d0fa6d836eb0499",
+      "read_at_utc": "2026-12-08T07:07:58.252Z"
+    },
+    {
+      "path": "pkg/runtime/tunnel/reality_test.go",
+      "bytes": 4333,
+      "sha256": "5346bed8c4db7a0da6502564236aac80012a136123f59537abee6812df7a81b3",
+      "read_at_utc": "2026-12-08T07:07:58.252Z"
+    },
+    {
+      "path": "pkg/runtime/tunnel/session_lifecycle_test.go",
+      "bytes": 4881,
+      "sha256": "d98679f3b8333bf329e3346070811d1c4bdb7d873cdaf16b27c638bf580d4e88",
+      "read_at_utc": "2026-12-08T07:07:58.252Z"
+    },
+    {
+      "path": "pkg/runtime/tunnel/session_properties_test.go",
+      "bytes": 19048,
+      "sha256": "c3df34faf4b35854e04e5a172f5424ee7494332fecc38f9aa67c2d1187e3991d",
+      "read_at_utc": "2026-12-08T07:07:58.252Z"
+    },
+    {
+      "path": "pkg/runtime/tunnel/stream_properties_test.go",
+      "bytes": 8955,
+      "sha256": "5c1ca34a8d0a1f454ec2d2f23b955004a743a8bfd6d8582fc8be2180b766d54d",
+      "read_at_utc": "2026-12-08T07:07:58.252Z"
+    },
+    {
+      "path": "pkg/runtime/tunnel/tunnel_test.go",
+      "bytes": 14447,
+      "sha256": "a4ac3ce949121499e154516437a2ce14b0fa13ae037e6db408b77e46422987fe",
+      "read_at_utc": "2026-12-08T07:07:58.252Z"
+    },
+    {
+      "path": "pkg/runtime/twin/twin_test.go",
+      "bytes": 31320,
+      "sha256": "80d17946813677ae1147ffd9e96592652dd3111819f9e06c4f884b0cf9169304",
+      "read_at_utc": "2026-12-08T07:07:58.252Z"
+    },
+    {
+      "path": "reality/claims.jsonl",
+      "bytes": 1770231,
+      "sha256": "188d3684b6911dbfcb648e92425bd0e10876cfc89c15873f6afc022333203d17",
+      "read_at_utc": "2026-12-08T07:07:29.207Z"
+    },
+    {
+      "path": "reality/evidence/hc01-control-properties-20261208.json",
+      "bytes": 4513,
+      "sha256": "32f62d661125346d663e7c0f5e45891a35e35da4f649cc63b2e3eb35ee649979",
+      "read_at_utc": "2026-12-08T07:04:31.979Z"
+    },
+    {
+      "path": "reality/evidence/history-properties-wave10-pending.json",
+      "bytes": 18451,
+      "sha256": "725a3b806d8fcaa235177c27471f9b859e1197d978aeb35064cf2cf52f3a1d74",
+      "read_at_utc": "2026-12-08T07:04:31.977Z"
+    },
+    {
+      "path": "reality/evidence/native-wave-03-summary.json",
+      "bytes": 9334789,
+      "sha256": "e9b018cad8a9fc644e8138d0db86ba442d225de0ba2b9b97e96f70a42cee0412",
+      "read_at_utc": "2026-12-08T07:09:29.231Z"
+    },
+    {
+      "path": "reality/evidence/remaining-properties-20261207.json",
+      "bytes": 18101,
+      "sha256": "af225a270d09244b8379dc3f2345e04c72891bd2fc90d06a42654ef21d177fd8",
+      "read_at_utc": "2026-12-08T07:04:31.978Z"
+    },
+    {
+      "path": "reality/evidence/wave04/task-mutation-api-telemetry.json",
+      "bytes": 178556,
+      "sha256": "56b01f1331db6914210b0edc25b5cd5ba022971cef546baf91604c6f2713be13",
+      "read_at_utc": "2026-12-08T07:09:29.220Z"
+    },
+    {
+      "path": "reality/evidence/wave04/task-mutation-registry-encryption.json",
+      "bytes": 106839,
+      "sha256": "b68cfcc523789921e5ae8b65b525120cca47ac5dadba1229554f2cc7d2d8a3dd",
+      "read_at_utc": "2026-12-08T07:09:29.220Z"
+    },
+    {
+      "path": "reality/history-properties-latest.json",
+      "bytes": 3453,
+      "sha256": "e0d1d0f067d8299e3261fd13c3d23e7d3294b0f5df6f14fd72bc7d352a92eaac",
+      "read_at_utc": "2026-12-08T07:04:31.963Z"
+    },
+    {
+      "path": "reality/history-properties-wave10.json",
+      "bytes": 24409,
+      "sha256": "6315413e9f9633211052c0f4d6a52bd14da1462d4bb5330cc69f822968a06d7c",
+      "read_at_utc": "2026-12-08T07:04:31.966Z"
+    },
+    {
+      "path": "reality/history-properties.json",
+      "bytes": 246776,
+      "sha256": "c3bc184331342af610465bdce4ff5a540766e38ad112ff1bb6fa23786a428dbe",
+      "read_at_utc": "2026-12-08T07:04:31.968Z"
+    },
+    {
+      "path": "reality/regression-mutation-receipt-review.json",
+      "bytes": 15378,
+      "sha256": "227fda6eea3ccbbe5de62c9e66e3f04c68152e2239d323dec73d4855dd925bf7",
+      "read_at_utc": "2026-12-08T07:04:31.975Z"
+    },
+    {
+      "path": "reality/regression-red12.json",
+      "bytes": 18462,
+      "sha256": "8defec8edaa1516ee9b68f3fc30eccfdd4c3cd14cdf7877b06289dd6e97c7d38",
+      "read_at_utc": "2026-12-08T07:04:31.977Z"
+    },
+    {
+      "path": "tools/reality/invariants.py",
+      "bytes": 36650,
+      "sha256": "260e11e71167d5510df8ab27f6ab4cef8113c22d52299f3041c8f594eb17ad88",
+      "read_at_utc": "2026-12-08T07:04:14.452Z"
+    },
+    {
+      "path": "tools/reality/test_invariants.py",
+      "bytes": 20030,
+      "sha256": "cf387854d48ecc000bfec92db7ef6d5bde2bfd2189e2e0d7ab3f01487b8e41ca",
+      "read_at_utc": "2026-12-08T07:07:29.205Z"
+    }
+  ],
+  "git_object_manifest": [
+    {
+      "path": "D:\\all project\\network tunnel-latest\\.git\\objects\\1b\\adc40a05221ba1b1c1a116c5bd74594a576e06",
+      "sha1": "1badc40a05221ba1b1c1a116c5bd74594a576e06",
+      "type": "commit",
+      "bytes": 264,
+      "sha256": "80ab828a9fd98d6a32e893213ae7bacb422ff2397b8ffdae7a55660e5c056629",
+      "read_at_utc": "2026-12-08T07:09:29.213Z"
+    },
+    {
+      "path": "D:\\all project\\network tunnel-latest\\.git\\objects\\7a\\aade1b3b6b8d0c05b8a65a14e709ddbfecbbdb",
+      "sha1": "7aaade1b3b6b8d0c05b8a65a14e709ddbfecbbdb",
+      "type": "tree",
+      "bytes": 365,
+      "sha256": "2c00f292b0ae14748e1352e3aba39f32e6354a346d9bb7a8a4942d80b6940f6c",
+      "read_at_utc": "2026-12-08T07:09:29.214Z"
+    },
+    {
+      "path": "D:\\all project\\network tunnel-latest\\.git\\objects\\4c\\0d825006615273d4c44ac52f37c853fabafa12",
+      "sha1": "4c0d825006615273d4c44ac52f37c853fabafa12",
+      "type": "commit",
+      "bytes": 1334,
+      "sha256": "9f8c09cd60ee8a8b0a8f488a7359744872a922e15e2bd992b38aea3d7d230bbf",
+      "read_at_utc": "2026-12-08T07:09:29.214Z"
+    },
+    {
+      "path": "D:\\all project\\network tunnel-latest\\.git\\objects\\5b\\eeccc5610e306d77c4a150ac7a6c6a19c543e4",
+      "sha1": "5beeccc5610e306d77c4a150ac7a6c6a19c543e4",
+      "type": "tree",
+      "bytes": 34,
+      "sha256": "85e3cfd402d8e865a96d2b3144a927595b67105b82b9241842d7f92f2a4a7ddc",
+      "read_at_utc": "2026-12-08T07:09:29.215Z"
+    },
+    {
+      "path": "D:\\all project\\network tunnel-latest\\.git\\objects\\80\\84b43b9dcbf143a4fff5570b25f4ade4771c2b",
+      "sha1": "8084b43b9dcbf143a4fff5570b25f4ade4771c2b",
+      "type": "tree",
+      "bytes": 235,
+      "sha256": "938c61a17d0ff9e88667a7c5d13d85348c7c51754d66f656940d1ccc68008236",
+      "read_at_utc": "2026-12-08T07:09:29.215Z"
+    },
+    {
+      "path": "D:\\all project\\network tunnel-latest\\.git\\objects\\22\\7c8d7eeb0a9e9965ece8699d851aefb0aae07c",
+      "sha1": "227c8d7eeb0a9e9965ece8699d851aefb0aae07c",
+      "type": "tree",
+      "bytes": 1067,
+      "sha256": "72a3489b5f12dc286d736488c1c286975f1bad15caabd7c586f0b54eef1e02aa",
+      "read_at_utc": "2026-12-08T07:09:29.216Z"
+    },
+    {
+      "path": "D:\\all project\\network tunnel-latest\\.git\\objects\\27\\ca7c2ad20c16174b5352f6add06a81c4baf59e",
+      "sha1": "27ca7c2ad20c16174b5352f6add06a81c4baf59e",
+      "type": "tree",
+      "bytes": 34,
+      "sha256": "f6b5f42374a8194b69e2d5b73cd8c91d581535f9c1e79114a9ac7198594091b7",
+      "read_at_utc": "2026-12-08T07:09:29.216Z"
+    },
+    {
+      "path": "D:\\all project\\network tunnel-latest\\.git\\objects\\bd\\94dce8c34a605d528b241e1416cb2b52cd8676",
+      "sha1": "bd94dce8c34a605d528b241e1416cb2b52cd8676",
+      "type": "tree",
+      "bytes": 694,
+      "sha256": "605e75957cb5b1559e1470095ad9d10a7377a0a9b0f34b9fc76f6a21c0c48964",
+      "read_at_utc": "2026-12-08T07:09:29.217Z"
+    },
+    {
+      "path": "D:\\all project\\network tunnel-latest\\.git\\objects\\5e\\947262d92eef15d39a18ebe7fa16e0af6ca7fc",
+      "sha1": "5e947262d92eef15d39a18ebe7fa16e0af6ca7fc",
+      "type": "tree",
+      "bytes": 1067,
+      "sha256": "370a6aa92abcdd10d10ddddc5b469630a8b61c810f856ac17f1ee02ba023b9f9",
+      "read_at_utc": "2026-12-08T07:09:29.218Z"
+    },
+    {
+      "path": "D:\\all project\\network tunnel-latest\\.git\\objects\\80\\5d624bd9e267edd9bc0a917642c238283d338d",
+      "sha1": "805d624bd9e267edd9bc0a917642c238283d338d",
+      "type": "tree",
+      "bytes": 694,
+      "sha256": "a29f134f003d60a5ad73440f7a88ff2219b069ccf48573ddfeb5e1d958795a1a",
+      "read_at_utc": "2026-12-08T07:09:29.219Z"
+    },
+    {
+      "path": "D:\\all project\\network tunnel-latest\\.git\\objects\\fe\\0e7d43c0013c008e2c812931e09536d436ca54",
+      "sha1": "fe0e7d43c0013c008e2c812931e09536d436ca54",
+      "type": "blob",
+      "bytes": 7599,
+      "sha256": "8f63b80df1a10a6fa719cb7c5d978bc41a2b02dfe39bb4f7a9f6d8eafe0298e0",
+      "read_at_utc": "2026-12-08T07:08:38.097Z"
+    },
+    {
+      "path": "D:\\all project\\network tunnel-latest\\.git\\objects\\09\\4204c87cf5c7f3f1e79c6a3cf53f1d216b117c",
+      "sha1": "094204c87cf5c7f3f1e79c6a3cf53f1d216b117c",
+      "type": "blob",
+      "bytes": 7696,
+      "sha256": "d88b44cde93fa0f84cb3729d19d89ec695ffa88d5146e6ff578dfe3fbc94de14",
+      "read_at_utc": "2026-12-08T07:08:38.099Z"
+    }
+  ],
+  "output": {
+    "allocation": "Exclusive create (wx); use numeric suffix if requested base exists.",
+    "path": "reality/continuation-properties-review-20261208.json"
+  }
+}

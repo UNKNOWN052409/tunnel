@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "kind": "elastic_dependency_failure_validation",
+  "observed_at_utc": "2026-12-08T07:32:50.236Z",
+  "status": "passed",
+  "worker": "node-14",
+  "command": "python3 -m unittest discover -s tools/reality -p test_elastic.py -v",
+  "source_pins": [
+    {
+      "path": "tools/reality/elastic.py",
+      "bytes": 63937,
+      "sha256": "4df9d43b076b08e99241015c7e4125df6bbe941770cfbd11b96282488a7c5267"
+    },
+    {
+      "path": "tools/reality/test_elastic.py",
+      "bytes": 47564,
+      "sha256": "e434fc2a2a5e6cc653bff5102b602e46a36b6356342180905d88dbcb6ac680d9"
+    }
+  ],
+  "tests": 47,
+  "test_seconds": 1.013,
+  "exit": 0,
+  "offload_sync_ms": 12433,
+  "offload_total_ms": 115394,
+  "coverage": [
+    "dependency input overflow is terminal and persists across controller restart",
+    "unrelated work continues and transitive descendants block",
+    "unexpected errors and cancellation retain propagation",
+    "fenced publication and concurrent ownership",
+    "new registered worker admission, quota and pressure checks"
+  ],
+  "implementation_receipt": "reality/continuation-elastic-fix-20261208.json",
+  "limits": [
+    "Fixture tests use no SSH or real worker task dispatch.",
+    "This does not re-establish live roster reachability or measure production CPU utilization.",
+    "Local source pins are collected after validation; remote binding follows in the final scoped receipt."
+  ]
+}

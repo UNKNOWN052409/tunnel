@@ -1,0 +1,270 @@
+{
+  "schema_version": 1,
+  "kind": "prepared_forward_network_validation",
+  "created_at": "2026-12-08T10:27:42.096Z",
+  "status": "WAITING_AGENT6_BUILD_ASSETS_AND_AUTH_NEGATIVE_CONTROL_COVERAGE",
+  "source_writer_stopped": true,
+  "execution_authorized_after_assets": true,
+  "execution_ready": false,
+  "execution": {
+    "shell_commands": 0,
+    "tests": 0,
+    "network_cohorts": 0,
+    "inference_calls": 0,
+    "actual_command_handle": null,
+    "maximum_future_cohorts": 1,
+    "automatic_cohort_retry": false
+  },
+  "scope": {
+    "production_edits": 0,
+    "harness_edits": 0,
+    "local_source_files_read": 5,
+    "inspected_sources": [
+      {
+        "path": "tools/reality/forward_network.py",
+        "bytes": 76627,
+        "sha256": "85d49d6c0405227934399f76d5542cf47f426d9770deab9ae506e0d028b631db"
+      },
+      {
+        "path": "cmd/fabric/main.go",
+        "bytes": 6562,
+        "sha256": "fe70cc263c5e6e4db52f95b34777db505ae781a421a07735457e6f117d9a2fac"
+      },
+      {
+        "path": "pkg/runtime/tunnel/channel.go",
+        "bytes": 24328,
+        "sha256": "53d11b2a626a10640a5664c2004d2ea89c2865886fa39d313b1cb6e05cc5aa15"
+      },
+      {
+        "path": "tools/reality/pki.go",
+        "bytes": 6280,
+        "sha256": "db9f4ee749f67449084549db013912a533cde963339832c52bc1a5e507ce6f0e"
+      },
+      {
+        "path": "pkg/runtime/forward/forward.go",
+        "bytes": 13935,
+        "sha256": "637f463ee422b0e765407fae57dd966a541c676faff2e4518faded614f611f77"
+      }
+    ],
+    "prior_FFW1_results_reused": false,
+    "claim": "Static preparation only; no current FFW2 network success or security-control pass is claimed."
+  },
+  "required_agent6_receipt": {
+    "receipt_path": null,
+    "head_source_root": null,
+    "source_snapshot_id": null,
+    "source_manifest_sha256": null,
+    "head_python_path": null,
+    "head_fabric_path": null,
+    "head_fabric_sha256": null,
+    "head_pki_helper_path": null,
+    "head_pki_helper_sha256": null,
+    "head_ssh_path": null,
+    "head_studios_registry_path": null,
+    "head_authorized_workers_path": null,
+    "head_known_hosts_path": null,
+    "authorized_non_head_origin_key": null,
+    "required_evidence": [
+      "Actual successful native Linux build result, toolchain/build argv and ELF architecture for fabric and fabric-pki.",
+      "Build-source correspondence to the current frozen source manifest, including FFW2 handshake/authentication and stream framing dependencies, not merely channel.go or a binary filename.",
+      "HEAD source tree includes the inspected CLI, helper, forward source, harness and channel bytes; changes require a new explicit source binding.",
+      "Current source root also supplies tools/reality/network.py and all pkg/runtime/forward/*.go required by source_receipt; their hashes must be supplied by main or the eventual raw receipt.",
+      "Actual Linux paths, SHA256 digests, authorized worker identity and existing SSH trust store; no placeholder binding may be executed.",
+      "Python 3.10+ with Linux /proc; HEAD/origin matching ELF architecture, distinct verified host identities and observed Tailscale SSH peers on port 2222."
+    ],
+    "uninspected_source_dependencies": [
+      "tools/reality/network.py",
+      "pkg/runtime/forward/config.go",
+      "pkg/runtime/forward/stream.go",
+      "pkg/runtime/forward/bridge.go",
+      "pkg/runtime/forward/telemetry.go",
+      "FFW2 tunnel handshake/authentication definitions"
+    ],
+    "uninspected_dependencies_note": "Not expanded under the five-file review bound. A complete native build/source receipt is still required."
+  },
+  "compatibility": {
+    "cli_flags": {
+      "status": "STATIC_COMPATIBLE_FOR_CONSTRUCTED_ARGV",
+      "harness_reference": "tools/reality/forward_network.py:534",
+      "cli_reference": "cmd/fabric/main.go:47",
+      "limits": {
+        "max_streams": 2,
+        "max_sessions_server": 2,
+        "dial_timeout": "5s",
+        "stream_timeout": "90s",
+        "stats_interval": "1s"
+      },
+      "required_modes": [
+        "serve",
+        "forward"
+      ]
+    },
+    "pki": {
+      "status": "STATIC_PROTOCOL_COMPATIBLE",
+      "harness_reference": "tools/reality/forward_network.py:925",
+      "helper_reference": "tools/reality/pki.go:98",
+      "protocol_version": 1,
+      "valid_for_seconds": 1800,
+      "origin_leaf_client_auth": false,
+      "head_leaf_client_auth": true,
+      "persisted_CA_private_key": false,
+      "preexisting_PKI_required": false,
+      "required_helper": "Current independently pinned native fabric-pki; generates fresh private PKI in the owned run directory.",
+      "generated_assets": [
+        "ca.pem",
+        "secret",
+        "server-origin.pem",
+        "server-origin.key",
+        "server-head.pem",
+        "server-head.key"
+      ],
+      "preflight": "Positive TLS 1.3 mutual handshake using Python MemoryBIO; not an external-path negative authentication control."
+    },
+    "positive_authentication_path": {
+      "status": "STATIC_SOURCE_REFERENCE_NOT_EXECUTED",
+      "server_reference": "pkg/runtime/forward/forward.go:140",
+      "client_reference": "pkg/runtime/forward/forward.go:378",
+      "mechanism": "TLS transport plus tunnel.NewPSKAuthenticator on both peers; hash-valid positive transfer remains pending."
+    },
+    "wire_version": {
+      "status": "NOT_ESTABLISHED_BY_THIS_REVIEW_OR_HARNESS",
+      "expected": "FFW2",
+      "reason": "The harness has no FFW2 marker/version assertion. Its source_receipt lists channel.go but does not independently bind all tunnel authentication/handshake dependencies. Binary/source correspondence must come from agent6/main.",
+      "runtime_version_claim": false
+    },
+    "telemetry": {
+      "status": "HARNESS_EXPECTATIONS_RECORDED_NATIVE_COMPATIBILITY_PENDING",
+      "reference": "tools/reality/forward_network.py:265",
+      "schema_version": 1,
+      "provenance": "fabric.forward/actual-writes-and-lifecycle",
+      "final_event": "stopped",
+      "unknown_fields_discarded": true,
+      "requires_clean_JSONL_and_exact_monotonic_lifecycle_counters": true
+    }
+  },
+  "coverage": {
+    "planned_samples": 20,
+    "routes": [
+      "direct",
+      "forward"
+    ],
+    "payload_bytes": [
+      1024,
+      1048576
+    ],
+    "replicates_per_route_size": 5,
+    "seed": 20261208,
+    "payload_integrity": "Every sample requires EOF, exact successful send/receive byte counts and equal expected/send/receive SHA256; one attempt per sample.",
+    "covered_existing_controls": [
+      {
+        "name": "authenticated warmup",
+        "reference": "tools/reality/forward_network.py:1173"
+      },
+      {
+        "name": "active old stream terminates on server disconnect",
+        "reference": "tools/reality/forward_network.py:1191"
+      },
+      {
+        "name": "old TCP stream remains terminated after server restart",
+        "reference": "tools/reality/forward_network.py:1203",
+        "limitation": "This is not replay of an authenticated handshake or a captured application message."
+      },
+      {
+        "name": "new hash-valid 1 MiB stream reconnects using unchanged client process",
+        "reference": "tools/reality/forward_network.py:1212"
+      },
+      {
+        "name": "caller cancellation closes active stream and local listener",
+        "reference": "tools/reality/forward_network.py:1220"
+      },
+      {
+        "name": "exact endpoint/application byte accounting",
+        "reference": "tools/reality/forward_network.py:1240"
+      },
+      {
+        "name": "final CLI telemetry, child reaping and private credential cleanup",
+        "reference": "tools/reality/forward_network.py:1258"
+      }
+    ],
+    "missing_requested_controls": [
+      {
+        "name": "external wrong-certificate rejection",
+        "status": "NOT_IMPLEMENTED_IN_INSPECTED_HARNESS",
+        "evidence": "pki_preflight at line 311 performs only a valid MemoryBIO handshake; Run.controls at line 1189 has no wrong-certificate connection."
+      },
+      {
+        "name": "authenticated FFW2 replay rejection",
+        "status": "NOT_IMPLEMENTED_IN_INSPECTED_HARNESS",
+        "evidence": "The sole replay probe sends no-replay-probe on an already terminated old TCP stream at lines 1203-1211; no handshake/nonce/captured authentication replay is performed."
+      }
+    ],
+    "full_requested_gate_can_close_with_current_harness": false,
+    "coverage_blocker_owner": "Main must coordinate the two absent negative controls separately or authorize a bounded harness change; this preparation does not invent passes or add controls."
+  },
+  "run_template": {
+    "state": "UNBOUND_DO_NOT_EXECUTE",
+    "binding_rule": "Replace each symbolic token with the actual value from the accepted build/assets receipt; render argv with proper POSIX shell quoting. The command string below is a template, not a locally executed command.",
+    "head_argv_template": [
+      "$HEAD_PYTHON",
+      "$HEAD_SOURCE_ROOT/tools/reality/forward_network.py",
+      "--source-root",
+      "$HEAD_SOURCE_ROOT",
+      "--fabric",
+      "$HEAD_FABRIC",
+      "--fabric-sha256",
+      "$FABRIC_SHA256",
+      "--pki-helper",
+      "$HEAD_PKI_HELPER",
+      "--pki-sha256",
+      "$PKI_SHA256",
+      "--channel-sha256",
+      "53d11b2a626a10640a5664c2004d2ea89c2865886fa39d313b1cb6e05cc5aa15",
+      "--data-transport",
+      "ssh-forward",
+      "--studios",
+      "$HEAD_STUDIOS",
+      "--workers",
+      "$HEAD_WORKERS",
+      "--origin",
+      "$ORIGIN_KEY",
+      "--ssh",
+      "$HEAD_SSH",
+      "--known-hosts",
+      "$HEAD_KNOWN_HOSTS",
+      "--out",
+      "$HEAD_SOURCE_ROOT/artifacts/reality/ffw2-20261208-e32ac85ea4c8",
+      "--seed",
+      "20261208",
+      "--deadline-seconds",
+      "950",
+      "--request-timeout",
+      "30",
+      "--probe-concurrency",
+      "4"
+    ],
+    "head_posix_command_template": "\"$HEAD_PYTHON\" \"$HEAD_SOURCE_ROOT/tools/reality/forward_network.py\" --source-root \"$HEAD_SOURCE_ROOT\" --fabric \"$HEAD_FABRIC\" --fabric-sha256 \"$FABRIC_SHA256\" --pki-helper \"$HEAD_PKI_HELPER\" --pki-sha256 \"$PKI_SHA256\" --channel-sha256 53d11b2a626a10640a5664c2004d2ea89c2865886fa39d313b1cb6e05cc5aa15 --data-transport ssh-forward --studios \"$HEAD_STUDIOS\" --workers \"$HEAD_WORKERS\" --origin \"$ORIGIN_KEY\" --ssh \"$HEAD_SSH\" --known-hosts \"$HEAD_KNOWN_HOSTS\" --out \"$HEAD_SOURCE_ROOT/artifacts/reality/ffw2-20261208-e32ac85ea4c8\" --seed 20261208 --deadline-seconds 950 --request-timeout 30 --probe-concurrency 4",
+    "launcher": "ms-offload receives the one fully bound HEAD command string; do not run the Python command in a Windows/local shell.",
+    "out_directory_template": "$HEAD_SOURCE_ROOT/artifacts/reality/ffw2-20261208-e32ac85ea4c8",
+    "canonical_raw_receipt_template": "$HEAD_SOURCE_ROOT/artifacts/reality/ffw2-20261208-e32ac85ea4c8/receipt.json",
+    "stdout": "Final JSON receipt plus actual ms-offload command handle, exit status and logs retained by main; pull the whole new output directory without rewriting historical receipts.",
+    "out_must_not_exist": true,
+    "existing_supervisor_watchdog_seconds": 1200,
+    "keep_existing_internal_readiness_bounds_and_reconnect_control": true
+  },
+  "interpretation": {
+    "transport": "ssh-forward",
+    "direct": "TCP inside SSH",
+    "forward": "mutual-TLS FABRIC tunnel inside SSH",
+    "shared_SSH_bottleneck": true,
+    "double_encryption_and_TCP_head_of_line_blocking_included": true,
+    "claims_not_supported": [
+      "Independent physical paths",
+      "Native Tailscale bandwidth or capacity",
+      "FFW2 wrong-certificate or authenticated replay rejection from current harness",
+      "Population tail latency from five observations per route/size",
+      "Promotion from historical FFW1 performance receipts"
+    ],
+    "retain_every_attempt_and_failure": true
+  },
+  "next_action": "Wait for agent6 actual build/assets receipt and main coordination of the missing negative-control coverage. No execution, retries, source edits or additional read expansion during this handoff."
+}

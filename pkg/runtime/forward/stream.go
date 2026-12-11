@@ -5,6 +5,7 @@ import (
 	"errors"
 	"io"
 	"sync"
+	"sync/atomic"
 	"time"
 
 	"github.com/fabric/fabric-runtime/pkg/runtime/tunnel"
@@ -17,14 +18,17 @@ const streamChunk = 16 * 1024
 const dataRecord byte = 1
 const eofRecord byte = 2
 const errorRecord byte = 3
+const completeRecord byte = 4
 
-// Explicit EOF/error records preserve truncation and failure through a byte-stream tunnel.
+// Directional EOF preserves half-close; a separate completion record confirms both copy results.
 type framedStream struct {
 	channel             tunnel.Channel
 	readMu, writeMu     sync.Mutex
 	remaining           int
 	readErr             error
 	writeClosed, broken bool
+	terminalSent        bool
+	completed           atomic.Bool
 }
 
 func newFramedStream(channel tunnel.Channel) *framedStream { return &framedStream{channel: channel} }
@@ -150,13 +154,8 @@ func (s *framedStream) CloseWrite() error {
 	if err := s.record(eofRecord, nil); err != nil {
 		return err
 	}
-	if closer, ok := s.channel.(closeWriter); ok {
-		if err := closer.CloseWrite(); err != nil {
-			return err
-		}
-		return s.channel.Flush()
-	}
-	return ErrHalfCloseUnsupported
+	// Keep the channel writable so a later failure in the opposite copy is visible.
+	return s.channel.Flush()
 }
 func (s *framedStream) CloseWithError(cause error) error {
 	if cause == nil {
@@ -166,19 +165,74 @@ func (s *framedStream) CloseWithError(cause error) error {
 	_ = s.channel.SetWriteDeadline(time.Now().Add(250 * time.Millisecond))
 	s.writeMu.Lock()
 	defer s.writeMu.Unlock()
-	if s.writeClosed {
-		return nil
-	}
-	s.writeClosed = true
-	if s.broken {
+	if s.broken || s.terminalSent {
+		_ = s.channel.Close()
 		return io.ErrClosedPipe
 	}
+	s.writeClosed, s.terminalSent = true, true
 	if err := s.record(errorRecord, nil); err != nil {
 		return err
 	}
 	return s.channel.Flush()
 }
-func (s *framedStream) Close() error { return s.channel.Close() }
+
+// sendCompletion is called only after both copies and directional half-closes succeed.
+func (s *framedStream) sendCompletion() error {
+	s.writeMu.Lock()
+	defer s.writeMu.Unlock()
+	if s.broken || !s.writeClosed || s.terminalSent {
+		return ErrStreamProtocol
+	}
+	if err := s.record(completeRecord, nil); err != nil {
+		return err
+	}
+	s.terminalSent = true
+	if closer, ok := s.channel.(closeWriter); ok {
+		if err := closer.CloseWrite(); err != nil {
+			return err
+		}
+		return s.channel.Flush()
+	}
+	return ErrHalfCloseUnsupported
+}
+
+func (s *framedStream) awaitCompletion() error {
+	s.readMu.Lock()
+	defer s.readMu.Unlock()
+	if s.readErr != io.EOF || s.remaining != 0 {
+		return ErrStreamProtocol
+	}
+	var header [5]byte
+	if _, err := io.ReadFull(s.channel, header[:]); err != nil {
+		return truncated(err)
+	}
+	if binary.BigEndian.Uint32(header[1:]) != 0 {
+		return ErrStreamProtocol
+	}
+	if header[0] == errorRecord {
+		return ErrRemoteStream
+	}
+	if header[0] != completeRecord {
+		return ErrStreamProtocol
+	}
+	// A completion record must be the final record, followed by channel FIN.
+	var trailing [1]byte
+	if _, err := io.ReadFull(s.channel, trailing[:]); err != io.EOF {
+		if err != nil {
+			return err
+		}
+		return ErrStreamProtocol
+	}
+	return nil
+}
+
+func (s *framedStream) finishCompletion() { s.completed.Store(true) }
+func (s *framedStream) Close() error {
+	if s.completed.Load() {
+		return nil
+	} // Both FINs already release the tunnel channel.
+	return s.channel.Close()
+}
 func (s *framedStream) SetReadDeadline(deadline time.Time) error {
 	return s.channel.SetReadDeadline(deadline)
 }

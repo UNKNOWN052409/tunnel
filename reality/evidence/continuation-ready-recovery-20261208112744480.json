@@ -1,0 +1,372 @@
+{
+  "schema": 1,
+  "kind": "native-ready-recovery-completion",
+  "created_at": "2026-12-08T11:27:44.467Z",
+  "source_archive_sha256": "f2205a34527be30d3ab601cb0464ba2679c598e4fd14f191aa17e1cb864bb65b",
+  "source_pins": ".reality-input/native-ready-recovery-20261208105910165-976ad7/source-pins.json",
+  "runner_sha256": "4df9d43b076b08e99241015c7e4125df6bbe941770cfbd11b96282488a7c5267",
+  "native_wave": "wave-754fc061746f4bcf907e3205ff0db83b",
+  "native_stdout": {
+    "path": ".reality-input/native-ready-recovery-20261208105910165-976ad7/receipts/native-r3.stdout.raw",
+    "sha256": "6025a296aa413cc59dfa55bfa588f35a0ae2fd60e00f6a78ed38e060d6f2c489"
+  },
+  "counts": {
+    "tasks": 6,
+    "passed": 5,
+    "failed": 1,
+    "actual_distinct_workers": 1,
+    "native_containers_used": 1
+  },
+  "tasks": [
+    {
+      "task": "race-07",
+      "exit": 0,
+      "controller_report_sha256": "4e01f3fb34474afa09ac861b6701a728f16b1508042083b052231d70e5035a33",
+      "result_archive_sha256": "82b72aae694d6c069767225ca633b64161c319d62db00b0ed9a9432a6e15163d",
+      "report_path": ".reality-input/native-ready-recovery-20261208105910165-976ad7/collected/race-07/artifacts/reality/broad-race-07.json",
+      "commands": [
+        {
+          "command": [
+            "/tmp/fabric-audit-tools/go/bin/go",
+            "version"
+          ],
+          "code": 0,
+          "seconds": 0.002274914877489209,
+          "child_cpu_seconds": 0.002036
+        },
+        {
+          "command": [
+            "/tmp/fabric-audit-tools/go/bin/go",
+            "list",
+            "-f",
+            "{{.Dir}}",
+            "./..."
+          ],
+          "code": 0,
+          "seconds": 0.18637477792799473,
+          "child_cpu_seconds": 0.141444
+        },
+        {
+          "command": [
+            "/tmp/fabric-audit-tools/go/bin/go",
+            "test",
+            "-race",
+            "-json",
+            "-p",
+            "2",
+            "-count=1",
+            "-timeout=240s",
+            "./pkg/runtime/control"
+          ],
+          "code": 0,
+          "seconds": 9.817215192131698,
+          "child_cpu_seconds": 11.842127999999999
+        }
+      ]
+    },
+    {
+      "task": "build-assets",
+      "exit": 0,
+      "controller_report_sha256": "289a4a1ba143d00b0e926ec25f97f3287f2448aea37709512c2503f78560ea56",
+      "result_archive_sha256": "cbcbbc118edd425e6877699c17baf33fd73c2226b3f691be81a1a5afa1d272bb",
+      "report_path": ".reality-input/native-ready-recovery-20261208105910165-976ad7/collected/build-assets/artifacts/reality/broad-build-assets.json",
+      "commands": [
+        {
+          "command": [
+            "/tmp/fabric-audit-tools/go/bin/go",
+            "version"
+          ],
+          "code": 0,
+          "seconds": 0.0030520728323608637,
+          "child_cpu_seconds": 0.00202
+        },
+        {
+          "command": [
+            "/tmp/fabric-audit-tools/go/bin/go",
+            "list",
+            "-f",
+            "{{.Dir}}",
+            "./..."
+          ],
+          "code": 0,
+          "seconds": 0.0827098679728806,
+          "child_cpu_seconds": 0.12329199999999998
+        },
+        {
+          "command": [
+            "/usr/bin/python3",
+            "tools/reality/task.py",
+            "build-lab"
+          ],
+          "code": 0,
+          "seconds": 19.617433313978836,
+          "child_cpu_seconds": 30.873986
+        },
+        {
+          "command": [
+            "/usr/bin/python3",
+            "tools/reality/task.py",
+            "build-forward"
+          ],
+          "code": 0,
+          "seconds": 0.8446656421292573,
+          "child_cpu_seconds": 1.084692
+        },
+        {
+          "command": [
+            "/tmp/fabric-audit-tools/go/bin/go",
+            "build",
+            "-p",
+            "2",
+            "-trimpath",
+            "-ldflags=-s -w",
+            "-o",
+            "/tmp/fabric-elastic/42875081125f9381b82ebe9e/7129d5d290784beeba25bc2698d562e0-imnhof99/artifacts/reality/fabricd",
+            "./cmd/fabricd"
+          ],
+          "code": 0,
+          "seconds": 5.018932255916297,
+          "child_cpu_seconds": 8.006548000000002
+        }
+      ]
+    },
+    {
+      "task": "vet",
+      "exit": 0,
+      "controller_report_sha256": "8eca5206cf08495c15275d70cd832910dadef9609115835e4303fed06620a8b6",
+      "result_archive_sha256": "2a48f98895a10b895117d5c12c101a11f5f6b98329973eeacee61c471a01f940",
+      "report_path": ".reality-input/native-ready-recovery-20261208105910165-976ad7/collected/vet/artifacts/reality/broad-vet.json",
+      "commands": [
+        {
+          "command": [
+            "/tmp/fabric-audit-tools/go/bin/go",
+            "version"
+          ],
+          "code": 0,
+          "seconds": 0.0023115170188248158,
+          "child_cpu_seconds": 0.0021470000000000005
+        },
+        {
+          "command": [
+            "/tmp/fabric-audit-tools/go/bin/go",
+            "list",
+            "-f",
+            "{{.Dir}}",
+            "./..."
+          ],
+          "code": 0,
+          "seconds": 0.10343603882938623,
+          "child_cpu_seconds": 0.12114799999999999
+        },
+        {
+          "command": [
+            "/tmp/fabric-audit-tools/go/bin/go",
+            "vet",
+            "-p",
+            "2",
+            "./..."
+          ],
+          "code": 0,
+          "seconds": 13.714856839971617,
+          "child_cpu_seconds": 21.864151999999997
+        }
+      ]
+    },
+    {
+      "task": "contracts",
+      "exit": 1,
+      "controller_report_sha256": "63245c54398487bfadbe6f04e7d651ecfb19ee9e004270dc8b2479bd6b09cab7",
+      "result_archive_sha256": "5d5e087aa97c48a481771bde60110b7da8ab3d34b1c0aa8623456586451ec296",
+      "report_path": ".reality-input/native-ready-recovery-20261208105910165-976ad7/collected/contracts/artifacts/reality/broad-contracts.json",
+      "exception": "ValueError: command failed: ['/tmp/fabric-audit-tools/go/bin/go', 'run', '-p', '2', './tools/contracts']",
+      "commands": [
+        {
+          "command": [
+            "/tmp/fabric-audit-tools/go/bin/go",
+            "version"
+          ],
+          "code": 0,
+          "seconds": 0.003975775092840195,
+          "child_cpu_seconds": 0.002423
+        },
+        {
+          "command": [
+            "/tmp/fabric-audit-tools/go/bin/go",
+            "list",
+            "-f",
+            "{{.Dir}}",
+            "./..."
+          ],
+          "code": 0,
+          "seconds": 0.08703623292967677,
+          "child_cpu_seconds": 0.12312099999999998
+        },
+        {
+          "command": [
+            "/tmp/fabric-audit-tools/go/bin/go",
+            "run",
+            "-p",
+            "2",
+            "./tools/contracts"
+          ],
+          "code": 1,
+          "seconds": 1.084283993113786,
+          "child_cpu_seconds": 0.9938219999999999,
+          "stderr": "gofmt: pkg/runtime/hotspot/hotspot_test.go\ngofmt: pkg/runtime/security/token_time_properties_test.go\nexit status 1\n",
+          "stdout": ""
+        }
+      ]
+    },
+    {
+      "task": "python-agent-text-gate",
+      "exit": 0,
+      "controller_report_sha256": "34d37d17b47ab2c6883d8f83deb54727b4b705c2e034975f65f6db4c9c497a77",
+      "result_archive_sha256": "46c9ef1e9f22a8cb61c4a679509d69d2b6c0ebaa262e68958da6fd7574c70d50",
+      "report_path": ".reality-input/native-ready-recovery-20261208105910165-976ad7/collected/python-agent-text-gate/artifacts/reality/followup-python-agent-text-gate.json",
+      "tests_run": 38,
+      "commands": [
+        {
+          "command": [
+            "/usr/bin/python3",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "tools/reality",
+            "-p",
+            "test_agent_text_gate.py",
+            "-k",
+            "rehashed_medium_inherited_and_native_surfaces_still_rejected",
+            "-v"
+          ],
+          "code": 0,
+          "seconds": 0.10969344899058342,
+          "child_cpu_seconds": 0.099895
+        },
+        {
+          "command": [
+            "/usr/bin/python3",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "tools/reality",
+            "-p",
+            "test_agent_text_gate.py",
+            "-v"
+          ],
+          "code": 0,
+          "seconds": 0.7407497169915587,
+          "child_cpu_seconds": 0.731788
+        }
+      ]
+    },
+    {
+      "task": "forward-model",
+      "exit": 0,
+      "controller_report_sha256": "a4b2057e6cedd057d68d1f3ffc085cda1c9dfcd3ccc1be170feafb91e2e8c1ec",
+      "result_archive_sha256": "708900c98e4e0dcb34295ec3b3454d4c90e58a225e5599ff35c7d43288989d4f",
+      "report_path": ".reality-input/native-ready-recovery-20261208105910165-976ad7/collected/forward-model/artifacts/reality/followup-forward-model.json",
+      "tests_run": 6,
+      "commands": [
+        {
+          "command": [
+            "/usr/bin/python3",
+            "-B",
+            "tools/reality/forward_completion_model.py",
+            "--source-root",
+            "."
+          ],
+          "code": 0,
+          "seconds": 0.04172954708337784,
+          "child_cpu_seconds": 0.040777
+        },
+        {
+          "command": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "tools/reality",
+            "-p",
+            "test_forward_completion_model.py",
+            "-v"
+          ],
+          "code": 0,
+          "seconds": 0.04981317394413054,
+          "child_cpu_seconds": 0.048781
+        }
+      ]
+    }
+  ],
+  "head_build_assets": {
+    "receipt": ".reality-input/native-ready-recovery-20261208105910165-976ad7/receipts/head-handoff/head-build-assets.json",
+    "archive_digest": "cbcbbc118edd425e6877699c17baf33fd73c2226b3f691be81a1a5afa1d272bb",
+    "assets": [
+      {
+        "bytes": 5701897,
+        "mode": "0700",
+        "path": "/root/projects/network-tunnel-latest/artifacts/reality/native-ready-recovery-20261208105910165-976ad7/build-assets/artifacts/reality/fabric",
+        "sha256": "e001fc99deb5182cda0f518e080bd388d3f5da9756fe59d05792fa90634aae70"
+      },
+      {
+        "bytes": 7287049,
+        "mode": "0700",
+        "path": "/root/projects/network-tunnel-latest/artifacts/reality/native-ready-recovery-20261208105910165-976ad7/build-assets/artifacts/reality/fabric-lab",
+        "sha256": "9b0bb70e8879a3d5fa56a9220d3f3d4e97e32fd7747fa48141855b1cfc7364b7"
+      },
+      {
+        "bytes": 4043017,
+        "mode": "0700",
+        "path": "/root/projects/network-tunnel-latest/artifacts/reality/native-ready-recovery-20261208105910165-976ad7/build-assets/artifacts/reality/fabric-pki",
+        "sha256": "2c0ac4e301817cb3dfb70b58d86d0d6c1c8c11279d7a43c0d92b3f49ea8e0901"
+      }
+    ],
+    "build_forward_receipt": "/root/projects/network-tunnel-latest/artifacts/reality/native-ready-recovery-20261208105910165-976ad7/build-assets/artifacts/reality/task-build-forward.json",
+    "build_lab_receipt": "/root/projects/network-tunnel-latest/artifacts/reality/native-ready-recovery-20261208105910165-976ad7/build-assets/artifacts/reality/task-build-lab.json",
+    "build_lab_receipt_sha256": "90400808ce15cfea6c58db2c89961dbb01ed72464f825c215b073c11ad17faac",
+    "bundle_digest": "cf5c229b2c8c0f2e881fde70e589a70bafb474671907f2bda51fb943c01f515f",
+    "native_report_digest": "289a4a1ba143d00b0e926ec25f97f3287f2448aea37709512c2503f78560ea56",
+    "runner_digest": "4df9d43b076b08e99241015c7e4125df6bbe941770cfbd11b96282488a7c5267",
+    "schema": 1,
+    "source_digest": "f2205a34527be30d3ab601cb0464ba2679c598e4fd14f191aa17e1cb864bb65b",
+    "worker": "0905c76bb21c8f398b31f7657a8bb9e390415c475fc799f7c0523bf7a45202c2"
+  },
+  "pool": {
+    "selected": 1,
+    "registered_stage_entries": 22,
+    "successful_stages": 21,
+    "stage_errors": 1,
+    "admission_counts": {
+      "stage_error": 1,
+      "head_not_native": 1,
+      "fresh_probe_error": 0,
+      "identity_mismatch": 0,
+      "hostname_mismatch": 0,
+      "stale": 0,
+      "cpu_pressure": 0,
+      "memory_pressure": 0,
+      "cpu_budget": 0,
+      "memory_budget": 0,
+      "pids_budget": 0,
+      "admissible": 20
+    },
+    "alias_diagnostic": {
+      "key_mapping_hits": 21,
+      "name_mapping_hits": 2,
+      "name_overwritten_by_second_registry": 19,
+      "native_authorized_rows": 22,
+      "nonlocal_rows": 21,
+      "registry_rows": 22
+    },
+    "reason": "Private dispatch mapped studio names through merged discover() Worker.name; second worker registry overwrote aliases for matching worker keys. Match original studio rows to canonical worker keys to retain all successfully staged authorized names."
+  },
+  "limitations": [
+    "Preserved Go source predates latest hotspot compatibility/ProbeAll fixes; final hotspot requires scoped new snapshot.",
+    "Contracts failed gofmt on protected hotspot_test.go and security/token_time_properties_test.go; no formatting applied by validation owner.",
+    "No exact scheduler overlap or CPU utilization claim. Child CPU seconds preserved in detailed task receipts.",
+    "Old lab race provenance omits tools/reality/pki.go; accepted cohort race projection remains blocked without that archived source pin. Hash layer reconciliation is valid and separate."
+  ]
+}

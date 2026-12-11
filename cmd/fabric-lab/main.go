@@ -142,6 +142,7 @@ func run(ctx context.Context, args []string) error {
 	seed := f.Int64("seed", 1, "recorded reproducible random execution order seed")
 	timeout := f.Duration("request-timeout", 15*time.Second, "data dial, TLS handshake and response-header timeout; also discovery unless setup-timeout is set")
 	setupTimeout := f.Duration("setup-timeout", 0, "manifest discovery TLS and metadata timeout; zero inherits request-timeout")
+	chunkTimeout := f.Duration("chunk-timeout", 15*time.Second, "H2 total timeout per chunk attempt, including connection setup and response body; not an idle-progress timeout; zero uses the 15s default; shorter body/caller deadlines win")
 	runTimeout := f.Duration("run-timeout", 3*time.Minute, "deadline per timed hypothesis")
 	concurrency := f.Int("concurrency", 4, "H2 maximum simultaneous chunk requests")
 	attempts := f.Int("attempts", 3, "H2 maximum attempts per idempotent chunk")
@@ -247,7 +248,7 @@ func run(ctx context.Context, args []string) error {
 	if hasH2 && len(origins) < 2 {
 		return errors.New("the H2 architecture comparison requires at least two distinct configured HTTPS origins")
 	}
-	client, err := realitylab.NewClient(realitylab.ClientConfig{Endpoints: origins, ServerNames: serverNames, CAFile: *ca, SecretFile: *secret, CertFile: *cert, KeyFile: *key, RequestTimeout: *timeout, SetupTimeout: *setupTimeout, MaxObject: *maxObject, Concurrency: *concurrency, Attempts: *attempts, MaxMemoryBytes: *memory})
+	client, err := realitylab.NewClient(realitylab.ClientConfig{Endpoints: origins, ServerNames: serverNames, CAFile: *ca, SecretFile: *secret, CertFile: *cert, KeyFile: *key, RequestTimeout: *timeout, SetupTimeout: *setupTimeout, ChunkTimeout: *chunkTimeout, MaxObject: *maxObject, Concurrency: *concurrency, Attempts: *attempts, MaxMemoryBytes: *memory})
 	if err != nil {
 		return err
 	}

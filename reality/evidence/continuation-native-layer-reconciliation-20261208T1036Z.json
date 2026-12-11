@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "kind": "independent-native-evidence-layer-reconciliation",
+  "created_at_utc": "2026-12-08T10:41:40.659Z",
+  "raw": {
+    "path": ".reality-input/native-current-20261208092945618-5cc589/receipts/native-batch.stdout.raw",
+    "sha256": "190c3f1ed8163f90d2dc5e999a79cca49511c12200bc0b60301a54fef510ccc7"
+  },
+  "completion": {
+    "path": ".reality-input/native-current-20261208092945618-5cc589/receipts/completion.json",
+    "sha256": "c8dcdd7f6518facde82e7cf44dc7ff0f3a407003309cc0ea256f5a4bdcc5059a"
+  },
+  "result": "DIFFERENT_HASHED_LAYERS_NOT_A_HASH_MISMATCH",
+  "checks": [
+    {
+      "job": "job-000",
+      "task": "observability-api-control",
+      "exit": 0,
+      "controller_report": {
+        "sha256": "df95905ba68487ea9e02a5ba27aff2c0b95a8338d52c286f363d6ef9b5eaf155",
+        "matches_completion": true
+      },
+      "native_metadata": {
+        "sha256": "d64f54431b9d69360bf380c54d39bdb0dae69e0ecb3a904e8a91e7a5f700743f",
+        "matches_completion": true,
+        "archive_digest_matches_tar": true,
+        "result_digest_matches_tar": true
+      },
+      "result_tar": {
+        "sha256": "f2c2e78301c3b01d8fed1f0dc84b369d7abf8af881f4b6141b8c3d6cb9fd5dfb",
+        "bytes": 81920,
+        "matches_completion": true
+      },
+      "artifacts": [
+        {
+          "path": "artifacts/reality/current-observability-api-control.json",
+          "sha256": "f781fedd64e0fa19e803080f01495477568de36f4ab8ed2bedb543ccb3a3b73f",
+          "mode": "observability-api-control",
+          "exit_code": 0
+        }
+      ]
+    },
+    {
+      "job": "job-001",
+      "task": "forward",
+      "exit": 1,
+      "controller_report": {
+        "sha256": "8ca998a4d7a63850c78d72693aa51210230dbefa12dd201d4203517bb66af6e6",
+        "matches_completion": true
+      },
+      "native_metadata": {
+        "sha256": "63f0af41863c78c8986d3b7428c92ea9593e16965fc376a90f1ed7bf0d46489e",
+        "matches_completion": true,
+        "archive_digest_matches_tar": true,
+        "result_digest_matches_tar": true
+      },
+      "result_tar": {
+        "sha256": "5265a421271f26297a9d6c0e8a7e5f99b9e434c2f20ba51d5fa3af9027baebd1",
+        "bytes": 133120,
+        "matches_completion": true
+      },
+      "artifacts": [
+        {
+          "path": "artifacts/reality/current-forward.json",
+          "sha256": "bf6640dac8a21c4b4f6fd5d40c55c3a790511fce11a93bcef45fa7cba2b44109",
+          "mode": "forward",
+          "exit_code": 1
+        }
+      ]
+    },
+    {
+      "job": "job-002",
+      "task": "lab",
+      "exit": 0,
+      "controller_report": {
+        "sha256": "cdf7ab3b1befe4a415651477192f082c2519d4535f63620b3a9a6aed8421bf5b",
+        "matches_completion": true
+      },
+      "native_metadata": {
+        "sha256": "3b30cccf23ff567c3d6f23dddeee1dd5de3e18bdf6441af1010726fcb271bd02",
+        "matches_completion": true,
+        "archive_digest_matches_tar": true,
+        "result_digest_matches_tar": true
+      },
+      "result_tar": {
+        "sha256": "c659758ca6a5830c5d147aa5173f8fd9fa551d1f6f33d4679398727cea9f260a",
+        "bytes": 133120,
+        "matches_completion": true
+      },
+      "artifacts": [
+        {
+          "path": "artifacts/reality/current-lab.json",
+          "sha256": "02a717dcbb7514f202569773be3f66f51e8eb2363391ce50e655d36648c1d0c7",
+          "mode": "lab",
+          "exit_code": 0
+        }
+      ]
+    },
+    {
+      "job": "job-003",
+      "task": "h2",
+      "exit": 0,
+      "controller_report": {
+        "sha256": "22f4aea8cf6e60410db7325f8a46b26bf2ab39e26ffd9444c8b219a160559fe3",
+        "matches_completion": true
+      },
+      "native_metadata": {
+        "sha256": "bbdc30492b95987bd6fafa92472757fd65f189243ce73dd8848ce3b1130547cc",
+        "matches_completion": true,
+        "archive_digest_matches_tar": true,
+        "result_digest_matches_tar": true
+      },
+      "result_tar": {
+        "sha256": "d870356658fcf5422fac003e089d76a4c1b2b12bd078021949488c9e68edd030",
+        "bytes": 92160,
+        "matches_completion": true
+      },
+      "artifacts": [
+        {
+          "path": "artifacts/reality/current-h2.json",
+          "sha256": "b31abaf8b558fa7921ed5abfa20500e5b8bb7bc14a64a8c42b5d5068f417535b",
+          "mode": "h2",
+          "exit_code": 0
+        },
+        {
+          "path": "artifacts/reality/h2-mutation.json",
+          "sha256": "6952d04b7727bbc774946b64452ff908c2c5b4b81d9a9aedaa12482a7a78fd12"
+        }
+      ]
+    }
+  ],
+  "scope": "Exact-byte native bundle/controller/metadata/tar/artifact binding; no rerun or independent attestation of remote host honesty.",
+  "all_outer_bindings_match": true,
+  "activity": {
+    "shell_commands": 0,
+    "tests": 0,
+    "existing_file_writes": 0
+  }
+}

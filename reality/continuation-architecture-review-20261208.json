@@ -1,0 +1,382 @@
+{
+  "schema_version": 1,
+  "kind": "fabric_continuation_architecture_review",
+  "review_date": "2026-12-08",
+  "created_at": "2026-12-08T07:12:26.521Z",
+  "scope": {
+    "mode": "bounded read-only source and existing-receipt review",
+    "requested_paths": [
+      "tools/reality/network.py",
+      "internal/realitylab"
+    ],
+    "production_edits": 0,
+    "shell_commands": 0,
+    "test_invocations": 0,
+    "network_reruns": 0,
+    "inference_calls": 0,
+    "artifact_policy": "exclusive create of one additive JSON; no manifests, frozen snapshots, historical receipts or production source modified"
+  },
+  "source_pins": [
+    {
+      "path": "tools/reality/network.py",
+      "bytes": 140519,
+      "sha256": "0b5092ca720cd5ee3c2fa45686a9cf03a6a53cd287f014a00f1d77fb0ab75d0b",
+      "wave11_recorded_sha256": "0b5092ca720cd5ee3c2fa45686a9cf03a6a53cd287f014a00f1d77fb0ab75d0b",
+      "matches_wave11_source": true
+    },
+    {
+      "path": "internal/realitylab/client.go",
+      "bytes": 12865,
+      "sha256": "cafd4e95a98fb8570fe796249e2c9856fb28d9dabf5bf40b502ed82424ab31a9",
+      "wave11_recorded_sha256": "cafd4e95a98fb8570fe796249e2c9856fb28d9dabf5bf40b502ed82424ab31a9",
+      "matches_wave11_source": true
+    },
+    {
+      "path": "internal/realitylab/run.go",
+      "bytes": 15837,
+      "sha256": "712826de0753164eb13a0ff333095680dca2e7ecc261116723755ea8cd57851e",
+      "wave11_recorded_sha256": "712826de0753164eb13a0ff333095680dca2e7ecc261116723755ea8cd57851e",
+      "matches_wave11_source": true
+    }
+  ],
+  "evidence_inputs": [
+    {
+      "path": "reality/evidence/network-wave11-final-analysis.json",
+      "bytes": 75965,
+      "sha256": "89fbf18429df62caafcfdbe2758287558749064fbfd6d83bc99689c0a204182e",
+      "verification": "read and SHA256 computed locally; archived inputs unchanged"
+    },
+    {
+      "path": "reality/architecture-failure-review.json",
+      "bytes": 137628,
+      "sha256": "18ef969f633d511e2e831f59e8ca8342e9afe2d0bb86d0c1a59e1b743a7d4c4b",
+      "verification": "read and SHA256 computed locally; archived inputs unchanged"
+    },
+    {
+      "path": "reality/evidence/architecture-wave11-final/report.json",
+      "bytes": 1176604,
+      "sha256": "a81a3a9a0a7cd8e4a379745e2c9fdc656b7dc1e894009bfc66088af11c519992",
+      "verification": "read and SHA256 computed locally; archived inputs unchanged"
+    }
+  ],
+  "cohort": {
+    "name": "wave11",
+    "report_status": "incomplete",
+    "attempts": 64,
+    "passed": 52,
+    "failed": 12,
+    "decision_status": "blocked",
+    "winners": [],
+    "H1_verified": false,
+    "counts_method": "counted existing report.results entries locally; not a measurement rerun",
+    "failure_breakdown": {
+      "nonzero_client_exit": 10,
+      "correct_client_exit_zero_but_required_origin_lost": 2,
+      "all_natural_network_phase": true,
+      "baseline_passed": 30,
+      "recovery_passed": 4
+    },
+    "source_relationship": "All three reviewed current source hashes equal report.source file pins; this is not an independent reconstruction of the binary.",
+    "timing_contract": {
+      "run_timeout_seconds": 180,
+      "default_complete_http_exchange_seconds": 180,
+      "natural_data_dial_tls_header_seconds": 15,
+      "recovery_data_dial_tls_header_seconds": 1,
+      "recovery_explicit_setup_seconds": 15,
+      "recovery_delay_seconds": 3
+    },
+    "decision_reference": {
+      "path": "reality/evidence/architecture-wave11-final/decision.json",
+      "sha256": "5df696df6605a679a13f5160634d8290801c8fab9d83cdc4ca5680a4713c1f29",
+      "bytes": 936,
+      "verification": "reference copied from final analysis; decision file not independently reread"
+    }
+  },
+  "findings": [
+    {
+      "id": "ARCH11-CHUNK-BODY-FAILOVER",
+      "classification": "remaining H2 liveness design gap",
+      "severity": "medium",
+      "status": "SOURCE_BACKED_STATIC; REGRESSION_PENDING",
+      "title": "An authenticated partial chunk can consume the remaining run deadline before alternate-origin retry",
+      "concrete_root_cause": [
+        "ClientConfig.RequestTimeout only limits dial, TLS handshake and response-header waits. The endpoint http.Client applies the shared BodyTimeout, default 180 seconds, to chunk bodies as well as full objects.",
+        "oneChunk reads the entire declared chunk with io.ReadFull and then checks the final body boundary using the caller run context. It installs no shorter chunk-attempt body context.",
+        "With the harness run timeout also 180 seconds, a peer that sends valid headers and part of a chunk and then never finishes can hold the worker until the parent context expires. fetchChunk checks ctx.Err before its next attempt and therefore cannot try an otherwise healthy eligible origin. Attempts=3 is a maximum count, not a guarantee that time remains for failover."
+      ],
+      "source_evidence": [
+        {
+          "path": "internal/realitylab/client.go",
+          "lines": [
+            29,
+            34,
+            117,
+            172,
+            173,
+            214,
+            240,
+            244
+          ],
+          "symbols": [
+            "ClientConfig",
+            "NewClient",
+            "Client.request"
+          ],
+          "fact": "15-second setup/header phase bounds and shared 180-second complete-exchange body limit; request context inherited from caller."
+        },
+        {
+          "path": "internal/realitylab/run.go",
+          "lines": [
+            360,
+            361,
+            411,
+            415,
+            416,
+            420,
+            442,
+            453,
+            470,
+            473
+          ],
+          "symbols": [
+            "Client.striped",
+            "Client.fetchChunk",
+            "Client.oneChunk"
+          ],
+          "fact": "Blocking body read; retry only after the body read fails; a canceled parent prevents the next origin attempt."
+        },
+        {
+          "path": "tools/reality/network.py",
+          "lines": [
+            408,
+            411,
+            460,
+            464,
+            465,
+            466,
+            469,
+            1593,
+            1597,
+            1598
+          ],
+          "symbols": [
+            "client_timeout_spec",
+            "lab_command",
+            "Experiment.run_task"
+          ],
+          "fact": "Natural task uses configured request phase timeout and 180-second run budget; command does not supply a separate chunk body/attempt deadline."
+        }
+      ],
+      "observed_receipt_link": {
+        "task_id": "network-full-r03-H2",
+        "partial_chunk": {
+          "status": 200,
+          "certificate_verified": true,
+          "response_body_bytes": 180224,
+          "elapsed_seconds": 41.10972688,
+          "error": "context canceled"
+        },
+        "interpretation": "The recorded partial chunk lived beyond the 15-second header budget. The recorded task ended because chunk 6 exhausted its own attempts and canceled sibling work. This supports the presence of a long body-read window but does not show a body stall exhausting the full run budget."
+      },
+      "causal_limit": "The sources establish the stalled-body failover counterexample. They do not establish that it caused any particular wave11 failed task, much less all twelve failures.",
+      "bounded_next_change_proposal": "If H2 must recover from post-header stalls, give each chunk attempt its own bounded body deadline that expires before the remaining overall run deadline. Keep the long full-object budget, TLS/object/chunk integrity validation, attempt/memory caps and existing comparison gates. Do not treat a new regression passing as rehabilitation of wave11."
+    }
+  ],
+  "receipt_references": [
+    {
+      "task_id": "network-full-r03-H2",
+      "path": "reality/evidence/architecture-wave11-final/tasks/network-full-r03-H2-016792b934f946ba.json",
+      "recorded_sha256": "3a37ced113d6ba60620e676989f67b4cf56c1fb9a9128fa76ebaa79e089906eb",
+      "sha256_verification": "recorded in final analysis; per-task receipt not reread or rehashed in this review",
+      "passed": false,
+      "error": "chunk 6 exhausted 3 attempts: Get \"https://127.0.0.1:24041/v1/chunk?index=6\": net/http: TLS handshake timeout",
+      "elapsed_seconds": 99.853272059,
+      "failed_requests_selected": [
+        {
+          "operation": "chunk",
+          "error": "Get \"https://127.0.0.1:24041/v1/chunk?index=6\": EOF",
+          "elapsed_seconds": 13.60522567,
+          "body_bytes": 0,
+          "status": 0,
+          "certificate_verified": false
+        },
+        {
+          "operation": "chunk",
+          "error": "Get \"https://127.0.0.1:24041/v1/chunk?index=6\": EOF",
+          "elapsed_seconds": 26.107857748,
+          "body_bytes": 0,
+          "status": 0,
+          "certificate_verified": false
+        },
+        {
+          "operation": "chunk",
+          "error": "context canceled",
+          "elapsed_seconds": 41.10972688,
+          "body_bytes": 180224,
+          "status": 200,
+          "certificate_verified": true
+        },
+        {
+          "operation": "chunk",
+          "error": "Get \"https://127.0.0.1:24041/v1/chunk?index=6\": net/http: TLS handshake timeout",
+          "elapsed_seconds": 15.003576332,
+          "body_bytes": 0,
+          "status": 0,
+          "certificate_verified": false
+        }
+      ]
+    },
+    {
+      "task_id": "network-full-r02-H2",
+      "path": "reality/evidence/architecture-wave11-final/tasks/network-full-r02-H2-e1d415b950494e10.json",
+      "recorded_sha256": "d94b99aea8c05ad415d3e22c84608fea440e13322e69e4253b123d8c74809350",
+      "sha256_verification": "recorded in final analysis; per-task receipt not reread or rehashed in this review",
+      "passed": false,
+      "error": "chunk 91 exhausted 3 attempts: Get \"https://127.0.0.1:24041/v1/chunk?index=91\": EOF",
+      "elapsed_seconds": 108.755698398,
+      "failed_requests_selected": [
+        {
+          "operation": "chunk",
+          "error": "Get \"https://127.0.0.1:24041/v1/chunk?index=91\": net/http: timeout awaiting response headers",
+          "elapsed_seconds": 15.001923881,
+          "body_bytes": 0,
+          "status": 0,
+          "certificate_verified": false
+        },
+        {
+          "operation": "chunk",
+          "error": "Get \"https://127.0.0.1:24016/v1/chunk?index=91\": net/http: timeout awaiting response headers",
+          "elapsed_seconds": 15.001178032,
+          "body_bytes": 0,
+          "status": 0,
+          "certificate_verified": false
+        },
+        {
+          "operation": "chunk",
+          "error": "Get \"https://127.0.0.1:24041/v1/chunk?index=91\": EOF",
+          "elapsed_seconds": 12.094461472,
+          "body_bytes": 0,
+          "status": 0,
+          "certificate_verified": false
+        }
+      ]
+    },
+    {
+      "task_id": "network-query-r01-H1",
+      "path": "reality/evidence/architecture-wave11-final/tasks/network-query-r01-H1-4b61aedcc81147ad.json",
+      "recorded_sha256": "7416200ba24927acbd650db05a441f3a05191132faf964358ed3968f3bd2d04a",
+      "sha256_verification": "recorded in final analysis; per-task receipt not reread or rehashed in this review",
+      "passed": false,
+      "error": "context deadline exceeded",
+      "elapsed_seconds": 180.000742632,
+      "failed_requests_selected": [
+        {
+          "operation": "object",
+          "error": "context deadline exceeded",
+          "elapsed_seconds": 179.175088678,
+          "body_bytes": 9224192,
+          "status": 200,
+          "certificate_verified": true
+        }
+      ]
+    }
+  ],
+  "confounds_and_design_limits": {
+    "ssh_forward_observations": {
+      "network_scope": "TLS1.3 over strict authorized Tailscale SSH local forwarding; HEAD 127.0.0.1 -> remote 127.0.0.1; not direct TLS",
+      "confounds": [
+        "TLS encryption inside SSH encryption",
+        "SSH framing, flow control and TCP head-of-line blocking",
+        "one independent SSH TCP session per remote endpoint; no connection multiplexing",
+        "SSH client/server CPU is outside fabric-lab CPU timing",
+        "SSH staging and forward setup excluded from timed CLI; tunnel remains active across five randomized replicates",
+        "SSH config file ignored for tunnel; standard key/agent and trusted known_hosts are used; exact alias key is pinned at port 2222"
+      ],
+      "physical_path_independence": null,
+      "wire_bytes": null,
+      "server_cpu_attribution": "unknown; SSH client/server CPU lies outside fabric-lab CPU timing"
+    },
+    "unattributed_failures": "EOF, TLS handshake timeout and response-header timeout through forwarded paths cannot alone distinguish SSH/TCP flow control, remote load, scheduler delays or origin behavior. No raw packet trace or new reproduction was collected here.",
+    "design_limits": [
+      {
+        "name": "single-origin bulk/query path",
+        "evidence": "internal/realitylab/run.go:168-176 and 208-210",
+        "interpretation": "H1 object transfer and H3 query/full-query choose eligible[0]. No body failover is implemented there; a healthy second manifest does not imply those modes will fail over. This is a prototype resilience limit, not proof of faulty SSH forwarding."
+      },
+      {
+        "name": "bounded H2 attempts and fail-fast cancellation",
+        "evidence": "internal/realitylab/run.go:360-361 and 415-450",
+        "interpretation": "A chunk exhausting three attempts cancels sibling requests. The 41-second partial chunk cancellation in the cited receipt is consistent with this policy."
+      },
+      {
+        "name": "all-origin natural comparison gate",
+        "evidence": "tools/reality/network.py:1494-1497",
+        "interpretation": "A correct result with a lost discovery origin remains a failed preregistered comparison. This is an intentional validity gate already reviewed; it must remain enforced."
+      },
+      {
+        "name": "byte and performance interpretation",
+        "evidence": "wave11 report measurement scopes and final analysis",
+        "interpretation": "Application response-body counts are not SSH/wire bytes or operator last-mile savings. Successful-only medians cannot establish a winner while natural tasks fail."
+      }
+    ]
+  },
+  "proposed_regression": {
+    "count": 1,
+    "name": "TestH2PartialBodyStallRetriesHealthyOriginBeforeRunDeadline",
+    "suggested_new_file": "internal/realitylab/chunk_stall_failover_regression_test.go",
+    "status": "PROPOSED_NOT_WRITTEN_NOT_EXECUTED",
+    "fixture": "Two local authenticated TLS origins serve the same independently pinned object/manifest. Use one chunk worker and at least two attempts. Both metadata discoveries succeed. Origin A, first in endpoint order for chunk zero, writes and flushes valid chunk headers and a nonempty proper prefix, signals a barrier, then blocks until request cancellation or test cleanup. Origin B returns the complete correct chunk.",
+    "budget_requirement": "Use the existing long bulk BodyTimeout and a substantially longer parent watchdog than the desired per-chunk attempt deadline. The desired chunk body deadline is a policy missing in current code; the repair must make it explicit or deliberately reuse a documented timeout. The test must not lower the global full-object body budget to mask the gap.",
+    "synchronization": "Use channels for first-body-prefix and cancellation signals; no sleep-based staging, real SSH, external network or elapsed-time threshold assertions. Retain a generous outer watchdog so a failure terminates and handlers are released.",
+    "assertions": [
+      "Both origins remain authenticated and eligible.",
+      "Origin A records a partial-body timeout while the parent run context is still live.",
+      "A subsequent attempt for that same chunk reaches origin B and the complete run succeeds with the independent expected digest.",
+      "Partial data from A is never marked as a completed verified chunk; attempt counts and normal concurrency/memory limits remain enforced."
+    ],
+    "expected_current_counterexample": "With a body that stays blocked and no other failing chunk, the parent run deadline cancels the first attempt before the 180-second HTTP body limit can expire. fetchChunk returns the canceled/deadline error before another eligible origin attempt; the intended recovery assertion fails.",
+    "argv": [
+      "go",
+      "test",
+      "-race",
+      "-count=1",
+      "-timeout=60s",
+      "./internal/realitylab",
+      "-run",
+      "^TestH2PartialBodyStallRetriesHealthyOriginBeforeRunDeadline$"
+    ],
+    "execution_owner": "main/offloaded batch after an authorized scoped change; this review ran no tests",
+    "tests_pending": true
+  },
+  "verification": {
+    "executed_commands": [],
+    "active_command_handles": [],
+    "tests_run": 0,
+    "tests_passed": 0,
+    "tests_failed": 0,
+    "proposed_tests": 1,
+    "local_checks": [
+      "Parsed existing final report and counted 64 attempts, 52 passes and 12 failures.",
+      "Computed SHA256 of all six read files.",
+      "Compared the three reviewed current source pins with recorded wave11 source pins; all matched."
+    ],
+    "prior_checks_not_repeated": [
+      "native lab race/build/property/security suite",
+      "setup/discovery timeout recovery repair and its previously recorded successful recovery task",
+      "raw stream SHA/event equality audit",
+      "transport ownership, TLS identity and checkpoint accounting review"
+    ],
+    "limitations": [
+      "Static reasoning and existing archived report only; no new behavioral proof.",
+      "Per-task receipt hashes are references inherited from the hashed final analysis, not independently verified raw receipt bytes here.",
+      "Only three source files were inspected; no claim of a comprehensive repository or server/SSH audit.",
+      "The proposed post-header stall test is new coverage. Existing header-delay recovery passing is not evidence for this distinct stall condition.",
+      "No source freeze, manifest finalization, benchmark rerun, architecture winner or 100x claim."
+    ]
+  },
+  "writer_state": {
+    "production_source_writer": "stopped throughout this review",
+    "historical_evidence_writer": "never opened",
+    "artifact_writer": "one exclusive-create JSON then stopped"
+  }
+}

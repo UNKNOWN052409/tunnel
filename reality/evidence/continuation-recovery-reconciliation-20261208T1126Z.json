@@ -1,0 +1,194 @@
+{
+  "schema": 1,
+  "kind": "independent-native-recovery-reconciliation",
+  "created_at": "2026-12-08T11:29:43.348Z",
+  "raw": {
+    "path": ".reality-input/native-ready-recovery-20261208105910165-976ad7/receipts/native-r3.stdout.raw",
+    "sha256": "6025a296aa413cc59dfa55bfa588f35a0ae2fd60e00f6a78ed38e060d6f2c489"
+  },
+  "counts": {
+    "total": 6,
+    "passed": 5,
+    "failed": 1,
+    "containers_used": 1
+  },
+  "pool": {
+    "excluded_stage_entries": 1,
+    "original_registry_sha256": "28c9339a5f9b3916b0ac258449e7ddb0528b9c0f39af4f08160b3ef20aac79cc",
+    "policy": "Only currently authorized, successfully staged CPU2/memory1536 workers; no shared registry edits; fresh isolated scheduler probes.",
+    "private_registry_sha256": "12bcd765a6c5866d350455eb12916f03131cd7ee9ad4dcca4994e7fa0a45f39d",
+    "registered_stage_entries": 22,
+    "runner_digest": "4df9d43b076b08e99241015c7e4125df6bbe941770cfbd11b96282488a7c5267",
+    "schema": 1,
+    "source_digest": "f2205a34527be30d3ab601cb0464ba2679c598e4fd14f191aa17e1cb864bb65b",
+    "workers": [
+      {
+        "fresh_sampled_at": 1796728494.804362,
+        "hostname": "qwenpaw-sbs-prod-gfh6m",
+        "identity": "0905c76bb21c8f398b31f7657a8bb9e390415c475fc799f7c0523bf7a45202c2",
+        "name": "node-20",
+        "runner_digest": "4df9d43b076b08e99241015c7e4125df6bbe941770cfbd11b96282488a7c5267",
+        "source_digest": "f2205a34527be30d3ab601cb0464ba2679c598e4fd14f191aa17e1cb864bb65b",
+        "worker_key_sha256": "abff2a66153d203baca35e9a0dac2ce91097b0fad10ff67ec87b56d59fe54c21"
+      }
+    ]
+  },
+  "results": [
+    {
+      "job": "job-000",
+      "task": "race-07",
+      "exit_code": 0,
+      "worker": "0905c76bb21c8f398b31f7657a8bb9e390415c475fc799f7c0523bf7a45202c2",
+      "source_digest": "f2205a34527be30d3ab601cb0464ba2679c598e4fd14f191aa17e1cb864bb65b",
+      "controller_sha256": "4e01f3fb34474afa09ac861b6701a728f16b1508042083b052231d70e5035a33",
+      "metadata_sha256": "261bad59984a862a3156357a92bcfc7c2e5ba5caf2e3ca66772148dcc71253a9",
+      "archive_sha256": "82b72aae694d6c069767225ca633b64161c319d62db00b0ed9a9432a6e15163d",
+      "checks": {
+        "bundle_digest": true,
+        "bundle_bytes": true,
+        "controller_digest": true,
+        "objects": true,
+        "metadata_digest": true,
+        "archive_digest": true,
+        "source_match": true,
+        "one_attempt": true,
+        "fence": true,
+        "exit_match": true,
+        "artifact:artifacts/reality/broad-race-07.json": true
+      },
+      "all_checks_match": true
+    },
+    {
+      "job": "job-001",
+      "task": "build-assets",
+      "exit_code": 0,
+      "worker": "0905c76bb21c8f398b31f7657a8bb9e390415c475fc799f7c0523bf7a45202c2",
+      "source_digest": "f2205a34527be30d3ab601cb0464ba2679c598e4fd14f191aa17e1cb864bb65b",
+      "controller_sha256": "289a4a1ba143d00b0e926ec25f97f3287f2448aea37709512c2503f78560ea56",
+      "metadata_sha256": "71fa27ebf7b2662b2223705d6bff0d97a1c5b23db1f8225a23f656b89d79b5bd",
+      "archive_sha256": "cbcbbc118edd425e6877699c17baf33fd73c2226b3f691be81a1a5afa1d272bb",
+      "checks": {
+        "bundle_digest": true,
+        "bundle_bytes": true,
+        "controller_digest": true,
+        "objects": true,
+        "metadata_digest": true,
+        "archive_digest": true,
+        "source_match": true,
+        "one_attempt": true,
+        "fence": true,
+        "exit_match": true,
+        "artifact:artifacts/reality/broad-build-assets.json": true,
+        "artifact:artifacts/reality/task-build-lab.json": true,
+        "artifact:artifacts/reality/task-build-forward.json": true,
+        "build_receipt_binding": true,
+        "binary:fabric": true,
+        "binary:fabric-lab": true,
+        "binary:fabric-pki": true
+      },
+      "all_checks_match": true
+    },
+    {
+      "job": "job-002",
+      "task": "vet",
+      "exit_code": 0,
+      "worker": "0905c76bb21c8f398b31f7657a8bb9e390415c475fc799f7c0523bf7a45202c2",
+      "source_digest": "f2205a34527be30d3ab601cb0464ba2679c598e4fd14f191aa17e1cb864bb65b",
+      "controller_sha256": "8eca5206cf08495c15275d70cd832910dadef9609115835e4303fed06620a8b6",
+      "metadata_sha256": "34bc13a61d663828d3d44a23ba79952caed705252a1491ae1ac97d8d31592e2a",
+      "archive_sha256": "2a48f98895a10b895117d5c12c101a11f5f6b98329973eeacee61c471a01f940",
+      "checks": {
+        "bundle_digest": true,
+        "bundle_bytes": true,
+        "controller_digest": true,
+        "objects": true,
+        "metadata_digest": true,
+        "archive_digest": true,
+        "source_match": true,
+        "one_attempt": true,
+        "fence": true,
+        "exit_match": true,
+        "artifact:artifacts/reality/broad-vet.json": true
+      },
+      "all_checks_match": true
+    },
+    {
+      "job": "job-003",
+      "task": "contracts",
+      "exit_code": 1,
+      "worker": "0905c76bb21c8f398b31f7657a8bb9e390415c475fc799f7c0523bf7a45202c2",
+      "source_digest": "f2205a34527be30d3ab601cb0464ba2679c598e4fd14f191aa17e1cb864bb65b",
+      "controller_sha256": "63245c54398487bfadbe6f04e7d651ecfb19ee9e004270dc8b2479bd6b09cab7",
+      "metadata_sha256": "20ab8912b315dba72611383f18ef8b8963dfe498459cd154607ccb000a84665e",
+      "archive_sha256": "5d5e087aa97c48a481771bde60110b7da8ab3d34b1c0aa8623456586451ec296",
+      "checks": {
+        "bundle_digest": true,
+        "bundle_bytes": true,
+        "controller_digest": true,
+        "objects": true,
+        "metadata_digest": true,
+        "archive_digest": true,
+        "source_match": true,
+        "one_attempt": true,
+        "fence": true,
+        "exit_match": true,
+        "artifact:artifacts/reality/broad-contracts.json": true
+      },
+      "all_checks_match": true
+    },
+    {
+      "job": "job-004",
+      "task": "python-agent-text-gate",
+      "exit_code": 0,
+      "worker": "0905c76bb21c8f398b31f7657a8bb9e390415c475fc799f7c0523bf7a45202c2",
+      "source_digest": "f2205a34527be30d3ab601cb0464ba2679c598e4fd14f191aa17e1cb864bb65b",
+      "controller_sha256": "34d37d17b47ab2c6883d8f83deb54727b4b705c2e034975f65f6db4c9c497a77",
+      "metadata_sha256": "56d392af02a315c2cd05346c088016a52722dd4a0189ad7ac5a0144763dfc762",
+      "archive_sha256": "46c9ef1e9f22a8cb61c4a679509d69d2b6c0ebaa262e68958da6fd7574c70d50",
+      "checks": {
+        "bundle_digest": true,
+        "bundle_bytes": true,
+        "controller_digest": true,
+        "objects": true,
+        "metadata_digest": true,
+        "archive_digest": true,
+        "source_match": true,
+        "one_attempt": true,
+        "fence": true,
+        "exit_match": true,
+        "artifact:artifacts/reality/followup-python-agent-text-gate.json": true
+      },
+      "all_checks_match": true
+    },
+    {
+      "job": "job-005",
+      "task": "forward-model",
+      "exit_code": 0,
+      "worker": "0905c76bb21c8f398b31f7657a8bb9e390415c475fc799f7c0523bf7a45202c2",
+      "source_digest": "f2205a34527be30d3ab601cb0464ba2679c598e4fd14f191aa17e1cb864bb65b",
+      "controller_sha256": "a4b2057e6cedd057d68d1f3ffc085cda1c9dfcd3ccc1be170feafb91e2e8c1ec",
+      "metadata_sha256": "27de1288d08e6a14ee04108d9740da7e13076c4f925ba4507dec131e43b31cb6",
+      "archive_sha256": "708900c98e4e0dcb34295ec3b3454d4c90e58a225e5599ff35c7d43288989d4f",
+      "checks": {
+        "bundle_digest": true,
+        "bundle_bytes": true,
+        "controller_digest": true,
+        "objects": true,
+        "metadata_digest": true,
+        "archive_digest": true,
+        "source_match": true,
+        "one_attempt": true,
+        "fence": true,
+        "exit_match": true,
+        "artifact:artifacts/reality/followup-forward-model.json": true
+      },
+      "all_checks_match": true
+    }
+  ],
+  "all_hash_bindings_match": true,
+  "limitations": [
+    "This validates retained evidence integrity and actual recorded outcomes, not all current source files or global concurrency.",
+    "One distinct worker was selected for this recovery batch; exclusions require fresh-probe diagnosis.",
+    "Contract formatting failure retained; no replacement pass asserted."
+  ]
+}

@@ -3,12 +3,14 @@ import copy
 from pathlib import Path
 import sys
 import tempfile
+from types import SimpleNamespace
 import unittest
 from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import cohort_current as driver
 import compare as c
+import network
 
 
 class CurrentDriverTests(unittest.TestCase):
@@ -73,18 +75,46 @@ class CurrentDriverTests(unittest.TestCase):
             root = Path(temp)
             file = root / "internal/realitylab/client.go"
             file.parent.mkdir(parents=True)
-            raw = b"if cfg.RequestTimeout == 0 { cfg.RequestTimeout = 15 * time.Second }\nsetupTimeout := cfg.SetupTimeout\nif setupTimeout == 0 { setupTimeout = cfg.RequestTimeout }\nif cfg.BodyTimeout == 0 { cfg.BodyTimeout = 3 * time.Minute }\n"
+            raw = b"if cfg.RequestTimeout == 0 { cfg.RequestTimeout = 15 * time.Second }\nsetupTimeout := cfg.SetupTimeout\nif setupTimeout == 0 { setupTimeout = cfg.RequestTimeout }\nif cfg.BodyTimeout == 0 { cfg.BodyTimeout = 3 * time.Minute }\nif cfg.ChunkTimeout == 0 { cfg.ChunkTimeout = 15 * time.Second }\n"
             file.write_bytes(raw)
             source = {"files": [{"path": "internal/realitylab/client.go", "bytes": len(raw), "sha256": driver.digest(raw)}]}
+            cli = root / "cmd/fabric-lab/main.go"
+            cli.parent.mkdir(parents=True)
+            cli_raw = b'chunkTimeout := f.Duration("chunk-timeout", 15*time.Second, "total attempt")\nClientConfig{ChunkTimeout: *chunkTimeout}\n'
+            cli.write_bytes(cli_raw)
+            source["files"].append({"path": "cmd/fabric-lab/main.go", "bytes": len(cli_raw), "sha256": driver.digest(cli_raw)})
             values = c.compiled_client_timeout_defaults(source, root)
+            self.assertEqual((values["ChunkTimeout"]["seconds"], values["ChunkTimeoutCLI"]["seconds"]), (15, 15))
+            legacy = c.compiled_client_timeout_defaults(source, root, include_chunk=False)
+            self.assertNotIn("ChunkTimeout", legacy)
+            self.assertNotIn("ChunkTimeoutCLI", legacy)
             self.assertEqual((values["RequestTimeout"]["seconds"], values["BodyTimeout"]["seconds"]), (15, 180))
             self.assertEqual(values["SetupTimeout"]["configured_zero_seconds"], 0)
             self.assertEqual(values["SetupTimeout"]["inherits"], "RequestTimeout")
             self.assertEqual(values["SetupTimeout"]["effective_default_seconds"], 15)
+            cli.write_bytes(cli_raw.replace(b"15*time.Second", b"14*time.Second"))
+            with self.assertRaises(c.Invalid):
+                c.compiled_client_timeout_defaults(source, root)
+            changed_cli = cli.read_bytes()
+            source["files"][1].update(bytes=len(changed_cli), sha256=driver.digest(changed_cli))
+            with self.assertRaises(c.Invalid):
+                c.compiled_client_timeout_defaults(source, root)
+            cli.write_bytes(cli_raw)
+            source["files"][1].update(bytes=len(cli_raw), sha256=driver.digest(cli_raw))
             file.write_bytes(raw.replace(b"15 *", b"14 *"))
             with self.assertRaises(c.Invalid):
                 c.compiled_client_timeout_defaults(source, root)
 
+
+    def test_full64_entry_explicitly_pins_chunk_budget_and_keeps_recovery_policy(self):
+        args = SimpleNamespace(studios="studios.json", workers="workers.json", known_hosts=None)
+        bundle = {"out": Path("fresh")}
+        result = driver.experiment_args(args, bundle, Path("private"), network, c)
+        self.assertEqual(result.phases, ["network", "baseline", "recovery"])
+        self.assertEqual((result.request_timeout_seconds, result.chunk_timeout_seconds,
+                          result.run_timeout_seconds, result.deadline_seconds), (15, 15, 180, 10800))
+        self.assertEqual(network.client_timeout_spec("timeout", result.request_timeout_seconds, result.chunk_timeout_seconds),
+                         {"request_timeout": "1s", "setup_timeout": "15s", "chunk_timeout": "15s"})
 
     def test_real_native_lab_argv_with_safe_parallelism_and_cli_package(self):
         for parallelism in (("-p", "2"), ("-p2",), ("-p=2",)):

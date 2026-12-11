@@ -416,7 +416,14 @@ func TestTruncatedApplicationResponseRemainsTruncated(t *testing.T) {
 }
 
 func TestUpstreamResetSignalsStreamFailure(t *testing.T) {
-	upstream := startUpstream(t, func(conn *net.TCPConn) { _ = conn.SetLinger(0) })
+	resetAllowed := make(chan struct{})
+	var resetOnce sync.Once
+	allowReset := func() { resetOnce.Do(func() { close(resetAllowed) }) }
+	defer allowReset()
+	upstream := startUpstream(t, func(conn *net.TCPConn) {
+		<-resetAllowed
+		_ = conn.SetLinger(0)
+	})
 	serverTLS, clientTLS := testCertificates(t)
 	server, err := NewServer(ServerConfig{Listen: "127.0.0.1:0", Upstream: upstream, Identity: "test-server", Secret: testSecret, TLSConfig: serverTLS})
 	if err != nil {
@@ -438,6 +445,8 @@ func TestUpstreamResetSignalsStreamFailure(t *testing.T) {
 	if err := receiveStatus(ctx, channel, time.Second); err != nil {
 		t.Fatal(err)
 	}
+	// Reset only after the successful dial status reached the client.
+	allowReset()
 	_ = channel.SetReadDeadline(time.Now().Add(3 * time.Second))
 	framed := newFramedStream(channel)
 	var one [1]byte

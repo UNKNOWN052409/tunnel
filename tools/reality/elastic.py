@@ -358,6 +358,7 @@ class Store:
             CREATE TABLE IF NOT EXISTS meta(key TEXT PRIMARY KEY, value TEXT NOT NULL);
             CREATE TABLE IF NOT EXISTS tasks(id TEXT PRIMARY KEY, spec TEXT NOT NULL,
               state TEXT NOT NULL, fence INTEGER NOT NULL DEFAULT 0, result TEXT);
+            CREATE TABLE IF NOT EXISTS task_failures(task TEXT PRIMARY KEY REFERENCES tasks(id), reason TEXT NOT NULL);
             CREATE TABLE IF NOT EXISTS attempts(task TEXT, fence INTEGER, token TEXT UNIQUE,
               worker TEXT, source TEXT, lease REAL, acquired REAL, heartbeat REAL,
               started REAL, ended REAL, remote_started REAL, remote_ended REAL,
@@ -411,6 +412,15 @@ class Store:
     def ready(self):
         states = self.states()
         return [name for name, task in self.tasks.items() if states[name] == "pending" and all(states[d] == "done" for d in task["deps"])]
+
+    def fail_pending(self, name, reason):
+        """Persist a permanent preparation failure without inventing an attempt."""
+        with self.transaction():
+            if name not in self.ready():
+                return False  # Another controller may already own or have finished it.
+            self.db.execute("UPDATE tasks SET state='failed' WHERE id=? AND state='pending'", (name,))
+            self.db.execute("INSERT INTO task_failures(task,reason) VALUES(?,?)", (name, reason))
+        return True
 
     def reservations(self, worker):
         rows = self.db.execute("SELECT task FROM attempts WHERE worker=? AND state='running' AND lease>?", (worker, self.clock()))
@@ -490,6 +500,7 @@ class Store:
             peak, peak_nodes = max(peak, sum(active.values())), max(peak_nodes, len(active))
             previous = at
         return {"source_digest": self.source, "namespace": self.namespace, "states": self.states(), "attempts": attempts,
+                "task_failures": dict(self.db.execute("SELECT task,reason FROM task_failures ORDER BY task")),
                 "peak_observed_task_overlap": peak, "peak_observed_node_overlap": peak_nodes,
                 "observed_task_seconds": area, "agent_processes_claimed": 0,
                 "interval_basis": "HEAD receipt times; includes transport delay; expired spans end at last heartbeat, not assumed exit",
@@ -939,23 +950,31 @@ def prepare_batch(args, manifest, archive):
     with concurrent.futures.ThreadPoolExecutor(max_workers=jobs) as pool:
         futures = {key: pool.submit(stage, worker) for key, worker in workers.items()}
         staged = {key: future.result() for key, future in futures.items()}
-    tasks_file = output / "tasks.txt"
-    tasks_file.write_text("\n".join(lines) + "\n")
-    # MSCOMPUTE_STATE_DIR isolates Rust's global job-N checkpoint keys.
-    scheduler_state = output / "scheduler-state"
-    scheduler_state.mkdir()
+    # Native batch has no verified binding to the successfully staged subset.
+    # Keep every staging result, but publish runnable inputs only for a full stage.
+    ready = bool(staged) and all("error" not in sample for sample in staged.values())
     receipt = dict(wave=wave, source_digest=digest(archive), runner_digest=runner_digest,
-                   staged=staged, registry_diagnostics=diagnostics, tasks_file=str(tasks_file),
-                   scheduler_state=str(scheduler_state), native_retries=2, per_node=1,
-                   head_command="msc rs status --json >/dev/null && " + shlex.join([
-                       "env", "MSCOMPUTE_STATE_DIR=" + str(scheduler_state), "msc", "rs", "batch",
-                       "--tasks-file", str(tasks_file), "--per-node", "1", "--retries", "2",
-                       "--timeout", str(math.ceil(max(task["timeout"] for task in tasks.values()) + 180)),
-                       "--transport", "ssh", "--json"]),
-                   limits="native pool is a snapshot; unstaged/new nodes fail closed; run prepare-batch again for the next wave")
+                   staged=staged, registry_diagnostics=diagnostics, native_retries=2, per_node=1,
+                   status="ready" if ready else "blocked",
+                   limits="all discovered workers must stage; native pool is not bound to staged identities; "
+                          "unstaged/new nodes fail closed; run prepare-batch again for the next wave")
+    if ready:
+        tasks_file = output / "tasks.txt"
+        tasks_file.write_text("\n".join(lines) + "\n")
+        # MSCOMPUTE_STATE_DIR isolates Rust's global job-N checkpoint keys.
+        scheduler_state = output / "scheduler-state"
+        scheduler_state.mkdir()
+        receipt.update(tasks_file=str(tasks_file), scheduler_state=str(scheduler_state),
+                       head_command="msc rs status --json >/dev/null && " + shlex.join([
+                           "env", "MSCOMPUTE_STATE_DIR=" + str(scheduler_state), "msc", "rs", "batch",
+                           "--tasks-file", str(tasks_file), "--per-node", "1", "--retries", "2",
+                           "--timeout", str(math.ceil(max(task["timeout"] for task in tasks.values()) + 180)),
+                           "--transport", "ssh", "--json"]))
+    else:
+        receipt["blocked_reason"] = "staging_incomplete"
     (output / "staging.json").write_bytes(canonical(receipt) + b"\n")
     print(json.dumps(receipt, indent=2))
-    return 0 if staged and any("error" not in sample for sample in staged.values()) else 1
+    return 0 if ready else 1
 
 
 def native_bundle(state, wave, task):
@@ -1134,7 +1153,8 @@ def run_controller(args, manifest, archive):
                         total += len(payload)
                         dependencies[dep] = base64.b64encode(payload).decode()
                     if total > MAX_SOURCE:
-                        raise ValueError("combined input byte budget exceeded")
+                        store.fail_pending(name, "combined input byte budget exceeded (%d > %d bytes)" % (total, MAX_SOURCE))
+                        continue
                     lease = store.acquire(name, samples[key]["identity"], args.lease, samples[key], policy)
                     if lease is None:
                         continue

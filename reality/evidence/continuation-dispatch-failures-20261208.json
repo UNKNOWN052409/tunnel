@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "kind": "continuation_dispatch_failure_observation",
+  "observed_at_utc": "2026-12-08T09:16:08.968Z",
+  "events": [
+    {
+      "check": "context mutation",
+      "status": "failed_before_dispatch",
+      "error": "shared_local_sync_manifest_locked",
+      "path_role": "per-project temporary file list",
+      "retry_change": "after successful source staging, dispatched once with -NoSync; no source changes"
+    },
+    {
+      "check": "H2 package race and mutant",
+      "worker": "node-17",
+      "status": "connection_lost_outcome_unknown",
+      "exit": 255,
+      "offload_sync_ms": 5285,
+      "offload_total_ms": 71939,
+      "error": "SSH connection reset before result delivery",
+      "source_changed": false
+    }
+  ],
+  "limits": [
+    "No test result is inferred from a lost SSH session.",
+    "No independent worker recovery result was available when this receipt was created."
+  ]
+}

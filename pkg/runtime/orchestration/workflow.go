@@ -703,13 +703,8 @@ func (e *WorkflowEngine) executeTaskFn(ctx context.Context, execCtx *ExecutionCo
 
 	// Use the scheduler for execution
 	if e.scheduler != nil {
-		taskCtx, taskCancel := context.WithTimeout(ctx, node.Timeout)
-		defer taskCancel()
-
-		// Use SubmitAndWait to block until the scheduler completes execution.
-		// This is critical: Submit() is async and returns immediately, which would
-		// cause executeNode to report success before the function actually runs.
-		err := e.scheduler.SubmitAndWait(taskCtx, node.Priority, func(schedCtx context.Context) error {
+		// executeNode has already applied the configured timeout and parent deadline.
+		err := e.scheduler.SubmitAndWait(ctx, node.Priority, func(schedCtx context.Context) error {
 			return node.Fn(nodeExecCtx)
 		})
 		if err != nil {

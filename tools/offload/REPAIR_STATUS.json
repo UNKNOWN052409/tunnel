@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "date": "2026-12-09",
+  "scope": "Repair shared Windows offload wrappers and version the transport helpers in this repository",
+  "installed_files": ["ms-offload.ps1", "ms-pull.ps1", "ms-offload-common.ps1", "ms-offload-remote.py", "ms-offload.cmd", "ms-pull.cmd"],
+  "changes": [
+    "Preserve command bytes through UTF8/base64 JSON on noninteractive SSH stdin",
+    "Use content-bound fresh source snapshots and isolated run directories instead of additive timestamp sync",
+    "Reject NoSync after source content or path-set drift",
+    "Namespace project identity by full workspace-path hash",
+    "Retain per-run execution receipts and route artifact pulls to the recorded head or worker location",
+    "Transfer checksum-bound artifact ZIPs with SCP and validate members before fresh extraction",
+    "Route msc rs to the existing Rust scheduler through a run-local shim",
+    "Avoid probing private head scheduler paths from unprivileged workers",
+    "Keep upload archives in project-specific durable directories rather than shared temporary upload names"
+  ],
+  "verified_before_final_transport_regression": {
+    "Windows_contract_checks": "91 checks, zero failures on the installed revision; later candidate checks also passed",
+    "Windows_source_and_artifact_checks": "5 checks passed: exact head/worker artifact bytes, equal-timestamp content drift, deleted source detection, output exclusion",
+    "real_head_smoke": "passed: exact sensitive-shell-character argv, deleted-file absence, artifact production and pull",
+    "real_worker_smoke": "passed on node-08 with artifact production and pull",
+    "eligible_native_nodes": "21 of 22 at discovery; no fixed pool-size assumption",
+    "native_batch": "8 tasks, 8 terminal receipts, 8 artifact bundles, no automatic retries",
+    "Python_audit_tests": "33 passed",
+    "Python_reality_tests": "271 passed",
+    "Go_build": "passed",
+    "Go_vet": "passed",
+    "current_inventory_scan": "passed against the verified exact snapshot",
+    "scheduler_race_package": "passed",
+    "orchestration_race_package": "passed"
+  },
+  "repository_failures_not_changed_by_transport_repair": {
+    "formatting": [
+      "pkg/runtime/hotspot/hotspot.go",
+      "pkg/runtime/hotspot/hotspot_test.go",
+      "pkg/runtime/hotspot/probe_receipt_ingestion_test.go",
+      "pkg/runtime/orchestration/resource_historical_properties_test.go",
+      "pkg/runtime/security/token_time_properties_test.go"
+    ],
+    "race_suite_property_failure": {
+      "test": "TestSensorsPropertyObservedHealthStillSupportsQoSAndKnownDown",
+      "file": "pkg/runtime/hotspot/sensors_properties_test.go:316",
+      "message": "declared observations, including measured zero latency/loss, were discarded"
+    }
+  },
+  "failed_attempts_preserved": [
+    "Native batch returned nonzero for repository formatting/property failures and a transport regression; it was not blindly retried",
+    "One temporary upload archive was missing at staging; uploads were moved to isolated durable project directories",
+    "A later worker smoke returned 125 from private head scheduler-path access; permission-safe probing and a regression test were added",
+    "An old explicit RunId lacked a local archived receipt; lookup now uses the matching head receipt with the validated workspace identity"
+  ],
+  "final_transport_regression": "pending",
+  "NoSync_live_reuse": "pending",
+  "frozen_ablation": "Not run or changed; no new model calls and no valid text retention scores",
+  "git": "No commit or push"
+}

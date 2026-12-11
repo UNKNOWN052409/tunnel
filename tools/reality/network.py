@@ -405,11 +405,15 @@ def forward_command(root, spec):
             "-oCompression=no", "-oEscapeChar=none", "-N", "-L", local + ":" + remote, prefix[-1]]
 
 
-def client_timeout_spec(control, request_timeout_seconds):
-    """Keep the timeout fault on data requests, with normal bounded discovery."""
+def client_timeout_spec(control, request_timeout_seconds, chunk_timeout_seconds=15):
+    """Pin total chunk attempts independently of discovery/data phase timeouts."""
+    if type(chunk_timeout_seconds) is not int or not 1 <= chunk_timeout_seconds <= 600:
+        raise ValueError("chunk timeout must be an integer from 1 to 600 seconds")
+    timing = {"request_timeout": str(request_timeout_seconds) + "s",
+              "chunk_timeout": str(chunk_timeout_seconds) + "s"}
     if control == "timeout":
-        return {"request_timeout": "1s", "setup_timeout": "15s"}
-    return {"request_timeout": str(request_timeout_seconds) + "s"}
+        timing.update(request_timeout="1s", setup_timeout="15s")
+    return timing
 
 
 def lab_command(root, spec):
@@ -443,6 +447,9 @@ def lab_command(root, spec):
     h, workload = spec["hypothesis"], spec["workload"]
     if h not in ("H1", "H2", "H3") or workload not in ("full", "query"):
         raise ValueError("invalid hypothesis/workload")
+    chunk_timeout = spec.get("chunk_timeout", "15s")
+    if not isinstance(chunk_timeout, str) or not re.fullmatch(r"[1-9][0-9]{0,2}s", chunk_timeout) or not 1 <= int(chunk_timeout[:-1]) <= 600:
+        raise ValueError("invalid typed chunk timeout")
     endpoints = spec["endpoints"]
     if not 2 <= len(endpoints) <= 8:
         raise ValueError("comparison requires two to eight endpoints")
@@ -462,7 +469,8 @@ def lab_command(root, spec):
                "--reference-file", str(root / "dataset.bin"), "--expected-sha256", spec["dataset_sha256"],
                "--hypothesis", h, "--workload", workload, "--reps", "1", "--seed", str(spec["seed"]),
                "--min-byte", "31", "--max-byte", "197", "--request-timeout", spec["request_timeout"],
-               "--run-timeout", str(spec["run_timeout_seconds"]) + "s", "--concurrency", "4",
+               "--run-timeout", str(spec["run_timeout_seconds"]) + "s",
+               "--chunk-timeout", chunk_timeout, "--concurrency", "4",
                "--attempts", "3", "--max-object-bytes", str(DATASET_BYTES),
                "--chunk-memory-bytes", str(8 << 20), "--cache-dir", str(root / cache_name),
                "--output-dir", str(output)]
@@ -498,6 +506,8 @@ def watchdog(root, owner, name):
     directory = root / name
     spec = json.loads((directory / "spec.json").read_text())
     command = lab_command(root, spec)
+    atomic_json(directory / "command.json", {"argv": command,
+        "sha256": sha(b"\0".join(arg.encode("utf-8") for arg in command) + b"\0")})
     os.umask(0o077)
     started, monotonic = utc(), time.monotonic()
     parent_pid = os.getpid()
@@ -595,7 +605,8 @@ def agent(action, task_dir, owner, request):
         if not OWNED_NAME.fullmatch(name): raise ValueError("invalid process identity")
         directory = root / name
         answer = {"name": name, "observed_at": utc(), "exit": None, "pid": None}
-        for key, filename in (("exit", "exit.json"), ("pid", "pid.json"), ("forward", "forward.json")):
+        for key, filename in (("exit", "exit.json"), ("pid", "pid.json"), ("forward", "forward.json"),
+                              ("spec", "spec.json"), ("command", "command.json")):
             if (directory / filename).is_file(): answer[key] = json.loads((directory / filename).read_text())
         answer["raw_streams"] = {}
         for key in ("stdout", "stderr", "watchdog.log"):
@@ -1134,6 +1145,7 @@ class Experiment:
             "executable_sha256": file_sha(binary), "pki_helper_sha256": file_sha(helper),
             "reps": 5, "phases": self.args.phases, "origins": self.args.origins,
             "request_timeout_seconds": self.args.request_timeout_seconds,
+            "chunk_timeout_seconds": self.args.chunk_timeout_seconds,
             "run_timeout_seconds": self.args.run_timeout_seconds,
             "seed": DATASET_SEED, "ports": [self.args.port_base, self.args.port_base + 63],
             "data_transport": self.data_transport}
@@ -1594,7 +1606,7 @@ class Experiment:
         spec = {"name": name, "kind": "client", "hypothesis": task["hypothesis"], "workload": task["workload"],
             "seed": task["seed"], "dataset_sha256": self.dataset["sha256"], "endpoints": endpoints,
             "data_transport": self.data_transport,
-            **client_timeout_spec(task.get("control"), self.args.request_timeout_seconds),
+            **client_timeout_spec(task.get("control"), self.args.request_timeout_seconds, self.args.chunk_timeout_seconds),
             "run_timeout_seconds": run_timeout, "lifetime_seconds": min(14400, run_timeout + 90),
             "checkpoint": checkpoint, "resume": resume_cache is not None, "cache_name": cache_name}
         started = utc()
@@ -1639,6 +1651,8 @@ class Experiment:
                         peer["successful_data_requests"] += 1
         record = {"version": VERSION, "task": task, "attempt_id": attempt_id, "topology_id": topology["id"],
             "process_name": name, "orchestrator_started_at": started, "orchestrator_ended_at": utc(),
+            "client_timeout_spec": client_timeout_spec(task.get("control"), self.args.request_timeout_seconds, self.args.chunk_timeout_seconds),
+            "client_timeout_sha256": sha(canonical(client_timeout_spec(task.get("control"), self.args.request_timeout_seconds, self.args.chunk_timeout_seconds))),
             "passed": passed, "validation_errors": sorted(set(errors)), "expected_checkpoint_exit": checkpoint,
             "client_requester": "HEAD fabric-lab process; not the operator desktop", "endpoints": endpoints,
             "cache_name": cache_name, "raw": raw, "events": events, "result": result, "measured_endpoint_bodies": per_endpoint,
@@ -2141,6 +2155,8 @@ def parser():
     p.add_argument("--refresh-seconds", type=int, default=30)
     p.add_argument("--port-base", type=int, default=24000, help="only this port through port+63, on observed Tailscale addresses")
     p.add_argument("--request-timeout-seconds", type=int, default=15)
+    p.add_argument("--chunk-timeout-seconds", type=int, default=15,
+                   help="H2 total seconds per chunk attempt, including setup/body; shorter body/caller limits win")
     p.add_argument("--run-timeout-seconds", type=int, default=180)
     p.add_argument("--deadline-seconds", type=int, default=3600)
     # Fixed internal entry points. No arbitrary executable, URL or bind flag is exposed.
@@ -2179,6 +2195,7 @@ def main():
         raise ValueError("origin, probe concurrency or refresh bound exceeded")
     if not 20000 <= args.port_base <= 44937 or not 1 <= args.request_timeout_seconds <= 120:
         raise ValueError("port or request timeout bound exceeded")
+    client_timeout_spec(None, args.request_timeout_seconds, args.chunk_timeout_seconds)
     if not 10 <= args.run_timeout_seconds <= 600 or not 300 <= args.deadline_seconds <= 10800:
         raise ValueError("process/experiment deadline out of bounds")
     if args.out is None:

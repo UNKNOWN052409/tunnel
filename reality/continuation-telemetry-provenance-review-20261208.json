@@ -1,0 +1,295 @@
+{
+  "schema_version": 1,
+  "id": "continuation-telemetry-provenance-review-20261208",
+  "created_at": "2026-12-08T09:36:19.253Z",
+  "status": "source_findings_pending_objective_probes",
+  "writer_stopped": true,
+  "scope": {
+    "mode": "source_read_only_report_additive",
+    "excluded": [
+      "verified queue depth",
+      "verified final sampling",
+      "verified health/status runtime phase",
+      "counter reset behavior already covered by existing properties"
+    ],
+    "source_files_written": [],
+    "shell_commands_run": 0,
+    "tests_run": 0,
+    "resource_monitoring_performed": false,
+    "capacity_note": "No utilization inference. The supplied 21-identity/52-effective-CPU receipt describes capacity, not utilization.",
+    "protected_test": "pkg/runtime/hotspot/hotspot_test.go was not read or written; existing user changes preserved."
+  },
+  "source_integrity": {
+    "pinned_at_read": true,
+    "rechecked_finding_sources": [
+      {
+        "path": "pkg/runtime/observability/diagnostics.go",
+        "sha256": "a4654c2f627c7031636df2a43170c6c5cb3f1cd03d06c2b232e1e9b3af434c33"
+      },
+      {
+        "path": "pkg/runtime/hotspot/hotspot.go",
+        "sha256": "d96ef34eb076df21a9e0ea718e23f6318996ac722eec270b6a5945a13f57861b"
+      },
+      {
+        "path": "pkg/runtime/hotspot/core_types.go",
+        "sha256": "e51d3577a879f4310234cf85fad9eba7600bfd2df987e4c3dd51cc64bea99d98"
+      },
+      {
+        "path": "pkg/runtime/hotspot/interface.go",
+        "sha256": "e7200334f82fdddbdc7bfc079e4c6062476afb15da467485ec3693611c0a5ef1"
+      },
+      {
+        "path": "pkg/runtime/observability/recorder.go",
+        "sha256": "7d3a02c92d2886770bbca22d1ad7a675bc77c48790c45b04e0403ff65399084c"
+      }
+    ],
+    "changed_since_read": []
+  },
+  "findings": [
+    {
+      "id": "TP-001",
+      "priority": "P2",
+      "title": "Returned diagnostic snapshots can rewrite retained telemetry history",
+      "confidence": "direct ownership trace; not dynamically reproduced",
+      "invariant": "Mutating an exported diagnostic snapshot or a RecentSnapshots result must not change the engine retained snapshot.",
+      "locations": [
+        {
+          "path": "pkg/runtime/observability/diagnostics.go",
+          "sha256": "a4654c2f627c7031636df2a43170c6c5cb3f1cd03d06c2b232e1e9b3af434c33",
+          "start_line": 203,
+          "end_line": 220
+        },
+        {
+          "path": "pkg/runtime/observability/diagnostics.go",
+          "sha256": "a4654c2f627c7031636df2a43170c6c5cb3f1cd03d06c2b232e1e9b3af434c33",
+          "start_line": 275,
+          "end_line": 285
+        }
+      ],
+      "evidence": "Snapshot stores and returns the same RuntimeSnapshot value containing the same Subsystems map; RecentSnapshots copies only the outer structs. No clone separates the exported map from retained history.",
+      "impact": "In-process diagnostic producers/consumers can silently alter previously captured evidence. Concurrent mutation and reading of the shared maps can also race. No remote write exploit is asserted.",
+      "probe": {
+        "symbol": "TestTelemetryProvenanceDiagnosticSnapshotOwnership",
+        "implemented": false,
+        "execution_status": "not_run",
+        "setup_and_actions": "Call NewDiagnosticsEngine(2).Snapshot(context.Background()), add a forged key to returned Subsystems, then inspect RecentSnapshots(1). Separately mutate the map returned by RecentSnapshots and read history again. No subsystem callbacks or waits are needed.",
+        "predicted_current_result": "Both exported maps alias the retained Subsystems map; forged keys persist in subsequent history reads.",
+        "required_oracle": "Original retained history must remain unchanged after each exported-map mutation.",
+        "candidate_argv": [
+          "go",
+          "test",
+          "-race",
+          "-count=1",
+          "./pkg/runtime/observability",
+          "-run",
+          "^TestTelemetryProvenanceDiagnosticSnapshotOwnership$",
+          "-v"
+        ],
+        "precondition": "Create the proposed test only in a separately authorized isolated verification snapshot. It does not exist in this audit. Require an exact RUN for the named test; no-tests-to-run or build failures do not count as evidence."
+      }
+    },
+    {
+      "id": "TP-002",
+      "priority": "P2",
+      "title": "Active-interface metric counts expired observations as currently active",
+      "confidence": "direct consumer trace; not dynamically reproduced",
+      "invariant": "Current active-interface counts must exclude readings older than HealthTTL; historical observed status may remain preserved with its original timestamp.",
+      "locations": [
+        {
+          "path": "pkg/runtime/hotspot/hotspot.go",
+          "sha256": "d96ef34eb076df21a9e0ea718e23f6318996ac722eec270b6a5945a13f57861b",
+          "start_line": 173,
+          "end_line": 185
+        },
+        {
+          "path": "pkg/runtime/hotspot/hotspot.go",
+          "sha256": "d96ef34eb076df21a9e0ea718e23f6318996ac722eec270b6a5945a13f57861b",
+          "start_line": 250,
+          "end_line": 260
+        },
+        {
+          "path": "pkg/runtime/hotspot/core_types.go",
+          "sha256": "e51d3577a879f4310234cf85fad9eba7600bfd2df987e4c3dd51cc64bea99d98",
+          "start_line": 126,
+          "end_line": 137
+        },
+        {
+          "path": "pkg/runtime/hotspot/interface.go",
+          "sha256": "e7200334f82fdddbdc7bfc079e4c6062476afb15da467485ec3693611c0a5ef1",
+          "start_line": 115,
+          "end_line": 121
+        }
+      ],
+      "evidence": "The evaluation ticker calls evaluateAll directly. Its active gauge counts interfaceSensorStatus(health)==observed && Alive without consulting CheckedAt or HealthTTL. interfaceSensorStatus checks only status/error. Expiry is checked inside an explicit ProbeAll call, but the periodic evaluation loop shown here does not call ProbeAll.",
+      "impact": "A once-alive reading can continue contributing to the current active-interface gauge after its TTL expires, without a new observation or an explicit ProbeAll/update.",
+      "existing_coverage_limit": "TestSensorsPropertyPartialPollingPreservesFreshCompleteObservation checks expiry after an explicit ProbeAll. TestSensorsPropertyHealthDoesNotRefreshObservationTime correctly preserves historical timestamps. Neither shown assertion requires the evaluateAll active gauge to expire a retained reading.",
+      "probe": {
+        "symbol": "TestTelemetryProvenanceExpiredInterfacesDoNotCountActive",
+        "implemented": false,
+        "execution_status": "not_run",
+        "setup_and_actions": "Reuse the existing sensorsManager/sensorsMetrics fixtures. Insert a complete observed alive InterfaceHealth with CheckedAt now minus twice cfg.HealthTTL; attach the metrics spy; enter PhaseRunning under hm.mu without starting a background loop; invoke evaluateAll directly. Include a fresh reading as a positive control.",
+        "predicted_current_result": "The expired reading contributes one to the active metric because its age is never checked.",
+        "required_oracle": "Expired observation contributes zero; fresh observed/alive control contributes one. Preserve the stored provider timestamp; use no sleeps or network probes.",
+        "candidate_argv": [
+          "go",
+          "test",
+          "-race",
+          "-count=1",
+          "./pkg/runtime/hotspot",
+          "-run",
+          "^TestTelemetryProvenanceExpiredInterfacesDoNotCountActive$",
+          "-v"
+        ],
+        "precondition": "Create the proposed test only in a separately authorized isolated verification snapshot. It does not exist in this audit. Require an exact RUN for the named test; no-tests-to-run or build failures do not count as evidence."
+      }
+    },
+    {
+      "id": "TP-003",
+      "priority": "P2",
+      "title": "Complete interface-health ingestion bypasses numeric validity checks",
+      "confidence": "direct input/consumer trace; not dynamically reproduced",
+      "invariant": "Observed health vectors used by QoS and exported telemetry must have finite bandwidth/fractions, nonnegative durations, and valid fraction ranges.",
+      "locations": [
+        {
+          "path": "pkg/runtime/hotspot/hotspot.go",
+          "sha256": "d96ef34eb076df21a9e0ea718e23f6318996ac722eec270b6a5945a13f57861b",
+          "start_line": 377,
+          "end_line": 388
+        },
+        {
+          "path": "pkg/runtime/hotspot/core_types.go",
+          "sha256": "e51d3577a879f4310234cf85fad9eba7600bfd2df987e4c3dd51cc64bea99d98",
+          "start_line": 107,
+          "end_line": 137
+        },
+        {
+          "path": "pkg/runtime/hotspot/hotspot.go",
+          "sha256": "d96ef34eb076df21a9e0ea718e23f6318996ac722eec270b6a5945a13f57861b",
+          "start_line": 265,
+          "end_line": 287
+        },
+        {
+          "path": "pkg/runtime/hotspot/hotspot.go",
+          "sha256": "d96ef34eb076df21a9e0ea718e23f6318996ac722eec270b6a5945a13f57861b",
+          "start_line": 584,
+          "end_line": 592
+        },
+        {
+          "path": "pkg/runtime/hotspot/interface.go",
+          "sha256": "e7200334f82fdddbdc7bfc079e4c6062476afb15da467485ec3693611c0a5ef1",
+          "start_line": 139,
+          "end_line": 152
+        }
+      ],
+      "evidence": "UpdateInterfaceHealth normalizes only status/error and stores the vector. Unlike the bandwidth-only probe, it does not reject negative/nonfinite numeric values. With Status observed, Alive true, Latency -1ms, PacketLoss -0.5 and Bandwidth +Inf, meetsQoS(QoSRealTime, ...) returns true. Health copies +Inf into the public OverlayHealth payload, which cannot be marshaled by encoding/json.",
+      "impact": "An erroneous complete provider/caller can supply impossible measurements that retain observed status, satisfy QoS, and make a public health payload non-JSON-serializable. No authentication bypass or particular HTTP response is asserted.",
+      "existing_coverage_limit": "TestSensorsPropertyBandwidthErrorsAndInvalidValuesAreNotMeasurements covers BandwidthProbe inputs. Existing valid-zero/status/error properties do not assert numeric validation of the complete UpdateInterfaceHealth vector.",
+      "probe": {
+        "symbol": "TestTelemetryProvenanceRejectInvalidCompleteHealthVectors",
+        "implemented": false,
+        "execution_status": "not_run",
+        "setup_and_actions": "Reuse sensorsManager. Update a fresh complete observed health vector with negative latency/loss and +Inf bandwidth; read it back and call meetsQoS. Bind a created overlay to that interface and json.Marshal(hm.Health()). Add table rows for NaN/Inf bandwidth, loss outside [0,1], negative latency/jitter; preserve a finite valid-zero control.",
+        "predicted_current_result": "Impossible latency/loss and infinite bandwidth remain observed, pass the shown realtime QoS comparisons, and +Inf in overlay health causes JSON marshaling to fail.",
+        "required_oracle": "Invalid vector cannot be certified as observed/eligible; exported health remains JSON-safe with explicit invalid status. Valid measured zero values remain accepted.",
+        "candidate_argv": [
+          "go",
+          "test",
+          "-race",
+          "-count=1",
+          "./pkg/runtime/hotspot",
+          "-run",
+          "^TestTelemetryProvenanceRejectInvalidCompleteHealthVectors$",
+          "-v"
+        ],
+        "precondition": "Create the proposed test only in a separately authorized isolated verification snapshot. It does not exist in this audit. Require an exact RUN for the named test; no-tests-to-run or build failures do not count as evidence."
+      }
+    },
+    {
+      "id": "TP-004",
+      "priority": "P3",
+      "title": "Two positive throughput batches can wrap into negative no-events telemetry",
+      "confidence": "direct integer arithmetic trace; not dynamically reproduced",
+      "invariant": "Positive observed event additions must not publish negative counts/rates or a no_events_recorded status after overflow.",
+      "locations": [
+        {
+          "path": "pkg/runtime/observability/recorder.go",
+          "sha256": "7d3a02c92d2886770bbca22d1ad7a675bc77c48790c45b04e0403ff65399084c",
+          "start_line": 328,
+          "end_line": 335
+        },
+        {
+          "path": "pkg/runtime/observability/recorder.go",
+          "sha256": "7d3a02c92d2886770bbca22d1ad7a675bc77c48790c45b04e0403ff65399084c",
+          "start_line": 396,
+          "end_line": 421
+        },
+        {
+          "path": "pkg/runtime/api/runtime.go",
+          "sha256": "7378d7ae7a19453f1d38deed796aecbcd23e22a0fd934b79ca8269837b7f9180",
+          "start_line": 1420,
+          "end_line": 1422
+        },
+        {
+          "path": "pkg/runtime/control/server.go",
+          "sha256": "52ba28b45ac95f2e00dbbe66f6b3460c1ec51c25905108a59f542c55be9554c4",
+          "start_line": 296,
+          "end_line": 307
+        }
+      ],
+      "evidence": "RecordThroughputCount accepts every positive int64 and uses an unchecked atomic Add. Adding MaxInt64 then one wraps the accumulator to MinInt64. sampleAt publishes that signed value/rate, and the throughputEvents>0 status check leaves no_events_recorded. The existing endpoint returns the sample intact.",
+      "impact": "A bad in-process caller can corrupt event telemetry with only two API calls. Naturally accumulating this amount inside an ordinary recorder interval is not shown; this is a representational edge, lower priority than the sensor/history defects.",
+      "existing_coverage_limit": "TestRecorderPropertiesThroughputCountPositiveOnly tests nonpositive rejection and a 1<<40 batch, not accumulator overflow.",
+      "probe": {
+        "symbol": "TestTelemetryProvenanceThroughputOverflowCannotLookEmpty",
+        "implemented": false,
+        "execution_status": "not_run",
+        "setup_and_actions": "Reuse recorderPropertyFixture; call RecordThroughputCount(int64(1<<63-1)) then RecordThroughput(); sample at base plus one second using sampleAt/recorderPropertySample. This is a two-call arithmetic probe, not a load test.",
+        "predicted_current_result": "ThroughputEvents is -9223372036854775808, Throughput is negative, and ThroughputStatus is no_events_recorded.",
+        "required_oracle": "Use explicit overflow/rejection/saturation semantics; never publish a negative observation or certify it as an empty interval. Exact representability policy must be chosen before a fix.",
+        "candidate_argv": [
+          "go",
+          "test",
+          "-race",
+          "-count=1",
+          "./pkg/runtime/observability",
+          "-run",
+          "^TestTelemetryProvenanceThroughputOverflowCannotLookEmpty$",
+          "-v"
+        ],
+        "precondition": "Create the proposed test only in a separately authorized isolated verification snapshot. It does not exist in this audit. Require an exact RUN for the named test; no-tests-to-run or build failures do not count as evidence."
+      }
+    }
+  ],
+  "supporting_pins": [
+    {
+      "path": "pkg/runtime/api/runtime.go",
+      "sha256": "7378d7ae7a19453f1d38deed796aecbcd23e22a0fd934b79ca8269837b7f9180"
+    },
+    {
+      "path": "pkg/runtime/control/server_routes.go",
+      "sha256": "684f903d64aa3473aa4a7d3ae2c78be984c09c0fb859ce80a0b7ae6d6a7071e1"
+    },
+    {
+      "path": "pkg/runtime/control/control.go",
+      "sha256": "08fb8c06f0fdd0fa92e1763190afe59d88b2d641c6a6f13237fbc2c7ef7683eb"
+    },
+    {
+      "path": "pkg/runtime/observability/recorder_properties_test.go",
+      "sha256": "232fc6b00504e6ca9e7f7bd9690669f7f00a1b7975ebc1b2cf374296404e007d"
+    },
+    {
+      "path": "pkg/runtime/control/server.go",
+      "sha256": "52ba28b45ac95f2e00dbbe66f6b3460c1ec51c25905108a59f542c55be9554c4"
+    },
+    {
+      "path": "pkg/runtime/hotspot/sensors_properties_test.go",
+      "sha256": "b758a9db873d5160ae3643560f5da6f76dacef5129800b82c496b75c88e10a4e"
+    }
+  ],
+  "coverage_limits": [
+    "All four findings are source-derived and the proposed probes have not been created or executed; no failing or passing test receipt is claimed.",
+    "This bounded review is not an exhaustive telemetry/security audit or an assertion that all remaining defects are listed.",
+    "The old queue/final-sampling/health-phase proofs were not rerun or overwritten. No poller file was edited or re-reviewed for those completed behaviors.",
+    "Any future independent probes must run through main ms-offload batching on eligible workers and use the exact reviewed source pins."
+  ]
+}

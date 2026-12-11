@@ -33,7 +33,10 @@ type ClientConfig struct {
 	SetupTimeout time.Duration
 	// BodyTimeout bounds the complete HTTP exchange, including its response body; default 3m.
 	// An earlier caller context deadline or cancellation always wins.
-	BodyTimeout    time.Duration
+	BodyTimeout time.Duration
+	// ChunkTimeout bounds each complete chunk exchange, including its body; default 15s.
+	// A shorter BodyTimeout or caller deadline still wins. Full objects are unaffected.
+	ChunkTimeout   time.Duration
 	MaxObject      int64
 	Concurrency    int
 	Attempts       int
@@ -44,6 +47,7 @@ type endpoint struct {
 	base        string
 	serverName  string
 	client      *http.Client
+	chunkClient *http.Client
 	transport   *http.Transport
 	setupClient *http.Client
 }
@@ -120,6 +124,12 @@ func NewClient(cfg ClientConfig) (*Client, error) {
 	if cfg.BodyTimeout < time.Millisecond || cfg.BodyTimeout > 10*time.Minute {
 		return nil, errors.New("body timeout is outside bounds")
 	}
+	if cfg.ChunkTimeout == 0 {
+		cfg.ChunkTimeout = 15 * time.Second
+	}
+	if cfg.ChunkTimeout < time.Millisecond || cfg.ChunkTimeout > 10*time.Minute {
+		return nil, errors.New("chunk timeout is outside bounds")
+	}
 	if cfg.MaxObject == 0 {
 		cfg.MaxObject = DefaultMaxObject
 	}
@@ -171,6 +181,13 @@ func NewClient(cfg ClientConfig) (*Client, error) {
 		seen[base] = true
 		tr := &http.Transport{Proxy: nil, DialContext: (&net.Dialer{Timeout: cfg.RequestTimeout, KeepAlive: 30 * time.Second}).DialContext, TLSClientConfig: &tls.Config{MinVersion: tls.VersionTLS13, RootCAs: ca, ServerName: serverName, Certificates: certificates, NextProtos: []string{"http/1.1"}}, TLSHandshakeTimeout: cfg.RequestTimeout, ResponseHeaderTimeout: cfg.RequestTimeout, DisableCompression: true, ForceAttemptHTTP2: false, MaxConnsPerHost: cfg.Concurrency, MaxIdleConnsPerHost: cfg.Concurrency, MaxIdleConns: len(cfg.Endpoints) * cfg.Concurrency, IdleConnTimeout: 30 * time.Second, MaxResponseHeaderBytes: 32 << 10, TLSNextProto: map[string]func(string, *tls.Conn) http.RoundTripper{}}
 		hc := &http.Client{Transport: tr, Timeout: cfg.BodyTimeout, CheckRedirect: func(*http.Request, []*http.Request) error { return errors.New("prototype does not follow redirects") }}
+		chunkTimeout := cfg.ChunkTimeout
+		if cfg.BodyTimeout < chunkTimeout {
+			chunkTimeout = cfg.BodyTimeout
+		}
+		// Share the authenticated transport, but bound a stalled chunk before
+		// it can consume the full-object budget and prevent alternate-origin retries.
+		chunkClient := &http.Client{Transport: tr, Timeout: chunkTimeout, CheckRedirect: hc.CheckRedirect}
 		setupClient := hc
 		if cfg.SetupTimeout != 0 {
 			setupTransport := tr.Clone()
@@ -183,7 +200,7 @@ func NewClient(cfg ClientConfig) (*Client, error) {
 		if identity == "" {
 			identity = u.Hostname()
 		}
-		c.endpoints = append(c.endpoints, endpoint{base: base, serverName: identity, client: hc, transport: tr, setupClient: setupClient})
+		c.endpoints = append(c.endpoints, endpoint{base: base, serverName: identity, client: hc, chunkClient: chunkClient, transport: tr, setupClient: setupClient})
 	}
 	return c, nil
 }
@@ -238,7 +255,9 @@ func (c *Client) request(ctx context.Context, o *observation, ep int, method, ro
 	}}
 	req = req.WithContext(httptrace.WithClientTrace(req.Context(), trace))
 	httpClient := c.endpoints[ep].client
-	if operation == "manifest" && c.endpoints[ep].setupClient != nil {
+	if operation == "chunk" {
+		httpClient = c.endpoints[ep].chunkClient
+	} else if operation == "manifest" && c.endpoints[ep].setupClient != nil {
 		httpClient = c.endpoints[ep].setupClient
 	}
 	resp, err := httpClient.Do(req)

@@ -533,6 +533,7 @@ class TimingAmendmentTests(unittest.TestCase):
         compiled = sorted((f for f in self.source_files if f["path"] not in ("go.mod", "tools/reality/network.py")), key=lambda f: f["path"])
         files = sorted(({"path": name, "bytes": 100, "sha256": checksum} for name, checksum in self.hashes.items()), key=lambda f: f["path"])
         self.defaults = {"RequestTimeout": {"seconds": 15}, "BodyTimeout": {"seconds": 180},
+            "ChunkTimeout": {"seconds": 15}, "ChunkTimeoutCLI": {"seconds": 15},
             "SetupTimeout": {"configured_zero_seconds": 0, "inherits": "RequestTimeout", "effective_default_seconds": 15}}
         self.value = {"schema_version": 1, "kind": "fabric-architecture-timing-amendment",
             "amendment_id": c.CURRENT_AMENDMENT_ID, "registered_at": T0, "base_preregistration_sha256": self.base,
@@ -552,11 +553,12 @@ class TimingAmendmentTests(unittest.TestCase):
                 "cohort_driver_sha256": self.hashes["tools/reality/cohort.py"], "current_cohort_driver_sha256": self.hashes["tools/reality/cohort_current.py"],
                 "decision_rules_sha256": c.digest(c.canonical(c.RULES)), "snapshot_sha256": c.digest(c.canonical(files))}}
         self.report = {"started_at": T1, "data_transport": "ssh-forward", "source": self.source,
-            "inputs": {"request_timeout_seconds": 15, "run_timeout_seconds": 180, "executable_sha256": "d" * 64, "pki_helper_sha256": "e" * 64}}
+            "inputs": {"request_timeout_seconds": 15, "chunk_timeout_seconds": 15, "run_timeout_seconds": 180, "executable_sha256": "d" * 64, "pki_helper_sha256": "e" * 64}}
         self.plan = {"registered_at": T2}
         self.addCleanup(mock.patch.stopall)
         mock.patch.object(c, "_safe_source_file_sha", side_effect=lambda name: self.hashes[name]).start()
-        mock.patch.object(c, "compiled_client_timeout_defaults", return_value=self.defaults).start()
+        mock.patch.object(c, "compiled_client_timeout_defaults", side_effect=lambda source, **kw:
+            {k: v for k, v in self.defaults.items() if kw.get("include_chunk", True) or k not in ("ChunkTimeout", "ChunkTimeoutCLI")}).start()
 
     def validate(self, value=None):
         value = self.value if value is None else value
@@ -577,11 +579,37 @@ class TimingAmendmentTests(unittest.TestCase):
     def test_historical09_exact_contract_still_accepted(self):
         self.validate(self.legacy())
 
-    def test_wave11_separate_setup15_request1_body180_is_accepted(self):
+    def test_current_chunk15_preserves_setup15_request1_body180(self):
         self.assertEqual(self.value["timing"]["recovery_setup_timeout_seconds"], 15)
         self.assertEqual(self.value["timing"]["recovery_request_timeout_seconds"], 1)
         self.assertEqual(self.value["timing"]["recovery_body_timeout_seconds"], 180)
         self.validate()
+
+    def wave11(self):
+        value = copy.deepcopy(self.value)
+        value["amendment_id"], value["timing"] = c.WAVE11_AMENDMENT_ID, copy.deepcopy(c.WAVE11_TIMING)
+        for key in ("ChunkTimeout", "ChunkTimeoutCLI"):
+            value["compiled_client_defaults"].pop(key)
+        files = [f for f in value["snapshot"]["files"] if f["path"] != "tools/reality/test_network_setup_timeout.py"]
+        value["snapshot"].update(files=files, sha256=c.digest(c.canonical(files)))
+        value["pins"]["snapshot_sha256"] = value["snapshot"]["sha256"]
+        return value
+
+    def test_historical_wave11_without_chunk_budget_remains_accepted(self):
+        self.report["inputs"].pop("chunk_timeout_seconds")
+        self.validate(self.wave11())
+
+    def test_current_budget_must_be_present_in_input_fingerprint(self):
+        for invalid in (None, True, 14, 180):
+            self.report["inputs"]["chunk_timeout_seconds"] = invalid
+            with self.subTest(invalid=invalid), self.assertRaises(c.Invalid):
+                self.validate()
+
+    def test_wave11_cannot_be_relabelled_as_explicit_chunk_budget(self):
+        value = self.wave11()
+        value["amendment_id"] = c.CURRENT_AMENDMENT_ID
+        with self.assertRaises(c.Invalid):
+            self.validate(value)
 
     def test_cross_version_timing_cannot_be_relabelled(self):
         for value in (self.legacy(), copy.deepcopy(self.value)):
@@ -609,6 +637,9 @@ class TimingAmendmentTests(unittest.TestCase):
         for edit in (lambda v: v["timing"].update(experiment_wall_deadline_seconds=10801),
                      lambda v: v["timing"].update(recovery_request_timeout_seconds=15),
                      lambda v: v["timing"].update(recovery_body_timeout_seconds=1),
+                     lambda v: v["timing"].update(chunk_attempt_timeout_seconds=180),
+                     lambda v: v["compiled_client_defaults"]["ChunkTimeout"].update(seconds=180),
+                     lambda v: v["compiled_client_defaults"]["ChunkTimeoutCLI"].update(seconds=180),
                      lambda v: v["compiled_client_defaults"]["RequestTimeout"].update(seconds=180),
                      lambda v: v["compiled_client_defaults"]["SetupTimeout"].update(configured_zero_seconds=15),
                      lambda v: v["pins"].update(security_receipt_sha256="f" * 64),
@@ -620,6 +651,66 @@ class TimingAmendmentTests(unittest.TestCase):
             edit(value)
             with self.assertRaises(c.Invalid):
                 self.validate(value)
+
+
+class ChunkCommandContractTests(unittest.TestCase):
+    """Receipt fixtures exercise enforcement only; no transport or cohort runs."""
+    def fixture(self, control=None, hypothesis="H2", workload="full"):
+        task = {"control": control, "hypothesis": hypothesis, "workload": workload, "seed": 20261207}
+        timing = {"request_timeout": "1s" if control == "timeout" else "15s", "chunk_timeout": "15s"}
+        if control == "timeout":
+            timing["setup_timeout"] = "15s"
+        argv = ["/owned/fabric-lab", "run", "--chunk-timeout", "15s", "--request-timeout", timing["request_timeout"],
+                "--run-timeout", "180s", "--attempts", "3", "--concurrency", "4",
+                "--hypothesis", hypothesis, "--workload", workload, "--seed", str(task["seed"])]
+        if control == "timeout":
+            argv += ["--setup-timeout", "15s"]
+        record = {"client_timeout_spec": timing, "client_timeout_sha256": c.digest(c.canonical(timing)),
+                  "raw": {"spec": copy.deepcopy(timing), "command": {"argv": argv}, "pid": {}}}
+        self.rehash(record)
+        return record, task
+
+    def rehash(self, record):
+        checksum = c.digest(b"\0".join(a.encode() for a in record["raw"]["command"]["argv"]) + b"\0")
+        record["raw"]["command"]["sha256"] = checksum
+        record["raw"]["pid"]["command_sha256"] = checksum
+
+    def test_all_natural_and_recovery_commands_keep_explicit_chunk15(self):
+        for control in (None, "drop", "timeout", "checkpoint", "resume"):
+            for hypothesis in ("H1", "H2", "H3") if control is None else ("H2",):
+                for workload in ("full", "query") if control is None else ("full",):
+                    with self.subTest(control=control, hypothesis=hypothesis, workload=workload):
+                        record, task = self.fixture(control, hypothesis, workload)
+                        c.check_chunk_command(record, task, 15)
+
+    def test_omitted_changed_duplicate_or_equals_budget_rejected_even_with_fresh_hashes(self):
+        for control in (None, "timeout"):
+            for replacement in ([], ["--chunk-timeout", "180s"], ["--chunk-timeout", "15s", "--chunk-timeout", "15s"],
+                                ["--chunk-timeout=15s"], ["--chunk-timeout", "15s", "--chunk-timeout=180s"]):
+                record, task = self.fixture(control)
+                record["raw"]["command"]["argv"][2:4] = replacement
+                self.rehash(record)
+                with self.subTest(control=control, replacement=replacement), self.assertRaises(c.Invalid):
+                    c.check_chunk_command(record, task, 15)
+
+    def test_phase_budget_or_task_fingerprint_or_observed_command_drift_is_rejected(self):
+        for edit in (lambda r: r["client_timeout_spec"].update(chunk_timeout="180s"),
+                     lambda r: r.update(client_timeout_sha256="0" * 64),
+                     lambda r: r["raw"]["spec"].update(chunk_timeout="180s"),
+                     lambda r: r["raw"]["spec"].update(setup_timeout="1s"),
+                     lambda r: r["raw"]["pid"].update(command_sha256="0" * 64),
+                     lambda r: r["raw"]["command"].update(sha256="0" * 64)):
+            record, task = self.fixture("timeout")
+            edit(record)
+            with self.assertRaises(c.Invalid):
+                c.check_chunk_command(record, task, 15)
+        for flag, wrong in (("--request-timeout", "15s"), ("--setup-timeout", "1s"), ("--run-timeout", "15s")):
+            record, task = self.fixture("timeout")
+            argv = record["raw"]["command"]["argv"]
+            argv[argv.index(flag) + 1] = wrong
+            self.rehash(record)
+            with self.subTest(flag=flag), self.assertRaises(c.Invalid):
+                c.check_chunk_command(record, task, 15)
 
 
 if __name__ == "__main__":

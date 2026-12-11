@@ -1,0 +1,104 @@
+{
+  "schema": "fabric.continuation.diagnostics-alias-fix.v1",
+  "date": "2026-12-08",
+  "writer_stopped": true,
+  "source_writer_stopped_at": "2026-12-08T09:58:16.682Z",
+  "status": "IMPLEMENTED_UNVERIFIED",
+  "scope": {
+    "source_files": [
+      "pkg/runtime/observability/diagnostics.go",
+      "pkg/runtime/observability/diagnostics_history_properties_test.go"
+    ],
+    "backup_directory": ".reality-input/continuation-20261208/telemetry-before-alias",
+    "production_files_changed": 1,
+    "test_files_changed": 1,
+    "source_edit_blocks": 1,
+    "added_test_functions": 1,
+    "added_regression_cases": 6
+  },
+  "source_pins": [
+    {
+      "path": "pkg/runtime/observability/diagnostics.go",
+      "bytes": 17506,
+      "sha256": "6c8d841ee1d7741203aff05ee2401efe2141eeeda53025ea4bbad022c6bdaf76"
+    },
+    {
+      "path": "pkg/runtime/observability/diagnostics_history_properties_test.go",
+      "bytes": 9925,
+      "sha256": "c00182bdfafa1d1bf8e5e9265353cde5523c4227f8b174043e64d9716021fde5"
+    }
+  ],
+  "preserved_before_pins": [
+    {
+      "path": ".reality-input/continuation-20261208/telemetry-before-alias/diagnostics.go",
+      "bytes": 17083,
+      "sha256": "524d95c3464ac0b081333580d2b6e950543be600028b13760d332e71d3e3d40d"
+    },
+    {
+      "path": ".reality-input/continuation-20261208/telemetry-before-alias/diagnostics_history_properties_test.go",
+      "bytes": 5792,
+      "sha256": "dcb44993c318b1f89aad7e68f0730892aec72c29707d3182151c47e0d207b67a"
+    }
+  ],
+  "baseline_note": "Exclusive current pre-alias bytes; original pretelemetry backups and historical receipts were not changed.",
+  "root_cause": {
+    "location": "pkg/runtime/observability/diagnostics.go:332",
+    "counterexample": "type Named map[string]interface{}; m := map[string]interface{}{\"value\":\"original\"}; m[\"self\"] = Named(m). Updating m[\"self\"].(Named)[\"value\"] must update m[\"value\"].",
+    "before_behavior": "Memoization included the defined container type, so converted views of one underlying map/slice/pointer became separate cloned containers. This breaks internal sharing and mixed-type cycles."
+  },
+  "static_change": {
+    "claim_status": "IMPLEMENTED_UNVERIFIED",
+    "description": "Canonical memo container types use reflect.MapOf(Key, Elem), reflect.SliceOf(Elem), and reflect.PointerTo(Elem), retaining exact key/element types. Memo hits convert the stored clone to the requested defined type, sharing its cloned storage. Allocation, traversal, nil handling, and exported-field policy are unchanged."
+  },
+  "regression": {
+    "name": "TestDiagnosticsHistoryPropertiesDefinedContainerAliases",
+    "written_before_production_patch": true,
+    "cases": [
+      "map/plain_first",
+      "map/named_first",
+      "slice/plain_first",
+      "slice/named_first",
+      "pointer/plain_first",
+      "pointer/named_first"
+    ],
+    "assertions": [
+      "Defined and unnamed views observe each other's mutation, including mixed-type self cycles.",
+      "Concrete types and typed nils survive both memo traversal orders.",
+      "Provider mutations cannot change returned snapshots or retained history.",
+      "Returned snapshot and history-view mutations remain private, preserving retained history."
+    ],
+    "expected_before_result": "All six new cases are expected to fail the mixed-view mutation assertion with the preserved pre-alias diagnostics.go and the new test file; not executed.",
+    "expected_after_result": "All four focused top-level diagnostics history tests, including six new alias cases, should pass under native race validation; not executed."
+  },
+  "verification": {
+    "local_shell_commands": 0,
+    "tests_executed": 0,
+    "exact_byte_readbacks": 4,
+    "readback_result": "Both edited files and both exclusive backups matched the intended bytes.",
+    "native_tests": "PENDING_MAIN_OFFLOADED_VALIDATION",
+    "focused_selector": "^TestDiagnosticsHistoryProperties(DefinedContainerAliases|NestedOwnership|Cycles|ConcurrentViews)$",
+    "focused_argv": [
+      "go",
+      "test",
+      "-race",
+      "-count=1",
+      "-timeout=180s",
+      "./pkg/runtime/observability",
+      "-run",
+      "^TestDiagnosticsHistoryProperties(DefinedContainerAliases|NestedOwnership|Cycles|ConcurrentViews)$",
+      "-v"
+    ],
+    "original_overlay_red": {
+      "replace_source": "pkg/runtime/observability/diagnostics.go",
+      "with": ".reality-input/continuation-20261208/telemetry-before-alias/diagnostics.go",
+      "retain_current_test_file": "pkg/runtime/observability/diagnostics_history_properties_test.go",
+      "selector": "^TestDiagnosticsHistoryPropertiesDefinedContainerAliases$",
+      "execution": "PENDING_MAIN"
+    }
+  },
+  "limitations": [
+    "No Go compiler, gofmt, test, race, model, shell, or network invocation was performed.",
+    "Slice memoization still distinguishes starting address and length; arbitrary overlapping views with different offsets or lengths are outside this bounded repair.",
+    "Opaque values and unexported struct internals retain the existing clone policy; concurrent provider mutation during cloning is not made safe by this change."
+  ]
+}

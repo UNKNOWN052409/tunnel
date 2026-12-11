@@ -1,0 +1,228 @@
+{
+  "schema": 1,
+  "review": "independent_ablation_integrity",
+  "date": "2026-12-08",
+  "status": "complete_with_findings",
+  "author_ready": "User confirmed author finished and writer stopped; all supplied final pins matched on read and at receipt creation.",
+  "method": {
+    "scope": "Five exact source/test files; static source review only.",
+    "source_edits": 0,
+    "shell_commands": 0,
+    "tests_executed": 0,
+    "model_calls": 0,
+    "live_evidence_inspected": false,
+    "counterexamples": "Deterministic source-path counterexamples described below were not executed. No claim that a real run was forged or contaminated."
+  },
+  "read_files": [
+    {
+      "path": "tools/reality/test_agent_text_gate.py",
+      "sha256": "ded0bdfcc23d8191ee1a9136eecff5a41aa2a14f54f7ca922b798dae423015aa",
+      "bytes": 19191,
+      "final_recheck": "unchanged"
+    },
+    {
+      "path": "tools/reality/agent_text_gate.py",
+      "sha256": "a4c2a726c85ecdcf6bff1e556d28e7124921a2f0c13baad6e849aaabc1161a57",
+      "bytes": 30197,
+      "final_recheck": "unchanged"
+    },
+    {
+      "path": "tools/reality/ablation_campaign.py",
+      "sha256": "b0b335dd7f535e638ee85be6970ba432292d1ec1dd10332ae66abbcb2449f49b",
+      "bytes": 45693,
+      "final_recheck": "unchanged"
+    },
+    {
+      "path": "tools/reality/test_ablation_campaign.py",
+      "sha256": "e0dfd4872e72891e5917cddc5b50459d21b5e3402aa79d0a2ac1f66018d7d377",
+      "bytes": 36475,
+      "final_recheck": "unchanged"
+    },
+    {
+      "path": "tools/reality/ablation_cli.py",
+      "sha256": "6e3907e295696680439d577c3d30421476a635914534d79611d9a2b167ba2c19",
+      "bytes": 155122,
+      "final_recheck": "unchanged"
+    }
+  ],
+  "findings": [
+    {
+      "id": "ABI-01",
+      "priority": "P1",
+      "title": "Retained requests are not bound to the registered worker condition or judge instructions.",
+      "refs": [
+        {
+          "path": "tools/reality/agent_text_gate.py",
+          "lines": [
+            145,
+            168,
+            197,
+            198,
+            204,
+            263,
+            277,
+            369
+          ]
+        },
+        {
+          "path": "tools/reality/ablation_cli.py",
+          "lines": [
+            243,
+            1258,
+            1260,
+            1266,
+            1401
+          ]
+        },
+        {
+          "path": "tools/reality/test_agent_text_gate.py",
+          "lines": [
+            26,
+            29,
+            72,
+            76,
+            196
+          ]
+        }
+      ],
+      "evidence": "receipt() checks request hash self-consistency and high/model/native-tool properties, but read_audit() discards the returned worker surface and trusts worker.injected for the condition. Neither the initial task nor worker conversation/tool-return continuity is compared to registration. Judge conversation continuity is checked, but registered protocol_sha256/judge_prompt_sha256 are not used to validate the privileged instructions.",
+      "static_counterexample": "Keep high effort and all request digest copies internally consistent, replace a worker retained request with another condition's prompt or an empty conversation, and leave injected/final_files bookkeeping consistent with the assigned condition. This path is accepted because the worker surface is never inspected. Likewise a judge instruction telling it to award full marks can replace the registered instructions without violating the identifier blacklist or conversation checks.",
+      "impact": "Nine internally consistent cells can be reported valid without establishing the intended instruction treatment or grading rubric actually reached the models.",
+      "test_gap": "The positive fixture uses generic instructions and empty worker conversations; test_complete_nine_high_embedded_receipts_recompute_validity explicitly expects this to be valid.",
+      "bounded_target": "test_agent_text_gate.py: reject wrong-root, wrong-task, altered judge instructions and broken worker tool-return history while preserving actual adapter high-effort request assembly. Bind to the existing registration prompt pins/condition bytes; do not change frozen effort or rubric."
+    },
+    {
+      "id": "ABI-02",
+      "priority": "P1",
+      "title": "Parsed judge scores can diverge from retained model response evidence, and final validation does not recheck completion journal hashes.",
+      "refs": [
+        {
+          "path": "tools/reality/agent_text_gate.py",
+          "lines": [
+            135,
+            137,
+            171,
+            247,
+            253,
+            287,
+            431,
+            455
+          ]
+        },
+        {
+          "path": "tools/reality/ablation_campaign.py",
+          "lines": [
+            455,
+            460,
+            488,
+            566,
+            572,
+            779,
+            833,
+            835
+          ]
+        },
+        {
+          "path": "tools/reality/ablation_cli.py",
+          "lines": [
+            743,
+            921,
+            923
+          ]
+        },
+        {
+          "path": "tools/reality/test_agent_text_gate.py",
+          "lines": [
+            32,
+            34,
+            79,
+            96,
+            214
+          ]
+        }
+      ],
+      "evidence": "receipt() only shape-checks provider.response_sha256 and allowlists CLI event types; it does not compare the final agent_message event with cli.last_message. grade_audit() trusts that parsed last_message as the model score. The provider digest covers raw SSE bytes that are not retained by this adapter. Campaign completion/restore checks a journal hash, but terminal validate_evidence() passes only root/state/amendment to inspect_state(), which rereads journals without those already captured completion hashes.",
+      "static_counterexample": "In the positive fixture change one final cli.last_message.scope_api from 2 to 1, make judge.judged and the scorecard components agree, and change that run's score from 20 to 19. Its median stays 20. Keep provider.response_sha256 and any existing agent_message event unchanged. No check compares either response representation with the new parsed score. A journal replacement after role completion is also not checked against the controller's captured raw_receipt hash at terminal validation.",
+      "impact": "Recomputing arithmetic does not authenticate the independent judge's awarded points. Post-completion journal mutation can influence final validity on a live controller path even though a later checkpoint reopen would detect a hash mismatch.",
+      "test_gap": "Existing forged-total/component tests change fields that already have arithmetic cross-checks; none changes the parsed response and dependent score fields while retaining the original response evidence, or mutates a completed journal just before terminal validation.",
+      "bounded_target": "test_agent_text_gate.py: reject conflicting final agent-message/last-message scores. test_ablation_campaign.py: mutate a completed journal before terminal validation and require inconclusive using the captured completion digest. Full provider-response authenticity remains an explicit limitation unless sanitized response evidence is retained under an authorized future amendment."
+    },
+    {
+      "id": "ABI-03",
+      "priority": "P2",
+      "title": "Worker final candidate, judge diff, and build/probe results lack an independently checked common input binding.",
+      "refs": [
+        {
+          "path": "tools/reality/agent_text_gate.py",
+          "lines": [
+            233,
+            237,
+            239,
+            265,
+            270,
+            372,
+            449,
+            461
+          ]
+        },
+        {
+          "path": "tools/reality/ablation_cli.py",
+          "lines": [
+            1357,
+            1359,
+            1361,
+            1364,
+            1374,
+            1394
+          ]
+        },
+        {
+          "path": "tools/reality/test_agent_text_gate.py",
+          "lines": [
+            77,
+            81,
+            89,
+            106,
+            134,
+            196,
+            203
+          ]
+        }
+      ],
+      "evidence": "read_audit() binds final_files to worker write events, and grade_audit() binds artifact bytes to judge.artifact_sha256. No gate check joins those two chains: grade_audit() receives neither worker final_files nor a worker journal digest. It accepts the diff by checking only its hash against judge.blind_input_sha256 and accepts build/probe stdout independently. inspect_state() never loads candidate files.",
+      "static_counterexample": "The existing positive fixture has no worker write and unchanged final_files, yet its judge diff adds a line. The archive fixture creates no candidate tree and still expects inspect_state() to accept. Transplanting a mutually consistent judge report/artifact pair from another candidate has no worker-input comparison in this gate.",
+      "impact": "The gate establishes consistency within each receipt chain but cannot establish that the awarded score and artifact belong to this worker's submitted source. The pinned adapter does check candidate hashes while grading; that producer-side guarantee is stronger than what the independent archive gate actually verifies.",
+      "test_gap": "Current artifact negative changes only the artifact hash; it does not swap a coherent judge/artifact pair or mismatch the judged diff and worker final ledger.",
+      "bounded_target": "test_agent_text_gate.py: reject a worker/diff mismatch and a coherent cross-candidate judge/artifact swap. Validate available retained candidate/diff bytes; if reproducible build/probe input binding requires new producer fields, identify that as a future explicitly authorized receipt amendment rather than manufacture evidence for frozen runs."
+    }
+  ],
+  "boundaries_checked": [
+    {
+      "finding": "No concrete high-effort incompatibility established in these changes.",
+      "refs": [
+        "agent_text_gate.py:156",
+        "agent_text_gate.py:310",
+        "agent_text_gate.py:325",
+        "ablation_campaign.py:121",
+        "ablation_campaign.py:225",
+        "ablation_cli.py:238",
+        "ablation_cli.py:588"
+      ],
+      "detail": "Both new files require high; A/B/C x3, score weights, critical-probe requirement and C-then-B-then-A minimum-two median rule are retained. Frozen PROTOCOL/JUDGE text was read for compatibility; actual request assembly and frozen audit documents were not executed or broadly audited."
+    },
+    {
+      "finding": "Direct completed labels, mismatched totals, promoted HTTP401, explicit/JSON-escaped opaque IDs and named metadata leaks have specific rejection code/tests.",
+      "refs": [
+        "test_agent_text_gate.py:176",
+        "test_agent_text_gate.py:214",
+        "test_agent_text_gate.py:265",
+        "test_agent_text_gate.py:273",
+        "test_agent_text_gate.py:307",
+        "test_ablation_campaign.py:502",
+        "test_ablation_campaign.py:540"
+      ],
+      "detail": "These are source-reviewed assertions, not new test results. Request blinding remains a blacklist; this review found no additional concrete encoded-identifier bypass beyond the request-content binding gap above."
+    }
+  ],
+  "disposition": "Read-only review finished. All five sources unchanged; only this additive receipt written. No inference, retries, credentials, old evidence or frozen preregistration were touched."
+}

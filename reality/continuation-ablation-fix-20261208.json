@@ -1,0 +1,265 @@
+{
+  "schema": 1,
+  "date": "2026-12-08",
+  "status": "implemented_pending_main_offload_validation",
+  "workspace": "D:\\all project\\network tunnel-latest",
+  "scope": {
+    "modified": [
+      "tools/reality/agent_text_gate.py",
+      "tools/reality/ablation_campaign.py",
+      "tools/reality/test_ablation_campaign.py"
+    ],
+    "added": [
+      "tools/reality/test_agent_text_gate.py",
+      "reality/continuation-ablation-fix-20261208.json"
+    ],
+    "other_files_written": false,
+    "production_or_pinned_adapter_edits": false,
+    "writer_state": "finished_after_receipt"
+  },
+  "sources": [
+    {
+      "path": "tools/reality/agent_text_gate.py",
+      "sha256": "a4c2a726c85ecdcf6bff1e556d28e7124921a2f0c13baad6e849aaabc1161a57",
+      "bytes": 30197,
+      "test_definitions": 0,
+      "matches_last_saved_hash": true,
+      "before_sha256": "78c6b9101a862e39acdeea336acdbb285f0512a2e1be0a06ffa722296029f310"
+    },
+    {
+      "path": "tools/reality/ablation_campaign.py",
+      "sha256": "b0b335dd7f535e638ee85be6970ba432292d1ec1dd10332ae66abbcb2449f49b",
+      "bytes": 45693,
+      "test_definitions": 0,
+      "matches_last_saved_hash": true,
+      "before_sha256": "d228343837b922e31b8275ab86f8e7fd2a7338886f68de1643ba082c767af493"
+    },
+    {
+      "path": "tools/reality/test_ablation_campaign.py",
+      "sha256": "e0dfd4872e72891e5917cddc5b50459d21b5e3402aa79d0a2ac1f66018d7d377",
+      "bytes": 36475,
+      "test_definitions": 37,
+      "matches_last_saved_hash": true,
+      "before_sha256": "b6644ee505aa67a5f7332b1e314e5a3e0763b5a3e17fd84856e3f409636404f6"
+    },
+    {
+      "path": "tools/reality/test_agent_text_gate.py",
+      "sha256": "ded0bdfcc23d8191ee1a9136eecff5a41aa2a14f54f7ca922b798dae423015aa",
+      "bytes": 19191,
+      "test_definitions": 16,
+      "matches_last_saved_hash": true,
+      "before_sha256": null
+    }
+  ],
+  "changes": [
+    {
+      "file": "tools/reality/agent_text_gate.py",
+      "functions": [
+        "strings",
+        "blinded",
+        "receipt",
+        "read_audit",
+        "grade_audit",
+        "evaluate"
+      ],
+      "details": [
+        "Preserve preregistered high effort; validate actual_prompt.semantic_surface and its canonical SHA256; optional legacy sidecars must agree with embedded surfaces.",
+        "Reject incomplete capability boundaries, unsuccessful reported HTTP statuses and served-model inconsistencies.",
+        "Require a complete scorecard matching recomputed rubric components, totals, nine registered cells, opened-file ledger and retention/read claims. Status labels alone never establish validity.",
+        "Count read completion only after a completed worker and bound action ledger.",
+        "Reject known opaque run IDs case-insensitively, branch/worker-note labels and decoded mapping keys, including JSON-escaped identifiers."
+      ]
+    },
+    {
+      "file": "tools/reality/ablation_campaign.py",
+      "functions": [
+        "bindings",
+        "load_agent_gate",
+        "guarded_adapter_main",
+        "role_context",
+        "execute_guarded_adapter",
+        "execute_role",
+        "state_lock",
+        "validate_evidence",
+        "summary",
+        "run",
+        "main"
+      ],
+      "details": [
+        "Pin gate SHA256 alongside controller and preserved adapter hashes.",
+        "Install blinding checks around the preserved adapter request_surface producer before judge request forwarding; restore original function after adapter exits.",
+        "Route internal roles through the guarded adapter entry without rewriting frozen adapter source.",
+        "Lock the physical experiment state as well as controller output.",
+        "Distinguish all_nine_roles_completed from all_nine_valid; terminal validity requires the independent evidence gate."
+      ]
+    },
+    {
+      "file": "tools/reality/test_ablation_campaign.py",
+      "new_test_methods": 6,
+      "details": [
+        "Actual normalized request producer with simulated dispatch for early/late run-ID, branch and worker-note leaks, including encoded JSON.",
+        "Native-tool rejection remains enforced; clean high-effort requests retain compatibility.",
+        "Labels never establish validity; independent gate and gate pin required; internal adapter dispatch installs guard; shared-state lock exclusion."
+      ]
+    },
+    {
+      "file": "tools/reality/test_agent_text_gate.py",
+      "new_test_methods": 16,
+      "details": [
+        "Receipts use the preserved adapter request_surface and prompt_receipt producers.",
+        "Positive high-effort embedded-surface fixtures; complete nine-run evaluation and archive loader.",
+        "Missing/tampered/medium/inherited/native surfaces, HTTP401 promotion and model-identity mismatch rejected.",
+        "Incomplete journals, forged totals/components, incorrect critical probe, artifact mismatch and scorecard mapping/read/retention alterations rejected.",
+        "Run-ID, branch and worker-note leaks in nested/escaped JSON and later artifact returns rejected."
+      ]
+    }
+  ],
+  "verification": {
+    "mode": "filesystem_readback_hashes_and_static_source_inspection_only",
+    "source_hashes_match_last_saved": true,
+    "static_checks": {
+      "high_effort_required": true,
+      "embedded_surface_digest_checked": true,
+      "scorecard_mandatory": true,
+      "component_scores_compared": true,
+      "guard_before_adapter_forwarding": true,
+      "gate_hash_pinned": true,
+      "terminal_validation_required": true,
+      "shared_state_lock_present": true
+    },
+    "python_executed": false,
+    "shell_executed": false,
+    "tests_executed": false,
+    "model_calls": 0,
+    "subprocesses_started": 0,
+    "test_definitions_present": 53,
+    "new_test_definitions": 22,
+    "claim": "Sources and deterministic regression fixtures are saved and ready for main offload validation; no test pass or runtime compatibility claim."
+  },
+  "preserved_inputs_and_receipts": [
+    {
+      "path": "audit/baseline-source.json.gz",
+      "sha256": "a9894602673daa14cc948a7bdbba559c7df4586eaf7fb5c226da278ab05d92f5",
+      "expected_sha256": "a9894602673daa14cc948a7bdbba559c7df4586eaf7fb5c226da278ab05d92f5",
+      "unchanged": true
+    },
+    {
+      "path": "audit/conditions.json",
+      "sha256": "db38a7f0d8d4626d478ea23e534fd3487decf9cb8ea681d3ac9ae25cfe87c310",
+      "expected_sha256": "db38a7f0d8d4626d478ea23e534fd3487decf9cb8ea681d3ac9ae25cfe87c310",
+      "unchanged": true
+    },
+    {
+      "path": "audit/original-text.json.gz",
+      "sha256": "26d8a97b11243cd660cb7a85ed3bce08f07c4f2c2ff2c57aa886a4b3468b800a",
+      "expected_sha256": "26d8a97b11243cd660cb7a85ed3bce08f07c4f2c2ff2c57aa886a4b3468b800a",
+      "unchanged": true
+    },
+    {
+      "path": "audit/preregistered.json",
+      "sha256": "31d24ff4419ea3c3c45ae5f6a4a07ebc2070877f1b2b4eff8d9c6a8c9522d5f1",
+      "expected_sha256": "31d24ff4419ea3c3c45ae5f6a4a07ebc2070877f1b2b4eff8d9c6a8c9522d5f1",
+      "unchanged": true
+    },
+    {
+      "path": "audit/runner-lock.json",
+      "sha256": "368f4584f6f0448822417184488f81e3db678a3776e3d0fffce8120f3203d6cd",
+      "expected_sha256": "368f4584f6f0448822417184488f81e3db678a3776e3d0fffce8120f3203d6cd",
+      "unchanged": true
+    },
+    {
+      "path": "audit/snapshots.json",
+      "sha256": "21036becb4c5bc1a99fbfb51e56d218605cccde8be493e4dc87d43468812d40e",
+      "expected_sha256": "21036becb4c5bc1a99fbfb51e56d218605cccde8be493e4dc87d43468812d40e",
+      "unchanged": true
+    },
+    {
+      "path": "tools/audit/ablation.py",
+      "sha256": "b314853bfca9d393b76e647b7c856d8daf33525551286d5c6725fc614fbfe644",
+      "expected_sha256": "b314853bfca9d393b76e647b7c856d8daf33525551286d5c6725fc614fbfe644",
+      "unchanged": true
+    },
+    {
+      "path": "tools/audit/probes/security_test.go.txt",
+      "sha256": "61c0d1a13ff4da850f78e7edce934f65238e02b823fa32a14891eceea131eecd",
+      "expected_sha256": "61c0d1a13ff4da850f78e7edce934f65238e02b823fa32a14891eceea131eecd",
+      "unchanged": true
+    },
+    {
+      "path": "tools/audit/restore_inputs.py",
+      "sha256": "d175eac516f81b224d54a9c3153aaa76d077b8b12592154b1eed87955b55cd9c",
+      "expected_sha256": "d175eac516f81b224d54a9c3153aaa76d077b8b12592154b1eed87955b55cd9c",
+      "unchanged": true
+    },
+    {
+      "path": "tools/reality/ablation_cli.py",
+      "sha256": "6e3907e295696680439d577c3d30421476a635914534d79611d9a2b167ba2c19",
+      "expected_sha256": "6e3907e295696680439d577c3d30421476a635914534d79611d9a2b167ba2c19",
+      "unchanged": true
+    },
+    {
+      "path": "audit/inventory.json",
+      "sha256": "12b8351ce74961d1968f8bf2fc6b47e10176817cd2da437cf3db284b9d166cfe",
+      "expected_sha256": "12b8351ce74961d1968f8bf2fc6b47e10176817cd2da437cf3db284b9d166cfe",
+      "unchanged": true
+    },
+    {
+      "path": "reality/evidence/ablation-cli-11/runtime/amendment.json",
+      "sha256": "6d65cc7028a5f5459cdcdbd60533b3f07fdfcf65f489a5a779f3617cfea8f96a",
+      "expected_sha256": "6d65cc7028a5f5459cdcdbd60533b3f07fdfcf65f489a5a779f3617cfea8f96a",
+      "unchanged": true
+    },
+    {
+      "path": "reality/evidence/ablation-cli-11/runtime/capability.json",
+      "sha256": "743e02ca9283acb9ed2fa3ceed265ead7329bdd1287d60a21591ae3f6f281bb7",
+      "expected_sha256": "743e02ca9283acb9ed2fa3ceed265ead7329bdd1287d60a21591ae3f6f281bb7",
+      "unchanged": true
+    },
+    {
+      "path": "reality/evidence/ablation-cli-11/runtime/offline-check.json",
+      "sha256": "426e254e28c770fee8462216371290174de6e5e114e197cc5c7433957b84cdab",
+      "expected_sha256": "426e254e28c770fee8462216371290174de6e5e114e197cc5c7433957b84cdab",
+      "unchanged": true
+    },
+    {
+      "path": "reality/evidence/ablation-cli-11/runtime/self-test-execution.json",
+      "sha256": "939f34d377fd617506205891f1aa50ff5cfa546e4e43669791a89e6ea6c8ea90",
+      "expected_sha256": "939f34d377fd617506205891f1aa50ff5cfa546e4e43669791a89e6ea6c8ea90",
+      "unchanged": true
+    },
+    {
+      "path": "reality/evidence/ablation-cli-11/diagnostic-summary.json",
+      "sha256": "8dbaaeb0ee8ee676fa304bf9d8bdd4929fa71cf43795720036923ac2e5d4a371",
+      "expected_sha256": "8dbaaeb0ee8ee676fa304bf9d8bdd4929fa71cf43795720036923ac2e5d4a371",
+      "unchanged": true
+    }
+  ],
+  "remaining_prerequisites_and_limits": [
+    "Main must run offloaded Python validation; syntax, all assertions, Linux flock/execve/affinity integration and actual provider transport have not been executed in this change.",
+    "Campaign does not generate scorecard.json automatically. Main must produce a fresh matching scorecard with the preserved adapter scorecard mode and run the independent agent_text_gate; absent/stale/inconsistent scorecards remain inconclusive. Raw adapter scorecard output is provisional.",
+    "The last preserved capability is blocked with HTTP401, not a successful model response; no new capability, worker, judge, score or prune evidence was created. Fresh authorized successful capability and isolation validation remain prerequisites for inference.",
+    "The blinding interception covers roles invoked through this campaign. Direct invocation of the preserved adapter bypasses that pre-dispatch wrapper; the independent gate remains required before accepting evidence.",
+    "State locking coordinates cooperating live controllers; orphaned-process recovery and cross-host filesystem locking behavior remain unverified. Existing exclusive attempts/no-retry fences remain in place.",
+    "New controller/gate hashes require fresh matching controller registration; old pinned controller receipts are not rewritten to resume under changed code.",
+    "Consistency validation does not cryptographically authenticate a fully fabricated corpus against a trusted external log. Synthetic fixtures prove only intended validation behavior once tests pass.",
+    "No documents were deleted, no retention winner was established, and frozen preregistration/model receipts remain hash-identical."
+  ],
+  "main_validation": {
+    "working_directory": "D:/all project/network tunnel-latest",
+    "command": "ms-offload \"python3 -m unittest tools.reality.test_agent_text_gate tools.reality.test_ablation_campaign\"",
+    "worker_argv": [
+      "python3",
+      "-m",
+      "unittest",
+      "tools.reality.test_agent_text_gate",
+      "tools.reality.test_ablation_campaign"
+    ],
+    "execution_owner": "main",
+    "executed": false,
+    "source_sync_required": true
+  },
+  "prior_review": {
+    "path": "reality/continuation-ablation-review-20261208.json",
+    "sha256": "dd1e9ca7b6178d7bab1618f550d581ab5ed0d2412e63f9d3ea703eab2db1b803"
+  }
+}

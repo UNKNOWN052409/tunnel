@@ -114,10 +114,9 @@ func (im *InterfaceManager) ProbeAll() {
 
 	for _, iface := range im.hm.ListInterfaces() {
 		// Polling a partial provider must not erase a fresh complete observation.
+		now := time.Now()
 		if previous, ok := im.hm.GetInterfaceHealth(iface.ID); ok && iface.Available &&
-			previous.Status == SensorObserved && previous.Error == "" &&
-			!previous.CheckedAt.IsZero() && !previous.CheckedAt.After(time.Now()) &&
-			time.Since(previous.CheckedAt) <= im.hm.cfg.HealthTTL {
+			im.hm.hasCurrentInterfaceHealth(previous, now) {
 			continue
 		}
 		health := InterfaceHealth{

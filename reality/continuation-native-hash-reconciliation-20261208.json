@@ -1,0 +1,232 @@
+{
+  "schema": 1,
+  "created_at": "2026-12-08T10:40:43.484Z",
+  "native_raw": {
+    "path": ".reality-input/native-current-20261208092945618-5cc589/receipts/native-batch.stdout.raw",
+    "sha256": "190c3f1ed8163f90d2dc5e999a79cca49511c12200bc0b60301a54fef510ccc7"
+  },
+  "source_digest": "c4bf1d86a983884e081c78000dd623d51ba6782ea1970e13cd3953e781b0be2c",
+  "actual_wave": "wave-8acd3c750938435698c1e3d38ba39e29",
+  "earlier_wave_8acd_reference": "stale narrative reference; actual raw and preserved completion both name wave-8acd3c750938435698c1e3d38ba39e29",
+  "layers": [
+    {
+      "task": "lab",
+      "native_controller_report_sha256": "cdf7ab3b1befe4a415651477192f082c2519d4535f63620b3a9a6aed8421bf5b",
+      "bundle_sha256": "1ceac1269af13342c6a20ca64719d62636632f0b73274353ce9ecc6f6c98f302",
+      "result_metadata_sha256": "3b30cccf23ff567c3d6f23dddeee1dd5de3e18bdf6441af1010726fcb271bd02",
+      "result_archive_sha256": "c659758ca6a5830c5d147aa5173f8fd9fa551d1f6f33d4679398727cea9f260a",
+      "detailed_artifact_sha256": "02a717dcbb7514f202569773be3f66f51e8eb2363391ce50e655d36648c1d0c7",
+      "additional_artifacts": [
+        {
+          "path": "artifacts/reality/current-lab.json",
+          "sha256": "02a717dcbb7514f202569773be3f66f51e8eb2363391ce50e655d36648c1d0c7"
+        }
+      ],
+      "raw_matches_collected": true,
+      "fenced_receipt_verified": true,
+      "process_elapsed_seconds": 34.25893149198964,
+      "commands": [
+        {
+          "argv": [
+            "/tmp/fabric-audit-tools/go/bin/go",
+            "version"
+          ],
+          "code": 0,
+          "seconds": 0.0041071620071306825,
+          "child_cpu_seconds": 0.003571
+        },
+        {
+          "argv": [
+            "/tmp/fabric-audit-tools/go/bin/gofmt",
+            "-w",
+            "cmd/fabric-lab/main.go",
+            "cmd/fabric-lab/chunk_timeout_test.go",
+            "internal/realitylab/client.go",
+            "internal/realitylab/h2_chunk_stall_regression_test.go"
+          ],
+          "code": 0,
+          "seconds": 0.00910286296857521,
+          "child_cpu_seconds": 0.011754
+        },
+        {
+          "argv": [
+            "/tmp/fabric-audit-tools/go/bin/go",
+            "test",
+            "-race",
+            "-p",
+            "2",
+            "-count=1",
+            "-timeout=180s",
+            "./internal/realitylab",
+            "./cmd/fabric-lab"
+          ],
+          "code": 0,
+          "seconds": 34.01166340400232,
+          "child_cpu_seconds": 16.590779
+        }
+      ]
+    },
+    {
+      "task": "h2",
+      "native_controller_report_sha256": "22f4aea8cf6e60410db7325f8a46b26bf2ab39e26ffd9444c8b219a160559fe3",
+      "bundle_sha256": "aa6af235bf2cc344e43fb0d728bb49edd68dac9f562772cc37b8908a1891a119",
+      "result_metadata_sha256": "bbdc30492b95987bd6fafa92472757fd65f189243ce73dd8848ce3b1130547cc",
+      "result_archive_sha256": "d870356658fcf5422fac003e089d76a4c1b2b12bd078021949488c9e68edd030",
+      "detailed_artifact_sha256": "b31abaf8b558fa7921ed5abfa20500e5b8bb7bc14a64a8c42b5d5068f417535b",
+      "additional_artifacts": [
+        {
+          "path": "artifacts/reality/current-h2.json",
+          "sha256": "b31abaf8b558fa7921ed5abfa20500e5b8bb7bc14a64a8c42b5d5068f417535b"
+        },
+        {
+          "path": "artifacts/reality/h2-mutation.json",
+          "sha256": "6952d04b7727bbc774946b64452ff908c2c5b4b81d9a9aedaa12482a7a78fd12"
+        }
+      ],
+      "raw_matches_collected": true,
+      "fenced_receipt_verified": true,
+      "process_elapsed_seconds": 97.17025117692538,
+      "commands": [
+        {
+          "argv": [
+            "/tmp/fabric-audit-tools/go/bin/go",
+            "version"
+          ],
+          "code": 0,
+          "seconds": 0.0035395631566643715,
+          "child_cpu_seconds": 0.0029969999999999997
+        },
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "tools/reality/continuation_mutations.py",
+            "h2",
+            "--go",
+            "/tmp/fabric-audit-tools/go/bin/go"
+          ],
+          "code": 0,
+          "seconds": 89.96034446614794,
+          "child_cpu_seconds": 75.81783200000001
+        }
+      ]
+    }
+  ],
+  "completion_unchanged": {
+    "path": ".reality-input/native-current-20261208092945618-5cc589/receipts/completion.json",
+    "sha256": "c8dcdd7f6518facde82e7cf44dc7ff0f3a407003309cc0ea256f5a4bdcc5059a"
+  },
+  "timings": "actual raw lab test=34.01166340400232 seconds, process=34.25893149198964; agrees with completion. H2 baseline=54.207070992095396 seconds; distinct command.",
+  "lab_source_current_validation": [
+    {
+      "path": "go.mod",
+      "tested_sha256": "0b21bb5aca481ff92d79fed81f18f9672549752650c048b6dcbd11b5abeefe0c",
+      "current_sha256": "0b21bb5aca481ff92d79fed81f18f9672549752650c048b6dcbd11b5abeefe0c"
+    },
+    {
+      "path": "cmd/fabric-lab/main.go",
+      "tested_sha256": "4363a442f2b237ac6535e2f51909b63e19fb7c50cda383d54c6dd171fec6d8d9",
+      "current_sha256": "4363a442f2b237ac6535e2f51909b63e19fb7c50cda383d54c6dd171fec6d8d9"
+    },
+    {
+      "path": "tools/reality/pki.go",
+      "current_sha256": "db9f4ee749f67449084549db013912a533cde963339832c52bc1a5e507ce6f0e"
+    },
+    {
+      "path": "internal/realitylab/cache.go",
+      "tested_sha256": "0904880cc272c8c37828cfb437edd996be0ecfc7e108d3c600ca2c2c76b29084",
+      "current_sha256": "0904880cc272c8c37828cfb437edd996be0ecfc7e108d3c600ca2c2c76b29084"
+    },
+    {
+      "path": "internal/realitylab/client.go",
+      "tested_sha256": "e95fdd0430a9164984aed84a7e2c17ee0e9ee5f2724b122f7e823d11f92ecb62",
+      "current_sha256": "e95fdd0430a9164984aed84a7e2c17ee0e9ee5f2724b122f7e823d11f92ecb62"
+    },
+    {
+      "path": "internal/realitylab/cpu_other.go",
+      "tested_sha256": "bd1da209a22a4b6d4a568fa8b151774fe9d805abef1cd2634a5c3b8e8fefd93c",
+      "current_sha256": "bd1da209a22a4b6d4a568fa8b151774fe9d805abef1cd2634a5c3b8e8fefd93c"
+    },
+    {
+      "path": "internal/realitylab/cpu_unix.go",
+      "tested_sha256": "deb82d696fa8f851a63a5e186d6ad166b40532e1aa80d0b7ceca611e6c2a0892",
+      "current_sha256": "deb82d696fa8f851a63a5e186d6ad166b40532e1aa80d0b7ceca611e6c2a0892"
+    },
+    {
+      "path": "internal/realitylab/dataset.go",
+      "tested_sha256": "a694cc34e030781895024832697e07cefe422c3431653f64f35f91d26c708279",
+      "current_sha256": "a694cc34e030781895024832697e07cefe422c3431653f64f35f91d26c708279"
+    },
+    {
+      "path": "internal/realitylab/deadline_properties_test.go",
+      "tested_sha256": "130960c5ec5fe69366262fd639a26186e09e04b95507c07ecbb8690f6ec6d076",
+      "current_sha256": "130960c5ec5fe69366262fd639a26186e09e04b95507c07ecbb8690f6ec6d076"
+    },
+    {
+      "path": "internal/realitylab/deadline_retry_regression_test.go",
+      "tested_sha256": "962b4d748783467d6bd5c09f23e66fee2c73497756ec0c5c8c600256da7ae415",
+      "current_sha256": "962b4d748783467d6bd5c09f23e66fee2c73497756ec0c5c8c600256da7ae415"
+    },
+    {
+      "path": "internal/realitylab/h2_chunk_stall_regression_test.go",
+      "tested_sha256": "49d130449f83c567294aed0a0019b883c48859b0f9d01a74bba4f104bca19b9f",
+      "current_sha256": "49d130449f83c567294aed0a0019b883c48859b0f9d01a74bba4f104bca19b9f"
+    },
+    {
+      "path": "internal/realitylab/measure.go",
+      "tested_sha256": "30f57a1af7d22f956f15ab064bb0d8c40d5b0badcea331bd33122e71763a1518",
+      "current_sha256": "30f57a1af7d22f956f15ab064bb0d8c40d5b0badcea331bd33122e71763a1518"
+    },
+    {
+      "path": "internal/realitylab/measure_properties_test.go",
+      "tested_sha256": "676bfbac5ff0f85e907e1aa1268f9c7404a0181f96bdec79fab8fa0b710b32d7",
+      "current_sha256": "676bfbac5ff0f85e907e1aa1268f9c7404a0181f96bdec79fab8fa0b710b32d7"
+    },
+    {
+      "path": "internal/realitylab/protocol.go",
+      "tested_sha256": "a2997c2765b7001ae480f5bf0eeb6eddb3ae81e185b22448ea6b2bbcd680e5f8",
+      "current_sha256": "a2997c2765b7001ae480f5bf0eeb6eddb3ae81e185b22448ea6b2bbcd680e5f8"
+    },
+    {
+      "path": "internal/realitylab/realitylab_test.go",
+      "tested_sha256": "c78a805b36b60926440d62a606bc70f39d791b40391432a659453e7ca2069c40",
+      "current_sha256": "c78a805b36b60926440d62a606bc70f39d791b40391432a659453e7ca2069c40"
+    },
+    {
+      "path": "internal/realitylab/replace_other.go",
+      "tested_sha256": "7a7d7b0cb6b34d118a21c5248e0a64841e6707f9f1f641911efb0bff0b54c1fa",
+      "current_sha256": "7a7d7b0cb6b34d118a21c5248e0a64841e6707f9f1f641911efb0bff0b54c1fa"
+    },
+    {
+      "path": "internal/realitylab/replace_windows.go",
+      "tested_sha256": "fe0e184e5e72b9c17aada29f14507bef1cbe2f502e022589026e0b37f9c62071",
+      "current_sha256": "fe0e184e5e72b9c17aada29f14507bef1cbe2f502e022589026e0b37f9c62071"
+    },
+    {
+      "path": "internal/realitylab/run.go",
+      "tested_sha256": "712826de0753164eb13a0ff333095680dca2e7ecc261116723755ea8cd57851e",
+      "current_sha256": "712826de0753164eb13a0ff333095680dca2e7ecc261116723755ea8cd57851e"
+    },
+    {
+      "path": "internal/realitylab/security.go",
+      "tested_sha256": "7d6ae7ea9c93f1756308f257762bc76c9cba4865617aa7146eec89d464ef5138",
+      "current_sha256": "7d6ae7ea9c93f1756308f257762bc76c9cba4865617aa7146eec89d464ef5138"
+    },
+    {
+      "path": "internal/realitylab/server.go",
+      "tested_sha256": "0c864eae5f2fd509b717de6e7ea0a262bd8d7be2f15a67d433682b2aa7817ff5",
+      "current_sha256": "0c864eae5f2fd509b717de6e7ea0a262bd8d7be2f15a67d433682b2aa7817ff5"
+    },
+    {
+      "path": "internal/realitylab/servername_test.go",
+      "tested_sha256": "574467b9a4a3da1792247d2be7f43ea7b3560173ec879774da0c290c4f626ff0",
+      "current_sha256": "574467b9a4a3da1792247d2be7f43ea7b3560173ec879774da0c290c4f626ff0"
+    },
+    {
+      "path": "internal/realitylab/setup_timeout_properties_test.go",
+      "tested_sha256": "d3dcaf6b2951dd9bd1eec3af2587d0af07d5955bf79e967885e966ca11499cc8",
+      "current_sha256": "d3dcaf6b2951dd9bd1eec3af2587d0af07d5955bf79e967885e966ca11499cc8"
+    }
+  ],
+  "lab_projection_status": "valid measured lab race evidence, but cohort acceptance blocked: original immutable archive and execution pin map omit tools/reality/pki.go; do not invent missing provenance.",
+  "h2": "baseline passed; compiled mutant behavioral failure; unchanged source; no rerun"
+}

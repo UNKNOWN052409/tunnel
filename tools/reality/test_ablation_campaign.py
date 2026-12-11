@@ -80,6 +80,20 @@ def measured(role):
             "pressure": None, "timed_out": False}
 
 
+def completion_fixture(state, runs):
+    """Fixture journals use the controller's real completion hash capture."""
+    completed = []
+    for row in runs:
+        for role in C.ROLES:
+            status = C.SUCCESS[role]
+            relative = "runs/" + row["id"] + "/" + role + ".json"
+            sha = C.publish(Path(state) / relative, {"status": status, "fixture": True}, exclusive=True)
+            stdout = json.dumps({"id": row["id"], "status": status, "receipt_sha256": sha}).encode()
+            captured = C.checked_result(stdout, 0, state, row["id"], role)
+            completed.append({"id": row["id"], "role": role, "status": status, "result": captured})
+    return completed
+
+
 class ContractTests(unittest.TestCase):
     def test_preserves_all_nine_ids_and_registered_order(self):
         value = plan()
@@ -444,6 +458,7 @@ class CheckpointTests(unittest.TestCase):
             root = Path(temporary)
             value, pins, calls = plan(), {"fixture": "registered"}, []
             state, out = root / "state", root / "controller"
+            state.mkdir()
             args = C.parser().parse_args(["--state", str(state), "--out", str(out),
                                           "--root", str(root), "--amendment-sha", "a" * 64,
                                           "--capability-sha", "b" * 64, "--allow-inference"])
@@ -495,6 +510,237 @@ class CheckpointTests(unittest.TestCase):
             self.assertEqual(len(calls), 17)
             self.assertEqual(len(set(calls)), 17)
             self.assertLessEqual(result["measured_max_simultaneous_live_role_processes"], 2)
+
+
+class EvidenceBoundaryTests(unittest.TestCase):
+    def test_nine_completion_labels_never_establish_validity(self):
+        runs = plan()["runs"]
+        states = {(r["id"], role): {"status": C.SUCCESS[role]} for r in runs for role in C.ROLES}
+        value = C.summary(runs, states, [], None, 2, "c" * 64, {})
+        self.assertTrue(value["all_nine_roles_completed"])
+        self.assertFalse(value["all_nine_valid"])
+        self.assertEqual(value["validation"]["status"], "not_validated")
+
+    def test_final_validation_requires_completion_captures_same_pins_and_independent_gate(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            args = argparse.Namespace(root=root, state=root / "state", amendment_sha="a" * 64)
+            value, pins = plan(), {"gate_sha256": "c" * 64}
+            completed = completion_fixture(args.state, value["runs"])
+            expected = {"runs/" + end["id"] + "/" + end["role"] + ".json":
+                        end["result"]["raw_receipt"]["sha256"] for end in completed}
+            gate = unittest.mock.Mock()
+            gate.Reject = ValueError
+            gate.inspect_state.return_value = {"status": "inconclusive", "issues": [
+                {"code": "build_probe_candidate_binding_unavailable"}]}
+            with patch.object(C, "load_agent_gate", return_value=gate), \
+                    patch.object(C, "bindings", return_value=(value, pins)):
+                self.assertEqual(C.validate_evidence(args, pins, completed)["status"], "inconclusive")
+            gate.inspect_state.assert_called_once_with(args.root, args.state, args.amendment_sha,
+                                                       journal_digests=expected)
+            gate.inspect_state.reset_mock()
+            with patch.object(C, "load_agent_gate", return_value=gate), \
+                    patch.object(C, "bindings", return_value=(value, {"changed": True})):
+                self.assertEqual(C.validate_evidence(args, pins, completed)["issues"],
+                                 [{"code": "validation pins changed"}])
+            gate.inspect_state.assert_not_called()
+
+    def test_completion_set_cannot_be_rebuilt_from_changed_or_missing_captures(self):
+        import copy
+        with tempfile.TemporaryDirectory() as temporary:
+            state, runs = Path(temporary), plan()["runs"]
+            original = completion_fixture(state, runs)
+            mutations = [(lambda ends: ends.pop(), "completion_journal_set_mismatch"),
+                         (lambda ends: ends.append(copy.deepcopy(ends[0])), "completion_journal_set_mismatch"),
+                         (lambda ends: ends[0]["result"].pop("raw_receipt"), "completion_journal_capture_missing_or_malformed"),
+                         (lambda ends: ends[0]["result"]["raw_receipt"].update(sha256="b" * 64), "completion_journal_digest_mismatch"),
+                         (lambda ends: ends[0]["result"]["raw_receipt"].update(path=str(state / "other.json")), "completion_journal_capture_missing_or_malformed"),
+                         (lambda ends: ends[0].update(status="invalid"), "completion_journal_set_mismatch")]
+            for mutate, code in mutations:
+                completed = copy.deepcopy(original)
+                mutate(completed)
+                with self.subTest(code=code), self.assertRaisesRegex(C.Blocked, code):
+                    C.completion_journal_digests(state, runs, completed)
+
+    def test_changed_completion_journal_blocks_gate_before_terminal_validation(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root, pins, value = Path(temporary), {"fixture": True}, plan()
+            args = argparse.Namespace(root=root, state=root / "state", amendment_sha="a" * 64)
+            completed = completion_fixture(args.state, value["runs"])
+            path = Path(completed[0]["result"]["raw_receipt"]["path"])
+            path.write_bytes(path.read_bytes() + b"\n")
+            gate = unittest.mock.Mock()
+            gate.Reject = ValueError
+            gate.inspect_state.return_value = {"status": "consistent_nine_valid_runs"}
+            with patch.object(C, "load_agent_gate", return_value=gate), \
+                    patch.object(C, "bindings", return_value=(value, pins)):
+                result = C.validate_evidence(args, pins, completed)
+            self.assertEqual(result["status"], "inconclusive")
+            self.assertEqual(result["issues"], [{"code": "completion_journal_digest_mismatch"}])
+            gate.inspect_state.assert_not_called()
+
+    def test_terminal_validation_preserves_cancellation_and_unexpected_gate_errors(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root, pins, value = Path(temporary), {"fixture": True}, plan()
+            args = argparse.Namespace(root=root, state=root / "state", amendment_sha="a" * 64)
+            completed = completion_fixture(args.state, value["runs"])
+            for error in (KeyboardInterrupt, RuntimeError):
+                gate = unittest.mock.Mock()
+                gate.Reject = ValueError
+                gate.inspect_state.side_effect = error("fixture interruption")
+                with self.subTest(error=error), patch.object(C, "load_agent_gate", return_value=gate), \
+                        patch.object(C, "bindings", return_value=(value, pins)), self.assertRaises(error):
+                    C.validate_evidence(args, pins, completed)
+
+    def test_complete_controller_loop_cannot_promote_journals_replaced_during_gate_read(self):
+        """All 18 fixture completions reach the real terminal validation path."""
+        with tempfile.TemporaryDirectory() as temporary:
+            root, value, pins, calls = Path(temporary), plan(), {"fixture": "registered"}, []
+            state, out = root / "state", root / "controller"
+            state.mkdir()
+            args = C.parser().parse_args(["--state", str(state), "--out", str(out), "--root", str(root),
+                                          "--amendment-sha", "a" * 64, "--capability-sha", "b" * 64,
+                                          "--allow-inference"])
+            class FixtureProcess:
+                def __init__(self, output):
+                    self.pid, self.checks, self.returncode = 123456789, 0, None
+                    self.stdout, self.stderr = io.BytesIO(output), io.BytesIO(b"")
+                def poll(self):
+                    self.checks += 1
+                    if self.checks >= 8:
+                        self.returncode = 0
+                    return self.returncode
+            def fixture_popen(argv, **kwargs):
+                self.assertEqual(argv[2], "_role")
+                start, _ = C.read_json(argv[3])
+                self.assertEqual(len(start["cpus"]), 2)
+                self.assertEqual(start["pins"], pins)
+                run_id, role = start["id"], start["role"]
+                C.publish(start["pid_path"], {"cpus": start["cpus"], "identity": {
+                    "pid": 123456789, "start_ticks": 1, "boot_id": "fixture"}}, exclusive=True)
+                calls.append((run_id, role))
+                folder = state / "runs" / run_id
+                C.publish(folder / (role + ".attempt.json"), {"fixture": True}, exclusive=True)
+                status = C.SUCCESS[role]
+                sha = C.publish(folder / (role + ".json"), {"status": status}, exclusive=True)
+                result = {"id": run_id, "status": status, "receipt_sha256": sha,
+                          "provider_dispatch_attempts": 0, "completed_model_responses": 0}
+                return FixtureProcess(json.dumps(result).encode())
+            gate = unittest.mock.Mock()
+            gate.Reject = ValueError
+            def replace_during_read(root_arg, state_arg, amendment, *, journal_digests):
+                self.assertEqual(len(journal_digests), 18)
+                for relative, digest in journal_digests.items():
+                    self.assertEqual(C.file_hash(state / relative), digest)
+                path = state / next(iter(journal_digests))
+                path.write_bytes(path.read_bytes() + b"\n")
+                return {"status": "consistent_nine_valid_runs"}  # Must not override captured evidence.
+            gate.inspect_state.side_effect = replace_during_read
+            elastic = unittest.mock.Mock()
+            elastic.process_rss.return_value = 128 * C.MIB
+            with patch.object(C.sys, "platform", "linux"), \
+                    patch.object(C, "bindings", return_value=(value, pins)), \
+                    patch.object(C, "load_agent_gate", return_value=gate), \
+                    patch.object(C, "load_elastic", return_value=elastic), \
+                    patch.object(C, "memory_sample", side_effect=lambda _: sample()), \
+                    patch.object(C, "pid_identity", return_value={"fixture": True}), \
+                    patch.object(C.signal, "signal"), patch.object(C.time, "time", return_value=1000), \
+                    patch.object(C.time, "monotonic", return_value=0), patch.object(C.time, "sleep"), \
+                    patch.object(C.subprocess, "Popen", side_effect=fixture_popen):
+                result = C.run(args)
+            self.assertIsNone(result["admission_stop_reason"])
+            self.assertTrue(result["all_nine_roles_completed"])
+            self.assertEqual((result["workers_candidate_ready"], result["judges_completed"]), (9, 9))
+            self.assertFalse(result["all_nine_valid"])
+            self.assertEqual(result["validation"]["issues"], [{"code": "completion_journal_digest_mismatch"}])
+            self.assertEqual(len(calls), len(set(calls)))
+            self.assertEqual(len(calls), 18)
+            for row in value["runs"]:
+                self.assertLess(calls.index((row["id"], "worker")), calls.index((row["id"], "judge")))
+            gate.inspect_state.assert_called_once()
+            saved, _ = C.read_json(out / "summary.json")
+            self.assertFalse(saved["all_nine_valid"])
+            self.assertEqual(saved["validation"], result["validation"])
+
+    def test_registered_gate_hash_is_pinned_with_controller(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root, value = Path(temporary), plan()
+            adapter = root / "adapter.py"
+            adapter.write_bytes(b"# never executed\n")
+            value["adapter_sha256"] = C.file_hash(adapter)
+            state = root / "state"
+            amendment = C.publish(state / "amendment.json", value, exclusive=True)
+            cap = C.publish(state / "capability.json", capability(amendment), exclusive=True)
+            C.publish(state / "capability.attempt.json", {"started": 999, "amendment_sha256": amendment}, exclusive=True)
+            args = argparse.Namespace(allow_inference=True, state=state, adapter=adapter,
+                                      adapter_sha=value["adapter_sha256"], amendment_sha=amendment,
+                                      capability_sha=cap, capability_max_age=60)
+            _, pins = C.bindings(args, now=1000)
+            self.assertEqual(pins["gate_sha256"], C.file_hash(Path(__file__).with_name("agent_text_gate.py")))
+
+    def test_guard_wraps_actual_normalized_request_before_simulated_dispatch(self):
+        spec = importlib.util.spec_from_file_location("guard_fixture_adapter", Path(__file__).with_name("ablation_cli.py"))
+        real = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(real)
+        gate, registered = C.load_agent_gate(), plan()
+        registered["runs"][0]["id"] = "abcdef0123456789abcdef01"
+        leaks = [registered["runs"][0]["id"], registered["runs"][0]["id"].upper(),
+                 "branch: feature/private", "worker_notes: hint", {"branch_name": "private"},
+                 {"worker_notes": "hint"}, {"run_id": "short"},
+                 json.dumps({"nested": {"branch_name": "private"}}),
+                 json.dumps({"text": registered["runs"][0]["id"]}).replace("a", "\\u0061")]
+        def body(content):
+            supplied = {"diff": content, "built": True, "existing_tests_passed": True,
+                        "artifact": "security.test", "probes": {name: True for name in real.PROBES}}
+            return {"model": registered["models"]["judge"], "reasoning": {"effort": "high"},
+                    "stream": True, "tools": [], "instructions": real.PROTOCOL,
+                    "input": [{"type": "message", "role": "developer", "content": [
+                        {"type": "input_text", "text": real.JUDGE}]},
+                        {"type": "message", "role": "user", "content": [{"type": "input_text", "text":
+                            json.dumps({"role": "judge", "conversation": [{"role": "user", "content": supplied}]})}]}]}
+        for leak in leaks:
+            for late in (False, True):
+                dispatched = []
+                adapter = argparse.Namespace(request_surface=real.request_surface)
+                def fake_main(argv):
+                    if late:
+                        adapter.request_surface(body("Clean offline capture."), registered["models"]["judge"])
+                    adapter.request_surface(body(leak), registered["models"]["judge"])
+                    dispatched.append(True)  # The real adapter forwards only after this boundary.
+                    return 0
+                adapter.main = fake_main
+                with self.subTest(leak=leak, late=late), self.assertRaises(gate.Reject):
+                    C.guarded_adapter_main(adapter, gate, registered, ["judge"])
+                self.assertEqual(dispatched, [])
+                self.assertIs(adapter.request_surface, real.request_surface)
+        adapter = argparse.Namespace(request_surface=real.request_surface)
+        adapter.main = lambda argv: adapter.request_surface(body("APIKeyManager.Generate"), registered["models"]["judge"])
+        clean = C.guarded_adapter_main(adapter, gate, registered, ["judge"])
+        self.assertEqual(clean["reasoning"]["effort"], "high")
+        adapter.main = lambda argv: adapter.request_surface({**body("Clean"), "tools": [{"type": "function"}]}, registered["models"]["judge"])
+        with self.assertRaises(real.Blocked):
+            C.guarded_adapter_main(adapter, gate, registered, ["judge"])
+        self.assertIs(adapter.request_surface, real.request_surface)
+
+    def test_internal_adapter_dispatch_always_installs_guard(self):
+        args = argparse.Namespace(adapter=Path(__file__).with_name("ablation_cli.py"))
+        argv = ["python3", str(args.adapter), "judge", "--id", plan()["runs"][0]["id"]]
+        with patch.object(C, "role_context", return_value=({"argv": argv}, args, plan())), \
+                patch.object(C, "guarded_adapter_main", return_value=0) as guarded:
+            self.assertEqual(C.execute_guarded_adapter(Path("/fixture/start.json")), 0)
+        self.assertEqual(guarded.call_args.args[-1], argv[2:])
+        self.assertTrue(callable(guarded.call_args.args[0].request_surface))
+
+    @unittest.skipUnless(__import__("sys").platform == "linux", "Linux state lock contract")
+    def test_shared_state_lock_excludes_different_controller_outputs(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            state = Path(temporary)
+            with C.state_lock(state):
+                with self.assertRaisesRegex(C.Blocked, "experiment state"):
+                    with C.state_lock(state):
+                        self.fail("second controller entered")
+            with C.state_lock(state):
+                pass
 
 
 if __name__ == "__main__":

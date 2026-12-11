@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-08",
+  "kind": "forward_reset_fixture_race",
+  "status": "barrier_written_execution_pending",
+  "file": "pkg/runtime/forward/forward_test.go",
+  "before_sha256": "cae5b4faa0f3a6e70c078c2f5239d0b9f81ba57920fb8914ad80c8c7951f28cb",
+  "after_sha256": "e391f826043b24f9d942f5cba5df6eb8673c8e0e0f44513c44c883bd9180fe30",
+  "observed_red": {
+    "source_digest": "c4bf1d86a983884e081c78000dd623d51ba6782ea1970e13cd3953e781b0be2c",
+    "test": "TestUpstreamResetSignalsStreamFailure",
+    "error": "forward: fixed upstream unavailable",
+    "line": 439
+  },
+  "change": "Release origin reset only after client receiveStatus confirms dial success. Preserve exact ErrRemoteStream and failed-stream assertions.",
+  "validation_required": [
+    "20 uncached race repetitions of reset test",
+    "current full forward race suite"
+  ],
+  "limits": [
+    "Previous frozen full forward package failed. Other source fixes do not establish a green current suite."
+  ]
+}

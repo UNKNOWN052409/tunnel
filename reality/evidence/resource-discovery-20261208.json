@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-08",
+  "kind": "current_resource_discovery",
+  "ssh_roster_probe": {
+    "execution": "ms-offload -NoSync",
+    "worker": "node-18",
+    "registered_workers": 19,
+    "probed_workers": 19,
+    "reachable": 0,
+    "eligible": 0,
+    "unique_live_identities": 0,
+    "allocatable_cpu_sum": 0,
+    "available_memory_bytes_sum": 0,
+    "probe_jobs": 32,
+    "probe_timeout_seconds": 15,
+    "errors_by_type": {
+      "probe_exit_255": 19
+    },
+    "qualification": "Reachability is from this worker and route only; not proof the resources are absent or unauthorized."
+  },
+  "scheduler_checks": [
+    {
+      "execution": "ms-offload -NoSync",
+      "worker": "node-10",
+      "result": "msc binary unavailable inside worker"
+    },
+    {
+      "execution": "ms-offload -Head -NoSync",
+      "result": "SSH connect timeout before scheduler command executed",
+      "exit_code": 255,
+      "total_seconds": 5.1
+    }
+  ],
+  "observed_usable_execution": {
+    "wrapper": "ms-offload",
+    "negative_regression_worker": "node-10",
+    "positive_verification_worker_in_progress": "node-19"
+  },
+  "claims_excluded": [
+    "No current 50-core allocatable capacity claim.",
+    "No claim that a probe fanout of 32 means 32 worker tasks executed concurrently.",
+    "No retries of unchanged failed probes.",
+    "Native wrapper dispatch remains usable; SSH roster and scheduler inventory remain unavailable."
+  ]
+}

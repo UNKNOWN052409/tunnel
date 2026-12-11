@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "space value",
+    "$HOME;literal\"quote"
+  ],
+  "hostname": "studio-dracmac-d-04-281388-2934-6c49cb7cb4-ttwwc",
+  "cwd": "/tmp/ms-offload-v2/network-tunnel-latest-c459f4065c77/471ee0927f69412591bcb099fa9d7e79/work",
+  "deleted_local_file_absent": true,
+  "artifact_sha256": "6574d4c214016a1f836c82edcb9e2ce3ad4d53b1925da497f14992031e366da6"
+}

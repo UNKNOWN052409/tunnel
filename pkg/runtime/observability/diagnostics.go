@@ -3,6 +3,7 @@ package observability
 import (
 	"context"
 	"fmt"
+	"reflect"
 	"runtime"
 	"runtime/debug"
 	"strings"
@@ -165,7 +166,8 @@ func (de *DiagnosticsEngine) UnregisterSubsystem(name string) {
 
 // Snapshot produces a current runtime snapshot, collecting state from
 // all registered subsystems. Returns the snapshot and also stores it
-// in the rolling buffer.
+// in the rolling buffer. Subsystem payloads, retained history, and returned
+// snapshots own separate copies of their exported maps, slices, and pointers.
 func (de *DiagnosticsEngine) Snapshot(ctx context.Context) RuntimeSnapshot {
 	de.mu.RLock()
 	names := make([]string, 0, len(de.subsystems))
@@ -205,7 +207,7 @@ func (de *DiagnosticsEngine) Snapshot(ctx context.Context) RuntimeSnapshot {
 			snapshot.Errors = append(snapshot.Errors, fmt.Sprintf("%s: %v", name, err))
 			snapshot.Subsystems[name] = fmt.Sprintf("error: %v", err)
 		} else {
-			snapshot.Subsystems[name] = data
+			snapshot.Subsystems[name] = cloneDiagnosticPayload(data)
 		}
 	}
 
@@ -217,7 +219,7 @@ func (de *DiagnosticsEngine) Snapshot(ctx context.Context) RuntimeSnapshot {
 	}
 	de.mu.Unlock()
 
-	return snapshot
+	return cloneRuntimeSnapshot(snapshot)
 }
 
 // HealthReport produces a health report for all registered subsystems.
@@ -272,7 +274,7 @@ func (de *DiagnosticsEngine) StateDump(ctx context.Context) StateDump {
 	return dump
 }
 
-// RecentSnapshots returns the most recent n snapshots.
+// RecentSnapshots returns private copies of the most recent n snapshots.
 func (de *DiagnosticsEngine) RecentSnapshots(n int) []RuntimeSnapshot {
 	de.mu.RLock()
 	defer de.mu.RUnlock()
@@ -281,8 +283,115 @@ func (de *DiagnosticsEngine) RecentSnapshots(n int) []RuntimeSnapshot {
 		n = len(de.snapshots)
 	}
 	result := make([]RuntimeSnapshot, n)
-	copy(result, de.snapshots[len(de.snapshots)-n:])
+	for i, snapshot := range de.snapshots[len(de.snapshots)-n:] {
+		result[i] = cloneRuntimeSnapshot(snapshot)
+	}
 	return result
+}
+
+func cloneRuntimeSnapshot(snapshot RuntimeSnapshot) RuntimeSnapshot {
+	if snapshot.Subsystems != nil {
+		snapshot.Subsystems = cloneDiagnosticPayload(snapshot.Subsystems).(map[string]interface{})
+	}
+	if snapshot.Errors != nil {
+		snapshot.Errors = append([]string{}, snapshot.Errors...)
+	}
+	return snapshot
+}
+
+// Diagnostic payloads are data snapshots, not live handles. Preserve concrete
+// types and nil values while copying their exported mutable data. Opaque values
+// (functions, channels, and unexported struct internals) retain their semantics.
+// Remember visited containers so a cyclic payload cannot recurse indefinitely.
+func cloneDiagnosticPayload(payload interface{}) interface{} {
+	if payload == nil {
+		return nil
+	}
+	return cloneDiagnosticValue(reflect.ValueOf(payload), make(map[diagnosticCloneKey]reflect.Value)).Interface()
+}
+
+type diagnosticCloneKey struct {
+	typ     reflect.Type
+	pointer uintptr
+	length  int
+}
+
+func cloneDiagnosticValue(value reflect.Value, seen map[diagnosticCloneKey]reflect.Value) reflect.Value {
+	switch value.Kind() {
+	case reflect.Interface:
+		if value.IsNil() {
+			return reflect.Zero(value.Type())
+		}
+		result := reflect.New(value.Type()).Elem()
+		result.Set(cloneDiagnosticValue(value.Elem(), seen))
+		return result
+	case reflect.Map, reflect.Slice, reflect.Pointer:
+		if value.IsNil() {
+			return reflect.Zero(value.Type())
+		}
+		key := diagnosticCloneKey{}
+		// Defined container types can be views of the same underlying storage.
+		// Canonicalize only the container, retaining its exact element/key types.
+		switch value.Kind() {
+		case reflect.Map:
+			key.typ = reflect.MapOf(value.Type().Key(), value.Type().Elem())
+			key.pointer = uintptr(value.UnsafePointer())
+		case reflect.Slice:
+			key.typ = reflect.SliceOf(value.Type().Elem())
+			key.pointer = value.Pointer()
+			key.length = value.Len()
+		case reflect.Pointer:
+			key.typ = reflect.PointerTo(value.Type().Elem())
+			key.pointer = value.Pointer()
+		}
+		if result, ok := seen[key]; ok {
+			if result.Type() != value.Type() {
+				return result.Convert(value.Type())
+			}
+			return result
+		}
+		var result reflect.Value
+		switch value.Kind() {
+		case reflect.Map:
+			result = reflect.MakeMapWithSize(value.Type(), value.Len())
+			seen[key] = result
+			iter := value.MapRange()
+			for iter.Next() {
+				result.SetMapIndex(cloneDiagnosticValue(iter.Key(), seen), cloneDiagnosticValue(iter.Value(), seen))
+			}
+		case reflect.Slice:
+			result = reflect.MakeSlice(value.Type(), value.Len(), value.Len())
+			seen[key] = result
+			for i := 0; i < value.Len(); i++ {
+				result.Index(i).Set(cloneDiagnosticValue(value.Index(i), seen))
+			}
+		case reflect.Pointer:
+			result = reflect.New(value.Type().Elem())
+			if result.Type() != value.Type() {
+				result = result.Convert(value.Type())
+			}
+			seen[key] = result
+			result.Elem().Set(cloneDiagnosticValue(value.Elem(), seen))
+		}
+		return result
+	case reflect.Struct:
+		result := reflect.New(value.Type()).Elem()
+		result.Set(value)
+		for i := 0; i < value.NumField(); i++ {
+			if value.Type().Field(i).PkgPath == "" {
+				result.Field(i).Set(cloneDiagnosticValue(value.Field(i), seen))
+			}
+		}
+		return result
+	case reflect.Array:
+		result := reflect.New(value.Type()).Elem()
+		for i := 0; i < value.Len(); i++ {
+			result.Index(i).Set(cloneDiagnosticValue(value.Index(i), seen))
+		}
+		return result
+	default:
+		return value
+	}
 }
 
 // Uptime returns the engine's uptime.

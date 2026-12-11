@@ -1,0 +1,505 @@
+{
+  "schema_version": 1,
+  "review_date": "2026-12-08",
+  "created_at_utc": "2026-12-08T07:07:46.547Z",
+  "purpose": "Bounded current-source comparison of FB-001/FB-002/FB-003; one selected request-telemetry accounting gap and a deterministic regression design.",
+  "status": "STATIC_SOURCE_REVIEW_ONLY_NO_EXECUTION",
+  "scope": {
+    "mode": "Read-only source/test inspection; one exclusive-create additive JSON receipt.",
+    "input_boundary": {
+      "path": "reality/final-boundaries.json",
+      "sha256": "2ac57f81471cf1ede4ff182297ccf88883a7c6ed66a147e0acce9452b3ed0846",
+      "ids": [
+        "FB-001",
+        "FB-002",
+        "FB-003"
+      ]
+    },
+    "latest_user_steering": "Main owns the health/status implementation and regression. This sidecar leaves FB-001 to main, focuses FB-002/FB-003, and identifies the authoritative runtime phase storage/API.",
+    "production_edits": 0,
+    "test_edits": 0,
+    "shell_commands_executed": 0,
+    "tests_executed": 0,
+    "prior_evidence_modified": false,
+    "exclusions": [
+      "No production/test patch.",
+      "No execution, sample reruns, benchmarks or validation-wave16 reruns.",
+      "No broad repository call-site or test-suite scan.",
+      "No claim of a new authentication bypass."
+    ]
+  },
+  "reviewed_source_manifest": [
+    {
+      "path": "pkg/runtime/api/reality_test.go",
+      "sha256": "3eafe218b5af59908db80e55f1a1227d16196d356fb00f2bf7694ea9dc352b7e"
+    },
+    {
+      "path": "pkg/runtime/api/runtime.go",
+      "sha256": "133a5b2f9b1c75fb3db44e17b746e317af99646fe4f3450b5c8a4e98b4c32d36"
+    },
+    {
+      "path": "pkg/runtime/api/telemetry_lifecycle_test.go",
+      "sha256": "5a5425d6bb86f32430c8ef47b030061b6b4b7c024230e442c9641970c485ed1d"
+    },
+    {
+      "path": "pkg/runtime/control/authorization.go",
+      "sha256": "50ab1b0c0ec3edaf455237bed91eae26f42cb36636a50e148b02eb4c220ec447"
+    },
+    {
+      "path": "pkg/runtime/control/authorization_test.go",
+      "sha256": "e9024a6d4ab7e06bf17d8b9c715eb401771fc92c5377fadc397633dec0509be6"
+    },
+    {
+      "path": "pkg/runtime/control/control.go",
+      "sha256": "3155b8494e04a24d7c5d2b9eac01c874a098cdf8f8c5a1dd0a4f2967fdf54b3b"
+    },
+    {
+      "path": "pkg/runtime/control/server.go",
+      "sha256": "b93f052f3db889cb347c3027b91fdce850b086f44198b5f595a593579df70276"
+    },
+    {
+      "path": "pkg/runtime/control/server_routes.go",
+      "sha256": "684f903d64aa3473aa4a7d3ae2c78be984c09c0fb859ce80a0b7ae6d6a7071e1"
+    },
+    {
+      "path": "pkg/runtime/core/runtime.go",
+      "sha256": "f36a3ed77cc4daabfea1734a50db1407d0e6882f2332414a20548ecbfcb02864"
+    },
+    {
+      "path": "pkg/runtime/core/types.go",
+      "sha256": "4ae3e72b3dcab978469467fe060f59743911431946ab0c7b3ddf71cd19d09320"
+    },
+    {
+      "path": "pkg/runtime/observability/health.go",
+      "sha256": "faa438734d524cb88950c1ba7965ce13050161e30a8a2979f501332fcff1c4e0"
+    },
+    {
+      "path": "pkg/runtime/observability/health_properties_test.go",
+      "sha256": "84e78e10d30ad862c38abf478d31533d884be25d976d4fbf407873564b71d7de"
+    },
+    {
+      "path": "pkg/runtime/observability/metrics_collector.go",
+      "sha256": "3db1764f1a2e36da6c1825f335e29fbd488fdeaa03f0a257e8f11a044fd12228"
+    },
+    {
+      "path": "pkg/runtime/security/audit.go",
+      "sha256": "7a16c838856f5cc6deaea2e1f5a944807e540c08f700ecb7e2eb87300d50dca3"
+    },
+    {
+      "path": "pkg/runtime/security/ztengine.go",
+      "sha256": "36cbfdf1449bd2f045139909900131270c8ff014fd28a40ea2491c0499b6dc36"
+    },
+    {
+      "path": "pkg/runtime/security/ztengine_test.go",
+      "sha256": "10ef621fe5bafc9a601384dc7f73d4ae518fa3425916eef0d078ec4d18d8a19d"
+    }
+  ],
+  "reviewed_source_manifest_sha256": "9aa27a9961e457160891e5372e07ac62e0b144e597e3c2c1b7a5eb5dd8307337",
+  "hash_definition": "Exact-byte SHA-256 per file. Reviewed-source manifest digest is SHA-256 of UTF-8 compact JSON.stringify(reviewed_source_manifest), sorted by relative path, without a newline; this is not a repository/frozen-runtime source hash.",
+  "comparisons": [
+    {
+      "id": "FB-001",
+      "status": "PARTIALLY_REPAIRED_IN_SOURCE_HEALTH_STATUS_REMAINDER_OWNED_BY_MAIN",
+      "repaired": [
+        {
+          "claim": "Runtime starts its own health registry and stops it during teardown.",
+          "evidence": [
+            {
+              "path": "pkg/runtime/api/runtime.go",
+              "sha256": "133a5b2f9b1c75fb3db44e17b746e317af99646fe4f3450b5c8a4e98b4c32d36",
+              "line": 1013,
+              "end_line": 1017
+            },
+            {
+              "path": "pkg/runtime/api/runtime.go",
+              "sha256": "133a5b2f9b1c75fb3db44e17b746e317af99646fe4f3450b5c8a4e98b4c32d36",
+              "line": 1200,
+              "end_line": 1207
+            }
+          ]
+        },
+        {
+          "claim": "Registration and empty registry are degraded rather than evidence of OK; Stop degrades prior OK observations.",
+          "evidence": [
+            {
+              "path": "pkg/runtime/observability/health.go",
+              "sha256": "faa438734d524cb88950c1ba7965ce13050161e30a8a2979f501332fcff1c4e0",
+              "line": 64,
+              "end_line": 83
+            },
+            {
+              "path": "pkg/runtime/observability/health.go",
+              "sha256": "faa438734d524cb88950c1ba7965ce13050161e30a8a2979f501332fcff1c4e0",
+              "line": 89,
+              "end_line": 103
+            },
+            {
+              "path": "pkg/runtime/observability/health.go",
+              "sha256": "faa438734d524cb88950c1ba7965ce13050161e30a8a2979f501332fcff1c4e0",
+              "line": 206,
+              "end_line": 220
+            }
+          ]
+        }
+      ],
+      "existing_regression_source": [
+        {
+          "path": "pkg/runtime/api/telemetry_lifecycle_test.go",
+          "sha256": "5a5425d6bb86f32430c8ef47b030061b6b4b7c024230e442c9641970c485ed1d",
+          "line": 13,
+          "end_line": 47,
+          "symbol": "TestRuntimeOwnsObservabilitySamplers"
+        },
+        {
+          "path": "pkg/runtime/observability/health_properties_test.go",
+          "sha256": "84e78e10d30ad862c38abf478d31533d884be25d976d4fbf407873564b71d7de",
+          "line": 50,
+          "end_line": 75,
+          "symbol": "TestHealthPropertiesRegistrationIsNotAnObservation"
+        }
+      ],
+      "remainder_at_reviewed_bytes": [
+        {
+          "claim": "Public /healthz gates only on cp.State(), not the runtime lifecycle.",
+          "evidence": [
+            {
+              "path": "pkg/runtime/control/server.go",
+              "sha256": "b93f052f3db889cb347c3027b91fdce850b086f44198b5f595a593579df70276",
+              "line": 150,
+              "end_line": 158,
+              "symbol": "handleHealthz"
+            }
+          ]
+        },
+        {
+          "claim": "system.status scheduler State uses string(core.PhaseRunning), an integer-to-rune conversion and a hardcoded phase; lifecycle shutdown calls fr.Shutdown without updating cp.state.",
+          "evidence": [
+            {
+              "path": "pkg/runtime/control/control.go",
+              "sha256": "3155b8494e04a24d7c5d2b9eac01c874a098cdf8f8c5a1dd0a4f2967fdf54b3b",
+              "line": 294,
+              "end_line": 299,
+              "symbol": "handleSystemStatus"
+            },
+            {
+              "path": "pkg/runtime/control/control.go",
+              "sha256": "3155b8494e04a24d7c5d2b9eac01c874a098cdf8f8c5a1dd0a4f2967fdf54b3b",
+              "line": 757,
+              "end_line": 766,
+              "symbol": "handleLifecycleShutdown"
+            }
+          ]
+        }
+      ],
+      "handling": "Existing sampler repair is not reimplemented. Main is implementing the remaining health/status work; this receipt does not clear or attest that future patch.",
+      "verification": "Current test source observed; no tests run and no existing execution receipt re-attested to these hashes."
+    },
+    {
+      "id": "FB-002",
+      "status": "DETAIL_METRIC_AND_POLLING_BOUNDARIES_REMAIN_IN_REVIEWED_API_PATH_NOT_SELECTED_FOR_IMPLEMENTATION",
+      "repaired_or_preserved": [
+        {
+          "claim": "Six cumulative counters publish deltas with observed-decrease reset handling, and inflight is a gauge; completion deltas additionally reach PerformanceRecorder.",
+          "evidence": [
+            {
+              "path": "pkg/runtime/api/runtime.go",
+              "sha256": "133a5b2f9b1c75fb3db44e17b746e317af99646fe4f3450b5c8a4e98b4c32d36",
+              "line": 1491,
+              "end_line": 1525,
+              "symbol": "schedMetricsPollState.publishWithRecorder"
+            }
+          ]
+        }
+      ],
+      "remaining_in_bounded_trace": [
+        {
+          "claim": "The current API publisher updates the six counters, completion throughput and inflight, and has no calls to SchedWorkersActive, SchedWorkersParked, SchedGlobalQDepth or SchedTaskLatency. The collector still registers these detail series during scheduler metric initialization.",
+          "evidence": [
+            {
+              "path": "pkg/runtime/api/runtime.go",
+              "sha256": "133a5b2f9b1c75fb3db44e17b746e317af99646fe4f3450b5c8a4e98b4c32d36",
+              "line": 1491,
+              "end_line": 1525
+            },
+            {
+              "path": "pkg/runtime/observability/metrics_collector.go",
+              "sha256": "3db1764f1a2e36da6c1825f335e29fbd488fdeaa03f0a257e8f11a044fd12228",
+              "line": 411,
+              "end_line": 431
+            },
+            {
+              "path": "pkg/runtime/observability/metrics_collector.go",
+              "sha256": "3db1764f1a2e36da6c1825f335e29fbd488fdeaa03f0a257e8f11a044fd12228",
+              "line": 507,
+              "end_line": 534
+            }
+          ]
+        },
+        {
+          "claim": "The first poll waits for a five-second ticker; ctx.Done/stopCh returns without a final scheduler snapshot, so this polling path does not guarantee retention of the last interval.",
+          "evidence": [
+            {
+              "path": "pkg/runtime/api/runtime.go",
+              "sha256": "133a5b2f9b1c75fb3db44e17b746e317af99646fe4f3450b5c8a4e98b4c32d36",
+              "line": 1544,
+              "end_line": 1567
+            },
+            {
+              "path": "pkg/runtime/api/runtime.go",
+              "sha256": "133a5b2f9b1c75fb3db44e17b746e317af99646fe4f3450b5c8a4e98b4c32d36",
+              "line": 1211,
+              "end_line": 1223
+            }
+          ]
+        }
+      ],
+      "existing_regression_source": [
+        {
+          "path": "pkg/runtime/api/reality_test.go",
+          "sha256": "3eafe218b5af59908db80e55f1a1227d16196d356fb00f2bf7694ea9dc352b7e",
+          "line": 369,
+          "end_line": 412,
+          "symbol": "TestRealitySchedMetricsCumulativeCountersAndGauge"
+        },
+        {
+          "path": "pkg/runtime/api/reality_test.go",
+          "sha256": "3eafe218b5af59908db80e55f1a1227d16196d356fb00f2bf7694ea9dc352b7e",
+          "line": 414,
+          "end_line": 444,
+          "symbol": "TestRealitySchedMetricsRetainsValuesAndIntegerPrecision"
+        },
+        {
+          "path": "pkg/runtime/api/reality_test.go",
+          "sha256": "3eafe218b5af59908db80e55f1a1227d16196d356fb00f2bf7694ea9dc352b7e",
+          "line": 446,
+          "end_line": 479,
+          "symbol": "TestRealitySchedMetricsReadsRealSchedulerSnapshot"
+        },
+        {
+          "path": "pkg/runtime/api/telemetry_lifecycle_test.go",
+          "sha256": "5a5425d6bb86f32430c8ef47b030061b6b4b7c024230e442c9641970c485ed1d",
+          "line": 65,
+          "end_line": 82,
+          "symbol": "TestSchedulerCompletionDeltasReachPerformanceRecorder"
+        }
+      ],
+      "limits": "Reviewed tests cover counter/gauge publication and completion throughput, not the missing detail publication or shutdown-final-snapshot contract. No new whole-repository assertion that all detail producers are absent; scheduler/transport implementations were outside this read scope. Not a second selected bug/regression proposal."
+    },
+    {
+      "id": "FB-003",
+      "status": "STILL_PRESENT_SELECTED_REQUEST_ACCOUNTING_SEMANTICS_GAP",
+      "title": "Allowed control HTTP requests contribute two authentication verification attempts while first-pass denials contribute one.",
+      "evidence": [
+        {
+          "path": "pkg/runtime/control/server_routes.go",
+          "sha256": "684f903d64aa3473aa4a7d3ae2c78be984c09c0fb859ce80a0b7ae6d6a7071e1",
+          "line": 189,
+          "end_line": 198,
+          "symbol": "registerRoutes protected handler"
+        },
+        {
+          "path": "pkg/runtime/control/authorization.go",
+          "sha256": "50ab1b0c0ec3edaf455237bed91eae26f42cb36636a50e148b02eb4c220ec447",
+          "line": 94,
+          "end_line": 110,
+          "symbol": "authorizeControlRequest"
+        },
+        {
+          "path": "pkg/runtime/security/ztengine.go",
+          "sha256": "36cbfdf1449bd2f045139909900131270c8ff014fd28a40ea2491c0499b6dc36",
+          "line": 188,
+          "end_line": 207,
+          "symbol": "CheckAccess / VerifyContextRequest"
+        },
+        {
+          "path": "pkg/runtime/security/ztengine.go",
+          "sha256": "36cbfdf1449bd2f045139909900131270c8ff014fd28a40ea2491c0499b6dc36",
+          "line": 257,
+          "end_line": 277,
+          "symbol": "verificationResult"
+        },
+        {
+          "path": "pkg/runtime/observability/metrics_collector.go",
+          "sha256": "3db1764f1a2e36da6c1825f335e29fbd488fdeaa03f0a257e8f11a044fd12228",
+          "line": 611,
+          "end_line": 631,
+          "symbol": "initSecurity / SecurityAuthInc"
+        }
+      ],
+      "unchanged_from_boundary_sources": [
+        {
+          "path": "pkg/runtime/control/authorization.go",
+          "sha256": "50ab1b0c0ec3edaf455237bed91eae26f42cb36636a50e148b02eb4c220ec447",
+          "equals_boundary_pin": true
+        },
+        {
+          "path": "pkg/runtime/control/server_routes.go",
+          "sha256": "684f903d64aa3473aa4a7d3ae2c78be984c09c0fb859ce80a0b7ae6d6a7071e1",
+          "equals_boundary_pin": true
+        },
+        {
+          "path": "pkg/runtime/security/ztengine.go",
+          "sha256": "36cbfdf1449bd2f045139909900131270c8ff014fd28a40ea2491c0499b6dc36",
+          "equals_boundary_pin": true
+        },
+        {
+          "path": "pkg/runtime/observability/metrics_collector.go",
+          "sha256": "3db1764f1a2e36da6c1825f335e29fbd488fdeaa03f0a257e8f11a044fd12228",
+          "equals_boundary_pin": true
+        }
+      ],
+      "static_trace": [
+        "A registered protected route calls authorizeControlRequest with the bearer credential and concrete command policy.",
+        "authorizeControlRequest calls VerifyRequest, validates the returned identity, attaches the raw token to context, then calls VerifyContextRequest.",
+        "VerifyContextRequest sees ContextKeyToken and calls CheckAccess, which calls VerifyRequest again.",
+        "Each verificationResult calls SecurityAuthInc and recordAudit. An unchanged allowed credential therefore contributes two engine auth increments and two engine audit records.",
+        "A credential/policy denied at the first stage is returned as a denied verification; verifiedControlIdentity rejects it before the context recheck. It contributes one engine auth increment and one engine audit record."
+      ],
+      "reachability": "Normal provisioned control HTTP request through real route middleware, with an attached security metrics collector and valid bearer token or scoped API key. No workload, external endpoint or timing race is needed.",
+      "interpretation": "Counters are internally consistent per VerifyRequest call. The unresolved bug is interpreting the existing authentication-attempt series as incoming HTTP request attempts: allowed and denied requests receive different weight. For one allowed plus one first-pass policy-denied request the engine total delta is 3 and the denied delta is 1, so a request-based denial fraction computed from them is 1/3 instead of 1/2. This does not establish an authorization bypass.",
+      "audit_limit": "Two-versus-one audit deltas refer only to ZTEngine verification records. The HTTP server also has route audit logging; do not confuse total shared-log count with engine-only count.",
+      "current_test_coverage": [
+        {
+          "evidence": {
+            "path": "pkg/runtime/security/ztengine_test.go",
+            "sha256": "10ef621fe5bafc9a601384dc7f73d4ae518fa3425916eef0d078ec4d18d8a19d",
+            "line": 150,
+            "end_line": 245,
+            "symbol": "TestZTEngineMetricsAuthDenied / TestZTEngineMetricsAuthzDenied / TestZTEngineMetricsAllowed"
+          },
+          "covers": "One auth increment per direct VerifyRequest invocation; no HTTP double-verification assertion."
+        },
+        {
+          "evidence": {
+            "path": "pkg/runtime/control/authorization_test.go",
+            "sha256": "e9024a6d4ab7e06bf17d8b9c715eb401771fc92c5377fadc397633dec0509be6",
+            "line": 28,
+            "end_line": 95,
+            "symbol": "newControlAuthorizationFixture / request"
+          },
+          "covers": "Reusable in-process real routing/authorization fixture, substituting handler workload only."
+        },
+        {
+          "evidence": {
+            "path": "pkg/runtime/control/authorization_test.go",
+            "sha256": "e9024a6d4ab7e06bf17d8b9c715eb401771fc92c5377fadc397633dec0509be6",
+            "line": 172,
+            "end_line": 185,
+            "symbol": "TestControlAuthorizationRechecksRevokedRoleAfterRead"
+          },
+          "covers": "Revocation between distinct requests; this must remain intact."
+        },
+        {
+          "evidence": {
+            "path": "pkg/runtime/control/authorization_test.go",
+            "sha256": "e9024a6d4ab7e06bf17d8b9c715eb401771fc92c5377fadc397633dec0509be6",
+            "line": 257,
+            "end_line": 281,
+            "symbol": "TestControlScopedAPIKeyPreservesVerifiedIdentityAndReadOnlyPermissions"
+          },
+          "covers": "Scoped API-key identity propagation and read-only enforcement; preserve this coverage."
+        }
+      ],
+      "coverage_limit": "The reviewed control authorization test file has no SetMetricsCollector, SecurityAuth/security_auth, audit Count/Query assertions. This is not an assertion of absence across every test in the repository."
+    }
+  ],
+  "selected_remaining_bug": {
+    "boundary_id": "FB-003",
+    "count": 1,
+    "kind": "telemetry_request_accounting",
+    "proposed_test_symbol": "TestControlHTTPAuthenticationAttemptsCountRequests",
+    "proposed_test_package": "pkg/runtime/control",
+    "design_status": "DESIGN_ONLY_NOT_WRITTEN_NOT_EXECUTED",
+    "deterministic_design": [
+      "Reuse newControlAuthorizationFixture with ActionRead on config and attach a collector spy implementing the three security.MetricsCollector methods via fixture.zt.SetMetricsCollector. The fixture uses httptest and the actual authorization middleware; no listener or runtime startup is required.",
+      "Issue exactly one GET /api/v1/config with the valid token and require HTTP 200 plus exactly one recorded handler dispatch. Assert a request-scoped authentication-attempt delta of 1; static trace predicts the current SecurityAuthInc delta is 2.",
+      "Use an independent fresh fixture/spy for a wrong-scope but well-formed credential at the same route. Require HTTP 403, zero handler dispatches, one attempt and one authorization-denied increment. Repeat the allowed case using the existing scoped API-key fixture flow.",
+      "For audit assertions, call authorizeControlRequest directly with a separately retained AuditLog rather than counting combined HTTP/engine records. Assert the explicitly chosen request-accounting/audit contract; current static engine deltas are 2 for allow and 1 for first-stage deny.",
+      "Add a fail-closed companion: a collector spy revokes the test role synchronously on the first SecurityAuthInc callback, after the first decision was computed. The context-boundary recheck must deny and dispatch no handler. This catches a naive accounting fix that removes the second live verification. Use no sleeps or goroutines.",
+      "Preserve existing direct-VerifyRequest telemetry, resource/action matrix, revocation and scoped-key regressions. Do not relabel an existing verified example as a new property."
+    ],
+    "invariant": "If security_auth_total is retained as a request-attempt denominator, each incoming protected control request entering credential verification contributes once, independent of how many live authorization stages it traverses. Live credential/role/scope checks remain fail-closed.",
+    "semantic_choice": "Alternatively retain per-verification semantics, explicitly identify them as verification-call accounting, and provide a distinct request-level total/denial pair before using them for request rates. In that design the proposed request-level assertion must target the new pair rather than incorrectly expecting a verification-call counter to be a request counter.",
+    "expected_current_result": "Under the request-level invariant, the allowed-case total assertion is expected to fail with observed delta 2 versus expected 1; this is a source-derived prediction, not executed failure evidence.",
+    "future_focused_go_test_argv": [
+      "go",
+      "test",
+      "-race",
+      "-count=1",
+      "./pkg/runtime/control",
+      "-run",
+      "^TestControlHTTPAuthenticationAttemptsCountRequests$"
+    ],
+    "execution_owner": "Main after implementation/source freeze; any shell execution must use ms-offload. This command was not run."
+  },
+  "authoritative_runtime_phase": {
+    "current_exported_api": "No FabricRuntime.Phase/Core/Runtime accessor exists in reviewed api/runtime.go. FabricRuntime stores a private *core.RuntimePhase and does not embed core.Runtime.",
+    "evidence": [
+      {
+        "path": "pkg/runtime/api/runtime.go",
+        "sha256": "133a5b2f9b1c75fb3db44e17b746e317af99646fe4f3450b5c8a4e98b4c32d36",
+        "line": 315,
+        "end_line": 319,
+        "symbol": "scheduler phaseFn"
+      },
+      {
+        "path": "pkg/runtime/api/runtime.go",
+        "sha256": "133a5b2f9b1c75fb3db44e17b746e317af99646fe4f3450b5c8a4e98b4c32d36",
+        "line": 826,
+        "end_line": 858,
+        "symbol": "FabricRuntime"
+      },
+      {
+        "path": "pkg/runtime/api/runtime.go",
+        "sha256": "133a5b2f9b1c75fb3db44e17b746e317af99646fe4f3450b5c8a4e98b4c32d36",
+        "line": 978,
+        "end_line": 980,
+        "symbol": "setPhase"
+      },
+      {
+        "path": "pkg/runtime/api/runtime.go",
+        "sha256": "133a5b2f9b1c75fb3db44e17b746e317af99646fe4f3450b5c8a4e98b4c32d36",
+        "line": 957,
+        "end_line": 957,
+        "symbol": "Init running transition"
+      },
+      {
+        "path": "pkg/runtime/api/runtime.go",
+        "sha256": "133a5b2f9b1c75fb3db44e17b746e317af99646fe4f3450b5c8a4e98b4c32d36",
+        "line": 1171,
+        "end_line": 1188,
+        "symbol": "shutdown draining/stopped transitions"
+      }
+    ],
+    "separate_core_api": {
+      "path": "pkg/runtime/core/runtime.go",
+      "sha256": "f36a3ed77cc4daabfea1734a50db1407d0e6882f2332414a20548ecbfcb02864",
+      "line": 72,
+      "end_line": 75,
+      "symbol": "(*core.Runtime).Phase"
+    },
+    "formatter": {
+      "path": "pkg/runtime/core/types.go",
+      "sha256": "4ae3e72b3dcab978469467fe060f59743911431946ab0c7b3ddf71cd19d09320",
+      "line": 8,
+      "end_line": 35,
+      "symbol": "RuntimePhase / RuntimePhase.String"
+    },
+    "minimal_fix_guidance_for_main": "Expose a FabricRuntime.Phase() reader of the existing fr.phase using atomic.LoadInt32, matching the scheduler phaseFn. Read that authoritative state in status/readiness and format via phase.String(). Do not create a separate core.Runtime merely to read its unrelated phase. No code changed here."
+  },
+  "source_snapshot_stability": {
+    "checked_at_utc": "2026-12-08T07:06:04.635Z",
+    "files_rehashed": 16,
+    "changed_files": [],
+    "boundaries_unchanged": true,
+    "qualification": "Non-atomic local read/hash snapshot. Main may subsequently change the health/status files; this receipt applies only to the listed bytes and does not attest later changes."
+  },
+  "writer_stopped": true,
+  "limits": [
+    "Static source/test comparison only; no build, race, fuzz or execution-pass claim.",
+    "Prior receipts and completed proofs remain immutable.",
+    "Only one remaining telemetry issue was selected for regression design.",
+    "Repaired-in-source means implementation plus test source is present; no new validation-wave16 or other runtime attestation was inferred."
+  ],
+  "output_path": "reality/continuation-control-review-20261208.json"
+}

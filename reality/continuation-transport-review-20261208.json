@@ -1,0 +1,577 @@
+{
+  "schema_version": 1,
+  "report_type": "continuation_transport_review",
+  "created_at": "2026-12-08T07:08:23.474Z",
+  "review_date": "2026-12-08",
+  "workspace": "D:/all project/network tunnel-latest",
+  "status": "STATIC_REVIEW_COMPLETE_RUNTIME_NOT_EXECUTED",
+  "scope": "Focused current-source comparison of forward-adversarial-review.json against active tunnel/forward heartbeat, identity policy, framing, bridge and selected tests. At most one reachable transport finding.",
+  "historical_report": {
+    "path": "reality/forward-adversarial-review.json",
+    "sha256": "1f1ae4363655dd77cd3b1235d191a3b8da49b7cf7675a407541e1d952d19e93c",
+    "immutable": true
+  },
+  "execution": {
+    "method": "Local filesystem reads, source data-flow and ordering analysis, additive JSON receipt only.",
+    "shell_commands": 0,
+    "tests_executed": 0,
+    "builds_executed": 0,
+    "network_calls": 0,
+    "model_calls": 0,
+    "agents_started": 0,
+    "production_edits": [],
+    "test_edits": [],
+    "no_test_pass_claim": true
+  },
+  "source_manifest": [
+    {
+      "path": "pkg/runtime/forward/bridge.go",
+      "bytes": 3689,
+      "sha256": "d611ccee3146ffde95a8e33594b71096211d99fe08261779b30f8bd05b28bf16"
+    },
+    {
+      "path": "pkg/runtime/forward/bridge_test.go",
+      "bytes": 6485,
+      "sha256": "f021695dd41b5adccfb9992dea717d2560ee33516c9b45dbb7befd6c90289dab"
+    },
+    {
+      "path": "pkg/runtime/forward/config.go",
+      "bytes": 8829,
+      "sha256": "fbb2b61ac9f7e68ddd5b32c811132d56e47798b054bad5c99bf0a8a761e79321"
+    },
+    {
+      "path": "pkg/runtime/forward/forward.go",
+      "bytes": 13900,
+      "sha256": "11a193c89d127c583918cab09179f26a51ec33a7ac8ca89701f99cdf39af6467"
+    },
+    {
+      "path": "pkg/runtime/forward/forward_test.go",
+      "bytes": 24340,
+      "sha256": "cae5b4faa0f3a6e70c078c2f5239d0b9f81ba57920fb8914ad80c8c7951f28cb"
+    },
+    {
+      "path": "pkg/runtime/forward/stream.go",
+      "bytes": 4251,
+      "sha256": "05979d1defbf505598d710d456381d9b7d9a1474f16c2e5e0f39728a3aa49fca"
+    },
+    {
+      "path": "pkg/runtime/forward/telemetry.go",
+      "bytes": 3041,
+      "sha256": "239b51da51011a9dc4ea2c7583ccc4b8d843f8dcf60a554591787f40f989c475"
+    },
+    {
+      "path": "pkg/runtime/transport/tls/tls.go",
+      "bytes": 7384,
+      "sha256": "023ea20776bf64f2c404accc1d274c28feb9839335c31ecffb5e859f91e745df"
+    },
+    {
+      "path": "pkg/runtime/tunnel/channel.go",
+      "bytes": 24328,
+      "sha256": "53d11b2a626a10640a5664c2004d2ea89c2865886fa39d313b1cb6e05cc5aa15"
+    },
+    {
+      "path": "pkg/runtime/tunnel/client.go",
+      "bytes": 20294,
+      "sha256": "8fd99f7b7c9f7b2ed22483c1245c24a0e600fd6bc725b794b14369163b67a340"
+    },
+    {
+      "path": "pkg/runtime/tunnel/heartbeat_backpressure_test.go",
+      "bytes": 9878,
+      "sha256": "53624f3f57ccf2329477980c726f49c8bf9220d043c34fdea57851c68f74d2f3"
+    },
+    {
+      "path": "pkg/runtime/tunnel/identity_policy_test.go",
+      "bytes": 773,
+      "sha256": "9fa14b242c3080dc805a4213aff455c44ec65042a7251a539d0fa6d836eb0499"
+    },
+    {
+      "path": "pkg/runtime/tunnel/session.go",
+      "bytes": 13169,
+      "sha256": "c7e370d06cc21c80daa4612e291a7b8d208d74f65cc2be0a6fda47be79618299"
+    }
+  ],
+  "source_manifest_sha256": "841ce4bfa31b79dc74e575a946629e46d2c8578d6d4297664797c5b5620a356e",
+  "source_manifest_hash_algorithm": "SHA-256 of UTF-8 JSON.stringify(source_manifest), paths sorted using JavaScript default sort; file hashes cover exact bytes.",
+  "source_drift_check": {
+    "performed_once": true,
+    "all_unchanged": true,
+    "results": [
+      {
+        "path": "pkg/runtime/forward/bridge.go",
+        "unchanged": true
+      },
+      {
+        "path": "pkg/runtime/forward/bridge_test.go",
+        "unchanged": true
+      },
+      {
+        "path": "pkg/runtime/forward/config.go",
+        "unchanged": true
+      },
+      {
+        "path": "pkg/runtime/forward/forward.go",
+        "unchanged": true
+      },
+      {
+        "path": "pkg/runtime/forward/forward_test.go",
+        "unchanged": true
+      },
+      {
+        "path": "pkg/runtime/forward/stream.go",
+        "unchanged": true
+      },
+      {
+        "path": "pkg/runtime/forward/telemetry.go",
+        "unchanged": true
+      },
+      {
+        "path": "pkg/runtime/transport/tls/tls.go",
+        "unchanged": true
+      },
+      {
+        "path": "pkg/runtime/tunnel/channel.go",
+        "unchanged": true
+      },
+      {
+        "path": "pkg/runtime/tunnel/client.go",
+        "unchanged": true
+      },
+      {
+        "path": "pkg/runtime/tunnel/heartbeat_backpressure_test.go",
+        "unchanged": true
+      },
+      {
+        "path": "pkg/runtime/tunnel/identity_policy_test.go",
+        "unchanged": true
+      },
+      {
+        "path": "pkg/runtime/tunnel/session.go",
+        "unchanged": true
+      }
+    ]
+  },
+  "current_fixes_reviewed": [
+    {
+      "area": "heartbeat_backpressure",
+      "status": "IMPLEMENTED_WITH_TARGETED_TEST_SOURCE_NOT_EXECUTED_HERE",
+      "historical_id": "FWD-ADV-002",
+      "assessment": "The historical unbounded control enqueue is no longer the current implementation. A single fixed timer bounds the whole control enqueue, including caller deadline changes; expiry shuts down the mux with ErrFlowControlBlocked. PING, PONG and credit enqueues use this path. The historical queue-full heartbeat hang is not reported as open.",
+      "evidence": [
+        {
+          "path": "pkg/runtime/tunnel/channel.go",
+          "line_start": 415,
+          "line_end": 430,
+          "sha256": "53d11b2a626a10640a5664c2004d2ea89c2865886fa39d313b1cb6e05cc5aa15",
+          "why": "Fixed whole-enqueue control budget."
+        },
+        {
+          "path": "pkg/runtime/tunnel/channel.go",
+          "line_start": 443,
+          "line_end": 476,
+          "sha256": "53d11b2a626a10640a5664c2004d2ea89c2865886fa39d313b1cb6e05cc5aa15",
+          "why": "Timeout fails closed; cancellation, deadline changes and shutdown remain interruptible."
+        },
+        {
+          "path": "pkg/runtime/tunnel/channel.go",
+          "line_start": 577,
+          "line_end": 592,
+          "sha256": "53d11b2a626a10640a5664c2004d2ea89c2865886fa39d313b1cb6e05cc5aa15",
+          "why": "Incoming PING/PONG dispatch uses bounded enqueue."
+        },
+        {
+          "path": "pkg/runtime/tunnel/channel.go",
+          "line_start": 914,
+          "line_end": 929,
+          "sha256": "53d11b2a626a10640a5664c2004d2ea89c2865886fa39d313b1cb6e05cc5aa15",
+          "why": "Heartbeat stops on enqueue failure."
+        }
+      ],
+      "tests": [
+        {
+          "path": "pkg/runtime/tunnel/heartbeat_backpressure_test.go",
+          "line": 113,
+          "name": "TestHeartbeatControlBackpressureClosesBlockedMux"
+        },
+        {
+          "path": "pkg/runtime/tunnel/heartbeat_backpressure_test.go",
+          "line": 138,
+          "name": "TestReadLoopPongBackpressureClosesWithoutKeepalive"
+        },
+        {
+          "path": "pkg/runtime/tunnel/heartbeat_backpressure_test.go",
+          "line": 158,
+          "name": "TestControlBackpressureBudgetSurvivesDeadlineChanges"
+        },
+        {
+          "path": "pkg/runtime/tunnel/heartbeat_backpressure_test.go",
+          "line": 186,
+          "name": "TestControlBackpressureEnqueueCancellationAndDeadline"
+        },
+        {
+          "path": "pkg/runtime/tunnel/heartbeat_backpressure_test.go",
+          "line": 221,
+          "name": "TestControlBackpressureCloseAndCancelReleaseGracefulWaiters"
+        },
+        {
+          "path": "pkg/runtime/tunnel/heartbeat_backpressure_test.go",
+          "line": 256,
+          "name": "TestCloseWriteDeadlineUnderControlBackpressure"
+        },
+        {
+          "path": "pkg/runtime/tunnel/heartbeat_backpressure_test.go",
+          "line": 271,
+          "name": "TestControlBackpressureBudgetCappedWithoutKeepalive"
+        }
+      ]
+    },
+    {
+      "area": "identity_policy",
+      "status": "PRE_DIAL_TLS_VERIFICATION_GUARD_PRESENT_TEST_SOURCE_REVIEWED",
+      "assessment": "ClientTunnel.Dial rejects transports without affirmative server-identity verification before network Dial. The TLS transport reports false for InsecureSkipVerify and strict forwarding TLS also rejects it. identity_policy_test proves the intended pre-dial guard in source. This does not prove a certificate-to-wire-PeerID binding; group-PSK metadata semantics are assessed separately below.",
+      "evidence": [
+        {
+          "path": "pkg/runtime/tunnel/client.go",
+          "line_start": 107,
+          "line_end": 124,
+          "sha256": "8fd99f7b7c9f7b2ed22483c1245c24a0e600fd6bc725b794b14369163b67a340",
+          "why": "Identity verification guard precedes transport.Dial."
+        },
+        {
+          "path": "pkg/runtime/transport/tls/tls.go",
+          "line_start": 128,
+          "line_end": 131,
+          "sha256": "023ea20776bf64f2c404accc1d274c28feb9839335c31ecffb5e859f91e745df",
+          "why": "TLS identity policy reporting."
+        },
+        {
+          "path": "pkg/runtime/tunnel/identity_policy_test.go",
+          "line_start": 11,
+          "line_end": 21,
+          "sha256": "9fa14b242c3080dc805a4213aff455c44ec65042a7251a539d0fa6d836eb0499",
+          "why": "Unsafe TLS policy expected to fail before dialing."
+        },
+        {
+          "path": "pkg/runtime/forward/config.go",
+          "line_start": 234,
+          "line_end": 279,
+          "sha256": "fbb2b61ac9f7e68ddd5b32c811132d56e47798b054bad5c99bf0a8a761e79321",
+          "why": "Strict forwarding TLS validates peer-verification and mTLS configuration."
+        }
+      ]
+    },
+    {
+      "area": "bridge",
+      "status": "EXISTING_LOCAL_ERROR_AND_CANCELLATION_TESTS_DO_NOT_COVER_SELECTED_LATE_ERROR",
+      "assessment": "Bridge waits for its two local copy results, preserves partial-write failures and cancels blocked I/O. Existing half-close success test and immediate-reset tests exercise different orderings from a request write failing after response EOF and client-local completion.",
+      "evidence": [
+        {
+          "path": "pkg/runtime/forward/bridge_test.go",
+          "line_start": 39,
+          "line_end": 59,
+          "sha256": "f021695dd41b5adccfb9992dea717d2560ee33516c9b45dbb7befd6c90289dab",
+          "why": "Partial destination-write error is preserved by one bridge."
+        },
+        {
+          "path": "pkg/runtime/forward/bridge_test.go",
+          "line_start": 61,
+          "line_end": 85,
+          "sha256": "f021695dd41b5adccfb9992dea717d2560ee33516c9b45dbb7befd6c90289dab",
+          "why": "Cancellation interrupts blocked copies."
+        },
+        {
+          "path": "pkg/runtime/forward/forward_test.go",
+          "line_start": 583,
+          "line_end": 624,
+          "sha256": "cae5b4faa0f3a6e70c078c2f5239d0b9f81ba57920fb8914ad80c8c7951f28cb",
+          "why": "Response half-close followed by a successful request, not a gated late write failure."
+        },
+        {
+          "path": "pkg/runtime/forward/forward_test.go",
+          "line_start": 418,
+          "line_end": 448,
+          "sha256": "cae5b4faa0f3a6e70c078c2f5239d0b9f81ba57920fb8914ad80c8c7951f28cb",
+          "why": "Immediate reset before response EOF."
+        },
+        {
+          "path": "pkg/runtime/forward/forward_test.go",
+          "line_start": 679,
+          "line_end": 693,
+          "sha256": "cae5b4faa0f3a6e70c078c2f5239d0b9f81ba57920fb8914ad80c8c7951f28cb",
+          "why": "Immediate upstream reset reaches local TCP."
+        }
+      ]
+    }
+  ],
+  "historical_finding_disposition": [
+    {
+      "id": "FWD-ADV-001",
+      "disposition": "SELECTED_CURRENT_REACHABLE_ORDERING_GAP",
+      "finding_id": "CONT-TRANSPORT-001",
+      "basis": "Re-inspected current bridge, stream, forwarding and mux Flush source; relevant forward bytes still match the historical report. This is a continuation of that finding, not a newly discovered second issue."
+    },
+    {
+      "id": "FWD-ADV-002",
+      "disposition": "HISTORICAL_COUNTEREXAMPLE_ADDRESSED_IN_CURRENT_SOURCE",
+      "basis": "Fixed control-enqueue budget and targeted backpressure regression source; no execution result asserted."
+    },
+    {
+      "id": "FWD-ADV-003",
+      "disposition": "CAPACITY_OBSERVATION_NOT_PROMOTED_TO_ADDITIONAL_BUG",
+      "basis": "Current SYN processing still grants receive credit before forward stream admission. Per-channel receive bounds and MaxStreams are distinct. This review did not test aggregate exhaustion and does not mark the observation fixed.",
+      "evidence": [
+        {
+          "path": "pkg/runtime/tunnel/channel.go",
+          "line_start": 649,
+          "line_end": 673,
+          "sha256": "53d11b2a626a10640a5664c2004d2ea89c2865886fa39d313b1cb6e05cc5aa15",
+          "why": "Channel allocation and receive-credit advertisement precede AcceptChannel."
+        },
+        {
+          "path": "pkg/runtime/forward/forward.go",
+          "line_start": 183,
+          "line_end": 210,
+          "sha256": "11a193c89d127c583918cab09179f26a51ec33a7ac8ca89701f99cdf39af6467",
+          "why": "Forward stream admission occurs after channel acceptance."
+        }
+      ]
+    },
+    {
+      "id": "FWD-ADV-004",
+      "disposition": "EXPLICIT_OPERATOR_EXPOSURE_POLICY_NOT_AN_INDEPENDENT_AUTH_BYPASS_FINDING",
+      "basis": "Loopback defaults remain; endpoint validation permits explicit wildcard/non-loopback listening and the client accepts ordinary TCP. No claim that configuration restrictions were added.",
+      "evidence": [
+        {
+          "path": "pkg/runtime/forward/config.go",
+          "line_start": 19,
+          "line_end": 20,
+          "sha256": "fbb2b61ac9f7e68ddd5b32c811132d56e47798b054bad5c99bf0a8a761e79321",
+          "why": "Loopback defaults."
+        },
+        {
+          "path": "pkg/runtime/forward/config.go",
+          "line_start": 91,
+          "line_end": 118,
+          "sha256": "fbb2b61ac9f7e68ddd5b32c811132d56e47798b054bad5c99bf0a8a761e79321",
+          "why": "Explicit listener endpoint validation."
+        },
+        {
+          "path": "pkg/runtime/forward/forward.go",
+          "line_start": 292,
+          "line_end": 325,
+          "sha256": "11a193c89d127c583918cab09179f26a51ec33a7ac8ca89701f99cdf39af6467",
+          "why": "Configured local TCP listener opens authenticated forwarding streams."
+        }
+      ]
+    },
+    {
+      "id": "FWD-ADV-005",
+      "disposition": "GROUP_IDENTITY_LIMITATION_RECHECKED_NO_ADDITIONAL_EXPLOIT_CLAIM",
+      "basis": "Current shared-PSK authentication returns caller PeerID and the wire authentication context contains no TLS certificate-derived principal. The TLS identity guard does not repair that binding. No active privilege decision trusting a forged PeerID was established in this bounded review; do not promote group metadata semantics into an unproven authorization exploit.",
+      "evidence": [
+        {
+          "path": "pkg/runtime/tunnel/session.go",
+          "line_start": 341,
+          "line_end": 375,
+          "sha256": "c7e370d06cc21c80daa4612e291a7b8d208d74f65cc2be0a6fda47be79618299",
+          "why": "Shared-secret authentication and returned logical identity."
+        },
+        {
+          "path": "pkg/runtime/tunnel/client.go",
+          "line_start": 514,
+          "line_end": 529,
+          "sha256": "8fd99f7b7c9f7b2ed22483c1245c24a0e600fd6bc725b794b14369163b67a340",
+          "why": "Wire PeerID/credential passed to authenticator."
+        },
+        {
+          "path": "pkg/runtime/forward/forward.go",
+          "line_start": 140,
+          "line_end": 140,
+          "sha256": "11a193c89d127c583918cab09179f26a51ec33a7ac8ca89701f99cdf39af6467",
+          "why": "Forward server uses a shared PSK authenticator."
+        }
+      ]
+    },
+    {
+      "id": "FWD-ADV-006",
+      "disposition": "ABORT_ORIENTED_SHUTDOWN_RECONFIRMED_NO_NEW_TRANSPORT_FINDING",
+      "basis": "Current Close/cancellation still aborts active streams; no graceful-drain implementation inferred and public documentation was not re-audited.",
+      "evidence": [
+        {
+          "path": "pkg/runtime/forward/bridge.go",
+          "line_start": 49,
+          "line_end": 69,
+          "sha256": "d611ccee3146ffde95a8e33594b71096211d99fe08261779b30f8bd05b28bf16",
+          "why": "Cancellation sets deadlines and closes streams."
+        },
+        {
+          "path": "pkg/runtime/forward/forward.go",
+          "line_start": 296,
+          "line_end": 299,
+          "sha256": "11a193c89d127c583918cab09179f26a51ec33a7ac8ca89701f99cdf39af6467",
+          "why": "Client shutdown cancels and joins handlers."
+        }
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "CONT-TRANSPORT-001",
+      "historical_id": "FWD-ADV-001",
+      "title": "Response half-close can silence a later upstream request-write failure and permit premature client success",
+      "category": "transport_error_propagation",
+      "priority": "P1_CONDITIONAL",
+      "status": "HIGH_CONFIDENCE_STATIC_REACHABILITY_RUNTIME_REPRODUCTION_PENDING",
+      "novelty": "Existing historical finding revalidated against current source; no additional bug reported.",
+      "authentication": "Normal authenticated mTLS/PSK session; no auth bypass, credential disclosure or dormant reliability path asserted.",
+      "reachable_path": [
+        "forward.Client.serveStream -> bridge(local TCP, framedStream(channel))",
+        "forward.Server.serveStream -> bridge(framedStream(channel), fixed upstream TCP)",
+        "tunnel channel Flush -> ordered local mux transport Flush, not remote upstream Write completion"
+      ],
+      "summary": "A directional response EOF is stored permanently in framedStream.readErr. Server CloseWrite marks its framed response closed and sends EOF/FIN while the opposite request copy can still be writing upstream. If that upstream Write later fails, CloseWithError returns nil immediately because writeClosed is already true. With a small request accepted into available mux credit, the client can finish both local copy directions and be counted completed before this later server-side write failure. The server can report failure while the client has already reported success.",
+      "preconditions": [
+        "Upstream half-closes the response while continuing to accept request bytes, an ordering explicitly supported by TestResponseHalfCloseKeepsRequestDirectionOpen.",
+        "A request plus framing fits currently advertised receive credit; the mux reader can buffer its tail while the server upstream Write is pending.",
+        "The upstream Write eventually returns a short write/error after the client has consumed response EOF and finished its local request Flush."
+      ],
+      "evidence": [
+        {
+          "path": "pkg/runtime/forward/stream.go",
+          "line_start": 35,
+          "line_end": 60,
+          "sha256": "05979d1defbf505598d710d456381d9b7d9a1474f16c2e5e0f39728a3aa49fca",
+          "why": "Read caches io.EOF permanently after the response EOF record."
+        },
+        {
+          "path": "pkg/runtime/forward/stream.go",
+          "line_start": 140,
+          "line_end": 157,
+          "sha256": "05979d1defbf505598d710d456381d9b7d9a1474f16c2e5e0f39728a3aa49fca",
+          "why": "Response EOF/FIN is flushed independently of the opposite copy."
+        },
+        {
+          "path": "pkg/runtime/forward/stream.go",
+          "line_start": 161,
+          "line_end": 179,
+          "sha256": "05979d1defbf505598d710d456381d9b7d9a1474f16c2e5e0f39728a3aa49fca",
+          "why": "Non-nil failure is silently ignored once writeClosed is true."
+        },
+        {
+          "path": "pkg/runtime/forward/bridge.go",
+          "line_start": 74,
+          "line_end": 107,
+          "sha256": "d611ccee3146ffde95a8e33594b71096211d99fe08261779b30f8bd05b28bf16",
+          "why": "EOF half-closes the destination; later local-copy errors call CloseWithError."
+        },
+        {
+          "path": "pkg/runtime/forward/bridge.go",
+          "line_start": 101,
+          "line_end": 123,
+          "sha256": "d611ccee3146ffde95a8e33594b71096211d99fe08261779b30f8bd05b28bf16",
+          "why": "A bridge success depends only on its own two local copy results."
+        },
+        {
+          "path": "pkg/runtime/forward/forward.go",
+          "line_start": 214,
+          "line_end": 230,
+          "sha256": "11a193c89d127c583918cab09179f26a51ec33a7ac8ca89701f99cdf39af6467",
+          "why": "Active server forwards to the configured real upstream using this bridge."
+        },
+        {
+          "path": "pkg/runtime/forward/forward.go",
+          "line_start": 330,
+          "line_end": 351,
+          "sha256": "11a193c89d127c583918cab09179f26a51ec33a7ac8ca89701f99cdf39af6467",
+          "why": "Active client uses the same bridge/framing layer."
+        },
+        {
+          "path": "pkg/runtime/tunnel/channel.go",
+          "line_start": 511,
+          "line_end": 530,
+          "sha256": "53d11b2a626a10640a5664c2004d2ea89c2865886fa39d313b1cb6e05cc5aa15",
+          "why": "Flush barrier completes at the local transport, with no upstream-write acknowledgement."
+        },
+        {
+          "path": "pkg/runtime/tunnel/channel.go",
+          "line_start": 840,
+          "line_end": 864,
+          "sha256": "53d11b2a626a10640a5664c2004d2ea89c2865886fa39d313b1cb6e05cc5aa15",
+          "why": "Channel Flush waits only for that ordered mux barrier."
+        },
+        {
+          "path": "pkg/runtime/forward/forward.go",
+          "line_start": 317,
+          "line_end": 325,
+          "sha256": "11a193c89d127c583918cab09179f26a51ec33a7ac8ca89701f99cdf39af6467",
+          "why": "Client completion result is passed directly to telemetry."
+        },
+        {
+          "path": "pkg/runtime/forward/telemetry.go",
+          "line_start": 54,
+          "line_end": 61,
+          "sha256": "239b51da51011a9dc4ea2c7583ccc4b8d843f8dcf60a554591787f40f989c475",
+          "why": "Nil client result increments CompletedStreams."
+        }
+      ],
+      "counterexample_order": [
+        "Server copies greeting and response EOF to its framed response; client consumes the EOF record, making readErr sticky.",
+        "Client emits a small request and local EOF. Server request copy enters an upstream Write and is held by a deterministic test barrier.",
+        "Mux reader continues to buffer the remaining request EOF/FIN; client ordered local Flush completes without waiting for the blocked upstream Write.",
+        "Both client-local copy directions can now finish with nil. Client bridge closes and normal finishStream(nil) can increment CompletedStreams.",
+        "Release the upstream Write with a partial count and sentinel error. Server bridge fails, but framedStream.CloseWithError observes writeClosed and emits neither an error record nor a failure action before returning nil.",
+        "A later channel reset cannot revise a bridge result already returned or replace the framed reader's stored EOF."
+      ],
+      "impact": "Missing late-error propagation and inconsistent client/server success accounting. This is not a claim of cryptographic compromise, remote code execution, application receipt/commit acknowledgement, or measured data loss.",
+      "deterministic_regression_design": {
+        "implementation_status": "DESIGN_ONLY_NO_TEST_FILE_WRITTEN_OR_RUN",
+        "location": "A new focused test in package forward, reusing actual framedStream/bridge and test-only channel/stream fixtures.",
+        "minimal_serial_counterexample": {
+          "proposed_name": "TestFramedStreamLateErrorAfterResponseHalfClose",
+          "arrange": "Use an instrumented wireFixture that records exact bytes, Flush count and channel Close/reset actions. Call newFramedStream(wire).CloseWrite() successfully, capture the one zero-length EOF record and completed half-close, then call CloseWithError(a non-nil sentinel) on the same stream.",
+          "current_deterministic_observation": "CloseWithError returns nil, writes no failure record, performs no failure Close/reset, and does not Flush again. The result follows a direct serial call sequence; no sleeps, network timings, scheduler lottery or external dependencies.",
+          "required_oracle": "A non-nil late failure must not silently report success with no peer-observable failure/terminal outcome. Assert a peer-visible failed terminal action, not just any locally returned error or another successful directional EOF.",
+          "companion_read_assertion": "Consume that EOF through a second production framedStream and verify that subsequently available failure/reset cannot currently replace readErr == io.EOF. This records why a writer-only change cannot retroactively fix already completed client accounting."
+        },
+        "protocol_ordering_fixture": {
+          "proposed_name": "TestBridgeResponseEOFCannotHideLateUpstreamWriteFailure",
+          "arrange": [
+            "Use two production bridge/framedStream instances over a paired bounded test-only tunnel.Channel with ordered byte buffers, half-close and local-Flush semantics. Keep request plus framing below the real 256 KiB default receive window; do not fabricate a remote delivery acknowledgement in Flush.",
+            "The upstream stream returns a greeting then EOF on Read. Its Write signals writeEntered, waits on releaseWrite, and returns a short count with an identifiable sentinel error.",
+            "The local stream emits a fixed request only after responseEOFConsumed and then returns EOF. Both stream fixtures implement CloseWrite and Close so bridge half-close behavior is real. Instrument local Flush/terminal events and record when each bridge result is produced."
+          ],
+          "schedule": [
+            "Wait for server response CloseWrite/Flush and client response EOF consumption before allowing the request.",
+            "Wait for upstream writeEntered. Keep releaseWrite closed to progress until the client request local-Flush barrier and queued request EOF/FIN are accepted by the bounded channel fixture.",
+            "Record any client terminal-success event that occurs while the upstream Write is still pending; this is the counterexample, not an expected success assertion.",
+            "Release upstream Write with the sentinel error and join both bridge goroutines. Include a successful-write control case to preserve early response half-close and request liveness."
+          ],
+          "required_oracles": [
+            "No successful terminal forwarding result may be finalized solely from directional EOF plus local Flush while the opposite remote write outcome remains unresolved.",
+            "After the sentinel failure, the server reports the sentinel and the client receives a failed terminal outcome; client completion accounting must not remain a successful completed stream.",
+            "The successful control must still allow request bytes after response EOF and preserve byte counts.",
+            "All waits have bounded watchdog deadlines and cleanup joins goroutines; ordering is established by explicit barriers rather than sleeps."
+          ],
+          "proof_limit": "This fixture tests production framing and bridge functions but is not evidence about kernel TCP delivery or an external network. A separate real-TLS integration replay is needed for a real-network claim. A protocol-level completion/failure outcome independent of directional EOF is needed to satisfy the strong terminal-success oracle; merely deleting the writeClosed guard is insufficient after FIN."
+        }
+      },
+      "suggested_future_test_argv": [
+        "go test -race ./pkg/runtime/forward -run '^(TestFramedStreamLateErrorAfterResponseHalfClose|TestBridgeResponseEOFCannotHideLateUpstreamWriteFailure)$' -count=1",
+        "go test -race ./pkg/runtime/forward -run '^(TestBridgePreservesPartialWritesAndErrors|TestBridgeCancellationInterruptsBlockedNetworkCopies|TestResponseHalfCloseKeepsRequestDirectionOpen|TestUpstreamResetSignalsStreamFailure|TestUpstreamResetReachesLocalTCP)$' -count=1"
+      ],
+      "repair_scope_note": "No production repair proposed for activation here. Preserve early response half-close; distinguish directional EOF from terminal success/failure and retain a way to report an opposite-direction failure. Protocol compatibility and lifecycle changes require separate authorization."
+    }
+  ],
+  "excluded": [
+    {
+      "path": "pkg/runtime/tunnel/reliability.go",
+      "reason": "ReliableConn is dormant with no production caller per explicit user scope. Ignored pong sequence is not treated as an active exploit. No production reachability was inferred merely from its API."
+    }
+  ],
+  "proof_limits": [
+    "All code/test conclusions are pinned to source bytes, not runtime test results.",
+    "No current campaign receipt was used to invent passing/failed transport results.",
+    "Exactly one continued reachable transport finding is reported. Other historical entries are scoped dispositions, not new exploit claims.",
+    "No production source, tests, credentials, historical receipts, adapter tombstones or prior review files were edited."
+  ],
+  "writer_stopped": true
+}

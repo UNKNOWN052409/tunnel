@@ -15,6 +15,7 @@ import (
 	"sync"
 	"time"
 
+	"github.com/fabric/fabric-runtime/pkg/runtime/core"
 	"github.com/fabric/fabric-runtime/pkg/runtime/observability"
 	"github.com/fabric/fabric-runtime/pkg/runtime/security"
 )
@@ -149,7 +150,7 @@ func (s *APIServer) handleHealthz(w http.ResponseWriter, r *http.Request) {
 	}
 	w.Header().Set("Content-Type", "application/json")
 	w.Header().Set("Cache-Control", "no-store")
-	if s.cp == nil || s.cp.State() != StateRunning {
+	if s.cp == nil || s.cp.State() != StateRunning || (s.cp.runtime != nil && s.cp.runtime.Phase() != core.PhaseRunning) {
 		w.WriteHeader(http.StatusServiceUnavailable)
 		_, _ = w.Write([]byte(`{"status":"not ready"}`))
 		return

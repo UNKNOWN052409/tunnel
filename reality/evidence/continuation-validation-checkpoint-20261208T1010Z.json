@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "kind": "fabric_continuation_validation_checkpoint",
+  "created_at": "2026-12-08T10:10:10.897Z",
+  "status": "partial_current_verification_additive",
+  "preserve_historical_receipts": true,
+  "earlier_wave": {
+    "receipt": ".reality-input/native-current-20261208092945618-5cc589/receipts/completion.json",
+    "sha256": "c8dcdd7f6518facde82e7cf44dc7ff0f3a407003309cc0ea256f5a4bdcc5059a",
+    "counts": {
+      "total": 4,
+      "passed": 3,
+      "failed": 1
+    },
+    "limits": "First forwarding snapshot predates current completion fixes and failed reset fixture. Telemetry snapshot predates diagnostics/hotspot followups."
+  },
+  "ready_wave": {
+    "receipt": ".reality-input/native-python-integrity-20261208095709408-14fa69/receipts/ready-native.stdout.raw",
+    "sha256": "def42681c58e79c378a3876217dc2d2a234af6812d8b5363d592a2a53fc3647a",
+    "native_counts": {
+      "total": 3,
+      "passed": 2,
+      "failed": 1,
+      "containers_used": 3
+    },
+    "forward": {
+      "full_package_race": true,
+      "reset_race_repetitions": 20,
+      "mutation_status": "killed",
+      "behavioral_witness": "client Bridge returned nil although upstream accepted only 3/512 bytes and failed",
+      "scope": "Real authenticated TLS tunnel and controlled upstream partial-write regression; no durable application commit guarantee; FFW2 both endpoint upgrade required."
+    },
+    "ablation_campaign": {
+      "tests": 41,
+      "passed": 41,
+      "model_calls": 0
+    },
+    "agent_text_gate": {
+      "tests": 38,
+      "passed": 37,
+      "errors": 1,
+      "root_cause": "Malformed retained-surface fixture is rejected by frozen producer audit before independent gate assertion; fixture correction pending."
+    }
+  },
+  "h2": {
+    "baseline_full_internal_package_race_exit": 0,
+    "mutant_exit": 1,
+    "mutation_status": "killed",
+    "behavioral_witness": "chunk recovery consumed the parent run budget: context deadline exceeded",
+    "pins": {
+      "client": "e95fdd0430a9164984aed84a7e2c17ee0e9ee5f2724b122f7e823d11f92ecb62",
+      "test": "49d130449f83c567294aed0a0019b883c48859b0f9d01a74bba4f104bca19b9f"
+    }
+  },
+  "not_claimed": [
+    "whole mission complete",
+    "all claims verified",
+    "all implicit invariants proved",
+    "a 100x speedup",
+    "half of production code deleted safely",
+    "any valid A/B/C replicate",
+    "an architecture winner",
+    "CPU utilization or exact task overlap across unsynchronized clocks"
+  ],
+  "pending": [
+    "Latest observability/hotspot native race and original-source behavioral reds",
+    "Corrected gate fixture native run",
+    "Current repository integration build/vet/contracts/races",
+    "Explicit chunk budget driver registration and fresh current architecture cohort"
+  ],
+  "protected_hotspot_test_sha256": "d27eb5ce63d1d7533d9ccc2b20725345162f49013789464244c422869c259c0f"
+}

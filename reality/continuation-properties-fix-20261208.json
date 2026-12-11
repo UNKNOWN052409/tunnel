@@ -1,0 +1,250 @@
+{
+  "schema_version": 1,
+  "kind": "hc16_property_regression_readiness",
+  "historical_id": "HC-16",
+  "status": "source_written_validation_pending",
+  "started_at_utc": "2026-12-08T07:23:57.222Z",
+  "finished_at_utc": "2026-12-08T07:32:28.315Z",
+  "workspace": "D:\\all project\\network tunnel-latest",
+  "authorization": {
+    "owned_new_paths": [
+      "pkg/runtime/orchestration/context_historical_properties_test.go",
+      "reality/continuation-properties-fix-20261208.json"
+    ],
+    "creation": "Exclusive wx writes; neither path existed at preflight. No existing files are modified."
+  },
+  "prior_review": {
+    "path": "reality/continuation-properties-review-20261208.json",
+    "bytes": 59165,
+    "sha256": "1a1a1c5d7c360f81e4325d817a10228470f58323f424bcf22224b3833b5b9567",
+    "finding_id": "CONT-20261208-HC16"
+  },
+  "new_test_source": {
+    "path": "pkg/runtime/orchestration/context_historical_properties_test.go",
+    "bytes": 5534,
+    "sha256": "acbe9d932640c3dd05f2b91245384cc5c453077766e0d2df5550eb60d64b1c62",
+    "test_names": [
+      "TestHistoricalContextWithDeadlineParentCancellation",
+      "TestHistoricalContextWithDeadlineAlreadyCancelledParent",
+      "TestHistoricalContextWithDeadlineMinimumDeadline",
+      "TestHistoricalContextWithDeadlineChildCancellationIsolation"
+    ],
+    "case_count": 120,
+    "generation": {
+      "method": "Bounded exhaustive cross-product plus explicit cancellation cases; no randomness or seed required.",
+      "minimum_deadline": {
+        "parent_choices": 11,
+        "execution_choices": 10,
+        "cases": 110,
+        "parent_choices_detail": "No deadline plus the ten execution deadline choices.",
+        "execution_choices_detail": "Zero time plus shared-anchor offsets listed below.",
+        "anchor": "One time.Now() captured for the deadline grid. Case relationships and names are deterministic; absolute timestamps vary per run.",
+        "offsets_nanoseconds": [
+          "-86400000000000",
+          "-3600000000000",
+          "-60000000000",
+          "-1",
+          "0",
+          "1",
+          "60000000000",
+          "3600000000000",
+          "86400000000000"
+        ],
+        "cases_with_parent_deadline": {
+          "parent_earlier": 45,
+          "equal": 10,
+          "execution_earlier": 45
+        },
+        "cases_without_parent_deadline": 10
+      }
+    },
+    "properties": [
+      {
+        "test": "TestHistoricalContextWithDeadlineParentCancellation",
+        "cases": 3,
+        "assertions": "A live child with a future execution deadline has Done closed and Err == context.Canceled immediately after its standard-library parent is explicitly cancelled.",
+        "future_execution_hours": [
+          1,
+          24,
+          72
+        ]
+      },
+      {
+        "test": "TestHistoricalContextWithDeadlineAlreadyCancelledParent",
+        "cases": 3,
+        "assertions": "Creating a child from an already explicitly cancelled parent immediately preserves Done closure and context.Canceled.",
+        "future_execution_hours": [
+          1,
+          24,
+          72
+        ]
+      },
+      {
+        "test": "TestHistoricalContextWithDeadlineMinimumDeadline",
+        "cases": 110,
+        "assertions": "Deadline is present and equals the minimum of parent and execution input deadlines, or the execution deadline when the parent has none. The oracle is calculated directly from the inputs.",
+        "includes": [
+          "past deadlines",
+          "anchor deadline",
+          "one-nanosecond ordering",
+          "minute/hour/day separations",
+          "equal deadlines",
+          "zero-time expired deadline",
+          "parent without deadline"
+        ]
+      },
+      {
+        "test": "TestHistoricalContextWithDeadlineChildCancellationIsolation",
+        "cases": 4,
+        "assertions": "Explicit child cancellation closes child Done with context.Canceled while the parent remains active with nil Err and open Done.",
+        "cases_detail": [
+          "parent without deadline",
+          "parent deadline earlier",
+          "execution deadline earlier",
+          "equal deadlines"
+        ]
+      }
+    ],
+    "timing_design": "No time.Sleep, timeout wait, goroutine waiter, or requirement that a deadline timer fire. Explicit cancellation is observed nonblockingly for standard-library contexts. Deadline-grid assertions inspect Deadline metadata only. All CancelFuncs are deferred for cleanup.",
+    "parallelism": "No t.Parallel; each subtest completes synchronously."
+  },
+  "production_helper": {
+    "path": "pkg/runtime/orchestration/context.go",
+    "bytes": 7696,
+    "sha256_before": "d88b44cde93fa0f84cb3729d19d89ec695ffa88d5146e6ff578dfe3fbc94de14",
+    "sha256_after": "d88b44cde93fa0f84cb3729d19d89ec695ffa88d5146e6ff578dfe3fbc94de14",
+    "unchanged_at_read_points": true,
+    "implementation": "return context.WithDeadline(parent, execCtx.Deadline)",
+    "edited": false
+  },
+  "validation": {
+    "state": "pending_user_ms_offload_and_behavioral_mutant",
+    "performed_locally": [
+      "Read back newly created Go file and matched exact authored bytes.",
+      "Computed SHA-256 and byte counts.",
+      "Reviewed generated cases and assertion structure statically.",
+      "Re-read helper, existing context tests and prior review to check retained hashes.",
+      "Parsed this additive JSON receipt on readback."
+    ],
+    "not_executed": [
+      "shell",
+      "gofmt",
+      "Go parser or compiler",
+      "build",
+      "Go tests",
+      "race detector",
+      "mutation runner",
+      "ms-offload"
+    ],
+    "recommended_command": "ms-offload \"go test -json -race -count=20 -timeout=180s -run '^TestHistoricalContextWithDeadline(ParentCancellation|AlreadyCancelledParent|MinimumDeadline|ChildCancellationIsolation)$' ./pkg/runtime/orchestration\"",
+    "go_command": "go test -json -race -count=20 -timeout=180s -run '^TestHistoricalContextWithDeadline(ParentCancellation|AlreadyCancelledParent|MinimumDeadline|ChildCancellationIsolation)$' ./pkg/runtime/orchestration",
+    "source_sync": "Use normal ms-offload synchronization; the source changed, so do not use -NoSync for its first validation.",
+    "behavioral_mutant": {
+      "execution": "Pending; not created or run by this task. Apply only in a separate disposable validation copy.",
+      "path": "pkg/runtime/orchestration/context.go",
+      "preserve_function_signature": true,
+      "replace_once": {
+        "before": "return context.WithDeadline(parent, execCtx.Deadline)",
+        "after": "return context.WithDeadline(context.Background(), execCtx.Deadline)"
+      },
+      "run_same_go_command_in_fixed_and_mutant_copies": true,
+      "expected_fixed_result": "Named properties pass, pending execution.",
+      "expected_mutant_result": "Named cancellation properties fail with HC-16: Done remains open after explicit cancellation; minimum-deadline cases with an earlier parent also fail. Compilation failure or unrelated package failure is not evidence that the behavioral mutant was detected.",
+      "expected_to_fail_properties": [
+        "TestHistoricalContextWithDeadlineParentCancellation",
+        "TestHistoricalContextWithDeadlineAlreadyCancelledParent",
+        "TestHistoricalContextWithDeadlineMinimumDeadline"
+      ],
+      "isolation_property_note": "Child-cancellation isolation need not fail for the Background mutant; it independently guards cancellation direction."
+    }
+  },
+  "preservation": {
+    "reads": [
+      {
+        "path": "pkg/runtime/orchestration/context.go",
+        "bytes": 7696,
+        "sha256": "d88b44cde93fa0f84cb3729d19d89ec695ffa88d5146e6ff578dfe3fbc94de14",
+        "read_at_utc": "2026-12-08T07:28:51.903Z"
+      },
+      {
+        "path": "pkg/runtime/orchestration/context_test.go",
+        "bytes": 4159,
+        "sha256": "ec4087691f08022152908156977f829bcbc065f9a18c36e41fca71c396dfd36d",
+        "read_at_utc": "2026-12-08T07:28:51.903Z"
+      },
+      {
+        "path": "reality/continuation-properties-review-20261208.json",
+        "bytes": 59165,
+        "sha256": "1a1a1c5d7c360f81e4325d817a10228470f58323f424bcf22224b3833b5b9567",
+        "read_at_utc": "2026-12-08T07:28:51.903Z"
+      },
+      {
+        "path": "reality/history-properties-latest.json",
+        "bytes": 3453,
+        "sha256": "e0d1d0f067d8299e3261fd13c3d23e7d3294b0f5df6f14fd72bc7d352a92eaac",
+        "read_at_utc": "2026-12-08T07:28:51.903Z"
+      }
+    ],
+    "malformed_history_latest": {
+      "path": "reality/history-properties-latest.json",
+      "bytes": 3453,
+      "sha256": "e0d1d0f067d8299e3261fd13c3d23e7d3294b0f5df6f14fd72bc7d352a92eaac",
+      "raw_json_valid": false,
+      "parse_error": "SyntaxError: Unexpected non-whitespace character after JSON at position 3451 (line 82 column 2)",
+      "ends_with_literal_backslash_n": true,
+      "action": "Read only, preserved; not repaired or rewritten."
+    },
+    "scope": "No writes outside the two new owned files. Existing receipts, instructions, production source, prose, lab and harness files are not edited."
+  },
+  "execution_counts": {
+    "new_files_written": 2,
+    "existing_files_written": 0,
+    "shell_commands": 0,
+    "tests": 0,
+    "builds": 0,
+    "offload_jobs": 0,
+    "mutations": 0
+  },
+  "inputs": [
+    {
+      "path": "AGENTS.md",
+      "bytes": 732,
+      "sha256": "dae26eb3d47dbdcb0697b327fcc5fdc00d10e26f4ce29fba65875c3cf201f3a5",
+      "read_at_utc": "2026-12-08T07:23:57.225Z"
+    },
+    {
+      "path": "pkg/runtime/orchestration/context.go",
+      "bytes": 7696,
+      "sha256": "d88b44cde93fa0f84cb3729d19d89ec695ffa88d5146e6ff578dfe3fbc94de14",
+      "read_at_utc": "2026-12-08T07:23:57.225Z"
+    },
+    {
+      "path": "pkg/runtime/orchestration/context_test.go",
+      "bytes": 4159,
+      "sha256": "ec4087691f08022152908156977f829bcbc065f9a18c36e41fca71c396dfd36d",
+      "read_at_utc": "2026-12-08T07:23:57.225Z"
+    },
+    {
+      "path": "C:/Users/Unkno/.agents/skills/brainstorming/SKILL.md",
+      "bytes": 15456,
+      "sha256": "74edf03ea6d24ef53db48677b93558d14a979bdf052ca3f57ecdca0c66791608",
+      "read_at_utc": "2026-12-08T07:23:57.225Z"
+    },
+    {
+      "path": "reality/continuation-properties-review-20261208.json",
+      "bytes": 59165,
+      "sha256": "1a1a1c5d7c360f81e4325d817a10228470f58323f424bcf22224b3833b5b9567",
+      "read_at_utc": "2026-12-08T07:26:27.513Z"
+    }
+  ],
+  "limitations": [
+    "Source readiness is not a compilation, race, passing-property or successful-mutant claim.",
+    "Cancellation assertions intentionally use standard-library parents; they do not cover custom context implementations with asynchronous cancellation propagation.",
+    "Finite deadline combinations do not establish a universal theorem or cover every historical bug.",
+    "The process did not freeze concurrent work; preservation hashes refer to named read points."
+  ],
+  "output": {
+    "path": "reality/continuation-properties-fix-20261208.json",
+    "creation": "Exclusive wx; prior evidence retained."
+  }
+}

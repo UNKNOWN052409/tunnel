@@ -1,0 +1,1809 @@
+{
+  "schema_version": 1,
+  "report_type": "continuation_doc_semantic_boundary",
+  "created_at": "2026-12-08T10:52:44.544Z",
+  "review_date": "2026-12-08",
+  "workspace": "D:/all project/network tunnel-latest",
+  "status": "STATIC_SEMANTIC_CLASSIFICATION_COMPLETE_NO_RUNTIME_VALIDATION",
+  "scope": {
+    "claim_documents": [
+      "docs/CONTRIBUTING.md",
+      "README.md",
+      "AGENTS.md",
+      "CLAUDE.md"
+    ],
+    "implementation": "tools/audit/run.py, tools/audit/common.py, tools/contracts/*.go, exact linked source entry points, and current contracts workflow",
+    "prior_inventory": "reality/evidence/doc-inventory-current-wave18-review.json",
+    "no_repeated_full_inventory": true,
+    "not_a_repository_wide_semantic_audit": true
+  },
+  "method": {
+    "segmentation": "Atomic assertions/obligations split within paragraphs and list lines; shared identical root claims carry both document source locations. Headings, blank lines and fence delimiters carry no extra assertion.",
+    "classification_definitions": {
+      "restates_code_or_types": "A concrete repository path, source declaration, command structure or factual reference description supported by inspected source/reference bytes; not a general behavior or deletion-benefit claim.",
+      "mechanically_enforceable": "An objective condition that can be checked by code/event provenance; verification explicitly distinguishes an existing check from a preserved rule with no checker found.",
+      "irreducible_judgment": "Human assessment of explanatory quality, relevance, approval, governance, resource/effort preference or whether further investigation is warranted; no claim it can never have partial mechanical support."
+    },
+    "verification_boundary": "Static inspection and local Node fs hashing only. Wired commands are not recorded as executed or passing. Unknowns remain explicit in every affected claim.",
+    "claim_record_count": 48,
+    "expanded_document_claim_count": 66,
+    "source_location_count": 68,
+    "category_counts": {
+      "restates_code_or_types": 11,
+      "mechanically_enforceable": 27,
+      "irreducible_judgment": 10
+    }
+  },
+  "newuserrootinstructions": {
+    "preserved": true,
+    "edits": [],
+    "files": [
+      {
+        "path": "AGENTS.md",
+        "bytes": 732,
+        "sha256": "dae26eb3d47dbdcb0697b327fcc5fdc00d10e26f4ce29fba65875c3cf201f3a5",
+        "claim_ids": [
+          "U01",
+          "U02",
+          "U03",
+          "U04",
+          "U05",
+          "U06",
+          "U07",
+          "U08",
+          "U09",
+          "U10",
+          "U11",
+          "U12",
+          "U13",
+          "U14",
+          "U15",
+          "U16",
+          "U17",
+          "U18"
+        ],
+        "claims": 18,
+        "semantic_lines": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      {
+        "path": "CLAUDE.md",
+        "bytes": 732,
+        "sha256": "dae26eb3d47dbdcb0697b327fcc5fdc00d10e26f4ce29fba65875c3cf201f3a5",
+        "claim_ids": [
+          "U01",
+          "U02",
+          "U03",
+          "U04",
+          "U05",
+          "U06",
+          "U07",
+          "U08",
+          "U09",
+          "U10",
+          "U11",
+          "U12",
+          "U13",
+          "U14",
+          "U15",
+          "U16",
+          "U17",
+          "U18"
+        ],
+        "claims": 18,
+        "semantic_lines": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      }
+    ],
+    "same_bytes": true,
+    "matches_wave18_inventory": true,
+    "authority": "User root instructions are classified without removal or weakening. Active task explicitly forbids shell; the documented local-shell exception was not used.",
+    "existing_context_check": "AGENTS.md is 732 bytes and statically below the 800-byte check at tools/contracts/main.go:428. CLAUDE.md is identical but is not checked by that branch. This is not a contracts-run pass."
+  },
+  "coverage": [
+    {
+      "path": "docs/CONTRIBUTING.md",
+      "bytes": 611,
+      "sha256": "b9fe93f04914943e6feec9e43fe2e2b669a244eb9b5968d6333ca96f18689762",
+      "claim_ids": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06",
+        "C07",
+        "C08",
+        "C09",
+        "C10"
+      ],
+      "claims": 10,
+      "semantic_lines": [
+        3,
+        5,
+        7,
+        9
+      ]
+    },
+    {
+      "path": "README.md",
+      "bytes": 962,
+      "sha256": "608d2d5599376faddbf04edb81e6b9bb3befff5525ffb7c031a9f28c20d2e8b7",
+      "claim_ids": [
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R05",
+        "R06",
+        "R07",
+        "R08",
+        "R09",
+        "R10",
+        "R11",
+        "R12",
+        "R13",
+        "R14",
+        "R15",
+        "R16",
+        "R17",
+        "R18",
+        "R19",
+        "R20"
+      ],
+      "claims": 20,
+      "semantic_lines": [
+        3,
+        5,
+        8,
+        9,
+        12,
+        14
+      ]
+    },
+    {
+      "path": "AGENTS.md",
+      "bytes": 732,
+      "sha256": "dae26eb3d47dbdcb0697b327fcc5fdc00d10e26f4ce29fba65875c3cf201f3a5",
+      "claim_ids": [
+        "U01",
+        "U02",
+        "U03",
+        "U04",
+        "U05",
+        "U06",
+        "U07",
+        "U08",
+        "U09",
+        "U10",
+        "U11",
+        "U12",
+        "U13",
+        "U14",
+        "U15",
+        "U16",
+        "U17",
+        "U18"
+      ],
+      "claims": 18,
+      "semantic_lines": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "path": "CLAUDE.md",
+      "bytes": 732,
+      "sha256": "dae26eb3d47dbdcb0697b327fcc5fdc00d10e26f4ce29fba65875c3cf201f3a5",
+      "claim_ids": [
+        "U01",
+        "U02",
+        "U03",
+        "U04",
+        "U05",
+        "U06",
+        "U07",
+        "U08",
+        "U09",
+        "U10",
+        "U11",
+        "U12",
+        "U13",
+        "U14",
+        "U15",
+        "U16",
+        "U17",
+        "U18"
+      ],
+      "claims": 18,
+      "semantic_lines": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    }
+  ],
+  "evidence_references": {
+    "runner_modes": {
+      "path": "tools/audit/run.py",
+      "line": 129,
+      "end_line": 149,
+      "sha256": "5c4161dd3d82621c6e76d6314f3ad18bf0c4ce86186d17fcdffa384940a22cb9",
+      "detail": "Argparse accepts check and fuzz; Python syntax is checked before dispatch."
+    },
+    "check_dispatch": {
+      "path": "tools/audit/run.py",
+      "line": 194,
+      "end_line": 215,
+      "sha256": "5c4161dd3d82621c6e76d6314f3ad18bf0c4ce86186d17fcdffa384940a22cb9",
+      "detail": "check invokes contracts, vet, build, all-package race tests, audit and reality Python unit tests; aggregates nonzero codes and emits a receipt."
+    },
+    "fuzz_dispatch": {
+      "path": "tools/audit/run.py",
+      "line": 17,
+      "end_line": 35,
+      "sha256": "5c4161dd3d82621c6e76d6314f3ad18bf0c4ce86186d17fcdffa384940a22cb9",
+      "detail": "Seventeen registered Go fuzz targets; actual target existence and runtime outcomes were not executed here."
+    },
+    "fuzz_bounds": {
+      "path": "tools/audit/run.py",
+      "line": 201,
+      "end_line": 215,
+      "sha256": "5c4161dd3d82621c6e76d6314f3ad18bf0c4ce86186d17fcdffa384940a22cb9",
+      "detail": "Each target uses -run=^$, anchored -fuzz, -fuzztime=5s, -timeout=30s, -parallel=2, outer process timeout and aggregate result code."
+    },
+    "toolchain": {
+      "path": "tools/audit/common.py",
+      "line": 49,
+      "end_line": 86,
+      "sha256": "0dfa73a7dffda992541e25af3308c9a22032c287a15e10bcffa08423ebecdf2f",
+      "detail": "Reads go directive, locates an exact matching Go version or downloads a checksum-verified Linux toolchain; installed tool availability is not established here."
+    },
+    "subprocess": {
+      "path": "tools/audit/common.py",
+      "line": 89,
+      "end_line": 105,
+      "sha256": "0dfa73a7dffda992541e25af3308c9a22032c287a15e10bcffa08423ebecdf2f",
+      "detail": "Subprocess timeout and captured stdout/stderr; writes result JSON and exact-byte source hashes."
+    },
+    "dependencies": {
+      "path": "tools/contracts/main.go",
+      "line": 343,
+      "end_line": 350,
+      "sha256": "fee893e5605cfb2a7c0c22c8da2a4961790dda589764139f9f70b3276a4f60ca",
+      "detail": "Requires go list -m all output to contain one whitespace token: the stdlib-only module policy."
+    },
+    "surface": {
+      "path": "tools/contracts/main.go",
+      "line": 30,
+      "end_line": 123,
+      "sha256": "fee893e5605cfb2a7c0c22c8da2a4961790dda589764139f9f70b3276a4f60ca",
+      "detail": "Canonical exported source-declaration projection below pkg; excludes bodies and private named struct fields; const groups hashed."
+    },
+    "evolution": {
+      "path": "tools/contracts/main.go",
+      "line": 147,
+      "end_line": 166,
+      "sha256": "fee893e5605cfb2a7c0c22c8da2a4961790dda589764139f9f70b3276a4f60ca",
+      "detail": "Rejects unknown/trailing policy JSON; policy is a local file, not a cryptographic maintainer approval."
+    },
+    "evolution_checks": {
+      "path": "tools/contracts/main.go",
+      "line": 227,
+      "end_line": 340,
+      "sha256": "fee893e5605cfb2a7c0c22c8da2a4961790dda589764139f9f70b3276a4f60ca",
+      "detail": "Exact baseline/before/after hashes, schema, unique symbols, optional expiry, and constrained additive struct fields; baseline declarations are compared, brand-new symbols absent from baseline are not rejected by that loop."
+    },
+    "baseline_write": {
+      "path": "tools/contracts/main.go",
+      "line": 343,
+      "end_line": 360,
+      "sha256": "fee893e5605cfb2a7c0c22c8da2a4961790dda589764139f9f70b3276a4f60ca",
+      "detail": "Explicit write-baseline branch writes the projected source API without verifying maintainer identity or approval."
+    },
+    "formatting": {
+      "path": "tools/contracts/main.go",
+      "line": 393,
+      "end_line": 424,
+      "sha256": "fee893e5605cfb2a7c0c22c8da2a4961790dda589764139f9f70b3276a4f60ca",
+      "detail": "Go formatting is enforced after CRLF normalization with exact-byte-hash exceptions from audit/format-debt.json; hidden directories and artifacts skipped."
+    },
+    "context_budget": {
+      "path": "tools/contracts/main.go",
+      "line": 428,
+      "end_line": 435,
+      "sha256": "fee893e5605cfb2a7c0c22c8da2a4961790dda589764139f9f70b3276a4f60ca",
+      "detail": "Only existing AGENTS.md length >800 bytes is rejected. Does not inspect instruction semantics, CLAUDE.md size, wrapper invocation, thermal state or concurrency."
+    },
+    "contracts_entry": {
+      "path": "tools/contracts/main.go",
+      "line": 439,
+      "end_line": 457,
+      "sha256": "fee893e5605cfb2a7c0c22c8da2a4961790dda589764139f9f70b3276a4f60ca",
+      "detail": "Existing contracts CLI flags and check call; no shell provenance or review-quality arguments."
+    },
+    "contract_negative_tests": {
+      "path": "tools/contracts/main_test.go",
+      "line": 82,
+      "end_line": 139,
+      "sha256": "35636932d68b327d9de9895cffb57a115173c58edd6501d2b250d01c7dac03ea",
+      "detail": "Named test source for formatting, changed formatting-debt hashes, root size, API and dead private declarations. Not executed in this task."
+    },
+    "evolution_negative_tests": {
+      "path": "tools/contracts/main_test.go",
+      "line": 202,
+      "end_line": 333,
+      "sha256": "35636932d68b327d9de9895cffb57a115173c58edd6501d2b250d01c7dac03ea",
+      "detail": "Named test sources for reviewed additions, stale pins, changed/removed fields and unknown/trailing JSON; not executed here."
+    },
+    "ci": {
+      "path": ".github/workflows/contracts.yml",
+      "line": 1,
+      "end_line": 26,
+      "sha256": "38b93cfa3d43d0c7455a6b02a373ad2cf426b159bcbc2025276c2fe6afa75d5d",
+      "detail": "Push/PR/manual workflow on self-hosted Windows ms-cluster; separate syntax, check, scheduler-affinity, fuzz ms-offload steps, no task-file batch."
+    },
+    "daemon": {
+      "path": "cmd/fabricd/main.go",
+      "line": 20,
+      "end_line": 20,
+      "sha256": "aa65384f06586628785bb744be0c629f6a9bc4f00e627868ed1985475300654f",
+      "detail": "Concrete main entry point; NewRuntimeBuilder used at line 69."
+    },
+    "daemon_builder": {
+      "path": "cmd/fabricd/main.go",
+      "line": 69,
+      "end_line": 96,
+      "sha256": "aa65384f06586628785bb744be0c629f6a9bc4f00e627868ed1985475300654f",
+      "detail": "Daemon constructs the API builder and calls initialization."
+    },
+    "runtime_builder": {
+      "path": "pkg/runtime/api/runtime.go",
+      "line": 48,
+      "end_line": 77,
+      "sha256": "7378d7ae7a19453f1d38deed796aecbcd23e22a0fd934b79ca8269837b7f9180",
+      "detail": "RuntimeBuilder declaration and NewRuntimeBuilder constructor."
+    },
+    "runtime_config": {
+      "path": "pkg/runtime/api/runtime.go",
+      "line": 300,
+      "end_line": 300,
+      "sha256": "7378d7ae7a19453f1d38deed796aecbcd23e22a0fd934b79ca8269837b7f9180",
+      "detail": "Runtime construction instantiates the actual config manager; this receipt does not audit all runtime behavior."
+    },
+    "module": {
+      "path": "go.mod",
+      "line": 1,
+      "end_line": 3,
+      "sha256": "0b21bb5aca481ff92d79fed81f18f9672549752650c048b6dcbd11b5abeefe0c",
+      "detail": "Module github.com/fabric/fabric-runtime; go 1.26.3. No separate toolchain directive."
+    },
+    "security_pointer": {
+      "path": "docs/SECURITY.md",
+      "line": 10,
+      "end_line": 16,
+      "sha256": "d2507650a276676df43c8aacb69ad6b5b60c94cfe18579c6458d0b1f17b8ead7",
+      "detail": "Existing disclosure policy tells users not to open public vulnerability issues and requests security-team email; operational compliance/response times not validated."
+    },
+    "governance_pointer": {
+      "path": "docs/RELEASE_GOVERNANCE.md",
+      "line": 1,
+      "end_line": 16,
+      "sha256": "8df6cd6680d11cc00e5aa45d26ee8fa678096362310c76bd704280eb67f6424b",
+      "detail": "Existing release-process document; actual approvals and release execution not checked."
+    },
+    "architecture_pointer": {
+      "path": "docs/ARCHITECTURE.md",
+      "line": 1,
+      "end_line": 16,
+      "sha256": "249242a7240a94ed134d9b1e3580126a946842308c133b9bbdaf73a897f44185",
+      "detail": "Existing architecture reference, not re-audited for correctness."
+    },
+    "risk_pointer": {
+      "path": "docs/PRODUCTION_RISK_REGISTER.md",
+      "line": 1,
+      "end_line": 16,
+      "sha256": "99a0960a3f0a8f312889bfb63ee7249841d66cb595bc57519e5caa3d75cd9426",
+      "detail": "Existing phase-18 risk reference, not verified as current risk state."
+    },
+    "operations_pointer": {
+      "path": "docs/OPERATIONS_RUNBOOK.md",
+      "line": 1,
+      "end_line": 16,
+      "sha256": "d6a065582b2b4d7b4503559a7c4bb7424db0bc9cc68eaeb1061088d93858223d",
+      "detail": "Existing runbook lists startup/shutdown/health/logging and other procedures; operational correctness not tested."
+    },
+    "report_boundary": {
+      "path": "audit/REPORT.md",
+      "line": 1,
+      "end_line": 15,
+      "sha256": "bffb719a3fc435ca01f1c623fe555c32ace30a512ac327addbe43f0b66c57b21",
+      "detail": "Labels itself historical, points to current result/index files, distinguishes lexical triage from semantic proof, and records blocked ablation/incomplete semantic and historical work."
+    },
+    "report_ablation": {
+      "path": "audit/REPORT.md",
+      "line": 180,
+      "end_line": 209,
+      "sha256": "bffb719a3fc435ca01f1c623fe555c32ace30a512ac327addbe43f0b66c57b21",
+      "detail": "Historical ablation status and remaining evidence limitations; underlying numerical/historical receipts not revalidated."
+    },
+    "lexical_inventory": {
+      "path": "reality/evidence/doc-inventory-current-wave18-review.json",
+      "line": 1,
+      "end_line": 1,
+      "sha256": "60ff4099029cb8d8014b34c95584f664e08633d72bb2181357d57dc2b561b351",
+      "detail": "Prior inventory explicitly says semantic_verification=false; used only for provenance and current root-instruction identity, no new repository inventory."
+    }
+  },
+  "claims": [
+    {
+      "id": "C01",
+      "sources": [
+        {
+          "path": "docs/CONTRIBUTING.md",
+          "line": 3
+        }
+      ],
+      "text": "Run ms-offload \"python3 tools/audit/run.py check\" for executable checks.",
+      "classification": "mechanically_enforceable",
+      "verification": "verified_static_wiring_runtime_unknown",
+      "evidence": [
+        "runner_modes",
+        "check_dispatch",
+        "ci"
+      ],
+      "reason": "The positional mode and downstream checks exist; success is determined by actual result codes.",
+      "limits": [
+        "ms-offload implementation and worker availability were not inspected or invoked."
+      ]
+    },
+    {
+      "id": "C02",
+      "sources": [
+        {
+          "path": "docs/CONTRIBUTING.md",
+          "line": 3
+        }
+      ],
+      "text": "Run ms-offload \"python3 tools/audit/run.py fuzz\" for bounded property fuzzing.",
+      "classification": "mechanically_enforceable",
+      "verification": "verified_static_wiring_runtime_unknown",
+      "evidence": [
+        "runner_modes",
+        "fuzz_dispatch",
+        "fuzz_bounds",
+        "ci"
+      ],
+      "reason": "The fuzz mode supplies bounded duration, target regex, per-process deadlines and parallelism.",
+      "limits": [
+        "No fuzz run or target-by-target property adequacy validation."
+      ]
+    },
+    {
+      "id": "C03",
+      "sources": [
+        {
+          "path": "docs/CONTRIBUTING.md",
+          "line": 5
+        }
+      ],
+      "text": "A pull request should explain observable problem.",
+      "classification": "irreducible_judgment",
+      "verification": "policy_preserved_no_semantic_approval_proof",
+      "evidence": [
+        "contracts_entry",
+        "check_dispatch",
+        "ci"
+      ],
+      "reason": "A reviewer must assess relevance, accuracy and sufficiency; passing code gates does not establish the quality of a PR explanation.",
+      "limits": []
+    },
+    {
+      "id": "C04",
+      "sources": [
+        {
+          "path": "docs/CONTRIBUTING.md",
+          "line": 5
+        }
+      ],
+      "text": "A pull request should explain resulting behavior.",
+      "classification": "irreducible_judgment",
+      "verification": "policy_preserved_no_semantic_approval_proof",
+      "evidence": [
+        "contracts_entry",
+        "check_dispatch",
+        "ci"
+      ],
+      "reason": "A reviewer must assess relevance, accuracy and sufficiency; passing code gates does not establish the quality of a PR explanation.",
+      "limits": []
+    },
+    {
+      "id": "C05",
+      "sources": [
+        {
+          "path": "docs/CONTRIBUTING.md",
+          "line": 5
+        }
+      ],
+      "text": "A pull request should explain verification.",
+      "classification": "irreducible_judgment",
+      "verification": "policy_preserved_no_semantic_approval_proof",
+      "evidence": [
+        "contracts_entry",
+        "check_dispatch",
+        "ci"
+      ],
+      "reason": "A reviewer must assess relevance, accuracy and sufficiency; passing code gates does not establish the quality of a PR explanation.",
+      "limits": []
+    },
+    {
+      "id": "C06",
+      "sources": [
+        {
+          "path": "docs/CONTRIBUTING.md",
+          "line": 5
+        }
+      ],
+      "text": "A pull request should explain any related FCTR finding.",
+      "classification": "irreducible_judgment",
+      "verification": "policy_preserved_no_semantic_approval_proof",
+      "evidence": [
+        "contracts_entry",
+        "check_dispatch",
+        "ci"
+      ],
+      "reason": "A reviewer must assess relevance, accuracy and sufficiency; passing code gates does not establish the quality of a PR explanation.",
+      "limits": []
+    },
+    {
+      "id": "C07",
+      "sources": [
+        {
+          "path": "docs/CONTRIBUTING.md",
+          "line": 5
+        }
+      ],
+      "text": "Changes to public contracts need maintainer review before updating the API baseline.",
+      "classification": "irreducible_judgment",
+      "verification": "partial_mechanical_boundary_human_approval_unknown",
+      "evidence": [
+        "surface",
+        "evolution",
+        "evolution_checks",
+        "baseline_write",
+        "evolution_negative_tests"
+      ],
+      "reason": "Existing gates bind source transitions to exact declarations/pins; maintainer identity, genuine review and compatibility acceptance remain governance judgments.",
+      "limits": [
+        "write-baseline has no maintainer authorization predicate; external branch-protection/CODEOWNERS settings were not verified."
+      ]
+    },
+    {
+      "id": "C08",
+      "sources": [
+        {
+          "path": "docs/CONTRIBUTING.md",
+          "line": 7
+        }
+      ],
+      "text": "Report security issues through SECURITY.md.",
+      "classification": "irreducible_judgment",
+      "verification": "reference_verified_actual_disclosure_unknown",
+      "evidence": [
+        "security_pointer"
+      ],
+      "reason": "The policy link resolves; choosing disclosure details and following a private process are human actions, not a repository correctness check.",
+      "limits": []
+    },
+    {
+      "id": "C09",
+      "sources": [
+        {
+          "path": "docs/CONTRIBUTING.md",
+          "line": 7
+        }
+      ],
+      "text": "Release decisions follow RELEASE_GOVERNANCE.md.",
+      "classification": "irreducible_judgment",
+      "verification": "reference_verified_actual_governance_unknown",
+      "evidence": [
+        "governance_pointer"
+      ],
+      "reason": "The linked approval process exists; actual release authorization and risk acceptance cannot be inferred from source gates.",
+      "limits": []
+    },
+    {
+      "id": "C10",
+      "sources": [
+        {
+          "path": "docs/CONTRIBUTING.md",
+          "line": 9
+        }
+      ],
+      "text": "The audit report records measured results and unresolved evidence gaps.",
+      "classification": "restates_code_or_types",
+      "verification": "verified_document_pointer_measurements_not_revalidated",
+      "evidence": [
+        "report_boundary",
+        "report_ablation"
+      ],
+      "reason": "This is a factual description of an existing evidence/reference document, not an independently reproduced measurement.",
+      "limits": [
+        "Historical results in the target report are not current-source pass claims."
+      ]
+    },
+    {
+      "id": "R01",
+      "sources": [
+        {
+          "path": "README.md",
+          "line": 3
+        }
+      ],
+      "text": "The repository is a Go transport-runtime project.",
+      "classification": "restates_code_or_types",
+      "verification": "verified_static",
+      "evidence": [
+        "module",
+        "daemon_builder",
+        "runtime_builder"
+      ],
+      "reason": "The Go module and named daemon/runtime builder support this narrow project description.",
+      "limits": []
+    },
+    {
+      "id": "R02",
+      "sources": [
+        {
+          "path": "README.md",
+          "line": 3
+        }
+      ],
+      "text": "The daemon starts in cmd/fabricd/main.go.",
+      "classification": "restates_code_or_types",
+      "verification": "verified_static",
+      "evidence": [
+        "daemon",
+        "daemon_builder"
+      ],
+      "reason": "A package main entry point and runtime construction are present at the named path.",
+      "limits": []
+    },
+    {
+      "id": "R03",
+      "sources": [
+        {
+          "path": "README.md",
+          "line": 3
+        }
+      ],
+      "text": "Runtime construction lives in pkg/runtime/api/runtime.go.",
+      "classification": "restates_code_or_types",
+      "verification": "verified_static",
+      "evidence": [
+        "runtime_builder",
+        "runtime_config"
+      ],
+      "reason": "The named file declares the builder and constructs runtime components.",
+      "limits": [
+        "This does not prove successful initialization of every component."
+      ]
+    },
+    {
+      "id": "R04",
+      "sources": [
+        {
+          "path": "README.md",
+          "line": 3
+        }
+      ],
+      "text": "The module and toolchain version are declared in go.mod.",
+      "classification": "restates_code_or_types",
+      "verification": "verified_static_with_terminology_limit",
+      "evidence": [
+        "module",
+        "toolchain"
+      ],
+      "reason": "go.mod declares the module and Go 1.26.3 directive; the audit helper selects that exact go version.",
+      "limits": [
+        "go.mod contains no separate toolchain directive; an installed/usable toolchain was not checked."
+      ]
+    },
+    {
+      "id": "R05",
+      "sources": [
+        {
+          "path": "README.md",
+          "line": 5
+        },
+        {
+          "path": "README.md",
+          "line": 8
+        }
+      ],
+      "text": "Run repository check gates on the cluster through ms-offload.",
+      "classification": "mechanically_enforceable",
+      "verification": "verified_static_wiring_execution_provenance_unknown",
+      "evidence": [
+        "runner_modes",
+        "check_dispatch",
+        "ci"
+      ],
+      "reason": "The README command matches the runner check mode and CI shell step.",
+      "limits": [
+        "Neither run.py nor contracts proves that every invocation was offloaded."
+      ]
+    },
+    {
+      "id": "R06",
+      "sources": [
+        {
+          "path": "README.md",
+          "line": 5
+        },
+        {
+          "path": "README.md",
+          "line": 9
+        }
+      ],
+      "text": "Run bounded fuzz gates on the cluster through ms-offload.",
+      "classification": "mechanically_enforceable",
+      "verification": "verified_static_wiring_execution_provenance_unknown",
+      "evidence": [
+        "runner_modes",
+        "fuzz_dispatch",
+        "fuzz_bounds",
+        "ci"
+      ],
+      "reason": "The README command matches the runner fuzz mode and CI shell step.",
+      "limits": []
+    },
+    {
+      "id": "R07",
+      "sources": [
+        {
+          "path": "README.md",
+          "line": 12
+        }
+      ],
+      "text": "These commands check the dependency policy.",
+      "classification": "mechanically_enforceable",
+      "verification": "verified_static_wiring_runtime_unknown",
+      "evidence": [
+        "dependencies",
+        "check_dispatch"
+      ],
+      "reason": "check invokes the contracts stdlib-only module policy.",
+      "limits": []
+    },
+    {
+      "id": "R08",
+      "sources": [
+        {
+          "path": "README.md",
+          "line": 12
+        }
+      ],
+      "text": "These commands check the source API baseline.",
+      "classification": "mechanically_enforceable",
+      "verification": "verified_static_wiring_runtime_unknown",
+      "evidence": [
+        "surface",
+        "evolution_checks",
+        "check_dispatch"
+      ],
+      "reason": "check invokes exact baseline declaration/evolution checks.",
+      "limits": [
+        "The projection is source-level, excludes bodies, and does not independently prove semantic or ABI compatibility; brand-new declarations absent from baseline are outside the comparison loop."
+      ]
+    },
+    {
+      "id": "R09",
+      "sources": [
+        {
+          "path": "README.md",
+          "line": 12
+        }
+      ],
+      "text": "These commands check formatting.",
+      "classification": "mechanically_enforceable",
+      "verification": "verified_static_wiring_runtime_unknown",
+      "evidence": [
+        "formatting",
+        "check_dispatch"
+      ],
+      "reason": "check invokes canonical Go formatting with exact-hash accepted debt.",
+      "limits": [
+        "It does not require zero historical formatting debt or enforce prose formatting."
+      ]
+    },
+    {
+      "id": "R10",
+      "sources": [
+        {
+          "path": "README.md",
+          "line": 12
+        }
+      ],
+      "text": "These commands check build.",
+      "classification": "mechanically_enforceable",
+      "verification": "verified_static_wiring_runtime_unknown",
+      "evidence": [
+        "check_dispatch"
+      ],
+      "reason": "check dispatches go build ./....",
+      "limits": []
+    },
+    {
+      "id": "R11",
+      "sources": [
+        {
+          "path": "README.md",
+          "line": 12
+        }
+      ],
+      "text": "These commands check vet.",
+      "classification": "mechanically_enforceable",
+      "verification": "verified_static_wiring_runtime_unknown",
+      "evidence": [
+        "check_dispatch"
+      ],
+      "reason": "check dispatches go vet ./....",
+      "limits": []
+    },
+    {
+      "id": "R12",
+      "sources": [
+        {
+          "path": "README.md",
+          "line": 12
+        }
+      ],
+      "text": "These commands check regression tests.",
+      "classification": "mechanically_enforceable",
+      "verification": "verified_static_wiring_runtime_unknown",
+      "evidence": [
+        "check_dispatch"
+      ],
+      "reason": "check dispatches Go all-package race tests and audit/reality Python unittest discovery.",
+      "limits": [
+        "A green exit alone is not evidence that every historical failure has a meaningful regression oracle."
+      ]
+    },
+    {
+      "id": "R13",
+      "sources": [
+        {
+          "path": "README.md",
+          "line": 12
+        }
+      ],
+      "text": "These commands check race detection.",
+      "classification": "mechanically_enforceable",
+      "verification": "verified_static_wiring_runtime_unknown",
+      "evidence": [
+        "check_dispatch"
+      ],
+      "reason": "Go test is dispatched with -race -count=1 and an explicit timeout.",
+      "limits": []
+    },
+    {
+      "id": "R14",
+      "sources": [
+        {
+          "path": "README.md",
+          "line": 12
+        }
+      ],
+      "text": "These commands check bounded fuzz properties.",
+      "classification": "mechanically_enforceable",
+      "verification": "verified_static_wiring_runtime_unknown",
+      "evidence": [
+        "fuzz_dispatch",
+        "fuzz_bounds"
+      ],
+      "reason": "fuzz mode explicitly dispatches seventeen named targets with bounded fuzz time.",
+      "limits": [
+        "Runtime execution and target property strength remain unverified here."
+      ]
+    },
+    {
+      "id": "R15",
+      "sources": [
+        {
+          "path": "README.md",
+          "line": 12
+        }
+      ],
+      "text": "Contributing describes review and disclosure procedures.",
+      "classification": "restates_code_or_types",
+      "verification": "verified_document_pointer",
+      "evidence": [
+        "security_pointer",
+        "governance_pointer"
+      ],
+      "reason": "docs/CONTRIBUTING.md lines 5-7 contain the named review/disclosure pointers.",
+      "limits": []
+    },
+    {
+      "id": "R16",
+      "sources": [
+        {
+          "path": "README.md",
+          "line": 14
+        }
+      ],
+      "text": "Architecture provides domain reference.",
+      "classification": "restates_code_or_types",
+      "verification": "reference_exists_correctness_unknown",
+      "evidence": [
+        "architecture_pointer"
+      ],
+      "reason": "The named linked reference exists and has the described subject; the entire linked document is outside this four-document semantic review.",
+      "limits": [
+        "No blanket current-correctness claim about the reference contents."
+      ]
+    },
+    {
+      "id": "R17",
+      "sources": [
+        {
+          "path": "README.md",
+          "line": 14
+        }
+      ],
+      "text": "The risk register provides domain/risk reference.",
+      "classification": "restates_code_or_types",
+      "verification": "reference_exists_correctness_unknown",
+      "evidence": [
+        "risk_pointer"
+      ],
+      "reason": "The named linked reference exists and has the described subject; the entire linked document is outside this four-document semantic review.",
+      "limits": [
+        "No blanket current-correctness claim about the reference contents."
+      ]
+    },
+    {
+      "id": "R18",
+      "sources": [
+        {
+          "path": "README.md",
+          "line": 14
+        }
+      ],
+      "text": "Operations provides operational reference.",
+      "classification": "restates_code_or_types",
+      "verification": "reference_exists_correctness_unknown",
+      "evidence": [
+        "operations_pointer"
+      ],
+      "reason": "The named linked reference exists and has the described subject; the entire linked document is outside this four-document semantic review.",
+      "limits": [
+        "No blanket current-correctness claim about the reference contents."
+      ]
+    },
+    {
+      "id": "R19",
+      "sources": [
+        {
+          "path": "README.md",
+          "line": 14
+        }
+      ],
+      "text": "The audit report distinguishes measured behavior from historical completion claims.",
+      "classification": "restates_code_or_types",
+      "verification": "verified_document_boundary_measurements_unknown",
+      "evidence": [
+        "report_boundary",
+        "report_ablation"
+      ],
+      "reason": "The target explicitly labels historical/current evidence boundaries and unresolved claims.",
+      "limits": [
+        "The report contents are not substituted for independently read current result receipts."
+      ]
+    },
+    {
+      "id": "R20",
+      "sources": [
+        {
+          "path": "README.md",
+          "line": 14
+        }
+      ],
+      "text": "The audit report records instruction ablation status.",
+      "classification": "restates_code_or_types",
+      "verification": "verified_historical_status_pointer_current_state_unknown",
+      "evidence": [
+        "report_boundary",
+        "report_ablation"
+      ],
+      "reason": "The report contains a blocked historical ablation section and says no causal/retention conclusion follows.",
+      "limits": [
+        "No ablation, inference, score, retention benefit or auth state verified in this task."
+      ]
+    },
+    {
+      "id": "U01",
+      "sources": [
+        {
+          "path": "AGENTS.md",
+          "line": 2
+        },
+        {
+          "path": "CLAUDE.md",
+          "line": 2
+        }
+      ],
+      "text": "Keep file reads local.",
+      "classification": "mechanically_enforceable",
+      "verification": "user_policy_preserved_current_enforcement_not_found",
+      "evidence": [
+        "context_budget",
+        "contracts_entry",
+        "check_dispatch",
+        "ci"
+      ],
+      "reason": "The rule has an objective event/provenance condition and can be enforced by an execution wrapper or event validator; no such enforcement appears in the inspected contracts/runner/workflow. It remains user authority and is preserved.",
+      "limits": []
+    },
+    {
+      "id": "U02",
+      "sources": [
+        {
+          "path": "AGENTS.md",
+          "line": 2
+        },
+        {
+          "path": "CLAUDE.md",
+          "line": 2
+        }
+      ],
+      "text": "Keep file edits local.",
+      "classification": "mechanically_enforceable",
+      "verification": "user_policy_preserved_current_enforcement_not_found",
+      "evidence": [
+        "context_budget",
+        "contracts_entry",
+        "check_dispatch",
+        "ci"
+      ],
+      "reason": "The rule has an objective event/provenance condition and can be enforced by an execution wrapper or event validator; no such enforcement appears in the inspected contracts/runner/workflow. It remains user authority and is preserved.",
+      "limits": []
+    },
+    {
+      "id": "U03",
+      "sources": [
+        {
+          "path": "AGENTS.md",
+          "line": 2
+        },
+        {
+          "path": "CLAUDE.md",
+          "line": 2
+        }
+      ],
+      "text": "Run shell via ms-offload \"<command>\".",
+      "classification": "mechanically_enforceable",
+      "verification": "user_policy_preserved_current_enforcement_not_found",
+      "evidence": [
+        "context_budget",
+        "contracts_entry",
+        "check_dispatch",
+        "ci"
+      ],
+      "reason": "The rule has an objective event/provenance condition and can be enforced by an execution wrapper or event validator; no such enforcement appears in the inspected contracts/runner/workflow. It remains user authority and is preserved.",
+      "limits": []
+    },
+    {
+      "id": "U04",
+      "sources": [
+        {
+          "path": "AGENTS.md",
+          "line": 3
+        },
+        {
+          "path": "CLAUDE.md",
+          "line": 3
+        }
+      ],
+      "text": "Only when the thermal flag is absent and no projects/agents are concurrent, a single read-only check under 15 seconds may run locally.",
+      "classification": "mechanically_enforceable",
+      "verification": "user_policy_preserved_current_enforcement_not_found",
+      "evidence": [
+        "context_budget",
+        "contracts_entry",
+        "check_dispatch",
+        "ci"
+      ],
+      "reason": "The rule has an objective event/provenance condition and can be enforced by an execution wrapper or event validator; no such enforcement appears in the inspected contracts/runner/workflow. It remains user authority and is preserved.",
+      "limits": [
+        "The flag location and >=80 C / >=60% CPU producer semantics are unknown; host telemetry/wrapper implementation was not inspected.",
+        "The active user instruction for this task allows local Node fs only and forbids shell execution; the document exception was not invoked."
+      ]
+    },
+    {
+      "id": "U05",
+      "sources": [
+        {
+          "path": "AGENTS.md",
+          "line": 3
+        },
+        {
+          "path": "CLAUDE.md",
+          "line": 3
+        }
+      ],
+      "text": "At the thermal/CPU flag or with concurrency, offload all nontrivial or batched work immediately.",
+      "classification": "mechanically_enforceable",
+      "verification": "user_policy_preserved_current_enforcement_not_found",
+      "evidence": [
+        "context_budget",
+        "contracts_entry",
+        "check_dispatch",
+        "ci"
+      ],
+      "reason": "The rule has an objective event/provenance condition and can be enforced by an execution wrapper or event validator; no such enforcement appears in the inspected contracts/runner/workflow. It remains user authority and is preserved.",
+      "limits": [
+        "The flag location and >=80 C / >=60% CPU producer semantics are unknown; host telemetry/wrapper implementation was not inspected.",
+        "The active user instruction for this task allows local Node fs only and forbids shell execution; the document exception was not invoked."
+      ]
+    },
+    {
+      "id": "U06",
+      "sources": [
+        {
+          "path": "AGENTS.md",
+          "line": 4
+        },
+        {
+          "path": "CLAUDE.md",
+          "line": 4
+        }
+      ],
+      "text": "Keep Windows-only Win32/GUI/.exe contracts local.",
+      "classification": "mechanically_enforceable",
+      "verification": "user_policy_preserved_current_enforcement_not_found",
+      "evidence": [
+        "context_budget",
+        "contracts_entry",
+        "check_dispatch",
+        "ci"
+      ],
+      "reason": "The rule has an objective event/provenance condition and can be enforced by an execution wrapper or event validator; no such enforcement appears in the inspected contracts/runner/workflow. It remains user authority and is preserved.",
+      "limits": [
+        "Platform eligibility needs contract metadata or review; Linux command gates do not prove Windows-only contract coverage."
+      ]
+    },
+    {
+      "id": "U07",
+      "sources": [
+        {
+          "path": "AGENTS.md",
+          "line": 4
+        },
+        {
+          "path": "CLAUDE.md",
+          "line": 4
+        }
+      ],
+      "text": "Always offload builds and compiles.",
+      "classification": "mechanically_enforceable",
+      "verification": "user_policy_preserved_current_enforcement_not_found",
+      "evidence": [
+        "context_budget",
+        "contracts_entry",
+        "check_dispatch",
+        "ci"
+      ],
+      "reason": "The rule has an objective event/provenance condition and can be enforced by an execution wrapper or event validator; no such enforcement appears in the inspected contracts/runner/workflow. It remains user authority and is preserved.",
+      "limits": []
+    },
+    {
+      "id": "U08",
+      "sources": [
+        {
+          "path": "AGENTS.md",
+          "line": 4
+        },
+        {
+          "path": "CLAUDE.md",
+          "line": 4
+        }
+      ],
+      "text": "Always offload suites and heavy scripts.",
+      "classification": "mechanically_enforceable",
+      "verification": "user_policy_preserved_current_enforcement_not_found",
+      "evidence": [
+        "context_budget",
+        "contracts_entry",
+        "check_dispatch",
+        "ci"
+      ],
+      "reason": "The rule has an objective event/provenance condition and can be enforced by an execution wrapper or event validator; no such enforcement appears in the inspected contracts/runner/workflow. It remains user authority and is preserved.",
+      "limits": [
+        "Whether an arbitrary script is heavy requires a resource estimate or conservative policy."
+      ]
+    },
+    {
+      "id": "U09",
+      "sources": [
+        {
+          "path": "AGENTS.md",
+          "line": 4
+        },
+        {
+          "path": "CLAUDE.md",
+          "line": 4
+        }
+      ],
+      "text": "Use -NoSync only when source is unchanged.",
+      "classification": "mechanically_enforceable",
+      "verification": "user_policy_preserved_current_enforcement_not_found",
+      "evidence": [
+        "context_budget",
+        "contracts_entry",
+        "check_dispatch",
+        "ci"
+      ],
+      "reason": "The rule has an objective event/provenance condition and can be enforced by an execution wrapper or event validator; no such enforcement appears in the inspected contracts/runner/workflow. It remains user authority and is preserved.",
+      "limits": []
+    },
+    {
+      "id": "U10",
+      "sources": [
+        {
+          "path": "AGENTS.md",
+          "line": 5
+        },
+        {
+          "path": "CLAUDE.md",
+          "line": 5
+        }
+      ],
+      "text": "Batch two or more independent checks in one ms-offload \"msc rs batch --tasks-file tasks.txt\" call.",
+      "classification": "mechanically_enforceable",
+      "verification": "user_policy_preserved_current_enforcement_not_found",
+      "evidence": [
+        "context_budget",
+        "contracts_entry",
+        "check_dispatch",
+        "ci"
+      ],
+      "reason": "The rule has an objective event/provenance condition and can be enforced by an execution wrapper or event validator; no such enforcement appears in the inspected contracts/runner/workflow. It remains user authority and is preserved.",
+      "limits": [
+        "Current CI dispatches independent check/fuzz commands in separate steps; see GAP-CI-BATCH."
+      ]
+    },
+    {
+      "id": "U11",
+      "sources": [
+        {
+          "path": "AGENTS.md",
+          "line": 5
+        },
+        {
+          "path": "CLAUDE.md",
+          "line": 5
+        }
+      ],
+      "text": "Discover eligible nodes before dispatch.",
+      "classification": "mechanically_enforceable",
+      "verification": "user_policy_preserved_current_enforcement_not_found",
+      "evidence": [
+        "context_budget",
+        "contracts_entry",
+        "check_dispatch",
+        "ci"
+      ],
+      "reason": "The rule has an objective event/provenance condition and can be enforced by an execution wrapper or event validator; no such enforcement appears in the inspected contracts/runner/workflow. It remains user authority and is preserved.",
+      "limits": [
+        "Actual cluster discovery and available-node count are unknown; no cluster command was run."
+      ]
+    },
+    {
+      "id": "U12",
+      "sources": [
+        {
+          "path": "AGENTS.md",
+          "line": 5
+        },
+        {
+          "path": "CLAUDE.md",
+          "line": 5
+        }
+      ],
+      "text": "Do not assume a fixed 20-node pool.",
+      "classification": "mechanically_enforceable",
+      "verification": "user_policy_preserved_current_enforcement_not_found",
+      "evidence": [
+        "context_budget",
+        "contracts_entry",
+        "check_dispatch",
+        "ci"
+      ],
+      "reason": "The rule has an objective event/provenance condition and can be enforced by an execution wrapper or event validator; no such enforcement appears in the inspected contracts/runner/workflow. It remains user authority and is preserved.",
+      "limits": [
+        "Actual cluster discovery and available-node count are unknown; no cluster command was run."
+      ]
+    },
+    {
+      "id": "U13",
+      "sources": [
+        {
+          "path": "AGENTS.md",
+          "line": 5
+        },
+        {
+          "path": "CLAUDE.md",
+          "line": 5
+        }
+      ],
+      "text": "Retrieve artifacts with ms-pull.",
+      "classification": "mechanically_enforceable",
+      "verification": "user_policy_preserved_current_enforcement_not_found",
+      "evidence": [
+        "context_budget",
+        "contracts_entry",
+        "check_dispatch",
+        "ci"
+      ],
+      "reason": "The rule has an objective event/provenance condition and can be enforced by an execution wrapper or event validator; no such enforcement appears in the inspected contracts/runner/workflow. It remains user authority and is preserved.",
+      "limits": [
+        "ms-pull availability and current artifact-copy safety are unknown; this task retrieved no remote output."
+      ]
+    },
+    {
+      "id": "U14",
+      "sources": [
+        {
+          "path": "AGENTS.md",
+          "line": 6
+        },
+        {
+          "path": "CLAUDE.md",
+          "line": 6
+        }
+      ],
+      "text": "Never loop-retry a failed offload.",
+      "classification": "mechanically_enforceable",
+      "verification": "user_policy_preserved_current_enforcement_not_found",
+      "evidence": [
+        "context_budget",
+        "contracts_entry",
+        "check_dispatch",
+        "ci"
+      ],
+      "reason": "The rule has an objective event/provenance condition and can be enforced by an execution wrapper or event validator; no such enforcement appears in the inspected contracts/runner/workflow. It remains user authority and is preserved.",
+      "limits": []
+    },
+    {
+      "id": "U15",
+      "sources": [
+        {
+          "path": "AGENTS.md",
+          "line": 6
+        },
+        {
+          "path": "CLAUDE.md",
+          "line": 6
+        }
+      ],
+      "text": "Read three to five required inputs before editing.",
+      "classification": "mechanically_enforceable",
+      "verification": "user_policy_preserved_current_enforcement_not_found",
+      "evidence": [
+        "context_budget",
+        "contracts_entry",
+        "check_dispatch",
+        "ci"
+      ],
+      "reason": "The rule has an objective event/provenance condition and can be enforced by an execution wrapper or event validator; no such enforcement appears in the inspected contracts/runner/workflow. It remains user authority and is preserved.",
+      "limits": []
+    },
+    {
+      "id": "U16",
+      "sources": [
+        {
+          "path": "AGENTS.md",
+          "line": 6
+        },
+        {
+          "path": "CLAUDE.md",
+          "line": 6
+        }
+      ],
+      "text": "Fail fast.",
+      "classification": "irreducible_judgment",
+      "verification": "user_policy_preserved_no_runtime_quality_proof",
+      "evidence": [
+        "context_budget",
+        "contracts_entry"
+      ],
+      "reason": "Which failure invalidates dependent work versus permits a useful independent action requires task judgment; the separate no-loop-retry prohibition is classified mechanically.",
+      "limits": []
+    },
+    {
+      "id": "U17",
+      "sources": [
+        {
+          "path": "AGENTS.md",
+          "line": 6
+        },
+        {
+          "path": "CLAUDE.md",
+          "line": 6
+        }
+      ],
+      "text": "Use High/Max/Ultra quality.",
+      "classification": "irreducible_judgment",
+      "verification": "user_policy_preserved_no_runtime_quality_proof",
+      "evidence": [
+        "context_budget",
+        "contracts_entry"
+      ],
+      "reason": "Quality tiers express an effort/outcome preference; the inspected tooling has no objective quality score or model-setting proof.",
+      "limits": []
+    },
+    {
+      "id": "U18",
+      "sources": [
+        {
+          "path": "AGENTS.md",
+          "line": 6
+        },
+        {
+          "path": "CLAUDE.md",
+          "line": 6
+        }
+      ],
+      "text": "Avoid audit loops.",
+      "classification": "irreducible_judgment",
+      "verification": "user_policy_preserved_no_runtime_quality_proof",
+      "evidence": [
+        "context_budget",
+        "contracts_entry"
+      ],
+      "reason": "Whether an additional read resolves a new uncertainty or repeats work requires scope judgment; the separate read-count preference is mechanically countable.",
+      "limits": []
+    }
+  ],
+  "objective_gaps": [
+    {
+      "id": "GAP-CI-BATCH",
+      "status": "CONFIRMED_STATIC_POLICY_DISPATCH_MISMATCH_NO_RUNTIME_FAILURE_CLAIM",
+      "requirement": [
+        {
+          "path": "AGENTS.md",
+          "line": 5
+        },
+        {
+          "path": "CLAUDE.md",
+          "line": 5
+        }
+      ],
+      "implementation": [
+        "ci",
+        "check_dispatch"
+      ],
+      "example": "The sole inspected workflow has separate ms-offload syntax/check/scheduler-affinity/fuzz steps at lines 17/20/23/26, with no msc rs batch --tasks-file invocation. Independently eligible check and fuzz work is not submitted as one task-file batch. Within check, contracts/vet/build/race commands are also dispatched serially in the for loop at run.py:208-209.",
+      "boundary": "This is a current user execution-policy integration gap, not proof that a CI job has failed or that the underlying checks are unsound. Syntax-first dependency does not justify treating every later check as dependent. No workflow edit made."
+    },
+    {
+      "id": "GAP-MAINTAINER-APPROVAL-PROOF",
+      "status": "CONFIRMED_LOCAL_GUARD_BOUNDARY_EXTERNAL_REVIEW_UNKNOWN",
+      "requirement": [
+        {
+          "path": "docs/CONTRIBUTING.md",
+          "line": 5
+        }
+      ],
+      "implementation": [
+        "evolution",
+        "evolution_checks",
+        "baseline_write",
+        "ci"
+      ],
+      "example": "The write-baseline branch at tools/contracts/main.go:355-360 writes the projected API without an approval identity/check. Evolution policy checks exact declarations and nonempty reason/impact fields, not who reviewed them.",
+      "boundary": "Maintainer review remains a preserved governance obligation. Branch protection, repository permissions, CODEOWNERS and actual approvals are outside this read-only inspection; no authorization bypass or policy violation is asserted."
+    }
+  ],
+  "command_assessment": {
+    "documented_commands": [
+      {
+        "argv": [
+          "python3",
+          "tools/audit/run.py",
+          "check"
+        ],
+        "outer_wrapper": "ms-offload",
+        "entry_point": "verified_static",
+        "actual_execution": "not_run"
+      },
+      {
+        "argv": [
+          "python3",
+          "tools/audit/run.py",
+          "fuzz"
+        ],
+        "outer_wrapper": "ms-offload",
+        "entry_point": "verified_static",
+        "actual_execution": "not_run"
+      }
+    ],
+    "proven_broken_command": null,
+    "reason": "No execution was authorized or performed. Both documented positional modes and command wiring exist, so this receipt does not call either command broken. It identifies the objective current CI batching gap instead.",
+    "unknown_prerequisites": [
+      "ms-offload/msc/ms-pull wrapper implementation and availability",
+      "worker eligibility, live node count and thermal-flag producer behavior",
+      "self-hosted CI runner availability and action resolution",
+      "actual Go/Python toolchain execution and named target success"
+    ]
+  },
+  "unknowns": [
+    "A lexical inventory is not proof of semantic classification, redundancy or enforcement; this receipt is limited to the four named current docs.",
+    "No current gate/CI success, fuzz adequacy, regression completeness, release authorization, historical numerical result or operational reference correctness was independently executed/validated.",
+    "run.py aggregates check results; that does not establish meaningful assertions for every historical finding.",
+    "The root instruction semantics are not validated by the 800-byte AGENTS-only size check.",
+    "Host wrapper enforcement and external repository review settings were not inspected.",
+    "Linked audit report is historical; its measured values and blocked-model status were not replayed or promoted to new actual claims."
+  ],
+  "source_manifest": [
+    {
+      "path": ".github/workflows/contracts.yml",
+      "bytes": 923,
+      "sha256": "38b93cfa3d43d0c7455a6b02a373ad2cf426b159bcbc2025276c2fe6afa75d5d"
+    },
+    {
+      "path": "AGENTS.md",
+      "bytes": 732,
+      "sha256": "dae26eb3d47dbdcb0697b327fcc5fdc00d10e26f4ce29fba65875c3cf201f3a5"
+    },
+    {
+      "path": "CLAUDE.md",
+      "bytes": 732,
+      "sha256": "dae26eb3d47dbdcb0697b327fcc5fdc00d10e26f4ce29fba65875c3cf201f3a5"
+    },
+    {
+      "path": "README.md",
+      "bytes": 962,
+      "sha256": "608d2d5599376faddbf04edb81e6b9bb3befff5525ffb7c031a9f28c20d2e8b7"
+    },
+    {
+      "path": "audit/REPORT.md",
+      "bytes": 22130,
+      "sha256": "bffb719a3fc435ca01f1c623fe555c32ace30a512ac327addbe43f0b66c57b21"
+    },
+    {
+      "path": "cmd/fabricd/main.go",
+      "bytes": 4722,
+      "sha256": "aa65384f06586628785bb744be0c629f6a9bc4f00e627868ed1985475300654f"
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "bytes": 164993,
+      "sha256": "249242a7240a94ed134d9b1e3580126a946842308c133b9bbdaf73a897f44185"
+    },
+    {
+      "path": "docs/CONTRIBUTING.md",
+      "bytes": 611,
+      "sha256": "b9fe93f04914943e6feec9e43fe2e2b669a244eb9b5968d6333ca96f18689762"
+    },
+    {
+      "path": "docs/OPERATIONS_RUNBOOK.md",
+      "bytes": 6577,
+      "sha256": "d6a065582b2b4d7b4503559a7c4bb7424db0bc9cc68eaeb1061088d93858223d"
+    },
+    {
+      "path": "docs/PRODUCTION_RISK_REGISTER.md",
+      "bytes": 14983,
+      "sha256": "99a0960a3f0a8f312889bfb63ee7249841d66cb595bc57519e5caa3d75cd9426"
+    },
+    {
+      "path": "docs/RELEASE_GOVERNANCE.md",
+      "bytes": 6812,
+      "sha256": "8df6cd6680d11cc00e5aa45d26ee8fa678096362310c76bd704280eb67f6424b"
+    },
+    {
+      "path": "docs/SECURITY.md",
+      "bytes": 3258,
+      "sha256": "d2507650a276676df43c8aacb69ad6b5b60c94cfe18579c6458d0b1f17b8ead7"
+    },
+    {
+      "path": "go.mod",
+      "bytes": 51,
+      "sha256": "0b21bb5aca481ff92d79fed81f18f9672549752650c048b6dcbd11b5abeefe0c"
+    },
+    {
+      "path": "pkg/runtime/api/runtime.go",
+      "bytes": 52517,
+      "sha256": "7378d7ae7a19453f1d38deed796aecbcd23e22a0fd934b79ca8269837b7f9180"
+    },
+    {
+      "path": "reality/evidence/doc-inventory-current-wave18-review.json",
+      "bytes": 160571,
+      "sha256": "60ff4099029cb8d8014b34c95584f664e08633d72bb2181357d57dc2b561b351"
+    },
+    {
+      "path": "tools/audit/common.py",
+      "bytes": 4760,
+      "sha256": "0dfa73a7dffda992541e25af3308c9a22032c287a15e10bcffa08423ebecdf2f"
+    },
+    {
+      "path": "tools/audit/run.py",
+      "bytes": 13050,
+      "sha256": "5c4161dd3d82621c6e76d6314f3ad18bf0c4ce86186d17fcdffa384940a22cb9"
+    },
+    {
+      "path": "tools/contracts/dead.go",
+      "bytes": 2052,
+      "sha256": "bb756f2903e044bec694496b7de1b03e2cafbb7a5e80787f2f6c02ddfe2e44e9"
+    },
+    {
+      "path": "tools/contracts/main.go",
+      "bytes": 14034,
+      "sha256": "fee893e5605cfb2a7c0c22c8da2a4961790dda589764139f9f70b3276a4f60ca"
+    },
+    {
+      "path": "tools/contracts/main_test.go",
+      "bytes": 17018,
+      "sha256": "35636932d68b327d9de9895cffb57a115173c58edd6501d2b250d01c7dac03ea"
+    }
+  ],
+  "source_manifest_sha256": "7220d2d60ccf35d4eb434489977c521474ae66eee74523d75b3d6db6f28237c5",
+  "source_manifest_hash_algorithm": "SHA-256 of UTF-8 JSON.stringify(source_manifest) in the listed path order; source file hashes cover exact bytes.",
+  "source_drift_check": {
+    "performed_once": true,
+    "all_unchanged": true,
+    "results": [
+      {
+        "path": ".github/workflows/contracts.yml",
+        "sha256_at_review": "38b93cfa3d43d0c7455a6b02a373ad2cf426b159bcbc2025276c2fe6afa75d5d",
+        "sha256_at_freeze": "38b93cfa3d43d0c7455a6b02a373ad2cf426b159bcbc2025276c2fe6afa75d5d",
+        "unchanged": true
+      },
+      {
+        "path": "AGENTS.md",
+        "sha256_at_review": "dae26eb3d47dbdcb0697b327fcc5fdc00d10e26f4ce29fba65875c3cf201f3a5",
+        "sha256_at_freeze": "dae26eb3d47dbdcb0697b327fcc5fdc00d10e26f4ce29fba65875c3cf201f3a5",
+        "unchanged": true
+      },
+      {
+        "path": "CLAUDE.md",
+        "sha256_at_review": "dae26eb3d47dbdcb0697b327fcc5fdc00d10e26f4ce29fba65875c3cf201f3a5",
+        "sha256_at_freeze": "dae26eb3d47dbdcb0697b327fcc5fdc00d10e26f4ce29fba65875c3cf201f3a5",
+        "unchanged": true
+      },
+      {
+        "path": "README.md",
+        "sha256_at_review": "608d2d5599376faddbf04edb81e6b9bb3befff5525ffb7c031a9f28c20d2e8b7",
+        "sha256_at_freeze": "608d2d5599376faddbf04edb81e6b9bb3befff5525ffb7c031a9f28c20d2e8b7",
+        "unchanged": true
+      },
+      {
+        "path": "audit/REPORT.md",
+        "sha256_at_review": "bffb719a3fc435ca01f1c623fe555c32ace30a512ac327addbe43f0b66c57b21",
+        "sha256_at_freeze": "bffb719a3fc435ca01f1c623fe555c32ace30a512ac327addbe43f0b66c57b21",
+        "unchanged": true
+      },
+      {
+        "path": "cmd/fabricd/main.go",
+        "sha256_at_review": "aa65384f06586628785bb744be0c629f6a9bc4f00e627868ed1985475300654f",
+        "sha256_at_freeze": "aa65384f06586628785bb744be0c629f6a9bc4f00e627868ed1985475300654f",
+        "unchanged": true
+      },
+      {
+        "path": "docs/ARCHITECTURE.md",
+        "sha256_at_review": "249242a7240a94ed134d9b1e3580126a946842308c133b9bbdaf73a897f44185",
+        "sha256_at_freeze": "249242a7240a94ed134d9b1e3580126a946842308c133b9bbdaf73a897f44185",
+        "unchanged": true
+      },
+      {
+        "path": "docs/CONTRIBUTING.md",
+        "sha256_at_review": "b9fe93f04914943e6feec9e43fe2e2b669a244eb9b5968d6333ca96f18689762",
+        "sha256_at_freeze": "b9fe93f04914943e6feec9e43fe2e2b669a244eb9b5968d6333ca96f18689762",
+        "unchanged": true
+      },
+      {
+        "path": "docs/OPERATIONS_RUNBOOK.md",
+        "sha256_at_review": "d6a065582b2b4d7b4503559a7c4bb7424db0bc9cc68eaeb1061088d93858223d",
+        "sha256_at_freeze": "d6a065582b2b4d7b4503559a7c4bb7424db0bc9cc68eaeb1061088d93858223d",
+        "unchanged": true
+      },
+      {
+        "path": "docs/PRODUCTION_RISK_REGISTER.md",
+        "sha256_at_review": "99a0960a3f0a8f312889bfb63ee7249841d66cb595bc57519e5caa3d75cd9426",
+        "sha256_at_freeze": "99a0960a3f0a8f312889bfb63ee7249841d66cb595bc57519e5caa3d75cd9426",
+        "unchanged": true
+      },
+      {
+        "path": "docs/RELEASE_GOVERNANCE.md",
+        "sha256_at_review": "8df6cd6680d11cc00e5aa45d26ee8fa678096362310c76bd704280eb67f6424b",
+        "sha256_at_freeze": "8df6cd6680d11cc00e5aa45d26ee8fa678096362310c76bd704280eb67f6424b",
+        "unchanged": true
+      },
+      {
+        "path": "docs/SECURITY.md",
+        "sha256_at_review": "d2507650a276676df43c8aacb69ad6b5b60c94cfe18579c6458d0b1f17b8ead7",
+        "sha256_at_freeze": "d2507650a276676df43c8aacb69ad6b5b60c94cfe18579c6458d0b1f17b8ead7",
+        "unchanged": true
+      },
+      {
+        "path": "go.mod",
+        "sha256_at_review": "0b21bb5aca481ff92d79fed81f18f9672549752650c048b6dcbd11b5abeefe0c",
+        "sha256_at_freeze": "0b21bb5aca481ff92d79fed81f18f9672549752650c048b6dcbd11b5abeefe0c",
+        "unchanged": true
+      },
+      {
+        "path": "pkg/runtime/api/runtime.go",
+        "sha256_at_review": "7378d7ae7a19453f1d38deed796aecbcd23e22a0fd934b79ca8269837b7f9180",
+        "sha256_at_freeze": "7378d7ae7a19453f1d38deed796aecbcd23e22a0fd934b79ca8269837b7f9180",
+        "unchanged": true
+      },
+      {
+        "path": "reality/evidence/doc-inventory-current-wave18-review.json",
+        "sha256_at_review": "60ff4099029cb8d8014b34c95584f664e08633d72bb2181357d57dc2b561b351",
+        "sha256_at_freeze": "60ff4099029cb8d8014b34c95584f664e08633d72bb2181357d57dc2b561b351",
+        "unchanged": true
+      },
+      {
+        "path": "tools/audit/common.py",
+        "sha256_at_review": "0dfa73a7dffda992541e25af3308c9a22032c287a15e10bcffa08423ebecdf2f",
+        "sha256_at_freeze": "0dfa73a7dffda992541e25af3308c9a22032c287a15e10bcffa08423ebecdf2f",
+        "unchanged": true
+      },
+      {
+        "path": "tools/audit/run.py",
+        "sha256_at_review": "5c4161dd3d82621c6e76d6314f3ad18bf0c4ce86186d17fcdffa384940a22cb9",
+        "sha256_at_freeze": "5c4161dd3d82621c6e76d6314f3ad18bf0c4ce86186d17fcdffa384940a22cb9",
+        "unchanged": true
+      },
+      {
+        "path": "tools/contracts/dead.go",
+        "sha256_at_review": "bb756f2903e044bec694496b7de1b03e2cafbb7a5e80787f2f6c02ddfe2e44e9",
+        "sha256_at_freeze": "bb756f2903e044bec694496b7de1b03e2cafbb7a5e80787f2f6c02ddfe2e44e9",
+        "unchanged": true
+      },
+      {
+        "path": "tools/contracts/main.go",
+        "sha256_at_review": "fee893e5605cfb2a7c0c22c8da2a4961790dda589764139f9f70b3276a4f60ca",
+        "sha256_at_freeze": "fee893e5605cfb2a7c0c22c8da2a4961790dda589764139f9f70b3276a4f60ca",
+        "unchanged": true
+      },
+      {
+        "path": "tools/contracts/main_test.go",
+        "sha256_at_review": "35636932d68b327d9de9895cffb57a115173c58edd6501d2b250d01c7dac03ea",
+        "sha256_at_freeze": "35636932d68b327d9de9895cffb57a115173c58edd6501d2b250d01c7dac03ea",
+        "unchanged": true
+      }
+    ]
+  },
+  "activity": {
+    "file_read_and_hash": "local Node fs only",
+    "shell_commands": 0,
+    "builds": 0,
+    "tests": 0,
+    "cluster_dispatches": 0,
+    "network_calls": 0,
+    "model_calls": 0,
+    "source_edits": [],
+    "document_edits": [],
+    "historical_evidence_edits": [],
+    "output_creation": "exclusive wx"
+  },
+  "writer_stopped": true
+}

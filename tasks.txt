@@ -1,0 +1,2 @@
+python3 -B -m unittest discover -s tools/reality -p test_forward_network_server_identity.py -v
+python3 -B -m unittest discover -s tools/reality -p test_forward_network.py -v

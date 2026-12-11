@@ -1,0 +1,7 @@
+python3 -I -B tools/audit/current_check.py python-audit
+python3 -I -B tools/audit/current_check.py python-reality
+python3 -I -B tools/audit/current_check.py inventory
+python3 -I -B tools/audit/current_check.py contracts
+python3 -I -B tools/audit/current_check.py vet
+python3 -I -B tools/audit/current_check.py build
+python3 -I -B tools/audit/current_check.py race

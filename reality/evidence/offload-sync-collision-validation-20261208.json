@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-08",
+  "status": "concurrent_incremental_uploads_reached_execution",
+  "wrapper_sha256": "73098360307798dd130e41a9e70c44237d7b8a3b251e5e31e2809e7fdf9de43f",
+  "executions": [
+    {
+      "command": "ms-offload -Head python3 tools/reality/continuation_capacity.py",
+      "exit_code": 0
+    },
+    {
+      "command": "ms-offload focused forward completion race tests",
+      "exit_code": 1,
+      "expected": "test reproduction red"
+    }
+  ],
+  "observed": "Both simultaneous incremental uploads reached execution after unique temporary list fix. Neither reported prior WriteAllLines sharing violation.",
+  "limits": [
+    "Not a proof of shared marker concurrency or live source snapshot isolation.",
+    "Native immutable source snapshots remain required for distributed validation."
+  ]
+}

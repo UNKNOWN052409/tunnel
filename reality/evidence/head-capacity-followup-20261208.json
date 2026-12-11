@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "kind": "redacted_authorized_head_inventory_followup",
+  "unix_time": 1796723102.5073197,
+  "registered": 22,
+  "probed": 22,
+  "probe_jobs": 22,
+  "distinct_live_identities": 21,
+  "effective_cpu_capacity_sum": 52,
+  "available_memory_bytes_sum": 184238100480,
+  "errors": {
+    "probe_exit_255": 1
+  },
+  "msc_available": true,
+  "msc_status_exit": 0,
+  "registry_diagnostic_count": 0,
+  "probe_seconds": 3.1504287569550797,
+  "offload_sync_ms": 0,
+  "offload_total_ms": 6886,
+  "probe_runner_sha256": "7443c967daf7cf7496facabf74f64bb080c1295a1ea060d05e4c4a6d04728438",
+  "limits": [
+    "Capacity, not measured utilization or active agent count.",
+    "Absence of an inspected validation process is not a pass or a test outcome.",
+    "Authorized registered workers reachable from HEAD only."
+  ]
+}

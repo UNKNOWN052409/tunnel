@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "kind": "validation_receipt",
+  "date": "2026-12-08",
+  "scope": "race-suite verification after fail-closed hotspot test fixture correction",
+  "runs": [
+    {
+      "name": "focused hotspot and forward race tests",
+      "execution": "ms-offload",
+      "worker": "node-18",
+      "command": "/tmp/fabric-audit-tools/go/bin/gofmt -w pkg/runtime/hotspot/hotspot_test.go && /tmp/fabric-audit-tools/go/bin/go test -race -count=1 -timeout=180s ./pkg/runtime/hotspot ./pkg/runtime/forward",
+      "exit_code": 0,
+      "elapsed_seconds": 4.935,
+      "outcome": "both packages passed"
+    },
+    {
+      "name": "full Go race suite",
+      "execution": "ms-offload",
+      "worker": "node-18",
+      "command": "/tmp/fabric-audit-tools/go/bin/go test -race -p 2 -count=1 -timeout=180s ./...",
+      "exit_code": 0,
+      "elapsed_seconds": 229.863,
+      "outcome": "all packages reported passed",
+      "package_parallelism": 2
+    }
+  ],
+  "files_in_scope": [
+    {
+      "path": "pkg/runtime/hotspot/hotspot_test.go",
+      "sha256": "d27eb5ce63d1d7533d9ccc2b20725345162f49013789464244c422869c259c0f"
+    }
+  ],
+  "cluster_receipts": [
+    {
+      "path": "reality/evidence/validation-wave14/summary.json",
+      "date": "2026-12-08",
+      "registered_workers": 20,
+      "staged_workers": 22,
+      "native_tasks": 3,
+      "native_tasks_passed": 3,
+      "containers_used": 3,
+      "batch_seconds": 52.032,
+      "qualification": "scoped API race, contracts, and Python checks; not a whole-repository validation"
+    },
+    {
+      "path": "reality/evidence/elastic-wave09/report.json",
+      "date": "2026-12-07",
+      "registered_workers": 20,
+      "probed_workers": 20,
+      "unique_worker_identities": 20,
+      "peak_observed_node_overlap": 4,
+      "peak_observed_task_overlap": 7,
+      "cpu_sample_sum": 50,
+      "qualification": "historical receipt; current pool not re-probed in this continuation"
+    }
+  ],
+  "architecture_status": {
+    "path": "reality/evidence/architecture-comparison.json",
+    "status": "blocked",
+    "default": "H1",
+    "winner": null,
+    "related_report": "reality/architecture-failure-review.json",
+    "newer_cohort": {
+      "path": "reality/evidence/architecture-wave11-final/report.json",
+      "successful_attempts": 52,
+      "failed_attempts": 12,
+      "missing_task_ids": 12,
+      "checkpoint_preserved": false
+    },
+    "resume_decision": "not resumed: latest cohort has no checkpoint; older checkpoint source digest differs from current source"
+  },
+  "ablation_status": {
+    "status": "inconclusive_not_run",
+    "reason": "required isolated blinded replicates were not completed; prior plan records were not executed"
+  },
+  "limitations": [
+    "The full Go race suite was executed on one offload node with package parallelism 2; no cross-node test concurrency is claimed.",
+    "The ms-offload staging directory did not include Git metadata, so a remote git status could not be collected.",
+    "This receipt records command outcomes from the current task session; raw full-suite stdout was not separately archived."
+  ]
+}

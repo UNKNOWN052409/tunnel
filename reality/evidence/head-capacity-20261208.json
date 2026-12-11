@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "kind": "authorized_head_capacity_observation",
+  "observed_at_utc": "2026-12-08T09:20:57.912Z",
+  "execution": {
+    "command": "ms-offload -Head \"python3 tools/reality/continuation_capacity.py\"",
+    "exit": 0,
+    "sync_ms": 6035,
+    "total_ms": 17924
+  },
+  "registered": 22,
+  "probed": 22,
+  "probe_jobs": 22,
+  "distinct_live_identities": 21,
+  "effective_cpu_capacity_sum": 52,
+  "available_memory_bytes_sum": 189734866944,
+  "errors": {
+    "probe_exit_255": 1
+  },
+  "registry_diagnostic_count": 0,
+  "msc_available": true,
+  "msc_status_exit": 0,
+  "msc_status_node_labels": [
+    "node-01",
+    "node-02",
+    "node-03",
+    "node-04",
+    "node-05",
+    "node-06",
+    "node-07",
+    "node-08",
+    "node-09",
+    "node-10",
+    "node-11",
+    "node-12",
+    "node-13",
+    "node-14",
+    "node-15",
+    "node-16",
+    "node-17",
+    "node-18",
+    "node-19",
+    "node-20",
+    "node-21"
+  ],
+  "interrupted_validation_processes": [],
+  "probe_seconds": 8.365484331035987,
+  "probe_runner_sha256": "7443c967daf7cf7496facabf74f64bb080c1295a1ea060d05e4c4a6d04728438",
+  "source_sha256": "73eab812b755b156f8e42dc03a4a0e0ea3c7a060b74e4a4ea17fc82c97e73ce3",
+  "limits": [
+    "Capacity is not CPU utilization or agent concurrency.",
+    "Only registered authorized resources reachable from HEAD were sampled.",
+    "No H2/realitylab validation process was found on reachable samples; the failed probe and missing prior result prevent inference of test outcome.",
+    "This supersedes earlier route-specific inventory only for this HEAD sample; it does not invalidate earlier failures."
+  ]
+}

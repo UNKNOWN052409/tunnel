@@ -1,0 +1,182 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-08",
+  "created_at": "2026-12-08T07:21:16.106Z",
+  "status": "source_patch_reviewable_execution_pending",
+  "writer_stopped": true,
+  "objective": "Isolate permanent dependency-input overflow in the current continuous elastic controller without aborting unrelated work or inventing execution attempts.",
+  "write_scope": [
+    "tools/reality/elastic.py",
+    "tools/reality/test_elastic.py",
+    "reality/continuation-elastic-fix-20261208.json"
+  ],
+  "prior_review": {
+    "path": "reality/continuation-elastic-review-20261208.json",
+    "sha256": "3cd81580afd8f4a019e50ee8e86ee33459e1ea0486b0a00bc2933c902ba730ff",
+    "finding": "ELASTIC-DEPENDENCY-INPUT-ABORT",
+    "modified": false
+  },
+  "sources": [
+    {
+      "path": "tools/reality/elastic.py",
+      "before_sha256": "91c889928ed8560f01cf8f339d8860a0fbcd22d95e2733e13ed0f06e7c6eb04d",
+      "after_sha256": "4df9d43b076b08e99241015c7e4125df6bbe941770cfbd11b96282488a7c5267",
+      "before_bytes": 63117,
+      "after_bytes": 63937
+    },
+    {
+      "path": "tools/reality/test_elastic.py",
+      "before_sha256": "2b0e876162251448c698ff2f6a6d689b4ce7398623baf6e0c7e6e41ae860a5ab",
+      "after_sha256": "e434fc2a2a5e6cc653bff5102b602e46a36b6356342180905d88dbcb6ac680d9",
+      "before_bytes": 36848,
+      "after_bytes": 47564
+    }
+  ],
+  "implementation": [
+    {
+      "path": "tools/reality/elastic.py",
+      "lines": [
+        361,
+        361
+      ],
+      "change": "Create task_failures with IF NOT EXISTS so an existing checkpoint gains a durable reason table without replacing existing tasks, attempts or result objects."
+    },
+    {
+      "path": "tools/reality/elastic.py",
+      "lines": [
+        416,
+        423
+      ],
+      "symbol": "Store.fail_pending",
+      "change": "Within BEGIN IMMEDIATE, recheck that the task is still ready and pending, set its state to failed and insert the reason in the same transaction. An acquired or completed task is unchanged. No new attempt, token or fence is created; a terminal reason is not rewritten."
+    },
+    {
+      "path": "tools/reality/elastic.py",
+      "lines": [
+        502,
+        503
+      ],
+      "symbol": "Store.report",
+      "change": "Expose durable task_failures as a task-to-reason map in reports."
+    },
+    {
+      "path": "tools/reality/elastic.py",
+      "lines": [
+        1147,
+        1149
+      ],
+      "symbol": "run_controller",
+      "change": "For the explicit total > MAX_SOURCE predicate, persist the failure reason with actual and allowed byte counts, then continue to the next ready task. Existing expiry propagation blocks descendants in subsequent controller iterations. Normal failed-cohort return status and final reporting remain in effect."
+    }
+  ],
+  "preserved": [
+    "All source and dependency content-address checks and archive size limits remain enforced.",
+    "Only the explicit aggregate byte-budget violation becomes a task outcome; no production exception handler was added. Unexpected exceptions and cancellation retain the existing finally cleanup and propagation.",
+    "Existing transactional leases, retry_safe requirements, retry budgets, reservations and publication fences are unchanged.",
+    "Completed task results and the other 44 test methods are preserved.",
+    "No edits to adapters, cohort drivers, frozen snapshots, prior receipts, registry data or live processes."
+  ],
+  "regressions": {
+    "execution": "NOT RUN",
+    "existing_test_methods_before": 44,
+    "total_test_methods_after": 47,
+    "new_test_methods": 3,
+    "fixtures": {
+      "path": "tools/reality/test_elastic.py",
+      "lines": [
+        251,
+        323
+      ],
+      "details": [
+        "Real run_controller, SQLite Store, content-addressed metadata and valid small USTAR archives.",
+        "Fixed clock, immediate Future-based executor and in-process resource/discovery/transport fixtures; no threads, sleep, subprocesses, SSH or live workers.",
+        "Explicit per-file size metadata avoids coupling the small patched input limit to the production default per-file limit."
+      ]
+    },
+    "tests": [
+      {
+        "name": "ElasticTests.test_controller_dependency_input_overflow_is_terminal_and_isolates_work_across_restart",
+        "path": "tools/reality/test_elastic.py",
+        "lines": [
+          325,
+          362
+        ],
+        "assertions": [
+          "Two valid completed predecessor archives plus source exceed the patched aggregate input limit by one byte.",
+          "Overflow is failed with a durable measured reason; child and reverse-ordered grandchild end blocked.",
+          "Independent tasks submitted before and after the bad task complete; bad and blocked tasks have no dispatch or invented attempt.",
+          "Bad task fence remains zero, predecessor result hashes stay unchanged, final report is emitted, and exit status remains 1.",
+          "A second real controller opens the same checkpoint, keeps the same attempts and reasons, dispatches nothing and must not read completed dependency objects."
+        ]
+      },
+      {
+        "name": "ElasticTests.test_controller_dependency_preparation_errors_and_cancellation_propagate",
+        "path": "tools/reality/test_elastic.py",
+        "lines": [
+          364,
+          395
+        ],
+        "subcases": [
+          "dependency metadata hash corruption",
+          "dependency archive hash corruption",
+          "OSError while reading dependency metadata",
+          "KeyboardInterrupt while reading dependency metadata"
+        ],
+        "assertions": [
+          "Expected exception escapes the actual controller loop.",
+          "Active fixture session receives cancel and close.",
+          "No false overflow reason or terminal task failure is recorded for these unrelated errors."
+        ]
+      },
+      {
+        "name": "ElasticTests.test_pending_input_failure_respects_fences_and_keeps_reason",
+        "path": "tools/reality/test_elastic.py",
+        "lines": [
+          397,
+          414
+        ],
+        "assertions": [
+          "A second Store opens a legacy-shaped checkpoint missing the new table.",
+          "Input-failure publication cannot revoke a running lease, fail an unready child or overwrite a completed result.",
+          "A first durable input-failure reason remains immutable across the second Store.",
+          "No attempt or fence is fabricated, and dependency blocking follows the failed state."
+        ]
+      }
+    ]
+  },
+  "verification": {
+    "shell_commands": 0,
+    "tests_executed": 0,
+    "python_compilation_executed": false,
+    "network_probes": 0,
+    "model_calls": 0,
+    "local_checks": [
+      "Checked pre-edit source hashes immediately before writing to reject stale patches.",
+      "Read both edited files back and compared their complete bytes with the intended patch.",
+      "Removed only the new test insertions in memory and verified exact equality with the original test source.",
+      "Manually reviewed Python indentation, string and SQL quoting, context-manager continuation, fixture timing, future event ordering, and transaction/restart paths."
+    ],
+    "syntax_status": "manual_source_review_only_not_compiled",
+    "test_status": "execution_pending_main_offload",
+    "test_pass_claim": false,
+    "artifact_validation": "Exclusive receipt create, flush and byte-for-byte readback with JSON parse; no source or test code executed."
+  },
+  "commands_for_main": {
+    "focused_argv": [
+      "python3",
+      "tools/reality/test_elastic.py",
+      "-v",
+      "ElasticTests.test_controller_dependency_input_overflow_is_terminal_and_isolates_work_across_restart",
+      "ElasticTests.test_controller_dependency_preparation_errors_and_cancellation_propagate",
+      "ElasticTests.test_pending_input_failure_respects_fences_and_keeps_reason"
+    ],
+    "focused_offload_command": "ms-offload \"python3 tools/reality/test_elastic.py -v ElasticTests.test_controller_dependency_input_overflow_is_terminal_and_isolates_work_across_restart ElasticTests.test_controller_dependency_preparation_errors_and_cancellation_propagate ElasticTests.test_pending_input_failure_respects_fences_and_keeps_reason\"",
+    "full_elastic_file_command": "ms-offload \"python3 tools/reality/test_elastic.py -v\"",
+    "note": "Commands are supplied for main to run in the authorized offloaded checkout or frozen snapshot; neither command was executed here."
+  },
+  "remaining": [
+    "Main must execute the three focused regressions and the existing elastic test file offloaded.",
+    "No runtime reproduction, green test run or live cluster validation is claimed.",
+    "The prior all-255 discovery result remains unexplained and was not retried."
+  ]
+}

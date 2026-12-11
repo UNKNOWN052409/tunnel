@@ -868,8 +868,8 @@ type FabricRuntime struct {
 	eventRegistry   *observability.EventRegistry
 	eventCorrelator *observability.EventCorrelator
 
-	schedMetricStopCh chan struct{} // signals scheduler metrics poller to stop
-	schedMetricDone   chan struct{} // confirms scheduler metrics poller has stopped
+	schedMetricPoller *observability.Poller
+	schedMetricDone   <-chan struct{} // confirms background collection has stopped
 
 	// Phase 18.2 — AHOE Hotspot Overlay Engine
 	hotspot *hotspot.HotspotManager
@@ -1201,28 +1201,6 @@ func (fr *FabricRuntime) stopSubsystems(ctx context.Context) error {
 		fr.health.Stop()
 		return nil
 	})
-	if fr.perfRecorder != nil {
-		stop(2*time.Second, "performance recorder", func(context.Context) error {
-			fr.perfRecorder.Stop()
-			return nil
-		})
-	}
-
-	// Only the teardown owner closes this channel; the poller captures it once.
-	if fr.schedMetricStopCh != nil {
-		close(fr.schedMetricStopCh)
-	}
-	if fr.schedMetricDone != nil {
-		stop(2*time.Second, "scheduler metrics poller", func(subCtx context.Context) error {
-			select {
-			case <-fr.schedMetricDone:
-				return nil
-			case <-subCtx.Done():
-				return subCtx.Err()
-			}
-		})
-	}
-
 	// Shut down DCFE distributed coordination & federation engine first — max 3s
 	if fr.dcfe != nil {
 		stop(3*time.Second, "dcfe", func(subCtx context.Context) error {
@@ -1319,6 +1297,20 @@ func (fr *FabricRuntime) stopSubsystems(ctx context.Context) error {
 	stop(10*time.Second, "scheduler", func(subCtx context.Context) error {
 		return fr.sched.Stop(subCtx)
 	})
+	// Final scheduler sampling follows producer teardown, even when cancellation
+	// has already ended the periodic loop. Keep the recorder alive for its delta.
+	if fr.schedMetricPoller != nil {
+		stop(2*time.Second, "scheduler metrics poller", func(context.Context) error {
+			fr.schedMetricPoller.Stop()
+			return nil
+		})
+	}
+	if fr.perfRecorder != nil {
+		stop(2*time.Second, "performance recorder", func(context.Context) error {
+			fr.perfRecorder.Stop()
+			return nil
+		})
+	}
 	// Manager.Close is not idempotent; only this teardown owner calls it.
 	fr.cfg.Close()
 
@@ -1329,6 +1321,11 @@ func (fr *FabricRuntime) stopSubsystems(ctx context.Context) error {
 // ShardStats returns per-shard queue depths for the sharded global queue.
 func (fr *FabricRuntime) ShardStats() []int {
 	return fr.sched.ShardStats()
+}
+
+// Phase returns the current runtime lifecycle phase.
+func (fr *FabricRuntime) Phase() core.RuntimePhase {
+	return core.RuntimePhase(atomic.LoadInt32((*int32)(fr.phase)))
 }
 
 // Scheduler returns the scheduler instance.
@@ -1525,49 +1522,23 @@ func (s *schedMetricsPollState) publishWithRecorder(mc *observability.MetricsCol
 	}
 }
 
-// startSchedMetricsPoller spawns a background goroutine that reads scheduler
-// metrics every 5 seconds and pushes them into the MetricsCollector.
-// Stops when the owned lifetime is canceled or teardown signals it to stop.
-// Safe to call multiple times — subsequent calls are no-ops.
+// startSchedMetricsPoller publishes actual scheduler observations immediately
+// and every five seconds. Cancellation ends periodic work; teardown still calls
+// Stop after scheduler shutdown to publish the last sampled deltas.
 func (fr *FabricRuntime) startSchedMetricsPoller(ctx context.Context) {
 	fr.lifecycleMu.Lock()
 	defer fr.lifecycleMu.Unlock()
-	if fr.schedMetricStopCh != nil || fr.shutdownDone != nil || ctx.Err() != nil {
-		return // already running
+	if fr.schedMetricPoller != nil || fr.shutdownDone != nil || ctx.Err() != nil {
+		return
 	}
-
-	fr.schedMetricStopCh = make(chan struct{})
-	fr.schedMetricDone = make(chan struct{})
-	stopCh, done := fr.schedMetricStopCh, fr.schedMetricDone
 	mc, sched, recorder := fr.metricsCol, fr.sched, fr.perfRecorder
-
-	go func() {
-		defer close(done)
-
-		ticker := time.NewTicker(5 * time.Second)
-		defer ticker.Stop()
-
-		var state schedMetricsPollState
-
-		for {
-			select {
-			case <-ctx.Done():
-				return
-			case <-stopCh:
-				return
-			case <-ticker.C:
-				if sched == nil || mc == nil {
-					continue
-				}
-				m := sched.Metrics()
-				if m == nil {
-					continue
-				}
-
-				state.publishWithRecorder(mc, recorder, m)
-			}
-		}
-	}()
+	var state schedMetricsPollState
+	poller := observability.NewPoller(5*time.Second, sched, mc, func(snapshot map[string]int64) {
+		state.publishWithRecorder(mc, recorder, snapshot)
+	})
+	fr.schedMetricPoller = poller
+	fr.schedMetricDone = poller.Done()
+	poller.Start(ctx)
 }
 
 // registerDefaultAlertRules registers built-in alert rules for common conditions.

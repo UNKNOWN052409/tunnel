@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "report_type": "continuation_forward_completion_integrity_reproduction",
+  "created_at": "2026-12-08T10:53:47.769Z",
+  "review_date": "2026-12-08",
+  "workspace": "D:/all project/network tunnel-latest",
+  "finding": "FWD-ADV-001",
+  "status": "REPRODUCTION_DRAFT_WRITTEN_NOT_EXECUTED_EXTERNAL_FILE_CHANGES_PRESERVED",
+  "authorization": "NEW forward completion-integrity test and additive receipt only; no production edits or shell execution.",
+  "prior_review": {
+    "path": "reality/continuation-transport-review-20261208.json",
+    "sha256": "3566f1e111c85c0192b67389d8a673e7aaf10e07901071b1a2b67f7dbdc475e3"
+  },
+  "authored_test": {
+    "path": "pkg/runtime/forward/completion_integrity_test.go",
+    "bytes": 11219,
+    "sha256": "896ce66da9b71328601ac2fed923414a047da617319f5a6eacc8d2fffcfaf075",
+    "creation_method": "exclusive local Node fs wx",
+    "original_test_names": [
+      "TestBridgeResponseEOFCannotHideLateUpstreamWriteFailure",
+      "TestBridgeResponseEOFAllowsSuccessfulPendingUpstreamWrite",
+      "TestFramedStreamLateErrorAfterResponseHalfClose"
+    ],
+    "static_design": [
+      "Two production Bridge instances and production framedStream over actual TLS tunnel sessions/channels/mux, using existing testCertificates/boundTransport helpers.",
+      "Actual loopback TCP endpoints; the upstream TCPConn wrapper gates Write with entered/release/closed channels and implements Close to interrupt the barrier.",
+      "Origin sends a greeting and TCP response half-close; caller consumes the complete response EOF before sending the small request and request half-close.",
+      "Wait for upstream Write entry with zero accepted bytes; the authored late-failure draft waits for the client bridge result while that Write is causally blocked, then releases a real partial three-byte TCP Write followed by the sentinel failure.",
+      "The authored failure oracle rejects nil client completion observed before any upstream Write acceptance and separately requires server sentinel error and partial-byte count. A watchdog is a test failure, never evidence of withholding success.",
+      "Successful-write control releases the same barrier, checks exact request/response bytes and copy counts.",
+      "Serial companion calls production CloseWrite then CloseWithError and rejects absence of both an error record and channel reset.",
+      "Explicit watchdog/cleanup joins bridge goroutines; no sleep establishes ordering."
+    ],
+    "proof_limits": [
+      "The source is an unexecuted reproduction draft, not an actual red/green result.",
+      "The barrier tests destination TCP Write return/acceptance, not kernel acknowledgment, origin application read, durable commit, or delivered data beyond the TCP Write contract.",
+      "The draft late-failure scenario is intended to expose the original local-flush acceptance envelope. A future repair may need to adapt the test release schedule so withheld completion can progress without turning a watchdog into a success oracle."
+    ]
+  },
+  "concurrent_preservation": {
+    "external_changes_detected": true,
+    "observed_test": {
+      "path": "pkg/runtime/forward/completion_integrity_test.go",
+      "bytes": 18511,
+      "sha256": "cda3f8f92a0bb76e564d348acb3efb2d86e0903324275841938a1f00dc4af1b9"
+    },
+    "observed_earlier_external_sha256": "cda3f8f92a0bb76e564d348acb3efb2d86e0903324275841938a1f00dc4af1b9",
+    "statement": "The current test file was expanded/modified outside this writer after its original exclusive creation. This writer preserved the current bytes and made no subsequent edits. Current added tests and production fixes are not validated or claimed as authored by this receipt."
+  },
+  "intended_validation_argv": [
+    [
+      "go",
+      "test",
+      "-race",
+      "./pkg/runtime/forward",
+      "-run",
+      "^(TestBridgeResponseEOFCannotHideLateUpstreamWriteFailure|TestBridgeResponseEOFAllowsSuccessfulPendingUpstreamWrite|TestFramedStreamLateErrorAfterResponseHalfClose)$",
+      "-count=1",
+      "-timeout=60s"
+    ]
+  ],
+  "execution": {
+    "shell_commands": 0,
+    "tests_executed": 0,
+    "builds_executed": 0,
+    "model_calls": 0,
+    "network_calls_by_writer": 0,
+    "production_edits": [],
+    "client_go_edits": [],
+    "historical_receipt_edits": [],
+    "test_pass_claim": false
+  },
+  "writer_stopped": true
+}

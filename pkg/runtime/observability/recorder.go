@@ -66,8 +66,8 @@ type PerformanceSample struct {
 	CPUStatus          string          `json:"cpu_status"`
 	CPUSource          string          `json:"cpu_source"`
 	RecordedAllocBytes uint64          `json:"recorded_alloc_bytes"`
-	ThroughputEvents   int64           `json:"throughput_events"`
-	Throughput         float64         `json:"throughput"` // caller-observed events/second
+	ThroughputEvents   int64           `json:"throughput_events"` // lower bound when throughput_status is saturated_lower_bound
+	Throughput         float64         `json:"throughput"`        // caller-observed events/second
 	ThroughputSource   string          `json:"throughput_source"`
 	ThroughputStatus   string          `json:"throughput_status"`
 	LatencyP50         float64         `json:"latency_p50_ms"`
@@ -325,13 +325,30 @@ func (pr *PerformanceRecorder) RecordThroughput() {
 	pr.RecordThroughputCount(1)
 }
 
-// RecordThroughputCount records n caller-observed events with one atomic addition.
-// Zero and negative counts are ignored. A polled completion delta records event
-// observations at the time of the call; it does not supply per-event timestamps,
-// measured latency, or inferred network I/O.
+// RecordThroughputCount records n caller-observed events. Zero and negative
+// counts are ignored. If an interval exceeds MaxInt64 events, its published count
+// and rate saturate to a lower bound with status saturated_lower_bound; the exact
+// count is unavailable. A polled completion delta records event observations at
+// the call time, not per-event timestamps, latency, or inferred network I/O.
 func (pr *PerformanceRecorder) RecordThroughputCount(n int64) {
-	if n > 0 {
-		pr.throughputCount.Add(n)
+	if n <= 0 {
+		return
+	}
+	const maxCount int64 = 1<<63 - 1
+	for {
+		current := pr.throughputCount.Load()
+		if current < 0 {
+			return // This interval is already saturated.
+		}
+		// A negative sentinel atomically binds saturation to the count drained by
+		// Swap. A separate overflow flag could race with the interval boundary.
+		next := int64(-1)
+		if n <= maxCount-current {
+			next = current + n
+		}
+		if pr.throughputCount.CompareAndSwap(current, next) {
+			return
+		}
 	}
 }
 
@@ -394,6 +411,10 @@ func (pr *PerformanceRecorder) sampleAt(now time.Time, currentMem memSnapshot, g
 		return false
 	}
 	throughputEvents := pr.throughputCount.Swap(0)
+	throughputSaturated := throughputEvents < 0
+	if throughputSaturated {
+		throughputEvents = 1<<63 - 1
+	}
 	allocOps, freeOps := pr.allocOps.Swap(0), pr.freeOps.Swap(0)
 	allocBytes := pr.totalAlloc.Swap(0)
 	values, dropped, invalid := pr.latencySnapshot(true)
@@ -417,7 +438,9 @@ func (pr *PerformanceRecorder) sampleAt(now time.Time, currentMem memSnapshot, g
 	if currentMem.NumGC < pr.lastMem.NumGC {
 		sample.NumGC = currentMem.NumGC
 	}
-	if throughputEvents > 0 {
+	if throughputSaturated {
+		sample.ThroughputStatus = "saturated_lower_bound"
+	} else if throughputEvents > 0 {
 		sample.ThroughputStatus = "observed"
 	}
 	if len(values) > 0 {

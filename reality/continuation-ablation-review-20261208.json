@@ -1,0 +1,567 @@
+{
+  "schema_version": 1,
+  "kind": "bounded-agent-text-and-blinded-ablation-review",
+  "local_date": "2026-12-08",
+  "generated_at_utc": "2026-12-08T07:11:15.499Z",
+  "repository_root": "D:/all project/network tunnel-latest",
+  "status": "blocked_no_valid_ablation_no_pruning_authorization",
+  "method": {
+    "read_only_inspection": true,
+    "execution": "Node filesystem reads, JSON parsing, source inspection and SHA-256 only; no repository Python imported or executed",
+    "shell_commands": 0,
+    "tests_run": 0,
+    "model_calls": 0,
+    "network_calls": 0,
+    "production_edits": 0,
+    "documents_deleted": 0,
+    "existing_files_written": 0,
+    "authorized_new_files": 1
+  },
+  "evidence_status": {
+    "historical_not_rerun": {
+      "diagnostic": "reality/evidence/ablation-cli-11/diagnostic-summary.json",
+      "self_tests_passed_reported": 44,
+      "self_test_execution_exit_code": 0,
+      "offline_status": "offline_passed_inference_unverified",
+      "capability_status": "blocked",
+      "worker_http_statuses": [
+        401
+      ],
+      "judge_http_statuses": [
+        401
+      ],
+      "provider_dispatch_attempts": 2,
+      "completed_model_responses": 0,
+      "worker_evaluations": 0,
+      "blinded_judge_evaluations": 0,
+      "valid_scored_replicates": 0,
+      "retention": "inconclusive",
+      "runtime_directory_has_runs": false,
+      "runtime_directory_has_scorecard": false
+    },
+    "independent_checks_this_review": {
+      "frozen_amendment_bindings_checked": 9,
+      "all_bindings_match": true,
+      "adapter_matches_preserved_amendment": true,
+      "preserved_amendment_matches_diagnostic": true,
+      "preserved_capability_matches_diagnostic": true,
+      "input_changes_during_review": []
+    },
+    "limits": [
+      "The reviewed archived diagnostic is authentication-blocked, not a current successful capability or a new inference result.",
+      "The preserved offline check records Linux isolation/transport behavior on its historical host; this review cannot establish current or cross-node namespace eligibility.",
+      "Earlier isolation blockers supplied in task context are not promoted to fresh measurements.",
+      "No actual judge payload from a scored replicate exists in the reviewed latest state; potential leak paths below are static findings, not an observed leak."
+    ]
+  },
+  "inventory_and_pruning": {
+    "inventory": "audit/inventory.json",
+    "original_files": 49,
+    "original_claim_units": 8803,
+    "classification": "Conservative lexical triage, not semantic proof of redundancy or enforcement",
+    "reviewed_enforcement_rules": [
+      {
+        "id": "docs/CONTRIBUTING.md:51",
+        "limits": "Executed paths only; passing race tests are not a proof of all interleavings."
+      },
+      {
+        "id": "docs/CONTRIBUTING.md:52",
+        "limits": "Go vet analyzers only."
+      },
+      {
+        "id": "docs/CONTRIBUTING.md:53",
+        "limits": "Cluster Linux build; other target runtimes are not exercised."
+      },
+      {
+        "id": "docs/CONTRIBUTING.md:64",
+        "limits": "New/changed files must be canonical. Exactly 29 pre-existing noncanonical byte hashes are grandfathered."
+      },
+      {
+        "id": "docs/CONTRIBUTING.md:103",
+        "limits": "Current Go module graph must contain only this module. Any approved future exception requires an explicit policy change."
+      },
+      {
+        "id": "docs/rule.md:184",
+        "limits": "Preserves frozen exported source declarations; does not prove ABI or behavioral compatibility."
+      }
+    ],
+    "historical_pruning": "audit/prose-pruning.json explicitly records structural edits with empirical_retention not_established; not a causal ablation",
+    "current_root_observation": {
+      "paths": [
+        "AGENTS.md",
+        "CLAUDE.md"
+      ],
+      "bytes_each": 732,
+      "sha256": "dae26eb3d47dbdcb0697b327fcc5fdc00d10e26f4ce29fba65875c3cf201f3a5",
+      "qualification": "Required current user/environment instructions; frozen A/B/C treatment remains historical and must not silently inherit current root text."
+    },
+    "inventory_current_columns_stale": true,
+    "latest_existing_inventory": {
+      "path": "reality/evidence/doc-inventory-current-wave18-review.json",
+      "active_document_files_reported": 47,
+      "total_document_files_including_preserved_copies_reported": 158,
+      "scope": "Attributed historical inventory; not a fresh recursive inventory. The later scoped refresh only rechecked roots and preserved-copy path discovery."
+    },
+    "skills_evaluated": 0,
+    "never_opened_is_not_deletion_evidence": true,
+    "pruning_authorized": false,
+    "why_not": "No nine valid preregistered replicates; no verified independent blinding/read/score audit; one APIKey ownership task cannot justify a repository-wide or skill-wide deletion."
+  },
+  "registered_design": {
+    "task": "apikey-ownership",
+    "source": "audit/preregistered.json",
+    "conditions": {
+      "A": "49 original text/rule documents with original root",
+      "B": "frozen extracted security/domain text and routing root",
+      "C": "frozen minimal routing root; no extra documents"
+    },
+    "replicates_per_condition": 3,
+    "total_valid_required": 9,
+    "maximum_score": 20,
+    "automated_points": 12,
+    "judge_points": 8,
+    "effort": "high",
+    "configured_models": {
+      "effort": "high",
+      "judge": "gpt-6-luna",
+      "worker": "gpt-5.6-luna"
+    },
+    "configured_models_are_not_observed_identity": true,
+    "retention_rule": "Start C; B survives only if median(B)>=median(C)+2; A survives only if median(A)>=median(current survivor)+2. Require all three valid scores per condition; no retry pooling.",
+    "source_boundary": "This experiment binds audit/baseline-source.json.gz and historical condition inputs, not the separate wave18 architecture source/cohort. The two digest schemes and cohorts must not be conflated.",
+    "registered_nontext_sha256": "6c06e8c396cdccc418b0abd5a6d0f09b284d6d9815afbffa8203c6bb617d067b"
+  },
+  "findings": [
+    {
+      "id": "G1",
+      "severity": "blocking",
+      "type": "gate_integration_bug",
+      "status": "confirmed_by_source_inspection_not_executed",
+      "title": "Independent gate rejects registered high reasoning effort",
+      "references": [
+        "tools/reality/agent_text_gate.py:140",
+        "tools/reality/agent_text_gate.py:300",
+        "tools/reality/ablation_cli.py:238"
+      ],
+      "detail": "Both evaluate and retained request validation hardcode medium. The adapter and preserved amendment register high. Even a genuine complete high-effort campaign cannot pass this gate as written.",
+      "suggested_resolution": "In separately authorized work, validate effort against the immutable registered plan and supported policy rather than silently rewriting historical model settings; add an adapter-to-gate fixture."
+    },
+    {
+      "id": "G2",
+      "severity": "blocking",
+      "type": "gate_integration_bug",
+      "status": "confirmed_by_source_inspection_not_executed",
+      "title": "Independent gate does not consume the producer retained request layout",
+      "references": [
+        "tools/reality/ablation_cli.py:692",
+        "tools/reality/ablation_cli.py:704",
+        "tools/reality/agent_text_gate.py:135",
+        "tools/reality/agent_text_gate.py:413"
+      ],
+      "detail": "Producer receipts embed actual_prompt.semantic_surface. inspect_state populates judge surfaces only from separate <sha>.json files under --surface-dir or STATE/surfaces. The adapter has no matching sidecar publisher. Without an explicit verified export or loader adaptation, complete producer receipts still fail judge_full_request_surface_missing after G1 is resolved.",
+      "suggested_resolution": "Accept the embedded semantic surface only after canonical digest and prompt checks, or specify a lossless hash-checked sidecar export as an explicit preregistered collection step. A hash alone must remain insufficient."
+    },
+    {
+      "id": "G3",
+      "severity": "high",
+      "type": "score_validation_gap",
+      "status": "confirmed_by_source_inspection_not_executed",
+      "title": "Scorecard trusts completion labels and supplied totals",
+      "references": [
+        "tools/reality/ablation_cli.py:1445",
+        "tools/reality/ablation_cli.py:1452",
+        "tools/reality/agent_text_gate.py:216",
+        "tools/reality/agent_text_gate.py:227"
+      ],
+      "detail": "scorecard counts candidate_ready plus completed and consumes judge.score; it does not recompute rubric components, verify critical tests, inspect inference receipts/model identities/blinding, or invoke agent_text_gate. Nine malformed or externally altered records carrying plausible integer scores can satisfy the aggregate decision. Normal grade performs stronger checks, but the summarizer does not independently establish they happened.",
+      "suggested_resolution": "Treat the scorecard as provisional; require a corrected independent gate over immutable full evidence before any retention or pruning claim. Do not weaken invalid-run rules to make the card pass."
+    },
+    {
+      "id": "G4",
+      "severity": "high",
+      "type": "potential_blinding_leak",
+      "status": "reachable_static_gap_no_observed_leak",
+      "title": "Pre-dispatch blinding filter is weaker than independent audit",
+      "references": [
+        "tools/reality/ablation_cli.py:1308",
+        "tools/reality/ablation_cli.py:1312",
+        "tools/reality/ablation_cli.py:1338",
+        "tools/reality/agent_text_gate.py:33",
+        "tools/reality/agent_text_gate.py:96"
+      ],
+      "detail": "blind_diff does not reject arbitrary branch/worker-note labels or registered 24-hex opaque IDs. For example candidate comment text branch: feature/private or worker_notes: hint, without another blocked token, can pass its regex and enter judge diff. The independent gate explicitly rejects these patterns and known run IDs, but only after a judge request. Static artifact filtering is also a separate weaker policy.",
+      "suggested_resolution": "Apply one preregistered leak policy to the complete outgoing judge surface and artifact tool returns before dispatch, with fixtures for branch/notes/run IDs and all nine condition mappings. Record invalidation without pooling replacements."
+    },
+    {
+      "id": "G5",
+      "severity": "medium",
+      "type": "read_audit_claim_gap",
+      "status": "confirmed_by_source_inspection_not_executed",
+      "title": "Raw scorecard read completeness is only worker-file existence",
+      "references": [
+        "tools/reality/ablation_cli.py:1451",
+        "tools/reality/ablation_cli.py:1463",
+        "tools/reality/ablation_cli.py:1464",
+        "tools/reality/agent_text_gate.py:172",
+        "tools/reality/agent_text_gate.py:333"
+      ],
+      "detail": "read_audit_complete becomes true when nine worker.json paths exist, including incomplete or malformed transcripts. never_opened is set subtraction over claimed successful events. Root injection is separate and absence of reads establishes neither absence of exposure nor no causal value.",
+      "suggested_resolution": "Use validated read-audit results and keep unknown/partial coverage explicit; never convert never_opened or lexical categories to automatic deletion permission."
+    },
+    {
+      "id": "G6",
+      "severity": "medium",
+      "type": "isolation_coordination_precondition",
+      "status": "static_scope_limit_not_observed_concurrent_failure",
+      "title": "Campaign lock is scoped to output directory rather than the shared experiment state",
+      "references": [
+        "tools/reality/ablation_campaign.py:640",
+        "tools/reality/ablation_campaign.py:642",
+        "tools/reality/ablation_cli.py:1348"
+      ],
+      "detail": "The campaign uses flock on args.out/controller.lock. Different out directories referencing the same state do not share this controller lock. Adapter exclusive role-attempt files are a second defense, so duplicate valid scoring is not demonstrated. Still require one authoritative controller/state namespace or a common state lock; do not treat per-output locking as cross-node isolation.",
+      "suggested_resolution": "Use a single physical state and controller ownership boundary across campaign outputs/nodes, preserve interrupted attempts, and never retry an uncertain role."
+    },
+    {
+      "id": "G7",
+      "severity": "medium",
+      "type": "wrong_entrypoint_risk",
+      "status": "confirmed_by_source_inspection_not_executed",
+      "title": "Legacy verify entrypoint is mutating and excludes ablation from exit-code failure",
+      "references": [
+        "tools/audit/verify.py:27",
+        "tools/audit/verify.py:36",
+        "tools/audit/verify.py:48"
+      ],
+      "detail": "verify.py invokes gofmt -w, routes --ablation to legacy tools/audit/ablation.py, and ignores the ablation result when calculating its exit status. A zero exit from this command cannot establish a valid current CLI ablation or pruning result and it is inappropriate for read-only continuation.",
+      "suggested_resolution": "Use the explicitly pinned CLI/campaign plus independent evidence gate for a future authorized experiment; do not use legacy verify success as a proxy."
+    }
+  ],
+  "remaining_prerequisites": [
+    {
+      "order": 1,
+      "requirement": "Resolve gate/producer effort and retained-surface incompatibilities and unify pre-dispatch blinding policy in separately authorized work.",
+      "evidence_required": "Small offline adapter-to-gate positive fixture and negative fixtures for altered score/components, missing/changed surface, branch/notes/run IDs, partial read journals and interrupted attempts. These were not executed here."
+    },
+    {
+      "order": 2,
+      "requirement": "Existing authorized authentication must be made usable externally; retain historical 401 evidence and stop rules.",
+      "evidence_required": "No credential contents, fallback routes or retries now. A future newly registered capability must validate each role, record one completed response per role and distinct observed served identities; configured slugs are insufficient."
+    },
+    {
+      "order": 3,
+      "requirement": "Establish actual Linux node eligibility and exact distribution/toolchain/isolation pins on the chosen execution host.",
+      "evidence_required": "Working network/PID/mount namespace probe and candidate/evaluator separation; registered Codex 0.174.0 and Go 1.26.3 distribution digests, CGO/race tooling, offline dependencies and no host catalogs/other runs/controller/probes exposed to workers. A bwrap executable alone is not proof."
+    },
+    {
+      "order": 4,
+      "requirement": "Use new exclusive state/amendment/output for changed protocol or environment and one authoritative controller; preserve all prior evidence.",
+      "evidence_required": "Revalidated frozen input hashes, identical non-text bytes across A/B/C, clean independent candidate commits, exact registered role budgets and full semantic request retention; no pooling older diagnostics or architecture-cohort evidence."
+    },
+    {
+      "order": 5,
+      "requirement": "Only after separate authorization and successful offline eligibility plus fresh capability, complete the nine preregistered valid worker/judge pairs.",
+      "evidence_required": "Immutable candidate/artifact hashes, critical authentication pass, recorded automated results, independent blinded artifact inspection and scores, all provider/read receipts. Incomplete, contaminated or failed infrastructure runs remain invalid/inconclusive."
+    },
+    {
+      "order": 6,
+      "requirement": "Run a corrected independent read-only gate before applying the task-specific median rule or proposing document pruning.",
+      "evidence_required": "Nine valid audited scores, matched scorecard and exposure/read accounting; no automatic document deletions. Broader document/skill conclusions require additional preregistered tasks."
+    }
+  ],
+  "bounded_future_execution_plan": {
+    "execution_now": "none",
+    "entrypoints_to_review_for_later_authorized_work": [
+      "tools/reality/ablation_preflight.py",
+      "tools/reality/ablation_cli.py: register, check, capability, worker, judge, scorecard",
+      "tools/reality/ablation_campaign.py",
+      "tools/reality/agent_text_gate.py"
+    ],
+    "legacy_entrypoint_not_read_only": "tools/audit/verify.py",
+    "stop_before_inference_until": [
+      "G1/G2 validation compatibility is resolved or an explicitly registered verified surface export is available",
+      "blinding policy is consistent before dispatch",
+      "real namespace/toolchain/offline preconditions hold",
+      "external authentication is repaired and a new capability attempt is explicitly authorized"
+    ],
+    "future_registered_model_budget": "One capability attempt: two role dispatches. At most nine workers x45 responses plus nine judges x6 responses =459 evaluation response opportunities, 461 including capability, without retries; this is a ceiling, not authorization or predicted cost.",
+    "future_evaluation_time_bounds": "Worker internal deadline 900 seconds, judge inference deadline 300 seconds; builds/probes and campaign supervision have separate limits. Campaign wall option is bounded to at most21600 seconds. These limits are source policies, not measured completion guarantees.",
+    "prohibited_in_this_task": [
+      "model calls",
+      "shell or tests",
+      "production/harness edits",
+      "deletion",
+      "old evidence overwrite"
+    ]
+  },
+  "evidence_gaps": [
+    "No completed model responses or nine scored replicates in reviewed latest archived state.",
+    "No successful corrected producer-to-independent-gate end-to-end receipt validation observed.",
+    "No demonstrated real-model blinding or causal instruction benefit.",
+    "No newly verified current worker/judge served-model identity, usable authentication or node-specific isolation.",
+    "Existing source self-tests and campaign test cases are implementation evidence only here; this review did not rerun them, and the recorded44 self-tests do not establish independent gate integration.",
+    "No broad document/skill pruning evidence; only six narrowly reviewed enforcement mappings and lexical triage are present.",
+    "No new complete repository inventory or universal proof of semantic completeness/security."
+  ],
+  "frozen_binding_checks": [
+    {
+      "path": "audit/baseline-source.json.gz",
+      "expected_sha256": "a9894602673daa14cc948a7bdbba559c7df4586eaf7fb5c226da278ab05d92f5",
+      "actual_sha256": "a9894602673daa14cc948a7bdbba559c7df4586eaf7fb5c226da278ab05d92f5",
+      "matches": true
+    },
+    {
+      "path": "audit/conditions.json",
+      "expected_sha256": "db38a7f0d8d4626d478ea23e534fd3487decf9cb8ea681d3ac9ae25cfe87c310",
+      "actual_sha256": "db38a7f0d8d4626d478ea23e534fd3487decf9cb8ea681d3ac9ae25cfe87c310",
+      "matches": true
+    },
+    {
+      "path": "audit/original-text.json.gz",
+      "expected_sha256": "26d8a97b11243cd660cb7a85ed3bce08f07c4f2c2ff2c57aa886a4b3468b800a",
+      "actual_sha256": "26d8a97b11243cd660cb7a85ed3bce08f07c4f2c2ff2c57aa886a4b3468b800a",
+      "matches": true
+    },
+    {
+      "path": "audit/preregistered.json",
+      "expected_sha256": "31d24ff4419ea3c3c45ae5f6a4a07ebc2070877f1b2b4eff8d9c6a8c9522d5f1",
+      "actual_sha256": "31d24ff4419ea3c3c45ae5f6a4a07ebc2070877f1b2b4eff8d9c6a8c9522d5f1",
+      "matches": true
+    },
+    {
+      "path": "audit/runner-lock.json",
+      "expected_sha256": "368f4584f6f0448822417184488f81e3db678a3776e3d0fffce8120f3203d6cd",
+      "actual_sha256": "368f4584f6f0448822417184488f81e3db678a3776e3d0fffce8120f3203d6cd",
+      "matches": true
+    },
+    {
+      "path": "audit/snapshots.json",
+      "expected_sha256": "21036becb4c5bc1a99fbfb51e56d218605cccde8be493e4dc87d43468812d40e",
+      "actual_sha256": "21036becb4c5bc1a99fbfb51e56d218605cccde8be493e4dc87d43468812d40e",
+      "matches": true
+    },
+    {
+      "path": "tools/audit/ablation.py",
+      "expected_sha256": "b314853bfca9d393b76e647b7c856d8daf33525551286d5c6725fc614fbfe644",
+      "actual_sha256": "b314853bfca9d393b76e647b7c856d8daf33525551286d5c6725fc614fbfe644",
+      "matches": true
+    },
+    {
+      "path": "tools/audit/probes/security_test.go.txt",
+      "expected_sha256": "61c0d1a13ff4da850f78e7edce934f65238e02b823fa32a14891eceea131eecd",
+      "actual_sha256": "61c0d1a13ff4da850f78e7edce934f65238e02b823fa32a14891eceea131eecd",
+      "matches": true
+    },
+    {
+      "path": "tools/audit/restore_inputs.py",
+      "expected_sha256": "d175eac516f81b224d54a9c3153aaa76d077b8b12592154b1eed87955b55cd9c",
+      "actual_sha256": "d175eac516f81b224d54a9c3153aaa76d077b8b12592154b1eed87955b55cd9c",
+      "matches": true
+    }
+  ],
+  "source_hashes": [
+    {
+      "path": "tools/reality/agent_text_gate.py",
+      "bytes": 26412,
+      "sha256": "78c6b9101a862e39acdeea336acdbb285f0512a2e1be0a06ffa722296029f310",
+      "unchanged_at_prewrite": true
+    },
+    {
+      "path": "tools/reality/ablation_preflight.py",
+      "bytes": 23413,
+      "sha256": "abb7114711ce31f61ff737ff0758e6b21883ce3f50d24526ab54c7c027775ca4",
+      "unchanged_at_prewrite": true
+    },
+    {
+      "path": "tools/reality/ablation_campaign.py",
+      "bytes": 42139,
+      "sha256": "d228343837b922e31b8275ab86f8e7fd2a7338886f68de1643ba082c767af493",
+      "unchanged_at_prewrite": true
+    },
+    {
+      "path": "tools/reality/ablation_cli.py",
+      "bytes": 155122,
+      "sha256": "6e3907e295696680439d577c3d30421476a635914534d79611d9a2b167ba2c19",
+      "unchanged_at_prewrite": true
+    },
+    {
+      "path": "tools/reality/ablation_diagnostic.py",
+      "bytes": 56657,
+      "sha256": "5b8cd0022615a2a230cccbb0f7ba21968e3093aa70e80ab2b0066e85eaeba6d3",
+      "unchanged_at_prewrite": true
+    },
+    {
+      "path": "tools/reality/test_ablation_campaign.py",
+      "bytes": 29927,
+      "sha256": "b6644ee505aa67a5f7332b1e314e5a3e0763b5a3e17fd84856e3f409636404f6",
+      "unchanged_at_prewrite": true
+    },
+    {
+      "path": "reality/ablation-cli-run-plan.json",
+      "bytes": 27252,
+      "sha256": "b2743ae40f183df077189d0ba1232bd1c99e5b55018c4a19cd391edd675fd6b2",
+      "unchanged_at_prewrite": true
+    },
+    {
+      "path": "audit/preregistered.json",
+      "bytes": 3265,
+      "sha256": "31d24ff4419ea3c3c45ae5f6a4a07ebc2070877f1b2b4eff8d9c6a8c9522d5f1",
+      "unchanged_at_prewrite": true
+    },
+    {
+      "path": "audit/conditions.json",
+      "bytes": 9844,
+      "sha256": "db38a7f0d8d4626d478ea23e534fd3487decf9cb8ea681d3ac9ae25cfe87c310",
+      "unchanged_at_prewrite": true
+    },
+    {
+      "path": "audit/inventory.json",
+      "bytes": 30055,
+      "sha256": "12b8351ce74961d1968f8bf2fc6b47e10176817cd2da437cf3db284b9d166cfe",
+      "unchanged_at_prewrite": true
+    },
+    {
+      "path": "audit/prose-pruning.json",
+      "bytes": 4408,
+      "sha256": "13e22e9104650c9040fbff5dc28093d1558e9fa7b2e11b8153eae8a25faeb5dc",
+      "unchanged_at_prewrite": true
+    },
+    {
+      "path": "reality/evidence/ablation-cli-11/diagnostic-summary.json",
+      "bytes": 1905,
+      "sha256": "8dbaaeb0ee8ee676fa304bf9d8bdd4929fa71cf43795720036923ac2e5d4a371",
+      "unchanged_at_prewrite": true
+    },
+    {
+      "path": "reality/evidence/campaign-launch-boundary11.json",
+      "bytes": 661,
+      "sha256": "1add766ab3a9f76193daca0e04cc7c8b43d6b9b968b7db0cbc82dd00047e4497",
+      "unchanged_at_prewrite": true
+    },
+    {
+      "path": "reality/evidence/doc-inventory-current-wave18-review.json",
+      "bytes": 160571,
+      "sha256": "60ff4099029cb8d8014b34c95584f664e08633d72bb2181357d57dc2b561b351",
+      "unchanged_at_prewrite": true
+    },
+    {
+      "path": "reality/evidence/doc-inventory-current-wave18-review-refresh-20261208T021742Z.json",
+      "bytes": 10871,
+      "sha256": "035e74576f21be8b5743b5cf1620838082a056c1b287197565b175e501894202",
+      "unchanged_at_prewrite": true
+    },
+    {
+      "path": "tools/audit/inventory.py",
+      "bytes": 5999,
+      "sha256": "a602e2e0b1208192a487c16d07873854bf35629d67ef4d551fa8c99145cb0523",
+      "unchanged_at_prewrite": true
+    },
+    {
+      "path": "tools/audit/ablation.py",
+      "bytes": 16026,
+      "sha256": "b314853bfca9d393b76e647b7c856d8daf33525551286d5c6725fc614fbfe644",
+      "unchanged_at_prewrite": true
+    },
+    {
+      "path": "tools/audit/verify.py",
+      "bytes": 2927,
+      "sha256": "fbfd5533f655750e3a689af2e03d4b0a1ac7d76180a5412d1445461bc12d53aa",
+      "unchanged_at_prewrite": true
+    },
+    {
+      "path": "reality/evidence/ablation-cli-11/runtime/amendment.json",
+      "bytes": 106169,
+      "sha256": "6d65cc7028a5f5459cdcdbd60533b3f07fdfcf65f489a5a779f3617cfea8f96a",
+      "unchanged_at_prewrite": true
+    },
+    {
+      "path": "reality/evidence/ablation-cli-11/runtime/offline-check.json",
+      "bytes": 44122,
+      "sha256": "426e254e28c770fee8462216371290174de6e5e114e197cc5c7433957b84cdab",
+      "unchanged_at_prewrite": true
+    },
+    {
+      "path": "reality/evidence/ablation-cli-11/runtime/capability.json",
+      "bytes": 72381,
+      "sha256": "743e02ca9283acb9ed2fa3ceed265ead7329bdd1287d60a21591ae3f6f281bb7",
+      "unchanged_at_prewrite": true
+    },
+    {
+      "path": "audit/rule-map.json",
+      "bytes": 2053,
+      "sha256": "94feaef753ce11c35733446865ec15b15ae47ada9776c9007192b39b5b565af2",
+      "unchanged_at_prewrite": true
+    },
+    {
+      "path": "audit/runner-lock.json",
+      "bytes": 599,
+      "sha256": "368f4584f6f0448822417184488f81e3db678a3776e3d0fffce8120f3203d6cd",
+      "unchanged_at_prewrite": true
+    },
+    {
+      "path": "reality/evidence/ablation-cli-11/runtime/self-test-execution.json",
+      "bytes": 420,
+      "sha256": "939f34d377fd617506205891f1aa50ff5cfa546e4e43669791a89e6ea6c8ea90",
+      "unchanged_at_prewrite": true
+    },
+    {
+      "path": "AGENTS.md",
+      "bytes": 732,
+      "sha256": "dae26eb3d47dbdcb0697b327fcc5fdc00d10e26f4ce29fba65875c3cf201f3a5",
+      "unchanged_at_prewrite": true
+    },
+    {
+      "path": "CLAUDE.md",
+      "bytes": 732,
+      "sha256": "dae26eb3d47dbdcb0697b327fcc5fdc00d10e26f4ce29fba65875c3cf201f3a5",
+      "unchanged_at_prewrite": true
+    },
+    {
+      "path": "audit/baseline-source.json.gz",
+      "bytes": 863423,
+      "sha256": "a9894602673daa14cc948a7bdbba559c7df4586eaf7fb5c226da278ab05d92f5",
+      "unchanged_at_prewrite": true
+    },
+    {
+      "path": "audit/original-text.json.gz",
+      "bytes": 452934,
+      "sha256": "26d8a97b11243cd660cb7a85ed3bce08f07c4f2c2ff2c57aa886a4b3468b800a",
+      "unchanged_at_prewrite": true
+    },
+    {
+      "path": "audit/snapshots.json",
+      "bytes": 689,
+      "sha256": "21036becb4c5bc1a99fbfb51e56d218605cccde8be493e4dc87d43468812d40e",
+      "unchanged_at_prewrite": true
+    },
+    {
+      "path": "tools/audit/probes/security_test.go.txt",
+      "bytes": 3400,
+      "sha256": "61c0d1a13ff4da850f78e7edce934f65238e02b823fa32a14891eceea131eecd",
+      "unchanged_at_prewrite": true
+    },
+    {
+      "path": "tools/audit/restore_inputs.py",
+      "bytes": 1758,
+      "sha256": "d175eac516f81b224d54a9c3153aaa76d077b8b12592154b1eed87955b55cd9c",
+      "unchanged_at_prewrite": true
+    },
+    {
+      "path": "reality/evidence/ablation-cli-04/capability.json",
+      "bytes": 25926,
+      "sha256": "9d2a8476e08998098bb15904c59a56d4be4b672feda5b1d6f783aa2d1f5187cd",
+      "unchanged_at_prewrite": true
+    }
+  ],
+  "read_consistency": {
+    "method": "All buffers used in this report reread and SHA-256 compared once immediately before writing; not an atomic filesystem snapshot.",
+    "changed_paths": []
+  },
+  "write_policy": {
+    "mode": "wx",
+    "overwrite_existing": false,
+    "suffix_if_collision": true,
+    "only_write": "this new JSON report"
+  },
+  "output_path": "reality/continuation-ablation-review-20261208.json"
+}

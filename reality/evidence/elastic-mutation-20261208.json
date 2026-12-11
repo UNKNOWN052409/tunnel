@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "kind": "elastic_dependency_failure_mutation",
+  "observed_at_utc": "2026-12-08T09:20:57.914Z",
+  "worker": "node-16",
+  "status": "killed",
+  "runner_sha256": "81990ec8b68a01ef211c203822cd13b194c43c0954b6cd5acac671af3720bc26",
+  "source_pins": [
+    {
+      "path": "tools/reality/elastic.py",
+      "sha256": "4df9d43b076b08e99241015c7e4125df6bbe941770cfbd11b96282488a7c5267"
+    },
+    {
+      "path": "tools/reality/test_elastic.py",
+      "sha256": "e434fc2a2a5e6cc653bff5102b602e46a36b6356342180905d88dbcb6ac680d9"
+    }
+  ],
+  "baseline": {
+    "exit": 0,
+    "process_seconds": 0.2447523029986769,
+    "test_seconds": 0.059
+  },
+  "mutant": {
+    "exit": 1,
+    "process_seconds": 0.2236929649952799,
+    "reason": "Restored controller-wide ValueError on dependency input overflow",
+    "observed_error": "ValueError: combined input budget exceeded",
+    "compile_error": false
+  },
+  "source_unchanged": true,
+  "offload": {
+    "exit": 0,
+    "sync_ms": 13097,
+    "total_ms": 125899
+  }
+}

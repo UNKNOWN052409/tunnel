@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"log"
+	"math"
 	"sync"
 	"time"
 )
@@ -11,6 +12,23 @@ import (
 // ──────────────────────────────────────────────
 // HotspotManager — lifecycle and coordination
 // ──────────────────────────────────────────────
+
+// InterfaceHealthTimeBasis identifies the evidence used for freshness.
+type InterfaceHealthTimeBasis string
+
+const (
+	InterfaceHealthTimeUnknown       InterfaceHealthTimeBasis = "unknown"
+	InterfaceHealthTimeMeasurement   InterfaceHealthTimeBasis = "measurement"
+	InterfaceHealthTimeCallerReceipt InterfaceHealthTimeBasis = "caller_receipt"
+)
+
+// InterfaceHealthReceipt keeps ingestion time distinct from measurement time.
+// Health.CheckedAt is retained exactly as supplied by the caller or provider.
+type InterfaceHealthReceipt struct {
+	Health     InterfaceHealth          `json:"health"`
+	ReceivedAt time.Time                `json:"received_at"`
+	TimeBasis  InterfaceHealthTimeBasis `json:"time_basis"`
+}
 
 // HotspotManager is the top-level coordinator for the AHOE.
 // It manages interface registry, overlay sessions, QoS scoring,
@@ -28,6 +46,10 @@ type HotspotManager struct {
 	overlays    map[OverlayID]*OverlaySession
 	ifaceHealth map[InterfaceID]*InterfaceHealth
 	ifaceScores map[InterfaceID]float64 // cached recent scores
+
+	// Separate locking permits freshness checks while the registry lock is held.
+	healthReceiptsMu sync.RWMutex
+	healthReceipts   map[InterfaceID]InterfaceHealthReceipt
 
 	// Components (created by New)
 	interfaceMgr *InterfaceManager
@@ -110,6 +132,7 @@ func NewHotspotManager(cfg HotspotConfig, policy ConnectivityPolicy, logger Logg
 		overlays:     make(map[OverlayID]*OverlaySession),
 		ifaceHealth:  make(map[InterfaceID]*InterfaceHealth),
 		ifaceScores:  make(map[InterfaceID]float64),
+		healthReceipts: make(map[InterfaceID]InterfaceHealthReceipt),
 		cfg:          cfg,
 		policy:       policy,
 		logger:       logger,
@@ -220,7 +243,7 @@ func (hm *HotspotManager) evaluateAll() {
 		health, hasHealth := hm.ifaceHealth[activeID]
 		hm.mu.RUnlock()
 
-		if !hasHealth || interfaceSensorStatus(health) != SensorObserved {
+		if !hasHealth || !hm.hasCurrentInterfaceHealth(health, time.Now()) {
 			continue // Missing sensor evidence is neither an up nor a down observation.
 		}
 		if !health.Alive {
@@ -252,8 +275,9 @@ func (hm *HotspotManager) evaluateAll() {
 		hm.mu.RLock()
 		mc.HotspotOverlayCount(len(hm.overlays))
 		active := 0
+		now := time.Now()
 		for _, health := range hm.ifaceHealth {
-			if interfaceSensorStatus(health) == SensorObserved && health.Alive {
+			if hm.hasCurrentInterfaceHealth(health, now) && health.Alive {
 				active++
 			}
 		}
@@ -264,7 +288,7 @@ func (hm *HotspotManager) evaluateAll() {
 
 // meetsQoS checks if interface health meets QoS requirements.
 func (hm *HotspotManager) meetsQoS(qos QoSClass, health *InterfaceHealth) bool {
-	if interfaceSensorStatus(health) != SensorObserved || !health.Alive {
+	if !hm.hasCurrentInterfaceHealth(health, time.Now()) || !health.Alive {
 		return false
 	}
 	switch qos {
@@ -286,6 +310,48 @@ func (hm *HotspotManager) meetsQoS(qos QoSClass, health *InterfaceHealth) bool {
 	default:
 		return health.Alive
 	}
+}
+
+// hasCurrentInterfaceHealth requires a valid complete observation within HealthTTL.
+func (hm *HotspotManager) hasCurrentInterfaceHealth(health *InterfaceHealth, now time.Time) bool {
+	if interfaceSensorStatus(health) != SensorObserved || interfaceHealthValidationError(health) != "" {
+		return false
+	}
+	observedAt := health.CheckedAt
+	if observedAt.IsZero() {
+		receipt, ok := hm.GetInterfaceHealthReceipt(health.InterfaceID)
+		if !ok || receipt.TimeBasis != InterfaceHealthTimeCallerReceipt || receipt.Health != *health {
+			return false
+		}
+		observedAt = receipt.ReceivedAt
+	}
+	return !observedAt.IsZero() && !observedAt.After(now) && now.Sub(observedAt) <= hm.cfg.HealthTTL
+}
+
+func interfaceHealthValidationError(health *InterfaceHealth) string {
+	if health.Latency < 0 {
+		return "hotspot: invalid negative latency"
+	}
+	if health.Jitter < 0 {
+		return "hotspot: invalid negative jitter"
+	}
+	if math.IsNaN(health.Bandwidth) || math.IsInf(health.Bandwidth, 0) || health.Bandwidth < 0 {
+		return "hotspot: invalid bandwidth"
+	}
+	for _, fraction := range [...]struct {
+		name  string
+		value float64
+	}{
+		{name: "packet loss", value: health.PacketLoss},
+		{name: "stability", value: health.Stability},
+		{name: "link health", value: health.LinkHealth},
+		{name: "congestion", value: health.Congestion},
+	} {
+		if math.IsNaN(fraction.value) || math.IsInf(fraction.value, 0) || fraction.value < 0 || fraction.value > 1 {
+			return "hotspot: invalid " + fraction.name
+		}
+	}
+	return ""
 }
 
 // triggerRecovery initiates session recovery for an overlay.
@@ -315,6 +381,9 @@ func (hm *HotspotManager) RegisterInterface(info InterfaceInfo) error {
 		Error:       "interface health has not been observed",
 	}
 	delete(hm.ifaceScores, info.ID)
+	hm.healthReceiptsMu.Lock()
+	delete(hm.healthReceipts, info.ID)
+	hm.healthReceiptsMu.Unlock()
 
 	hm.fireEvent(OverlayEvent{
 		Type:      EventInterfaceAdded,
@@ -340,6 +409,9 @@ func (hm *HotspotManager) UnregisterInterface(id InterfaceID) error {
 	delete(hm.interfaces, id)
 	delete(hm.ifaceHealth, id)
 	delete(hm.ifaceScores, id)
+	hm.healthReceiptsMu.Lock()
+	delete(hm.healthReceipts, id)
+	hm.healthReceiptsMu.Unlock()
 
 	hm.fireEvent(OverlayEvent{
 		Type:      EventInterfaceRemoved,
@@ -375,17 +447,54 @@ func (hm *HotspotManager) GetInterface(id InterfaceID) (*InterfaceInfo, bool) {
 }
 
 // UpdateInterfaceHealth updates health data for an interface.
+// An explicit complete observation with no source and no CheckedAt is a caller
+// observation received now. Its receipt time may bound freshness, but is never
+// written into CheckedAt. Named providers must supply their measurement time.
 func (hm *HotspotManager) UpdateInterfaceHealth(id InterfaceID, health InterfaceHealth) {
 	hm.mu.Lock()
 	defer hm.mu.Unlock()
 
+	receivedAt := time.Now()
+	callerObservation := health.Source == "" && health.CheckedAt.IsZero()
 	health.InterfaceID = id
 	health.Status = interfaceSensorStatus(&health)
 	if health.Source == "" {
 		health.Source = "caller"
 	}
+	if invalid := interfaceHealthValidationError(&health); invalid != "" {
+		if health.Error != "" {
+			invalid = health.Error + "; " + invalid
+		}
+		health = InterfaceHealth{
+			InterfaceID: id,
+			Status:      SensorError,
+			Source:      health.Source,
+			CheckedAt:   health.CheckedAt,
+			Error:       invalid,
+		}
+	}
+	timeBasis := InterfaceHealthTimeUnknown
+	if health.Status == SensorObserved {
+		if !health.CheckedAt.IsZero() {
+			timeBasis = InterfaceHealthTimeMeasurement
+		} else if callerObservation {
+			timeBasis = InterfaceHealthTimeCallerReceipt
+		}
+	}
 	hm.ifaceHealth[id] = &health
+	hm.healthReceiptsMu.Lock()
+	hm.healthReceipts[id] = InterfaceHealthReceipt{Health: health, ReceivedAt: receivedAt, TimeBasis: timeBasis}
+	hm.healthReceiptsMu.Unlock()
 	delete(hm.ifaceScores, id)
+}
+
+// GetInterfaceHealthReceipt returns the last update and its ingestion provenance.
+// The returned health and receipt form one immutable value snapshot.
+func (hm *HotspotManager) GetInterfaceHealthReceipt(id InterfaceID) (InterfaceHealthReceipt, bool) {
+	hm.healthReceiptsMu.RLock()
+	defer hm.healthReceiptsMu.RUnlock()
+	receipt, ok := hm.healthReceipts[id]
+	return receipt, ok
 }
 
 // GetInterfaceHealth returns current health for an interface.

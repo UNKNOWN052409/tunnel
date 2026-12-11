@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "kind": "native-cli-capability-probe",
+  "created_at_utc": "2026-12-08T10:57:41.321Z",
+  "argv": [
+    "ms-offload",
+    "-Head",
+    "-NoSync",
+    "msc rs batch --help"
+  ],
+  "tool_chunk_id": "3fc49f",
+  "wrapper_exit_code": 1,
+  "reported_remote_exit_code": 2,
+  "sync_ms": 0,
+  "total_ms": 4261,
+  "stdout": "unknown flag: --help\n",
+  "result": "UNSUPPORTED_HELP_FLAG",
+  "capabilities_established": [],
+  "automatic_retry": false,
+  "source_changes": 0,
+  "task_dispatches": 0
+}

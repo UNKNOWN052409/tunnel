@@ -1,0 +1,144 @@
+{
+  "schema_version": 1,
+  "review_id": "continuation-poller-fix-20261208",
+  "boundary": "FB-002",
+  "created_at": "2026-12-08T09:17:31.595Z",
+  "status": "source_complete_pending_offloaded_validation",
+  "writer_stopped": true,
+  "execution": {
+    "shell_commands_run": 0,
+    "builds_run": 0,
+    "tests_run": 0,
+    "result": "pending",
+    "actual_validation_receipt": null,
+    "required_argv": [
+      "go",
+      "test",
+      "-race",
+      "-count=1",
+      "./pkg/runtime/observability",
+      "./pkg/runtime/api"
+    ],
+    "required_command": "go test -race -count=1 ./pkg/runtime/observability ./pkg/runtime/api",
+    "execution_owner": "main, through ms-offload on an eligible worker"
+  },
+  "resume": {
+    "partial_sources_confirmed": true,
+    "poller_unchanged_on_resume": true,
+    "regression_change_on_resume": "Require latency histogram count exactly zero instead of excluding only count one.",
+    "runtime_wiring": "Earlier notified integration already persisted in pkg/runtime/api/runtime.go; read only on this continuation."
+  },
+  "sources": [
+    {
+      "path": "pkg/runtime/observability/poller.go",
+      "sha256": "592a4f2c1b1a248d4c900f0e576b35611018a94020c7fe494b0f38f7a1903150",
+      "bytes": 3126,
+      "role": "owned_source"
+    },
+    {
+      "path": "pkg/runtime/observability/poller_runtime_properties_test.go",
+      "sha256": "ed6650e8d6601afc3e9179a7ac7548b9ea12d704fa8f0843a83be2eb6080ff75",
+      "bytes": 4880,
+      "role": "owned_source"
+    },
+    {
+      "path": "pkg/runtime/api/runtime.go",
+      "sha256": "7378d7ae7a19453f1d38deed796aecbcd23e22a0fd934b79ca8269837b7f9180",
+      "bytes": 52517,
+      "role": "persisted_runtime_integration_dependency_read_only_on_resume"
+    }
+  ],
+  "root_cause": {
+    "queue": "The former inline scheduler poller published counters and inflight only; the available real per-shard queue depths were not exported.",
+    "shutdown": "Cancellation or the stop signal ended polling without a last sample. Stopping the performance recorder before scheduler teardown and final publication could discard the last sampled completion deltas."
+  },
+  "implementation": [
+    {
+      "path": "pkg/runtime/observability/poller.go",
+      "line": 104,
+      "change": "Sample real scheduler Metrics and sum valid ShardStats, including the high-priority shard. Reject negative or overflowing queue totals instead of inventing values."
+    },
+    {
+      "path": "pkg/runtime/observability/poller.go",
+      "line": 64,
+      "change": "Serialize Start/Stop, join background collection, and publish one final sample after cancellation. Repeated/concurrent Stop and restart of a stopped generation do not publish again."
+    },
+    {
+      "path": "pkg/runtime/api/runtime.go",
+      "line": 1296,
+      "change": "Persisted integration stops scheduler, then final poller sampling, then performance recorder. Existing delta/reset publisher continues to own counter baselines and completion-throughput publication."
+    }
+  ],
+  "measured_inputs": [
+    {
+      "name": "global_queue_depth",
+      "source": "pkg/runtime/scheduler/scheduler.go:432 ShardStats",
+      "supporting_source": "pkg/runtime/scheduler/sharded_queue.go:162 ShardStats (inspected in prior stage)",
+      "semantics": "Sum of actual independently locked shard lengths, approximate during concurrent activity; no local-queue inference."
+    },
+    {
+      "name": "six_task_cumulative_counters_and_inflight",
+      "source": "pkg/runtime/scheduler/scheduler.go:419 Metrics",
+      "sha256": "6bf4400fcd4c76a10bfc9515d9d1ca9a9f68bcb3952154cf1337a02db1167486",
+      "semantics": "Actual atomic scheduler counters and inflight, passed through the existing counter-reset/throughput publisher."
+    }
+  ],
+  "unsupported_inputs": [
+    {
+      "name": "active_and_parked_workers",
+      "reason": "Worker state is private and absent from the existing exported measurement APIs. Poller does not estimate it; legacy lazily registered zero gauges are not evidence of measured occupancy."
+    },
+    {
+      "name": "task_latency",
+      "reason": "Existing Metrics/ShardStats provide no task latency observations. Poller neither observes latency nor infers it from counters. Legacy histogram registration remains unchanged."
+    }
+  ],
+  "preservation": {
+    "delta_reset_publisher": {
+      "path": "pkg/runtime/api/runtime.go",
+      "start_line": 1476,
+      "end_line": 1523,
+      "current_block_sha256": "491dac2f864f1ce5b0f82a31bee1540121105729130899608beafaebf7fcdf4b",
+      "status": "Preserved byte-for-byte during the prior notified integration; full current API hash equals the persisted checkpoint on resume.",
+      "prior_api_source_sha256": "3ec720788a20fb4380ffd12ce35293498ca3d8be7111c789ca0fade709ae90d0"
+    },
+    "health_phase_patch": "No new edits to API/control files in this continuation; API Phase accessor remains at current line 1327.",
+    "metrics_schema": "Existing metric names/types and recorder API reused; no worker/latency claims added.",
+    "older_receipts": "Not modified."
+  },
+  "regressions": [
+    {
+      "symbol": "TestPollerRuntimeStopCollectsRealQueueAfterCancellation",
+      "path": "pkg/runtime/observability/poller_runtime_properties_test.go",
+      "line": 18,
+      "kind": "real-source lifecycle property",
+      "design": "Queue three real tasks without starting workers; initial callback is a channel barrier. Add two real tasks, cancel, join Done, then Stop with a one-hour interval. Require queue depth and submitted snapshot three then five, exactly two publications after eight concurrent repeated stops, no restart, and zero latency observations.",
+      "result": "not_executed"
+    },
+    {
+      "symbol": "TestPollerRuntimeShutdownRetainsFinalCompletionDeltas",
+      "path": "pkg/runtime/observability/poller_runtime_properties_test.go",
+      "line": 87,
+      "kind": "actual runtime integration regression",
+      "design": "Observe initial actual queue publication, submit seven real tasks, await the atomic scheduler completion counter, then Shutdown. Require exactly seven exported completions and seven retained recorder throughput events, with no invented latency.",
+      "limits": "This integration case uses the actual five-second runtime poll interval and does not force the absence of every periodic tick. The separate channel-barrier property forces no intervening periodic sample.",
+      "result": "not_executed"
+    }
+  ],
+  "supporting_sources": [
+    {
+      "path": "pkg/runtime/observability/metrics_collector.go",
+      "sha256": "3db1764f1a2e36da6c1825f335e29fbd488fdeaa03f0a257e8f11a044fd12228"
+    },
+    {
+      "path": "pkg/runtime/observability/recorder.go",
+      "sha256": "7d3a02c92d2886770bbca22d1ad7a675bc77c48790c45b04e0403ff65399084c"
+    }
+  ],
+  "limits": [
+    "All compilation, race and behavioral validation is pending main offload; no PASS is claimed.",
+    "Final publication contains counters visible when Stop samples. It does not guarantee recovery of producer updates occurring later, forced termination, or subsystem timeout/failure.",
+    "Queue depth is approximate across concurrently changing shards; local worker queues are not included in the global queue metric.",
+    "No claim that FB-002 is fully closed: worker occupancy and task latency remain unavailable without additional measurement APIs."
+  ]
+}

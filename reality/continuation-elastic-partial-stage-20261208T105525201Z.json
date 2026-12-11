@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "change": "Fail closed on partial native staging",
+  "started_at": "2026-12-08T10:55:25.210Z",
+  "recorded_at": "2026-12-08T10:59:12.434Z",
+  "workspace": "D:/all project/network tunnel-latest",
+  "authorized_existing_file_scope": [
+    "tools/reality/elastic.py",
+    "tools/reality/test_elastic.py"
+  ],
+  "files": [
+    {
+      "path": "tools/reality/elastic.py",
+      "before": {
+        "bytes": 63937,
+        "sha256": "4df9d43b076b08e99241015c7e4125df6bbe941770cfbd11b96282488a7c5267",
+        "backup": ".audit-work/elastic-partial-stage-20261208T105525201Z/tools/reality/elastic.py"
+      },
+      "after": {
+        "bytes": 64391,
+        "sha256": "4986da46390a221c05cb62543dd91692836e7b22687e2154855654ebe78f0de6"
+      }
+    },
+    {
+      "path": "tools/reality/test_elastic.py",
+      "before": {
+        "bytes": 47564,
+        "sha256": "e434fc2a2a5e6cc653bff5102b602e46a36b6356342180905d88dbcb6ac680d9",
+        "backup": ".audit-work/elastic-partial-stage-20261208T105525201Z/tools/reality/test_elastic.py"
+      },
+      "after": {
+        "bytes": 50794,
+        "sha256": "8a45a2e4028878360498c19fe0c68c71d236361e10489def723d3c37e3c198ab"
+      }
+    }
+  ],
+  "backup_manifest": ".audit-work/elastic-partial-stage-20261208T105525201Z/pins-before.json",
+  "behavior": {
+    "ready": "Nonempty discovered worker set with every staging result successful retains task file, scheduler state and existing native batch command.",
+    "blocked": "Any staging error or empty worker set returns 1; staging.json and printed JSON retain every result and registry diagnostic; tasks_file, scheduler_state and head_command are absent and no runnable files are created.",
+    "statuses": [
+      "ready",
+      "blocked"
+    ],
+    "blocked_reason": "staging_incomplete"
+  },
+  "regression": {
+    "new_test": "ElasticTests.test_native_partial_staging_retains_all_diagnostics_without_runnable_wave",
+    "cases": "One successful worker, one TimeoutExpired, one SSH exit 255; all results and diagnostics preserved, stdout equals saved receipt, only staging.json exists.",
+    "existing_success_test": "ElasticTests.test_native_waves_stage_exact_bytes_and_isolate_scheduler_checkpoints",
+    "success_expansion": "Two successful workers over two isolated waves; exact source/runner staging and existing native command assertions retained.",
+    "declared_test_methods": 48
+  },
+  "verification": {
+    "local": "File readback, SHA-256 calculation and exact-byte backup comparison only; no Python, shell, tests, builds, models or network executed.",
+    "tests": "Not run; Agent6 owns one fresh offloaded run.",
+    "recommended_worker_command": "python3 -B -m unittest discover -s tools/reality -p test_elastic.py",
+    "runtime_result": "pending"
+  },
+  "limits": [
+    "Native actual pool is not bound to staged identities; no filter designed or added.",
+    "User reports msc rs batch --help returned unknown flag --help, exit 2, 4.26 seconds; no probe or retry performed here.",
+    "Pool or authorization changes after staging remain outside this gate; Agent6 owns independent diagnosis.",
+    "Structured missing-native-input receipt considered and deferred to keep this patch scoped; existing raw missing-input behavior is unchanged.",
+    "Prior 18 native passes and all historic reports were not rewritten, replayed or revalidated."
+  ],
+  "provenance": {
+    "trigger": "native-go-broad-20261208102400215-c65103: 24 total, 18 pass, 6 fail; five missing-source preexecution failures plus separate hotspot failure.",
+    "frozen_runner_sha256": "4df9d43b076b08e99241015c7e4125df6bbe941770cfbd11b96282488a7c5267",
+    "prior_hash_reconciliation_reference": "reality/evidence/continuation-native-layer-reconciliation-20261208T1036Z.json",
+    "prior_hash_reconciliation_status": "User reported independent resolution; not rechecked and historical registration receipt not altered."
+  }
+}

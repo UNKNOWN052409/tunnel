@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-08",
+  "kind": "forward_completion_followup",
+  "status": "implementation_and_regressions_written_execution_pending",
+  "source_pins": [
+    {
+      "path": "pkg/runtime/forward/bridge.go",
+      "bytes": 4898,
+      "sha256": "515e0d9ea1058157157648b567a89972e8f2ea5f6164753144413a2d18a3a8cc"
+    },
+    {
+      "path": "pkg/runtime/forward/stream.go",
+      "bytes": 5718,
+      "sha256": "b61ba845f22666e148de3be6695050f822083cadb960552f7f649cb623defc73"
+    },
+    {
+      "path": "pkg/runtime/forward/forward.go",
+      "bytes": 13935,
+      "sha256": "637f463ee422b0e765407fae57dd966a541c676faff2e4518faded614f611f77"
+    },
+    {
+      "path": "pkg/runtime/forward/bridge_test.go",
+      "bytes": 6485,
+      "sha256": "fa604d997c9d2c449a3b544e5b259887b4677475b3cdae0bbfa7f88e2d6166de"
+    },
+    {
+      "path": "pkg/runtime/forward/completion_integrity_test.go",
+      "bytes": 18331,
+      "sha256": "f1ded28cd318ec4fec3226212db22d60997c56fd8d3e36411d0a6a7594b31ac5"
+    },
+    {
+      "path": "tools/reality/continuation_mutations.py",
+      "bytes": 9936,
+      "sha256": "bbce45db08d32a440ba41bdf2e7aaa30e4a55198068b3ce80b8f1d7cec106b76"
+    }
+  ],
+  "protocol": "FFW2",
+  "changes": [
+    "Directional EOF remains separate from terminal success or error.",
+    "Completion reads start after payload EOF while opposite copy may remain active.",
+    "Completion send/receive run concurrently under backpressure; bridge drains terminal events.",
+    "Success releases through FIN rather than cleanup reset; older protocol rejected."
+  ],
+  "tests_added": [
+    "TestBridgeResponseEOFCannotHideLateUpstreamWriteFailure",
+    "TestBridgeResponseEOFAllowsSuccessfulPendingUpstreamWrite",
+    "TestFramedStreamLateErrorAfterResponseHalfClose",
+    "TestCompletionRequiresFinalPeerOutcome",
+    "TestCompletionSeparatesDirectionalEOFAndFinalFIN",
+    "TestStatusRejectsLegacyCompletionProtocol",
+    "TestCompletionWaitHonorsCallerCancellation",
+    "TestLateRemoteErrorInterruptsIdleUpload",
+    "TestCompletedStreamCloseDoesNotResetPeer",
+    "TestCompletionWithUnbufferedPeerDoesNotDeadlockOrReset"
+  ],
+  "mutation": "forward mode disables peer-outcome observation while retaining compilable APIs; behavioral kill required",
+  "review": {
+    "initial": "reality/continuation-forward-design-review-20261208.json",
+    "followup": "Independent reviewer found no additional concrete blocker in three-file static pass at 2026-12-08T09:39:50Z; tests not executed by reviewer."
+  },
+  "limits": [
+    "Successful destination Write calls do not prove remote application consumption or durable commit.",
+    "A caller that has consumed response EOF cannot retroactively receive a different EOF through plain TCP. Bridge return and final service metrics now retain the late outcome.",
+    "No real-network performance improvement claimed from these tests."
+  ]
+}

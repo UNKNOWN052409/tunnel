@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "kind": "offload_wrapper_unique_sync_manifest_repair",
+  "observed_at_utc": "2026-12-08T09:17:09.830Z",
+  "status": "patch_written_native_validation_pending",
+  "file": "C:/Users/Unkno/.local/bin/ms-offload.ps1",
+  "before_sha256": "2cf35909dc0666efa55b3167c3fd70416aff14300e10f4bff0ed1729d63e7dcf",
+  "after_sha256": "73098360307798dd130e41a9e70c44237d7b8a3b251e5e31e2809e7fdf9de43f",
+  "preserved_before": ".reality-input/continuation-20261208/ms-offload-before-concurrency.ps1",
+  "root_cause": "Two concurrent incremental source uploads shared ms-files-<project>.txt and WriteAllLines failed with a sharing violation before dispatch.",
+  "change": "Use a per-invocation GUID in the temporary list filename, capture sync exit code, and remove only that file in finally.",
+  "limits": [
+    "No source-snapshot isolation or marker-concurrency proof is claimed.",
+    "Native validation is pending; no command retry is performed automatically."
+  ]
+}

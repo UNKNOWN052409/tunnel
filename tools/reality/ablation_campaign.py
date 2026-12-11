@@ -209,6 +209,7 @@ def bindings(args, now=None):
             "capability_attempt_sha256": attempt_sha, "adapter_sha256": args.adapter_sha,
             "controller_sha256": file_hash(Path(__file__), 2 * MIB),
             "elastic_sha256": file_hash(Path(__file__).with_name("elastic.py"), 2 * MIB),
+            "gate_sha256": file_hash(Path(__file__).with_name("agent_text_gate.py"), 2 * MIB),
             "models": plan["models"], "served_models": cap["served_models"],
             "runs": plan["runs"]}
     return plan, pins
@@ -499,8 +500,30 @@ def restore(out, state, runs, pins):
     return states, completed
 
 
-def execute_role(start_path):
-    """Internal child: fence and restrict to two CPUs BEFORE executing the adapter."""
+def load_agent_gate():
+    spec = importlib.util.spec_from_file_location("campaign_agent_text_gate", Path(__file__).with_name("agent_text_gate.py"))
+    gate = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(gate)
+    return gate
+
+
+def guarded_adapter_main(adapter, gate, plan, argv):
+    """Check the real normalized request before the pinned adapter can forward it."""
+    original = adapter.request_surface
+    run_ids = {row["id"] for row in plan["runs"]}
+    def request_surface(body, model):
+        surface = original(body, model)  # Preserve every original protocol/native-tool check.
+        if model == plan["models"]["judge"]:
+            gate.blinded(surface, run_ids)
+        return surface
+    adapter.request_surface = request_surface
+    try:
+        return adapter.main(argv)
+    finally:
+        adapter.request_surface = original
+
+
+def role_context(start_path):
     start, _ = read_json(start_path)
     if start.get("allow_inference") is not True or len(start["cpus"]) != 2:
         raise Blocked("invalid role start authorization")
@@ -511,6 +534,82 @@ def execute_role(start_path):
     plan, pins = bindings(args)
     if pins != start["pins"] or role_command(args, plan, start["id"], start["role"]) != start["argv"]:
         raise Blocked("role launch pins/command changed")
+    return start, args, plan
+
+
+def execute_guarded_adapter(start_path):
+    # No source rewriting: both the controller and policy hashes are in start pins.
+    start, args, plan = role_context(start_path)
+    spec = importlib.util.spec_from_file_location("campaign_pinned_adapter", args.adapter)
+    adapter = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(adapter)
+    return guarded_adapter_main(adapter, load_agent_gate(), plan, start["argv"][2:])
+
+
+@contextlib.contextmanager
+def state_lock(state):
+    """One physical experiment state cannot be shared by different output locks."""
+    state = Path(state)
+    if state.is_symlink() or not state.is_dir():
+        raise Blocked("registered state must be a real directory")
+    import fcntl
+    path = state / "campaign.controller.lock"
+    fd = os.open(path, os.O_RDWR | os.O_CREAT | os.O_NOFOLLOW, 0o600)
+    with os.fdopen(fd, "a+b") as lock:
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            raise Blocked("another controller owns this experiment state")
+        yield
+
+
+def completion_journal_digests(state, runs, completed):
+    """Use completion captures, never hashes first derived at terminal grading."""
+    required = {(row["id"], role) for row in runs for role in ROLES}
+    observed, digests = set(), {}
+    for end in completed:
+        key = end["id"], end["role"]
+        if key not in required or key in observed or end.get("status") != SUCCESS[key[1]]:
+            raise Blocked("completion_journal_set_mismatch")
+        result = end.get("result", {})
+        raw = result.get("raw_receipt") or {}
+        relative = "runs/" + key[0] + "/" + key[1] + ".json"
+        path = Path(state) / relative
+        expected = raw.get("sha256")
+        if (result.get("id") != key[0] or result.get("status") != SUCCESS[key[1]]
+                or not isinstance(expected, str) or not HEX.fullmatch(expected)
+                or not isinstance(raw.get("path"), str) or Path(raw["path"]) != path):
+            raise Blocked("completion_journal_capture_missing_or_malformed")
+        if file_hash(path) != expected:
+            raise Blocked("completion_journal_digest_mismatch")
+        observed.add(key)
+        digests[relative] = expected
+    if observed != required:
+        raise Blocked("completion_journal_set_mismatch")
+    return digests
+
+
+def validate_evidence(args, pins, completed):
+    gate = load_agent_gate()
+    try:
+        plan, current_pins = bindings(args)
+        if current_pins != pins:
+            raise Blocked("validation pins changed")
+        expected = completion_journal_digests(args.state, plan["runs"], completed)
+        result = gate.inspect_state(args.root, args.state, args.amendment_sha, journal_digests=expected)
+        # Detect a journal replacement during the independent gate's reads too.
+        if completion_journal_digests(args.state, plan["runs"], completed) != expected:
+            raise Blocked("completion_journal_digest_mismatch")
+        return result
+    except (gate.Reject, Blocked) as error:
+        return {"status": "inconclusive", "issues": [{"code": str(error)}], "deletions_performed": 0}
+    except (OSError, ValueError, TypeError, KeyError, AttributeError):
+        return {"status": "inconclusive", "issues": [{"code": "unreadable_or_malformed_evidence"}], "deletions_performed": 0}
+
+
+def execute_role(start_path):
+    """Internal child: fence and restrict to two CPUs BEFORE executing the adapter."""
+    start, args, plan = role_context(start_path)
     if attempt_exists(args.state, start["id"], start["role"]):
         raise Blocked("adapter attempt tombstone exists; never retry")
     os.sched_setaffinity(0, set(start["cpus"]))
@@ -523,7 +622,7 @@ def execute_role(start_path):
     env = {"PATH": "/usr/local/bin:/usr/bin:/bin", "HOME": str(Path.home()),
            "LANG": "C.UTF-8", "GOMAXPROCS": "2", "GOTOOLCHAIN": "local",
            "PYTHONDONTWRITEBYTECODE": "1"}
-    os.execve(sys.executable, start["argv"], env)
+    os.execve(sys.executable, [sys.executable, str(Path(__file__).resolve()), "_adapter", str(start_path)], env)
 
 
 def runtime_options(args):
@@ -615,7 +714,8 @@ def summary(runs, states, completed, reason, observed_peak, samples_sha, session
             "runs": rows, "roles_completed": len(completed),
             "workers_candidate_ready": sum(r["worker"] == SUCCESS["worker"] for r in rows),
             "judges_completed": sum(r["judge"] == SUCCESS["judge"] for r in rows),
-            "all_nine_valid": all(r["judge"] == SUCCESS["judge"] for r in rows),
+            "all_nine_roles_completed": all(r["worker"] == SUCCESS["worker"] and r["judge"] == SUCCESS["judge"] for r in rows),
+            "all_nine_valid": False, "validation": {"status": "not_validated"},
             "measured_max_simultaneous_live_role_processes": observed_peak,
             "simultaneity_scope": "this controller session; sampled live roots, not CPU utilization",
             "session": session, "resource_samples_sha256": samples_sha,
@@ -639,7 +739,7 @@ def run(args):
         raise Blocked("unbounded freshness/admission policy")
     args.out.mkdir(parents=True, exist_ok=args.resume)
     import fcntl
-    with (args.out / "controller.lock").open("a+b") as lock:
+    with state_lock(args.state), (args.out / "controller.lock").open("a+b") as lock:
         try:
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError:
@@ -761,8 +861,13 @@ def run(args):
                         reason_box[0] = "admission_idle_deadline_" + why
                 checkpoint = summary(plan["runs"], states, completed, reason_box[0], peak,
                                      samples_hash.hexdigest(), {**session, "resource_samples_path": str(sample_path)})
+                terminal = not active and (reason_box[0] or choice is None)
+                if terminal and checkpoint["all_nine_roles_completed"]:
+                    # Independent receipt/score validation is mandatory; labels never earn validity.
+                    checkpoint["validation"] = validate_evidence(args, pins, completed)
+                    checkpoint["all_nine_valid"] = checkpoint["validation"].get("status") == "consistent_nine_valid_runs"
                 publish(args.out / "summary.json", checkpoint)
-                if not active and (reason_box[0] or choice is None):
+                if terminal:
                     return checkpoint
                 time.sleep(args.poll_seconds)
 
@@ -796,6 +901,10 @@ def parser():
 def main(argv=None):
     values = list(sys.argv[1:] if argv is None else argv)
     try:
+        if values and values[0] == "_adapter":
+            if len(values) != 2:
+                raise Blocked("internal adapter needs one start receipt")
+            return execute_guarded_adapter(Path(values[1]))
         if values and values[0] == "_role":
             if len(values) != 2:
                 raise Blocked("internal role needs one start receipt")

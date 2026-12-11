@@ -1,0 +1,1 @@
+python3 -I -B tools/offload/test_remote.py -v && python3 -I -B tools/offload/smoke.py "space value" '$HOME;literal"quote'

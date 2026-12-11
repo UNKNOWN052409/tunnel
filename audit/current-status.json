@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "date": "2026-12-08",
+  "scope": "Continuation against the existing dirty tree; prior evidence and frozen experiment inputs preserved",
+  "implemented": [
+    "Current filesystem text inventory with exact bytes, SHA-256 and explicit unreviewed line units",
+    "Inventory drift gate and source-bound stage receipts including tests, tooling and policy inputs",
+    "Invalidate old check success before preflight; detect source mutations during checks",
+    "Current scan fallback records the corpus without claiming a drift baseline exists",
+    "20 gated scheduler-backed workflow cases, 80 bounded retry cases and 16 cancellation cases",
+    "Zero node timeout inherits executeNode's configured default in scheduled execution",
+    "SubmitAndWait uses a buffered completion channel rather than racing on mutable task state",
+    "32 scheduler completion-result cases plus canceled-reader worker-progress regression"
+  ],
+  "experiment": {
+    "registration": "audit/preregistered.json",
+    "conditions": ["A: full original repository text", "B: domain-only text", "C: minimal root text"],
+    "replicates_per_condition": 3,
+    "prune_rule": "Keep a larger set only if its median improves by at least 2 of 20 points over the current smaller survivor",
+    "status": "inconclusive",
+    "valid_scores_observed_in_existing_evidence": 0,
+    "latest_saved_capability": "reality/final-validation.json: worker HTTP401, judge HTTP401; zero completed model responses",
+    "opened_documents": null,
+    "never_opened_documents": null,
+    "extra_text_helped_or_hurt": "not established",
+    "new_paid_calls": 0,
+    "additional_pruning_by_eval": 0,
+    "integrity_limit": "Frozen ablation.py mixes candidate-added tests with controller probes; current evidence gate must accept real artifacts before any retention decision"
+  },
+  "execution_observations": [
+    {
+      "action": "initial cluster tool discovery",
+      "status": "failed",
+      "detail": "Selected vps-head did not expose go on PATH; offload returned exit 1. Not retried."
+    },
+    {
+      "action": "native scheduler discovery",
+      "status": "stopped",
+      "detail": "msc rs status opened an interactive control menu instead of returning node status. Stopped; no native batch pass claimed."
+    },
+    {
+      "action": "Python audit tests on node-12",
+      "status": "passed_for_dispatched_revision",
+      "detail": "Source-bound python-audit stage returned exit 0. Later local source edits are not covered by this result."
+    },
+    {
+      "action": "retrieve selected-worker test receipt",
+      "status": "failed",
+      "detail": "ms-pull looked on head, but selected-worker artifact was not there. No retry or inferred test count."
+    },
+    {
+      "action": "Go workflow/scheduler race verification via head",
+      "status": "infrastructure_failed_no_test_result",
+      "detail": "The head route opened an interactive Python REPL rather than executing script arguments, then disconnected with exit 255. No Go test result was produced; no retry."
+    },
+    {
+      "action": "Current text scan on node-03",
+      "status": "executed_but_rejected_as_local_inventory",
+      "detail": "The scan exited 0 and reported 13799 unreviewed lines, but included files deleted locally, including docs/rule.md. Incremental offload sync leaves stale remote files. This output is not accepted as a current local-tree inventory."
+    }
+  ],
+  "targets_not_established": [
+    "Semantic classification of every original or current claim",
+    "Nine valid isolated blinded model runs",
+    "Causal per-document instruction retention",
+    "100x application or audit acceleration",
+    "Safe deletion of half the production codebase",
+    "Every historical bug converted to a property",
+    "Every implicit invariant found or implementation formally verified",
+    "Current full build, lint, race, stress and CI pass",
+    "A committed current-inventory drift baseline; --scan records the corpus when no reviewed baseline exists",
+    "A current local-tree byte inventory: the remote scan was contaminated by files deleted locally but not removed by incremental sync"
+  ],
+  "independent_review": "Stopped after exceeding the bounded review window; no completed independent review verdict is claimed",
+  "safety": "No production package removed, no frozen model experiment silently amended, no commit or push"
+}

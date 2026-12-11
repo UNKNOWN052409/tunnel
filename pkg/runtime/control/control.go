@@ -11,7 +11,6 @@ import (
 
 	"github.com/fabric/fabric-runtime/pkg/runtime/api"
 	"github.com/fabric/fabric-runtime/pkg/runtime/config"
-	"github.com/fabric/fabric-runtime/pkg/runtime/core"
 	"github.com/fabric/fabric-runtime/pkg/runtime/observability"
 	"github.com/fabric/fabric-runtime/pkg/runtime/security"
 	"github.com/fabric/fabric-runtime/pkg/runtime/transport"
@@ -293,8 +292,9 @@ func (cp *ControlPlane) registerBuiltinHandlers() {
 
 func (cp *ControlPlane) handleSystemStatus(ctx context.Context, req *ManagementRequest) (*ManagementResponse, error) {
 	fr := cp.runtime
+	phase := fr.Phase().String()
 	components := []ComponentStatus{
-		{Name: "scheduler", State: string(core.PhaseRunning)},
+		{Name: "scheduler", State: phase},
 		{Name: "control-plane", State: cp.State().String(), Health: "ok"},
 	}
 
@@ -319,7 +319,7 @@ func (cp *ControlPlane) handleSystemStatus(ctx context.Context, req *ManagementR
 
 	status := RuntimeStatus{
 		Name:       fr.Name(),
-		State:      cp.State().String(),
+		State:      phase,
 		Uptime:     cp.Uptime().Round(time.Second).String(),
 		Version:    "1.0.0",
 		GoVersion:  runtime.Version(),

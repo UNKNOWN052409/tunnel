@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fresh wave11 cohort; no resume, old receipt fallback, or runtime builds.
+"""Fresh full64 chunk-budget cohort; no resume, old receipt fallback, or runtime builds.
 
 Run on authorized Linux HEAD from the frozen source snapshot:
   python3 tools/reality/cohort_current.py run --build-receipt FILE \
@@ -210,7 +210,8 @@ def source_snapshot(network, comparator, snapshot):
     defaults = comparator.compiled_client_timeout_defaults(inventory)
     need(defaults["SetupTimeout"]["configured_zero_seconds"] == 0 and
          defaults["SetupTimeout"]["effective_default_seconds"] == 15 and
-         defaults["RequestTimeout"]["seconds"] == 15 and defaults["BodyTimeout"]["seconds"] == 180,
+         defaults["RequestTimeout"]["seconds"] == 15 and defaults["BodyTimeout"]["seconds"] == 180 and
+          defaults["ChunkTimeout"]["seconds"] == 15 and defaults["ChunkTimeoutCLI"]["seconds"] == 15,
          "unsupported actual ClientConfig setup/data defaults")
     return inventory, {"path": str(snapshot), "files": files, "sha256": digest(canonical(files))}, defaults
 
@@ -225,8 +226,8 @@ def preflight(args, network, comparator):
     comparator.preregistration(json_bytes(base_raw))
     need(network.DATASET_BYTES == comparator.SIZE == 33_554_432 and network.DATASET_SEED == comparator.SEED == 20261207,
          "dataset or seed contract changed")
-    need(network.client_timeout_spec("timeout", 15) == {"request_timeout": "1s", "setup_timeout": "15s"} and
-         all(network.client_timeout_spec(control, 15) == {"request_timeout": "15s"} for control in (None, "drop", "checkpoint", "resume")),
+    need(network.client_timeout_spec("timeout", 15) == {"request_timeout": "1s", "setup_timeout": "15s", "chunk_timeout": "15s"} and
+         all(network.client_timeout_spec(control, 15) == {"request_timeout": "15s", "chunk_timeout": "15s"} for control in (None, "drop", "checkpoint", "resume")),
          "harness lacks the explicit independent discovery/data timeout contract")
     inventory, snapshot, defaults = source_snapshot(network, comparator, paths["snapshot"])
     build_raw, race_raw = (regular_bytes(paths[name]) for name in ("build_receipt", "race_receipt"))
@@ -308,7 +309,7 @@ def experiment_args(args, bundle, private, network, comparator):
     result.ssh, result.known_hosts = "ssh", str(path_arg(args.known_hosts)) if args.known_hosts else None
     result.origins, result.phases, result.data_transport = 2, list(PHASES), "ssh-forward"
     result.probe_concurrency, result.refresh_seconds, result.port_base = 4, 30, 24000
-    result.request_timeout_seconds, result.run_timeout_seconds = 15, 180
+    result.request_timeout_seconds, result.run_timeout_seconds, result.chunk_timeout_seconds = 15, 180, 15
     result.deadline_seconds = comparator.CURRENT_TIMING["experiment_wall_deadline_seconds"]
     return result
 

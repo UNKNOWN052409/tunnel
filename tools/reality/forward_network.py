@@ -342,6 +342,122 @@ def pki_preflight(root, ip):
     raise Failure("pki_handshake_did_not_finish")
 
 
+def server_identity_specs(spec, wrong_name):
+    require(spec.get("role") == "client" and hubble.is_tail(spec.get("server_name", "")) and
+            hubble.is_tail(wrong_name) and wrong_name != spec["server_name"], "identity_control_names")
+    return {**spec, "server_name": wrong_name}, dict(spec)
+
+
+def corrected_identity_spec(arm, ready):
+    spec = arm["cli"]
+    _, corrected = server_identity_specs(spec, arm["correct_server_name"])
+    require(ready["target"] == spec["server"] and split_endpoint(ready["listen"])[0] == "127.0.0.1",
+            "identity_control_endpoint_changed")
+    corrected["listen"] = ready["listen"]  # Reuse the actual first epoch's ephemeral listener.
+    corrected["server_name"] = arm["correct_server_name"]
+    return corrected
+
+
+def replace_identity_client(root, arm, current, epochs, start_cli):
+    require(len(epochs) == 1 and current is epochs[0] and current["child"].poll() is None,
+            "identity_control_epoch_state")
+    ready = ready_snapshot({"epochs": [process_record(root, current, "client")]})
+    require(ready is not None, "identity_control_client_not_ready")
+    spec = corrected_identity_spec(arm, ready)
+    cli_argv(root, spec)
+    stop_process(current)  # Reaped before another CLI can be launched; SSH stays unchanged.
+    require(current["returncode"] == 0, "identity_control_client_stop")
+    start_cli(spec)
+
+
+def server_identity_probe(root, address, server_name, timeout, stop=CANCEL):
+    """One verified external TLS handshake; only a name/IP mismatch is rejection evidence."""
+    split_endpoint(endpoint(*address))
+    require(hubble.is_tail(server_name) and math.isfinite(timeout) and 0 < timeout <= 5,
+            "identity_probe_bounds")
+    context = ssl.create_default_context(ssl.Purpose.SERVER_AUTH, cafile=str(root / "ca.pem"))
+    context.minimum_version = ssl.TLSVersion.TLSv1_3
+    context.check_hostname = True
+    context.verify_mode = ssl.CERT_REQUIRED
+    context.load_cert_chain(str(root / "client.pem"), str(root / "client.key"))
+    deadline = time.monotonic() + timeout
+    result = {"status": "failed", "server_name": server_name, "endpoint": list(address), "attempts": 1,
+              "application_bytes_sent": 0, "transport": "external TLS through the existing data endpoint",
+              "error_type": None, "verify_code": None}
+    try:
+        require(not stop.is_set(), "cancelled")
+        with socket.create_connection(address, timeout=timeout) as raw:
+            result.update(local_socket=list(raw.getsockname()), peer_socket=list(raw.getpeername()))
+            remaining = deadline - time.monotonic()
+            require(remaining > 0, "identity_probe_deadline")
+            raw.settimeout(remaining)
+            with context.wrap_socket(raw, server_hostname=server_name):
+                result["error_code"] = "wrong_server_identity_accepted"
+    except (ssl.CertificateError, ssl.SSLCertVerificationError) as exc:
+        code = getattr(exc, "verify_code", None)
+        result.update(error_type=type(exc).__name__, verify_code=code if type(code) is int else None)
+        # OpenSSL distinguishes hostname mismatch (62) and IP-address mismatch (64).
+        if type(code) is int and code in (62, 64):
+            result.update(status="rejected", error_code="server_identity_mismatch")
+        else:
+            result["error_code"] = "other_certificate_verification_failure"
+    except (OSError, Failure) as exc:
+        result.update(error_type=type(exc).__name__,
+                      error_code=str(exc) if isinstance(exc, Failure) else type(exc).__name__)
+    require(not stop.is_set(), "cancelled")
+    return result
+
+
+def validate_server_identity_rejection(probe, attempt, epoch, before, after):
+    require(probe.get("status") == "rejected" and probe.get("error_code") == "server_identity_mismatch" and
+            probe.get("error_type") in ("CertificateError", "SSLCertVerificationError") and
+            type(probe.get("verify_code")) is int and probe["verify_code"] in (62, 64),
+            "identity_control_certificate_attribution")
+    require(attempt.get("status") == "failed" and attempt.get("attempts") == 1 and
+            attempt.get("received_bytes") == 0 and
+            ((attempt.get("eof_observed") and attempt.get("error_code") == "payload_or_eof_mismatch") or
+             attempt.get("error_code") in ("ConnectionResetError", "ConnectionAbortedError", "BrokenPipeError")),
+            "identity_control_stream_not_rejected")
+    capture = epoch["telemetry"]
+    require(epoch["returncode"] == 0 and not epoch["alive"] and not capture["issues"] and
+            not capture.get("partial_line_bytes") and capture["snapshots"] and
+            capture["snapshots"][-1]["event"] == "stopped", "identity_control_final_client_telemetry")
+    stats = capture["snapshots"][-1]["stats"]
+    expected = {"dial_attempts": 1, "dial_failures": 1, "accepted_streams": 1, "failed_streams": 1,
+                "completed_streams": 0, "active_streams": 0, "authenticated_sessions": 0,
+                "active_sessions": 0, "bytes_to_upstream": 0, "bytes_from_upstream": 0}
+    require(all(type(stats.get(k)) is int and stats[k] == v for k, v in expected.items()),
+            "identity_control_client_admission_or_bytes")
+    require(len(before.get("epochs", [])) == len(after.get("epochs", [])) == 1 and
+            before["epochs"][0]["identity"] == after["epochs"][0]["identity"], "identity_control_server_epoch")
+    for status in (before, after):
+        origin = last_stats(status)
+        require(origin is not None and not status.get("final") and not status.get("error_code") and
+                not status["epochs"][0]["telemetry"]["issues"] and status["epochs"][0]["alive"],
+                "identity_control_origin_telemetry")
+        zero = ("active_sessions", "authenticated_sessions", "accepted_streams", "active_streams",
+                "dial_attempts", "bytes_to_upstream", "bytes_from_upstream")
+        require(all(type(origin.get(k)) is int and origin[k] == 0 for k in zero),
+                "identity_control_origin_admission_or_bytes")
+        echo = status["echo"]
+        require(echo["active_connections"] == 0 and
+                not any(row["listener"] == "upstream" for row in echo["connections"]),
+                "identity_control_upstream_connection")
+
+
+def validate_server_identity_warmup(warmup, client):
+    require(warmup.get("status") == "ok" and type(warmup.get("expected_bytes")) is int and
+            warmup["expected_bytes"] == 1024 and re.fullmatch(r"[0-9a-f]{64}", str(warmup.get("expected_sha256", ""))) is not None and integrity(warmup.get("sent_bytes"), warmup.get("received_bytes"),
+            warmup.get("expected_bytes"), warmup.get("sent_sha256"), warmup.get("received_sha256"),
+            warmup.get("expected_sha256"), warmup.get("eof_observed")), "identity_control_positive_integrity")
+    stats = last_stats(client)
+    require(len(client.get("epochs", [])) == 2 and client["epochs"][-1].get("alive") and
+            not client.get("error_code") and not client["epochs"][-1]["telemetry"]["issues"] and
+            stats is not None and stats["authenticated_sessions"] >= 1 and
+            stats["bytes_to_upstream"] == warmup["sent_bytes"] and
+            stats["bytes_from_upstream"] == warmup["received_bytes"], "identity_control_positive_authentication")
+
+
 def validate_manifest(meta):
     allowed = {"agent.py", "network.py", "fabric", "pki", "ca.pem", "server.pem", "server.key", "secret"}
     if not isinstance(meta, dict) or not re.fullmatch(r"[0-9a-f]{32}", str(meta.get("owner", ""))):
@@ -753,7 +869,7 @@ def watchdog(root, owner):
                     continue
                 command = read_json(file)
                 op = command.get("op")
-                require(op in ("stop-server", "start-server", "finish"), "command_operation")
+                require(op in ("stop-server", "start-server", "correct-server-name", "finish"), "command_operation")
                 if op == "stop-server":
                     require(role == "server" and current is not None and not config.get("server_stopped"), "stop_state")
                     records = telemetry(root / (current["name"] + ".stdout"), role)["snapshots"]
@@ -767,6 +883,9 @@ def watchdog(root, owner):
                     start_cli({"role": role, "bind_ip": config["bind_ip"], "listen": server_listen,
                                "upstream": echo.snapshot()["listeners"]["upstream"]})
                     config["server_stopped"] = False
+                elif op == "correct-server-name":
+                    require(role == "client", "identity_control_client_role")
+                    replace_identity_client(root, read_json(root / "arm.json"), current, epochs, start_cli)
                 else:
                     finish = True
                 results[token] = {"op": op, "completed_at": utc()}
@@ -823,13 +942,15 @@ def agent(root, owner, op, data):
     if op == "arm":
         require(not (root / "arm.json").exists() and read_json(root / "config.json")["role"] == "client", "arm_state")
         cli_argv(root, data["cli"])
+        if "correct_server_name" in data:
+            server_identity_specs(data["cli"], data["correct_server_name"])
         if data.get("ssh") is not None:
             ssh_argv(data["ssh"])
         hubble.atomic_json(root / "arm.json", data)
         return {"armed": True}
     if op == "command":
         token = data.get("token", "")
-        require(re.fullmatch(r"[0-9a-f]{32}", token) is not None and data.get("op") in ("stop-server", "start-server", "finish"), "command_request")
+        require(re.fullmatch(r"[0-9a-f]{32}", token) is not None and data.get("op") in ("stop-server", "start-server", "correct-server-name", "finish"), "command_request")
         file = root / ("cmd-" + token + ".json")
         if file.exists():
             require(read_json(file) == data, "command_idempotency_conflict")
@@ -1156,6 +1277,9 @@ class Run:
             self.direct_address, server_address = remote_direct, remote_server
         arm = {"cli": {"role": "client", "listen": "127.0.0.1:0", "server": endpoint(*server_address),
                        "server_name": self.origin_ip}, "ssh": ssh_spec}
+        wrong_name = head["tailscale_ips"][0]
+        negative_spec, correct_spec = server_identity_specs(arm["cli"], wrong_name)
+        arm["cli"], arm["correct_server_name"] = negative_spec, correct_spec["server_name"]
         self.authorized()
         self.rpc(True, "arm", arm)
         client = self.wait(True, lambda s: ready_snapshot(s) is not None, 25)
@@ -1169,11 +1293,55 @@ class Run:
                                            "head_forward_listener": endpoint(*self.forward_address), "ssh_forwards": ssh_spec["forwards"] if ssh_spec else []}
         self.report["ready_telemetry"] = {"server": server, "client": client}
         self.save()
+        self.server_identity_control(arm, server_address, client)
+
+    def server_identity_control(self, arm, server_address, negative_ready):
+        control = {"status": "running", "correct_server_name": arm["correct_server_name"],
+                   "wrong_server_name": arm["cli"]["server_name"], "server_endpoint": list(server_address),
+                   "scope": "outside the 20 timed samples; no authenticated replay assertion",
+                   "negative_client_ready": negative_ready, "client_epochs_maximum": 2,
+                   "client_epoch_order": ["wrong_name", "correct_name"], "additional_processes": 0}
+        self.report["controls"]["wrong_server_identity"] = control
+        control["origin_before"] = self.wait(False, lambda s: (last_stats(s) or {}).get("active_streams") == 0 and
+                                             s.get("echo", {}).get("active_connections") == 0)
+        self.save()
+        require(not CANCEL.is_set() and time.monotonic() < self.deadline, "run_cancel_or_deadline")
+        control["tls_diagnostic"] = server_identity_probe(self.root, server_address, arm["cli"]["server_name"],
+            min(5, self.args.request_timeout, max(.01, self.deadline - time.monotonic())))
+        self.save()
+        require(control["tls_diagnostic"]["status"] == "rejected", "identity_control_certificate_attribution")
+        control["negative_stream"] = exchange(self.forward_address, payload(1024, self.args.seed ^ 69),
+            min(8, self.args.request_timeout, max(.01, self.deadline - time.monotonic())))
+        self.save()
+        self.wait(True, lambda s: (last_stats(s) or {}).get("failed_streams", 0) >= 1 and
+                  (last_stats(s) or {}).get("active_streams") == 0, 10)
+        self.command(True, "correct-server-name")
+        corrected = self.wait(True, lambda s: len(s.get("epochs", [])) == 2 and ready_snapshot(s) is not None)
+        require(split_endpoint(ready_snapshot(corrected)["listen"]) == self.forward_address,
+                "identity_control_local_listener_changed")
+        mark = self.rpc(False, "status")
+        count = len(mark.get("epochs", [{}])[-1].get("telemetry", {}).get("snapshots", []))
+        # Require a new origin snapshot after the negative client was stopped, not stale ready counters.
+        origin = self.wait(False, lambda s: len(s.get("epochs", [{}])[-1].get("telemetry", {}).get("snapshots", [])) > count and
+                           (last_stats(s) or {}).get("active_streams") == 0 and s.get("echo", {}).get("active_connections") == 0)
+        control.update(negative_client_final=corrected["epochs"][0], origin_after=origin,
+                       correct_client_ready=corrected)
+        self.save()
+        validate_server_identity_rejection(control["tls_diagnostic"], control["negative_stream"],
+            control["negative_client_final"], control["origin_before"], origin)
+        control["status"] = "rejected_pending_correct_name_warmup"
+        self.report["ready_telemetry"]["client"] = corrected
+        self.save()
 
     def transfers(self):
         self.report["controls"]["warmup"] = exchange(self.forward_address, payload(1024, self.args.seed ^ 71), self.args.request_timeout)
         self.save()
         require(self.report["controls"]["warmup"]["status"] == "ok", "forward_warmup_failed")
+        positive = self.wait(True, lambda s: (last_stats(s) or {}).get("authenticated_sessions", 0) >= 1 and
+                             (last_stats(s) or {}).get("bytes_from_upstream", 0) >= self.report["controls"]["warmup"]["received_bytes"])
+        validate_server_identity_warmup(self.report["controls"]["warmup"], positive)
+        self.report["controls"]["wrong_server_identity"].update(status="verified", correct_name_warmup_client=positive)
+        self.save()
         for row in self.report["planned_samples"]:
             self.authorized()
             require(not CANCEL.is_set() and time.monotonic() < self.deadline, "run_cancel_or_deadline")

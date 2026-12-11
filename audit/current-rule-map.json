@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "scope": "New executable replacements; historical experiment files are not changed",
+  "rules": [
+    {
+      "claim": "The inventory lists current repository documents, rules and skill references",
+      "enforcement": "tools/audit/current_inventory.py --scan; --check audit/current-inventory.json after an explicit baseline is written",
+      "tests": "tools/audit/test_current_inventory.py",
+      "limits": "Path/byte/hash coverage only, under an explicit exclusion policy. All line units remain semantically unreviewed."
+    },
+    {
+      "claim": "A passing stage receipt describes the tested input bytes, not a stale or partial run",
+      "enforcement": "tools/audit/current_check.py: source_receipt and validate; tools/audit/run.py: preflight invalidation and before/after source binding",
+      "tests": "tools/audit/test_current_check.py",
+      "limits": "Trusted local execution provenance, not cryptographic attestation. A full-tree pass requires every required stage on the same source manifest."
+    },
+    {
+      "claim": "Scheduler-backed workflow nodes join task completion and preserve callback errors",
+      "enforcement": "TestWorkflowExecutionFCTR062SchedulerJoinProperties",
+      "tests": "pkg/runtime/orchestration/workflow_execution_properties_test.go",
+      "limits": "20 bounded cases; not an unbounded proof or coverage of every workflow construct."
+    },
+    {
+      "claim": "A zero node timeout uses the configured default in scheduled execution",
+      "enforcement": "TestWorkflowExecutionFCTR062DefaultTimeoutRegression",
+      "tests": "pkg/runtime/orchestration/workflow_execution_properties_test.go",
+      "limits": "Tests the zero-default path; timeout behavior is still constrained by parent context and scheduler lifetime."
+    },
+    {
+      "claim": "Task and subgraph retries respect the clamped attempt budget and cancellation",
+      "enforcement": "TestWorkflowExecutionFCTR063RetryBudgetProperties; TestWorkflowExecutionFCTR063CancellationProperties",
+      "tests": "pkg/runtime/orchestration/workflow_execution_properties_test.go",
+      "limits": "80 retry inputs and 16 cancellation inputs; large integer retry overflow, every cancellation interleaving and arbitrary task functions are outside the bounded grid."
+    },
+    {
+      "claim": "Synchronous scheduler results have a completion-publication boundary and abandoned readers cannot block the worker",
+      "enforcement": "TestSubmitAndWaitCompletionOwnershipProperties; TestSubmitAndWaitCanceledReaderCannotBlockWorker",
+      "tests": "pkg/runtime/scheduler/completion_properties_test.go",
+      "limits": "32 joined results plus one cancellation-progress case. Does not make direct concurrent reads of exported Task.State safe."
+    }
+  ],
+  "prose_deleted_from_unrun_ablation": 0
+}

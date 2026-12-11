@@ -11,6 +11,8 @@ import sys
 import tempfile
 
 from common import ROOT, OUT, go_env, run, save, receipt
+from current_check import source_receipt as current_source_receipt
+from current_inventory import scan as current_text_scan, validate as validate_text_inventory
 from restore_inputs import restore
 
 
@@ -130,6 +132,9 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("mode", choices=["red", "check", "fuzz", "benchmark", "format", "bundle", "history", "prepare", "inspect", "syntax", "scheduler-affinity"])
     args = parser.parse_args()
+    if args.mode == "check":
+        # Invalidate any prior success before toolchain or source preflight can fail.
+        save("check.json", {"status": "started", "source_sha256": {}, "results": {}})
     if args.mode == "bundle":
         emit_bundle(list(OUT.rglob("*.json")) + list((ROOT / "audit").glob("*.json")))
         return 0
@@ -202,14 +207,22 @@ def main():
         steps = [(name, ["test", "-run=^$", "-fuzz=^" + name + "$", "-fuzztime=5s",
                          "-timeout=30s", "-parallel=2", package]) for package, name in FUZZ_TARGETS]
     results = {"python-syntax": syntax}
+    source_before = current_source_receipt(ROOT) if args.mode == "check" else None
     if args.mode == "check":
+        text_inventory = current_text_scan(ROOT)
+        text_baseline = ROOT / "audit/current-inventory.json"
+        drift = validate_text_inventory(json.loads(text_baseline.read_text(encoding="utf-8")), text_inventory) if text_baseline.is_file() else None
+        results["current-inventory"] = {"code": int(bool(drift)), "baseline_present": drift is not None, "drift": drift, "inventory": text_inventory}
         results["evaluation-integrity"] = run([sys.executable, "-m", "unittest", "discover", "-s", "tools/audit", "-p", "test_*.py"], env=env, timeout=60)
         results["mission-integrity"] = run([sys.executable, "-m", "unittest", "discover", "-s", "tools/reality", "-p", "test_*.py"], env=env, timeout=180)
     for label, cmd in steps:
         result = run([go, *cmd], cwd=ROOT / ".audit-input/baseline" if label.endswith("-baseline") or args.mode == "red" else ROOT, env=env, timeout=90 if args.mode == "fuzz" else 300)
         results[label] = result
         print(json.dumps({label: result}), flush=True)
-    save(args.mode + ".json", {"toolchain": run([go, "version"], env=env)["stdout"], "source_sha256": receipt([ROOT / "pkg/runtime/memory/buffer.go", ROOT / "pkg/runtime/config/config.go", ROOT / "pkg/runtime/config/history.go", ROOT / "pkg/runtime/security/token.go", ROOT / "pkg/runtime/memory/slab.go", ROOT / "pkg/runtime/scheduler/scheduler.go"]), "results": results})
+    source_after = current_source_receipt(ROOT) if source_before is not None else None
+    if source_before is not None:
+        results["source-integrity"] = {"code": int(source_before != source_after), "status": "unchanged" if source_before == source_after else "changed_during_checks"}
+    save(args.mode + ".json", {"status": "failed" if any(r["code"] for r in results.values()) else "completed", "toolchain": run([go, "version"], env=env)["stdout"], "source_sha256": source_after if source_after is not None else receipt([ROOT / "pkg/runtime/memory/buffer.go", ROOT / "pkg/runtime/config/config.go", ROOT / "pkg/runtime/config/history.go", ROOT / "pkg/runtime/security/token.go", ROOT / "pkg/runtime/memory/slab.go", ROOT / "pkg/runtime/scheduler/scheduler.go"]), "source_before": source_before, "source_after": source_after, "results": results})
     # Always emit durable evidence, including failures, before returning a nonzero status.
     emit_bundle([OUT / (args.mode + ".json")])
     return int(any(r["code"] for r in results.values()))

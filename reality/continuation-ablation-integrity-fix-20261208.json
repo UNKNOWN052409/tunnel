@@ -1,0 +1,205 @@
+{
+  "schema": 1,
+  "review_date": "2026-12-08",
+  "status": "writer_stopped_pending_native_validation",
+  "objective": "Bound accepted ABI-01/02/03 fixes; no source or evidence outside the four owned Python files modified by this work.",
+  "files": [
+    {
+      "path": "tools/reality/agent_text_gate.py",
+      "before_sha256": "a4c2a726c85ecdcf6bff1e556d28e7124921a2f0c13baad6e849aaabc1161a57",
+      "after_sha256": "952a0274a96c7031c4898f603685f88668a8eb8495e6b7f05ae7e41b5b1b22c5",
+      "bytes": 45086,
+      "lines": 740,
+      "test_methods": 0
+    },
+    {
+      "path": "tools/reality/ablation_campaign.py",
+      "before_sha256": "b0b335dd7f535e638ee85be6970ba432292d1ec1dd10332ae66abbcb2449f49b",
+      "after_sha256": "5374aa7ffdbdd59508b4825a9804505a9ddefb0ad05574b302a6df79bb279eae",
+      "bytes": 47423,
+      "lines": 930,
+      "test_methods": 0
+    },
+    {
+      "path": "tools/reality/test_agent_text_gate.py",
+      "before_sha256": "ded0bdfcc23d8191ee1a9136eecff5a41aa2a14f54f7ca922b798dae423015aa",
+      "after_sha256": "49106fe4d980a6b5bd70d53a88a67a7d88e184abae471c5271aaa8bab4623a4d",
+      "bytes": 36219,
+      "lines": 613,
+      "test_methods": 38
+    },
+    {
+      "path": "tools/reality/test_ablation_campaign.py",
+      "before_sha256": "e0dfd4872e72891e5917cddc5b50459d21b5e3402aa79d0a2ac1f66018d7d377",
+      "after_sha256": "305ebd94c2219cafb98aa1975406692c1699b419775ea9b368fca5dc78f51590",
+      "bytes": 46161,
+      "lines": 748,
+      "test_methods": 41
+    }
+  ],
+  "read_only_reference": {
+    "path": "tools/reality/ablation_cli.py",
+    "sha256": "6e3907e295696680439d577c3d30421476a635914534d79611d9a2b167ba2c19"
+  },
+  "source_refs": [
+    {
+      "path": "tools/reality/agent_text_gate.py",
+      "refs": [
+        {
+          "symbol": "def conversation",
+          "line": 128
+        },
+        {
+          "symbol": "def adapter_prompts",
+          "line": 155
+        },
+        {
+          "symbol": "def receipt",
+          "line": 179
+        },
+        {
+          "symbol": "def read_audit",
+          "line": 258
+        },
+        {
+          "symbol": "def candidate_diff",
+          "line": 320
+        },
+        {
+          "symbol": "def grade_audit",
+          "line": 378
+        },
+        {
+          "symbol": "def frozen_contents",
+          "line": 604
+        },
+        {
+          "symbol": "def inspect_state",
+          "line": 656
+        }
+      ]
+    },
+    {
+      "path": "tools/reality/ablation_campaign.py",
+      "refs": [
+        {
+          "symbol": "def completion_journal_digests",
+          "line": 566
+        },
+        {
+          "symbol": "def validate_evidence",
+          "line": 592
+        },
+        {
+          "symbol": "checkpoint[\"validation\"] = validate_evidence",
+          "line": 867
+        }
+      ]
+    },
+    {
+      "path": "tools/reality/test_agent_text_gate.py",
+      "refs": [
+        {
+          "symbol": "class ReceiptTests",
+          "line": 215
+        },
+        {
+          "symbol": "class WorkerBindingTests",
+          "line": 278
+        },
+        {
+          "symbol": "class GradeBindingTests",
+          "line": 357
+        },
+        {
+          "symbol": "class ArchiveAndEvaluationTests",
+          "line": 494
+        }
+      ]
+    },
+    {
+      "path": "tools/reality/test_ablation_campaign.py",
+      "refs": [
+        {
+          "symbol": "def completion_fixture",
+          "line": 83
+        },
+        {
+          "symbol": "def test_final_validation_requires_completion",
+          "line": 524
+        },
+        {
+          "symbol": "def test_complete_controller_loop_cannot_promote",
+          "line": 595
+        }
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "finding": "ABI-01",
+      "implementation": "Extract literal PROTOCOL/JUDGE via AST from the hash-verified frozen adapter. Match retained protocol, registered condition developer prompt, task prompt, role and full worker/judge history. Reconstruct worker read/write/list/test returns from frozen source bytes and recorded controller operations. Reject extra unregistered message/catalog context."
+    },
+    {
+      "finding": "ABI-02",
+      "implementation": "Require the last completed CLI agent_message text to equal last_message (surrounding whitespace ignored), followed by turn.completed; parse that same message for scoring. Arithmetic and independent model/high effort checks remain."
+    },
+    {
+      "finding": "ABI-03",
+      "implementation": "At terminal validation require the exact eighteen role journals and compare current bytes to their checked_result completion captures before and after the independent gate. The gate parses journal bytes only after comparing their digest to the captured map. Missing/duplicate/replaced captures yield inconclusive."
+    },
+    {
+      "finding": "candidate_evidence_binding",
+      "implementation": "Decode frozen archives without executing the adapter; replay worker file operations; require retained candidate bytes to equal the final ledger. Apply the blinded text diff to registered bytes and require exact changed-file coverage/final bytes. Compare retained ELF digest and available header bytes; retain static-view schema/history/blinding checks."
+    }
+  ],
+  "fail_closed": {
+    "code": "build_probe_candidate_binding_unavailable",
+    "effect": "A completed status and numerically consistent score cannot increment valid_counts. Frozen-adapter end-to-end fixtures remain inconclusive with no retention winner.",
+    "evidence": "Frozen ablation_cli.py execute()/candidate_run() does not retain a per-command source input manifest or raw static-view command result. Source-to-build/probe and non-header view-to-artifact provenance therefore cannot be established from the available journals.",
+    "producer_unchanged": true,
+    "no_invented_provenance_schema": true
+  },
+  "preserved": {
+    "frozen_preregistration_PROTOCOL_JUDGE_adapter_and_old_evidence": "Not written by this work; only ablation_cli.py source hash independently rechecked here.",
+    "high_effort": true,
+    "conditions": "A/B/C x 3; same rubric, critical test, score arithmetic, scope, independent served models, blinding and C-then-B-then-A retention threshold.",
+    "campaign": "Admission policy, dependency order, role tombstones, no paid retry, resource accounting and dispatch remain outside these changes.",
+    "external_auth_stop": "No inference/model dispatch, capability retry, credentials or probes performed."
+  },
+  "validation": {
+    "executed_shell_commands": 0,
+    "executed_tests": 0,
+    "executed_model_calls": 0,
+    "compile_run": false,
+    "static_review": "Reviewed changed Python source and fixture construction; text-level string/bracket balance and duplicate test method checks only. This is not Python compilation or a passing test result.",
+    "written_bytes_rechecked": true,
+    "gate_test_methods": 38,
+    "campaign_test_methods": 41,
+    "commands_for_main_native_batch": [
+      "python3 -m unittest discover -s tools/reality -p test_agent_text_gate.py",
+      "python3 -m unittest discover -s tools/reality -p test_ablation_campaign.py"
+    ],
+    "execution_rule": "Main runs both via ms-offload msc rs batch --tasks-file; this writer did not execute them.",
+    "focused_regressions": [
+      "Coherently rehashed wrong condition/task/judge protocol and extra message/catalog context.",
+      "Forged parsed final scores disagreeing with retained final agent_message; missing completed message/turn.",
+      "Worker read-return/write-final bytes, different/omitted diff hunks, different retained ELF and forged header bytes.",
+      "Real gzip/base64 frozen archive and retained candidate loading from temporary fixture trees.",
+      "All nine fixture cells remain inconclusive for missing command input provenance; no successful cohort counts are claimed.",
+      "Missing, duplicate, wrong-path or changed completion captures.",
+      "Deterministic eighteen-completion controller loop replaces a journal during gate read; terminal summary must stay inconclusive.",
+      "Cancellation and unexpected RuntimeError propagate from terminal gate validation."
+    ]
+  },
+  "limits": [
+    "No native tests, interpreter compilation, actual CLI request framing or runtime behavior validated here.",
+    "Only explicit protocol + developer/user role-conversation framing is recognized. Other CLI-generated context is inconclusive; this does not prove compatibility with all actual native framing.",
+    "Ordinary unquoted Git text hunks and added 100644 test files are supported. Binary/quoted-path/rename/mode-only or unsupported patches are inconclusive.",
+    "Archive/candidate decoding has explicit byte, file and depth bounds; oversized evidence is inconclusive.",
+    "Completion digest checks are consistency bindings to controller captures, not signatures against wholesale replacement of the controller output tree.",
+    "Retained final events and last_message agreement does not cryptographically bind them to the provider response SHA; raw SSE/provider authenticity is not proved.",
+    "Non-header static view contents lack independently retained command output; no source-to-executable or probe-to-source provenance is manufactured.",
+    "Capability values and CLI events used by tests are constructed only in temporary fixture trees; they are not real provider or model receipts."
+  ]
+}

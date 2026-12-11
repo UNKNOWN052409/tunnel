@@ -1,0 +1,412 @@
+{
+  "schema_version": 1,
+  "kind": "bounded_historical_property_source_review",
+  "created_at": "2026-12-08T11:27:46.768Z",
+  "status": "read_only_source_review_complete_test_ownership_proposed",
+  "scope": {
+    "method": "Local filesystem reads, hashes and additive JSON write only; no shell, Go, Python, fuzz or mutation execution.",
+    "historical_test_selection": "Only the three historical-property files named by the existing latest overlay; no repository test re-inventory.",
+    "production_sources_inspected": [
+      "pkg/runtime/orchestration/resource.go"
+    ],
+    "additional_current_example_inspected": "pkg/runtime/orchestration/resource_test.go",
+    "existing_files_modified": [],
+    "go_test_files_created": [],
+    "broad_coverage_claim": false
+  },
+  "source_pins": [
+    {
+      "path": "reality/history-properties-latest.json",
+      "sha256": "e0d1d0f067d8299e3261fd13c3d23e7d3294b0f5df6f14fd72bc7d352a92eaac",
+      "bytes": 3453
+    },
+    {
+      "path": "reality/history-properties-wave10.json",
+      "sha256": "6315413e9f9633211052c0f4d6a52bd14da1462d4bb5330cc69f822968a06d7c",
+      "bytes": 24409
+    },
+    {
+      "path": "reality/history-properties.json",
+      "sha256": "c3bc184331342af610465bdce4ff5a540766e38ad112ff1bb6fa23786a428dbe",
+      "bytes": 246776
+    },
+    {
+      "path": "docs/CHANGELOG.md",
+      "sha256": "51dc53ac1fd611ff7b074e71c901bf7e87fb61b0322bbdbbc6dd0ddb47e8755a",
+      "bytes": 22883
+    },
+    {
+      "path": "pkg/runtime/memory/slab_historical_properties_test.go",
+      "sha256": "333c0abd101e1780d99938804f7d46520e01c3419d7314f6c54d5d6c04328fc3",
+      "bytes": 3521
+    },
+    {
+      "path": "pkg/runtime/orchestration/security_historical_properties_test.go",
+      "sha256": "be37177d19f372cff6cb75833799b70724f5e992d131ac1aa841937c3088bcba",
+      "bytes": 12479
+    },
+    {
+      "path": "pkg/runtime/orchestration/workflow_historical_properties_test.go",
+      "sha256": "1208c6ddad69a95115bd612dee4e20a41976989a4787fa763722b33d3f71bdda",
+      "bytes": 7064
+    },
+    {
+      "path": "pkg/runtime/orchestration/resource.go",
+      "sha256": "9ae2e4a849b6d61e2ac7592cd52ef65a8f6d374903f71b90777ceffd67d0c134",
+      "bytes": 12185
+    },
+    {
+      "path": "pkg/runtime/orchestration/resource_test.go",
+      "sha256": "e52ed78258f9a2d443ca0f641bf54cbc6869ceb55f02846aac19dd4731c2d08b",
+      "bytes": 3304
+    }
+  ],
+  "known_input_format": {
+    "path": "reality/history-properties-latest.json",
+    "strict_json": false,
+    "observation": "Literal backslash+n after closing JSON; original bytes preserved. Only those known two trailing bytes were excluded from in-memory parsing."
+  },
+  "current_source_mappings": [
+    {
+      "bug_id": "FCTR-005",
+      "historical_claim": "Slab Free was a no-op, preventing freed slots from being reused.",
+      "path": "pkg/runtime/memory/slab_historical_properties_test.go",
+      "sha256": "333c0abd101e1780d99938804f7d46520e01c3419d7314f6c54d5d6c04328fc3",
+      "definitions": [
+        {
+          "symbol": "TestHistoricalSlabFreeRecyclesExhaustedCapacity",
+          "line": 13,
+          "kind": "bounded_property",
+          "oracle": "Fill whole pages before freeing. Each replacement must be in the exact freed-pointer set, must not alias any live pointer, and must preserve bytes of all other live allocations. End each generation with no unreused freed pointers and the original live count.",
+          "domain": "Two page sizes, fourteen request/class boundaries, three pages; four free/reuse generations."
+        },
+        {
+          "symbol": "FuzzHistoricalSlabFreeRecyclesExhaustedCapacity",
+          "line": 28,
+          "kind": "fuzz_property",
+          "oracle": "Uses the same exhausted-capacity ownership and byte-preservation oracle, not merely successful allocation.",
+          "domain": "Seven size classes; two page sizes; two to four pages, bounded from three uint8 inputs."
+        }
+      ],
+      "oracle_locations": [
+        {
+          "line": 57,
+          "meaning": "live payload preservation"
+        },
+        {
+          "line": 97,
+          "meaning": "no live alias; exact freed-set reuse"
+        },
+        {
+          "line": 107,
+          "meaning": "ownership conservation"
+        }
+      ],
+      "preexisting_references": [
+        {
+          "id": "slabReuse",
+          "path": "pkg/runtime/memory/buffer_test.go",
+          "symbol": "TestSlabFreeReusesMemory",
+          "line": 114,
+          "end_line": 157,
+          "kind": "example",
+          "asserts": "Allocate 10, free 10, allocate 10; assert at most two pages.",
+          "limitations": "All 20 allocations fit in one 64-slot page; a no-op Free satisfies the assertions.",
+          "helpers": [],
+          "execution": "not_run_by_this_audit",
+          "source_sha256": "dce0b89345907edc1a1849158274c04d89c10adabb7cc23103026e04c13128d1",
+          "command_for_main": "go test ./pkg/runtime/memory -run '^TestSlabFreeReusesMemory$' -count=1",
+          "source_status": "ledger reference only; source not reread in this audit"
+        },
+        {
+          "id": "slabAlias",
+          "path": "pkg/runtime/memory/buffer_properties_test.go",
+          "symbol": "FuzzSlabLiveAllocationsNeverAlias",
+          "line": 138,
+          "end_line": 167,
+          "kind": "fuzz_property",
+          "asserts": "Vary allocation/free operations and reject aliasing between live allocations.",
+          "limitations": "A no-op Free can satisfy live-allocation uniqueness; does not require freed slots to be reused.",
+          "helpers": [],
+          "execution": "not_run_by_this_audit",
+          "source_sha256": "2e0ddcbedaec4bf91a9e74f02f63c32c30de4b0aaf5bdf46bab3ba78f359eac6",
+          "command_for_main": "go test ./pkg/runtime/memory -run '^$' -fuzz '^FuzzSlabLiveAllocationsNeverAlias$' -fuzztime=30s",
+          "source_status": "ledger reference only; source not reread in this audit"
+        }
+      ],
+      "limits": [
+        "Bounded allocator inputs; no concurrency or arbitrary ownership misuse proof.",
+        "A fuzz definition is not evidence that a fuzz campaign ran."
+      ]
+    },
+    {
+      "bug_id": "FCTR-067",
+      "historical_claim": "Rollback limits keyed only by workflow allowed one caller to bypass limits across workflows.",
+      "path": "pkg/runtime/orchestration/security_historical_properties_test.go",
+      "sha256": "be37177d19f372cff6cb75833799b70724f5e992d131ac1aa841937c3088bcba",
+      "definitions": [
+        {
+          "symbol": "TestHistoricalRollbackCallerBudgetAcrossWorkflows",
+          "line": 16,
+          "kind": "bounded_property",
+          "oracle": "One caller cannot evade its limit by changing workflow IDs; each independent caller receives exactly its own admission allowance.",
+          "domain": "Caller limits 1..5; caller counts 1..4; distinct workflows."
+        },
+        {
+          "symbol": "TestHistoricalRollbackRejectedCallerCannotConsumeWorkflowBudget",
+          "line": 53,
+          "kind": "bounded_property",
+          "oracle": "A caller already at its caller limit is denied on an untouched workflow, without consuming an independent caller's min(caller limit, workflow limit) allowance there.",
+          "domain": "Caller and workflow limits 1..4."
+        },
+        {
+          "symbol": "TestHistoricalRollbackConcurrentCallerBudget",
+          "line": 87,
+          "kind": "controlled_concurrency_property",
+          "oracle": "Start-barrier contenders on distinct workflows admit exactly the caller limit for each caller; unexpected errors are rejected.",
+          "domain": "Limits 1..4; three callers; twelve contenders each."
+        },
+        {
+          "symbol": "TestHistoricalRollbackDeniedAdmissionPreservesState",
+          "line": 132,
+          "kind": "bounded_state_property",
+          "oracle": "For rejected admissions, both workflow and caller tracker snapshots must remain deeply equal across retries, including count/expiry state.",
+          "domain": "Absent, live-capacity, live-exhausted and expired-exhausted tracker combinations with at least one live exhausted budget; five retries."
+        },
+        {
+          "symbol": "TestHistoricalRollbackWindowExpiryIsIndependent",
+          "line": 181,
+          "kind": "bounded_state_property",
+          "oracle": "Only the expired budget window resets; a live budget retains its deadline and accumulates accepted work. Exact remaining intersected capacity is admitted, then denied.",
+          "domain": "Workflow-only, caller-only and both-expired fixtures; seeded times, no sleeps."
+        },
+        {
+          "symbol": "TestHistoricalRollbackConcurrentSharedWorkflowBudget",
+          "line": 250,
+          "kind": "controlled_concurrency_property",
+          "oracle": "Total accepted work equals min(workflow limit, sum of caller limits); each tracker equals actual accepted work. Rejected shared-workflow attempts do not consume caller capacity on fresh workflows.",
+          "domain": "Workflow limits 1..4; caller limits 1..3; three callers."
+        }
+      ],
+      "preexisting_references": [
+        {
+          "id": "rollbackGuard",
+          "path": "pkg/runtime/orchestration/security_test.go",
+          "symbol": "TestExecutionGuardRollback",
+          "line": 46,
+          "end_line": 66,
+          "kind": "example",
+          "asserts": "Repeated rollback of one workflow reaches its per-workflow limit.",
+          "limitations": "Does not span multiple workflow IDs for one caller or test MaxRollbacksPerCaller.",
+          "helpers": [],
+          "execution": "not_run_by_this_audit",
+          "source_sha256": "14cbb85d8b0ff49e26e87e6adb053f0939f753f60daeba479295ff4a3662ec47",
+          "command_for_main": "go test ./pkg/runtime/orchestration -run '^TestExecutionGuardRollback$' -count=1",
+          "source_status": "ledger reference only; source not reread in this audit"
+        }
+      ],
+      "limits": [
+        "Finite limits and schedules, not all concurrent executions.",
+        "Only the exact prior rollback mutation reference below carries inherited execution evidence; no new execution."
+      ]
+    },
+    {
+      "bug_id": "FCTR-068",
+      "historical_claim": "Workflow execution omitted the policy-check hook.",
+      "path": "pkg/runtime/orchestration/workflow_historical_properties_test.go",
+      "sha256": "1208c6ddad69a95115bd612dee4e20a41976989a4787fa763722b33d3f71bdda",
+      "definitions": [
+        {
+          "symbol": "TestHistoricalWorkflowPolicyAdmissionMatrix",
+          "line": 18,
+          "kind": "bounded_property",
+          "oracle": "Configured grant mask decides every workflow/owner/scope tuple. Denial must return nil result plus ErrExecutionNotPermitted, allocate no execution context and cause zero node effects; allowed tuples must execute both nodes successfully. Policy sees original inputs before effects, active count returns to zero, history counts only accepted executions.",
+          "domain": "Sixteen grant masks over eight tuples: two workflows, two owners, two scopes; two dependency-linked nodes."
+        },
+        {
+          "symbol": "TestHistoricalWorkflowPolicyDenialPrecedesSchedulerSubmission",
+          "line": 114,
+          "kind": "bounded_boundary_property",
+          "oracle": "A denying hook must receive exact inputs, return ErrExecutionNotPermitted with nil result, leave tasks_submitted zero and create no node effects, context, active execution or history entry.",
+          "domain": "One, three and eight nodes; real deliberately unstarted scheduler."
+        }
+      ],
+      "preexisting_references": [],
+      "limits": [
+        "Workflow admission boundary only; no per-node policy reevaluation or mid-workflow policy revocation claim.",
+        "No cancellation, recovery or complete scheduler execution proof.",
+        "The older ledger wording about a failed result is not the current tested contract: current properties require a nil result on denied admission."
+      ]
+    }
+  ],
+  "inherited_wave10_mappings": [
+    {
+      "bug_id": "FCTR-002",
+      "symbol": "TestHistoricalNestedLocalPublicationConservesTasks",
+      "path": "pkg/runtime/scheduler/scheduler_properties_test.go",
+      "recorded_sha256": "61a725ef14f36991010b29e39ed9ac644a45433f11d95f1ea9cc3c4d31b7a4b7",
+      "evidence_status": "Inherited mapping only; this source was not reread and its current hash is not established by this audit.",
+      "oracle_summary": "Nested publication checks published non-nil workers, exact child execution and payload conservation, local queue behavior and peer stealing; bounded startup coverage only."
+    },
+    {
+      "bug_id": "HC-20",
+      "symbol": "TestHistoricalPluginSignatureAuthenticatesFileBytes",
+      "path": "pkg/runtime/security/pluginsec_test.go",
+      "recorded_sha256": "03bd84ddbd4e5874f5c142173a39fb01464ce93e3474e89683737a5f3ab89df1",
+      "evidence_status": "Inherited mapping only; this source was not reread and its current hash is not established by this audit.",
+      "oracle_summary": "Trusted HMAC verification accepts signed file fixtures and rejects changed bytes/tags and invalid signer/key/length variants; direct verification only, not a loader-before-execution proof."
+    }
+  ],
+  "inherited_execution_reference": {
+    "receipt_path": "reality/evidence/wave08/rollback-mutation-1/artifacts/reality/task-mutation-rollback-admission.json",
+    "receipt_sha256": "e78e14b5176e440a1c59559ab8b0187b9392d8db0be69d96c94ecc2ae0f80c76",
+    "case": "rollback-admission",
+    "source": "pkg/runtime/orchestration/security.go",
+    "property_test": "TestHistoricalRollbackRejectedCallerCannotConsumeWorkflowBudget",
+    "exact_named_property": "TestHistoricalRollbackRejectedCallerCannotConsumeWorkflowBudget/caller=1/workflow=1",
+    "fixed": {
+      "source_sha256": "097c0c8496e0b2307bc1c4f21ae3559b6f02a5a516932d334aa6baafd5afde6d",
+      "classification": "pass",
+      "returncode": 0,
+      "witness": [
+        "run",
+        "pass"
+      ]
+    },
+    "restored_historical_implementation": {
+      "source_sha256": "237997823eb71b5de71693c728aef7177c205074d961b616e2fb5ee7e1497b41",
+      "classification": "targeted_failure",
+      "returncode": 1,
+      "witness": [
+        "run",
+        "fail"
+      ],
+      "matching_assertion": "security_historical_properties_test.go:76: rejected caller consumed independent admission 1/1: orchestration: execution not permitted: workflow untouched exceeded rollback limit (1 per 1h0m0s)"
+    },
+    "harness_selftests": {
+      "count": 9,
+      "result": "PASS",
+      "processes": 2
+    },
+    "source_unchanged": {
+      "parent": true,
+      "fixed": true,
+      "restored": true
+    },
+    "evidence_status": "Copied reference from immutable latest overlay; raw receipt and execution not reverified in this audit."
+  },
+  "selected_gap": {
+    "bug_id": "FCTR-065",
+    "historical_status_from_ledger": "FIXED",
+    "claim": "Routes, buffers and queues were absent from enforced workflow resource accounting.",
+    "history_references": [
+      {
+        "source": ".audit-input/original/docs/report.md",
+        "line": 1515,
+        "end_line": 1523
+      }
+    ],
+    "fix_attribution_limit": "Historical resolution claim; not an isolated pre-fix/post-fix pair in the available six commits.",
+    "first_available_source": {
+      "commit": "998b7aa462d23c1fe056ac0927ae528cde3c4e05",
+      "path": "pkg/runtime/orchestration/resource.go",
+      "git_blob_sha1": "eb76a5d2ea315d349d32e6b2208242d2efff2004",
+      "note": "First available snapshot for this path; not proof the reported behavior was fixed in this commit."
+    },
+    "current_fix_evidence": [
+      {
+        "path": "pkg/runtime/orchestration/resource.go",
+        "line": 350,
+        "meaning": "CanAllocate explicitly checks route, buffer and queue limits."
+      },
+      {
+        "path": "pkg/runtime/orchestration/resource.go",
+        "line": 376,
+        "meaning": "Allocate checks those limits before changing any counter."
+      },
+      {
+        "path": "pkg/runtime/orchestration/resource.go",
+        "line": 386,
+        "meaning": "Accepted allocation increments all six resource counters."
+      },
+      {
+        "path": "pkg/runtime/orchestration/resource.go",
+        "line": 418,
+        "meaning": "Release explicitly subtracts routes, buffers and queues."
+      },
+      {
+        "path": "pkg/runtime/orchestration/resource.go",
+        "line": 438,
+        "meaning": "Usage exposes an exact copy of accounted usage under the lock."
+      }
+    ],
+    "current_example": {
+      "path": "pkg/runtime/orchestration/resource_test.go",
+      "sha256": "e52ed78258f9a2d443ca0f641bf54cbc6869ceb55f02846aac19dd4731c2d08b",
+      "line": 74,
+      "symbol": "TestResourceBudget",
+      "classification": "example",
+      "finding": "Configures all three dimensions, requests one route, but asserts rejection only for memory/connections and remaining only for memory; never asserts route/buffer/queue usage, rejection or release."
+    },
+    "gap_scope": "No meaningful FCTR-065 accounting oracle found in the inspected mapped example or three historical-property sources. This is not a claim that all repository tests were searched.",
+    "proposal": {
+      "ownership": [
+        "NEW pkg/runtime/orchestration/resource_historical_properties_test.go"
+      ],
+      "source_edit_authorized_or_performed": false,
+      "symbol": "TestHistoricalResourceBudgetClassConservation",
+      "kind": "deterministic_bounded_property",
+      "domain": "Each of Routes/Buffers/Queues independently with capacities 0,1,2,4; bounded nonnegative vectors, repeated exact acquire/release cycles and mixed requests denied by each exhausted class.",
+      "oracle": [
+        "Maintain an independent ledger of accepted allocation and matched release vectors; compare all six Usage fields after every operation.",
+        "CanAllocate must agree with the independent remaining capacity and leave Usage unchanged.",
+        "At exact capacity, one more unit of the selected class must be rejected; every denied mixed request must preserve the complete prior Usage snapshot and unrelated capacity.",
+        "Release each accepted vector once; reuse restored capacity and end at exactly zero usage."
+      ],
+      "expected_regressions_detected_not_executed": [
+        "Omitting any selected class limit check.",
+        "Omitting an accepted increment or matched release decrement.",
+        "Mutating earlier counters before a later class rejects a mixed allocation."
+      ],
+      "future_native_validation_command": "go test -race -count=1 ./pkg/runtime/orchestration -run '^TestHistoricalResourceBudgetClassConservation$'",
+      "validation_status": "not_implemented_not_executed"
+    },
+    "limits": [
+      "Historical FIXED attribution is inherited; no isolated pre-fix/post-fix behavior pair or historical blob was executed/read here.",
+      "Current source supports the accounting repair at ResourceBudget API level; full workflow resource plumbing was not traced.",
+      "Remaining() at resource.go:445 omits Routes/Buffers/Queues. Use Usage for this proposal; truthful Remaining reporting is a separate current limitation, not claimed repaired.",
+      "No negative inputs, integer-overflow or duplicate-release policy expansion in this proposed historical regression."
+    ]
+  },
+  "changelog_context": {
+    "path": "docs/CHANGELOG.md",
+    "locations": [
+      {
+        "line": 217,
+        "meaning": "Lists resource tracking and budget enforcement as Added; not an independent proof of FCTR-065 repair or coverage."
+      },
+      {
+        "line": 219,
+        "meaning": "References report FCTR-064–071."
+      },
+      {
+        "line": 337,
+        "meaning": "Names FCTR-002 local queue fast-path fix; inherited wave10 mapping retained without duplicate test proposal."
+      }
+    ],
+    "no_added_or_planned_item_promoted_to_runtime_proof": true
+  },
+  "execution": {
+    "commands_started": [],
+    "new_pass_claims": [],
+    "native_validation": "Main owns execution. Prior proofs are preserved without reruns."
+  },
+  "limits": [
+    "Source assertions are evidence of defined oracles, not compile/pass/race/fuzz results.",
+    "Pins identify the bytes read by this bounded review, not independent proof of a repository freeze.",
+    "No all-bugs denominator, percentage, universal proof or new aggregate coverage result.",
+    "Old ledger partial/uncovered labels were not rewritten; scoped newer property mappings are recorded separately."
+  ],
+  "writer_stopped": true,
+  "receipt_path": "reality/evidence/history-properties-bounded-review-20261208.json"
+}

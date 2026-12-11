@@ -1,0 +1,195 @@
+{
+  "schema_version": 1,
+  "kind": "fabric_continuation_architecture_fix",
+  "date": "2026-12-08",
+  "created_at": "2026-12-08T07:42:31.466Z",
+  "status": "SOURCE_PATCH_WRITTEN_STATIC_ONLY_VALIDATION_PENDING",
+  "writer_stopped": true,
+  "scope": {
+    "production_files": [
+      "internal/realitylab/client.go"
+    ],
+    "new_test_files": [
+      "internal/realitylab/h2_chunk_stall_regression_test.go"
+    ],
+    "additional_config_files_needed": false,
+    "configuration_definition": "ClientConfig is already declared in the assigned client.go; no external configuration or CLI source was edited.",
+    "other_source_edits": 0,
+    "shell_commands": 0,
+    "build_invocations": 0,
+    "test_invocations": 0,
+    "model_calls": 0,
+    "network_waves": 0,
+    "preregistration_history_and_wave11_evidence": "preserved; no writes made to them"
+  },
+  "review_reference": {
+    "path": "reality/continuation-architecture-review-20261208.json",
+    "sha256": "9b969364cb48d8a4e34b651e27ecee6e2488f7f46b9ff4fe3310ead6d0f3f02d",
+    "provenance": "reference from preceding completed review; not reread in this implementation pass",
+    "finding_id": "ARCH11-CHUNK-BODY-FAILOVER"
+  },
+  "before_source": {
+    "path": "internal/realitylab/client.go",
+    "bytes": 12865,
+    "sha256": "cafd4e95a98fb8570fe796249e2c9856fb28d9dabf5bf40b502ed82424ab31a9",
+    "counterexample": "A verified origin returns correct chunk identity/length/hash headers and one body byte, then remains open. The old chunk request shares the long whole-object HTTP timeout with the run context. With a shorter or equal remaining parent run budget, the first body read fails only when the parent expires; fetchChunk sees the canceled parent and cannot reach the healthy alternate origin.",
+    "counterexample_status": "STATIC; not executed here"
+  },
+  "after_source": [
+    {
+      "path": "internal/realitylab/client.go",
+      "bytes": 13771,
+      "sha256": "e95fdd0430a9164984aed84a7e2c17ee0e9ee5f2724b122f7e823d11f92ecb62"
+    },
+    {
+      "path": "internal/realitylab/h2_chunk_stall_regression_test.go",
+      "bytes": 7450,
+      "sha256": "49d130449f83c567294aed0a0019b883c48859b0f9d01a74bba4f104bca19b9f"
+    }
+  ],
+  "static_claims": [
+    {
+      "id": "CHUNK-DEADLINE",
+      "status": "IMPLEMENTED_UNVERIFIED_STATIC",
+      "claim": "ClientConfig.ChunkTimeout defaults to 15 seconds; explicit nonzero values must be between 1 millisecond and 10 minutes inclusive.",
+      "path": "internal/realitylab/client.go",
+      "lines": [
+        37,
+        39,
+        127,
+        128,
+        130
+      ]
+    },
+    {
+      "id": "BODY-AND-CALLER-CAPS",
+      "status": "IMPLEMENTED_UNVERIFIED_STATIC",
+      "claim": "The chunk-specific http.Client uses min(ChunkTimeout, BodyTimeout), so a shorter existing whole-exchange limit still applies. The original caller context continues to be attached to the request.",
+      "path": "internal/realitylab/client.go",
+      "lines": [
+        184,
+        185,
+        186,
+        190,
+        231
+      ]
+    },
+    {
+      "id": "SHARED-AUTHENTICATED-TRANSPORT",
+      "status": "IMPLEMENTED_UNVERIFIED_STATIC",
+      "claim": "The chunk HTTP client shares the existing configured transport and redirect rejection. The chunk path retains the existing TLS verification and downstream object/chunk/hash/length validation; no changes were made to run.go.",
+      "path": "internal/realitylab/client.go",
+      "lines": [
+        189,
+        190,
+        203,
+        258,
+        259
+      ]
+    },
+    {
+      "id": "BULK-AND-DISCOVERY-PRESERVED",
+      "status": "IMPLEMENTED_UNVERIFIED_STATIC",
+      "claim": "Only operation == chunk selects the new chunk client. Full-object and query operations retain their existing complete-exchange client. Manifest operations retain existing setup client selection and zero-value inheritance.",
+      "path": "internal/realitylab/client.go",
+      "lines": [
+        258,
+        259,
+        260
+      ]
+    },
+    {
+      "id": "RETRY-AND-RESOURCE-GATES",
+      "status": "UNCHANGED_BY_THIS_PATCH_STATIC",
+      "claim": "The patch changes request deadline selection only; existing H2 retry counts, origin rotation, caller-context checks, chunk memory/concurrency budgets, hash admission and comparison gates were not edited."
+    }
+  ],
+  "test_intent": {
+    "source_file": "internal/realitylab/h2_chunk_stall_regression_test.go",
+    "written_before_production_patch": true,
+    "new_top_level_test_functions": 3,
+    "failover_subtests": 2,
+    "invalid_duration_input_cases": 3,
+    "tests": [
+      {
+        "name": "TestH2PartialBodyStallRetriesHealthyOrigin",
+        "subtests": [
+          "chunk-budget",
+          "earlier-body-budget"
+        ],
+        "fixture": "One 64 KiB chunk, one chunk worker, two attempts, two local CA-verified TLS1.3 origins using real authenticated server handlers. The first forwards real headers and flushes one valid body byte, then waits on cancellation or cleanup. The second serves the complete correct object/chunk.",
+        "assertions": [
+          "Both authenticated manifest origins remain eligible.",
+          "The first attempt has verified TLS1.3, reads exactly one byte and ends with deadline exceeded.",
+          "The second attempt targets the healthy alternate origin, reads the entire chunk without error, and the run completes while the 20-second parent watchdog is still live.",
+          "Exactly one retry and one newly verified chunk; no resumed chunks and one active chunk worker.",
+          "Published object SHA256 matches an independent hash of fixture bytes, and the published bytes equal those fixture bytes.",
+          "A two-second ChunkTimeout with a long BodyTimeout enforces the new bound; a shorter two-second BodyTimeout still wins over a 30-second ChunkTimeout."
+        ]
+      },
+      {
+        "name": "TestH2PartialBodyStallCallerCancellation",
+        "fixture": "The same authenticated partial-body fault; cancel the caller after the server signals that its valid one-byte prefix was flushed. Use a separate live watchdog.",
+        "assertions": [
+          "Run returns an error matching context.Canceled while the watchdog remains live.",
+          "No verified chunk, no explicit retry and no alternate-origin data attempt.",
+          "No output object is published."
+        ]
+      },
+      {
+        "name": "TestH2ChunkTimeoutDefaultsAndBounds",
+        "assertions": [
+          "Default chunk HTTP budget is 15 seconds while full-object budget remains 3 minutes and legacy manifest client inheritance remains intact.",
+          "Reject negative, sub-millisecond and greater-than-10-minute ChunkTimeout values."
+        ]
+      }
+    ],
+    "synchronization": "No sleeps or elapsed-time thresholds. A channel marks the flushed prefix; the cancellation test uses that channel as its barrier. Context deadlines provide the fault and bounded watchdog. Cleanup explicitly releases stalled handlers before server close.",
+    "focused_test_argv": [
+      "go",
+      "test",
+      "-race",
+      "-count=1",
+      "-timeout=90s",
+      "./internal/realitylab",
+      "-run",
+      "^(TestH2PartialBodyStallRetriesHealthyOrigin|TestH2PartialBodyStallCallerCancellation|TestH2ChunkTimeoutDefaultsAndBounds)$"
+    ],
+    "existing_properties_to_include_in_main_package_validation": [
+      "TestDeadlineStreamingAcrossHypotheses",
+      "TestDeadlineResponseBodyOwnership",
+      "TestSetupTimeoutDiscoveryOutlivesDataBudget",
+      "TestSetupTimeoutLegacyInheritance"
+    ],
+    "red_check_note": "No red/green execution was performed. The new tests use the new ClientConfig field and endpoint client, so copying them onto an entirely unchanged old client is not a compile-compatible behavioral red check. To isolate behavior, retain new configuration/client construction and restore only the old request dispatch; the chunk-budget subtest then predicts parent-budget exhaustion and failure. Any such validation must occur in main-owned offloaded staging, not by editing historical snapshots."
+  },
+  "verification": {
+    "state": "PENDING_MAIN_OFFLOADED_VALIDATION",
+    "commands_executed": [],
+    "tests_run": 0,
+    "tests_passed": 0,
+    "tests_failed": 0,
+    "active_command_handles": [],
+    "completed_local_checks": [
+      "Read the exact assigned client and four relevant existing test/measurement files.",
+      "Confirmed assigned client bytes had not changed since initial read before replacing it.",
+      "Read back both written source files and compared their complete bytes with the intended writes.",
+      "Computed SHA256 pins from actual source file readback."
+    ],
+    "not_performed": [
+      "gofmt",
+      "Go compilation",
+      "focused regressions",
+      "existing package tests",
+      "race detector",
+      "network or performance measurements"
+    ],
+    "limitations": [
+      "This receipt records source changes and static reasoning; it is not a passing test/build/race receipt.",
+      "The new chunk budget bounds the complete HTTP chunk exchange, not an idle-progress window; sufficiently slow valid chunks may time out. Full-object requests retain their separate long budget.",
+      "A caller deadline shorter than the chunk budget, an explicitly oversized chunk budget or failure of every eligible origin can still prevent successful retry; caller cancellation always takes precedence.",
+      "No claimed attribution of wave11 failures to this code path and no change to frozen wave11 outcomes.",
+      "Main formatting may alter byte hashes; these pins describe the exact stopped writer output before offloaded formatting/validation."
+    ]
+  }
+}

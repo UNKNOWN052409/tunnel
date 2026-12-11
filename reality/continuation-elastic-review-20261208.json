@@ -1,0 +1,686 @@
+{
+  "schema_version": 1,
+  "review_kind": "bounded_read_only_cluster_elasticity_continuation",
+  "date": "2026-12-08",
+  "created_at": "2026-12-08T07:11:22.619Z",
+  "status": "one_static_scheduler_counterexample_identified_not_executed",
+  "conclusion": "A valid dependency fan-in can exceed the aggregate input limit and abort the continuous elastic controller before a durable task failure is recorded. Reopening the same checkpoint can encounter the same pending task and abort again. This is separate from the user-reported current SSH probe failures.",
+  "execution": {
+    "shell_commands": 0,
+    "network_probes": 0,
+    "tests_executed": 0,
+    "model_calls": 0,
+    "production_edits": 0,
+    "old_measurements_replayed": 0,
+    "source_reads": 5,
+    "additional_reads": "Three prior local reviews and two existing historical receipts; analysis uses cached contents. Only this additive JSON is written."
+  },
+  "scope": {
+    "reviewed": [
+      "tools/reality/elastic.py",
+      "tools/reality/control.py",
+      "tools/reality/cohort.py",
+      "tools/reality/test_elastic.py",
+      "tools/reality/test_control.py"
+    ],
+    "live_registries_read": false,
+    "registry_content_boundary": "Reviewed discovery implementation and fixture coverage; did not read live registry entries, credentials, or endpoints.",
+    "cohort_boundary": "Reviewed immutable original cohort.py fresh-run ownership and delegation. Did not inspect current cohort driver, network.py, recover_cohort.py, or live cohort state in this bounded review.",
+    "write_policy": "Create this review with exclusive creation; use a suffix if the requested path already exists. No production, frozen source, prior evidence, or running process changes."
+  },
+  "current_observation": {
+    "provenance": "User report in the current request; no fresh raw probe receipt independently read.",
+    "probe_origin": "node-18",
+    "registry_entries": 19,
+    "reachable": 0,
+    "all_probe_error": "probe_exit_255",
+    "native_msc_absent_on": "node-10",
+    "inference": "Registry membership does not establish usable capacity. No eligible resources may be inferred from these failures. Exit 255 alone cannot distinguish routing, SSH authentication, host-key, remote startup, or other transport failures because probe stderr is discarded.",
+    "cause": "unknown",
+    "caused_by_static_finding": false,
+    "evidence_refs": [
+      "transport_probe",
+      "admission",
+      "selection"
+    ]
+  },
+  "source_inventory": [
+    {
+      "path": "tools/reality/elastic.py",
+      "sha256": "91c889928ed8560f01cf8f339d8860a0fbcd22d95e2733e13ed0f06e7c6eb04d",
+      "bytes": 63117
+    },
+    {
+      "path": "tools/reality/control.py",
+      "sha256": "c11fe11e9ffb8cbd4ed2ae227997ac97dd742a643b8a66d1d9f5ca6cc8db92a5",
+      "bytes": 3095
+    },
+    {
+      "path": "tools/reality/cohort.py",
+      "sha256": "443a7309c23a716179e7ef5764576ca724bbbb8fbbf786a03c7bb1ea6eba6ab5",
+      "bytes": 15242
+    },
+    {
+      "path": "tools/reality/test_elastic.py",
+      "sha256": "2b0e876162251448c698ff2f6a6d689b4ce7398623baf6e0c7e6e41ae860a5ab",
+      "bytes": 36848
+    },
+    {
+      "path": "tools/reality/test_control.py",
+      "sha256": "32089ef9a8f8ecd9371c1721cae549aaa7e9f18aef179cb82d9f20092ab8efb9",
+      "bytes": 848
+    }
+  ],
+  "citations": {
+    "discovery": {
+      "path": "tools/reality/elastic.py",
+      "sha256": "91c889928ed8560f01cf8f339d8860a0fbcd22d95e2733e13ed0f06e7c6eb04d",
+      "lines": [
+        187,
+        223
+      ],
+      "symbol": "discover"
+    },
+    "admission": {
+      "path": "tools/reality/elastic.py",
+      "sha256": "91c889928ed8560f01cf8f339d8860a0fbcd22d95e2733e13ed0f06e7c6eb04d",
+      "lines": [
+        337,
+        345
+      ],
+      "symbol": "fits"
+    },
+    "selection": {
+      "path": "tools/reality/elastic.py",
+      "sha256": "91c889928ed8560f01cf8f339d8860a0fbcd22d95e2733e13ed0f06e7c6eb04d",
+      "lines": [
+        503,
+        513
+      ],
+      "symbol": "select_worker"
+    },
+    "transport_probe": {
+      "path": "tools/reality/elastic.py",
+      "sha256": "91c889928ed8560f01cf8f339d8860a0fbcd22d95e2733e13ed0f06e7c6eb04d",
+      "lines": [
+        877,
+        888
+      ],
+      "symbol": "probe_worker"
+    },
+    "limits": {
+      "path": "tools/reality/elastic.py",
+      "sha256": "91c889928ed8560f01cf8f339d8860a0fbcd22d95e2733e13ed0f06e7c6eb04d",
+      "lines": [
+        43,
+        48
+      ],
+      "symbol": "MAX_SOURCE / MAX_RESULT"
+    },
+    "manifest": {
+      "path": "tools/reality/elastic.py",
+      "sha256": "91c889928ed8560f01cf8f339d8860a0fbcd22d95e2733e13ed0f06e7c6eb04d",
+      "lines": [
+        77,
+        145
+      ],
+      "symbol": "validate_manifest"
+    },
+    "checkpoint_identity": {
+      "path": "tools/reality/elastic.py",
+      "sha256": "91c889928ed8560f01cf8f339d8860a0fbcd22d95e2733e13ed0f06e7c6eb04d",
+      "lines": [
+        348,
+        391
+      ],
+      "symbol": "Store.__init__ / transaction"
+    },
+    "expiry_ready": {
+      "path": "tools/reality/elastic.py",
+      "sha256": "91c889928ed8560f01cf8f339d8860a0fbcd22d95e2733e13ed0f06e7c6eb04d",
+      "lines": [
+        396,
+        413
+      ],
+      "symbol": "Store.expire / ready"
+    },
+    "reservations_acquire": {
+      "path": "tools/reality/elastic.py",
+      "sha256": "91c889928ed8560f01cf8f339d8860a0fbcd22d95e2733e13ed0f06e7c6eb04d",
+      "lines": [
+        415,
+        442
+      ],
+      "symbol": "Store.reservations / quarantine / acquire"
+    },
+    "heartbeat_finish": {
+      "path": "tools/reality/elastic.py",
+      "sha256": "91c889928ed8560f01cf8f339d8860a0fbcd22d95e2733e13ed0f06e7c6eb04d",
+      "lines": [
+        444,
+        471
+      ],
+      "symbol": "Store.heartbeat / finish"
+    },
+    "cleanup": {
+      "path": "tools/reality/elastic.py",
+      "sha256": "91c889928ed8560f01cf8f339d8860a0fbcd22d95e2733e13ed0f06e7c6eb04d",
+      "lines": [
+        639,
+        796
+      ],
+      "symbol": "worker lease watchdog / execution / cleanup"
+    },
+    "native_contract": {
+      "path": "tools/reality/elastic.py",
+      "sha256": "91c889928ed8560f01cf8f339d8860a0fbcd22d95e2733e13ed0f06e7c6eb04d",
+      "lines": [
+        891,
+        958
+      ],
+      "symbol": "native_command / prepare_batch"
+    },
+    "native_invocation": {
+      "path": "tools/reality/elastic.py",
+      "sha256": "91c889928ed8560f01cf8f339d8860a0fbcd22d95e2733e13ed0f06e7c6eb04d",
+      "lines": [
+        1015,
+        1048
+      ],
+      "symbol": "native_task"
+    },
+    "refresh": {
+      "path": "tools/reality/elastic.py",
+      "sha256": "91c889928ed8560f01cf8f339d8860a0fbcd22d95e2733e13ed0f06e7c6eb04d",
+      "lines": [
+        1051,
+        1085
+      ],
+      "symbol": "run_controller discovery / expiry"
+    },
+    "admission_bug": {
+      "path": "tools/reality/elastic.py",
+      "sha256": "91c889928ed8560f01cf8f339d8860a0fbcd22d95e2733e13ed0f06e7c6eb04d",
+      "lines": [
+        1117,
+        1145
+      ],
+      "symbol": "run_controller dependency preparation before acquire"
+    },
+    "report_finally": {
+      "path": "tools/reality/elastic.py",
+      "sha256": "91c889928ed8560f01cf8f339d8860a0fbcd22d95e2733e13ed0f06e7c6eb04d",
+      "lines": [
+        1146,
+        1170
+      ],
+      "symbol": "run_controller report / finally"
+    },
+    "dependency_archive_limit": {
+      "path": "tools/reality/elastic.py",
+      "sha256": "91c889928ed8560f01cf8f339d8860a0fbcd22d95e2733e13ed0f06e7c6eb04d",
+      "lines": [
+        769,
+        783
+      ],
+      "symbol": "worker result archive size validation"
+    },
+    "control": {
+      "path": "tools/reality/control.py",
+      "sha256": "c11fe11e9ffb8cbd4ed2ae227997ac97dd742a643b8a66d1d9f5ca6cc8db92a5",
+      "lines": [
+        19,
+        48
+      ],
+      "symbol": "main"
+    },
+    "cohort_fresh": {
+      "path": "tools/reality/cohort.py",
+      "sha256": "443a7309c23a716179e7ef5764576ca724bbbb8fbbf786a03c7bb1ea6eba6ab5",
+      "lines": [
+        161,
+        224
+      ],
+      "symbol": "make_out / main"
+    },
+    "dependency_test": {
+      "path": "tools/reality/test_elastic.py",
+      "sha256": "2b0e876162251448c698ff2f6a6d689b4ce7398623baf6e0c7e6e41ae860a5ab",
+      "lines": [
+        220,
+        228
+      ],
+      "symbol": "test_failed_dependency_blocks_descendant_but_not_independent_work"
+    },
+    "native_mock_test": {
+      "path": "tools/reality/test_elastic.py",
+      "sha256": "2b0e876162251448c698ff2f6a6d689b4ce7398623baf6e0c7e6e41ae860a5ab",
+      "lines": [
+        599,
+        628
+      ],
+      "symbol": "test_native_stdout_frame_survives_native_scheduler_json_wrapping"
+    },
+    "checkpoint_tests": {
+      "path": "tools/reality/test_elastic.py",
+      "sha256": "2b0e876162251448c698ff2f6a6d689b4ce7398623baf6e0c7e6e41ae860a5ab",
+      "lines": [
+        162,
+        218
+      ],
+      "symbol": "lease / publication / restart / concurrent acquisition tests"
+    },
+    "discovery_tests": {
+      "path": "tools/reality/test_elastic.py",
+      "sha256": "2b0e876162251448c698ff2f6a6d689b4ce7398623baf6e0c7e6e41ae860a5ab",
+      "lines": [
+        287,
+        335
+      ],
+      "symbol": "registry change / projection / unreadable registry / identity tests"
+    },
+    "native_wave_test": {
+      "path": "tools/reality/test_elastic.py",
+      "sha256": "2b0e876162251448c698ff2f6a6d689b4ce7398623baf6e0c7e6e41ae860a5ab",
+      "lines": [
+        465,
+        534
+      ],
+      "symbol": "native dependency rejection / wave isolation tests"
+    },
+    "control_tests": {
+      "path": "tools/reality/test_control.py",
+      "sha256": "32089ef9a8f8ecd9371c1721cae549aaa7e9f18aef179cb82d9f20092ab8efb9",
+      "lines": [
+        1,
+        16
+      ],
+      "symbol": "ControlContracts"
+    }
+  },
+  "established_source_boundaries": [
+    {
+      "claim": "Continuous run rediscovers both configured registries, filters explicitly disabled or unauthorized rows, and drops samples no longer present. Discovery projects connection identity rather than using fixture credential fields. This does not independently validate live registry authorization contents.",
+      "refs": [
+        "discovery",
+        "refresh",
+        "discovery_tests"
+      ]
+    },
+    {
+      "claim": "Admission rejects errored or stale samples, accounts for identity-scoped active reservations and measured pressure, and rechecks transactionally before acquiring. There is no automatic entitlement to advertised cluster CPU or node counts.",
+      "refs": [
+        "admission",
+        "selection",
+        "reservations_acquire"
+      ]
+    },
+    {
+      "claim": "SQLite state binds task specifications and source digest. Expired attempts cannot renew or publish; finishing the same token/result is idempotent and immutable. Retry budgets and retry_safe govern repeated executions. These are fenced publication and at-least-once execution boundaries, not exactly-once external side effects.",
+      "refs": [
+        "manifest",
+        "checkpoint_identity",
+        "expiry_ready",
+        "heartbeat_finish",
+        "checkpoint_tests"
+      ]
+    },
+    {
+      "claim": "The worker uses renewable leases, a watchdog, process-group termination, descendant RSS sampling, affinity and file-size controls. These are source mechanisms, not a new runtime cleanup proof or evidence of delegated hard cgroup memory enforcement.",
+      "refs": [
+        "cleanup"
+      ]
+    },
+    {
+      "claim": "Native batch preparation uses a fixed staged worker snapshot and a fresh wave state directory. Native tasks require repeat-safe independent work, reject dependencies, and create invocation-local state. Native retry may repeat safe execution; it is not global exactly-once dispatch. Current native binary availability was not independently checked.",
+      "refs": [
+        "native_contract",
+        "native_invocation",
+        "native_wave_test"
+      ]
+    },
+    {
+      "claim": "control.py validates and prepares a native wave; its wrapper is not an independent durable failover controller. Its three focused tests cover required input selection. Original cohort.py exclusively owns fresh output/amendment creation and delegates experiment execution, with resume disabled; current cohort recovery behavior remains outside this review.",
+      "refs": [
+        "control",
+        "control_tests",
+        "cohort_fresh"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "ELASTIC-DEPENDENCY-INPUT-ABORT",
+      "category": "scheduler failure isolation and restart progress",
+      "severity": "P2",
+      "evidence_level": "static_source_counterexample_not_executed",
+      "affected_path": "continuous elastic run_controller with dependency DAGs",
+      "excluded_path": "Native independent-task batching rejects dependencies and does not exercise this fan-in path.",
+      "title": "Aggregate dependency input overflow aborts the controller without recording a terminal task state",
+      "source_refs": [
+        "limits",
+        "manifest",
+        "dependency_archive_limit",
+        "admission_bug",
+        "report_finally",
+        "checkpoint_identity",
+        "expiry_ready"
+      ],
+      "preconditions": [
+        "A valid manifest has a dependent task whose predecessors are already done and whose dependency metadata and archive digests are correct.",
+        "Each archive satisfies its own limit, but source archive plus dependency archives exceeds MAX_SOURCE.",
+        "The dependent task is pending and has an eligible worker and an available controller slot."
+      ],
+      "constructive_example": {
+        "source_archive_bytes": 8388608,
+        "dependency_archive_count": 5,
+        "each_dependency_archive_bytes": 12582912,
+        "each_dependency_below_result_limit_bytes": 16777216,
+        "total_input_bytes": 71303168,
+        "aggregate_limit_bytes": 67108864,
+        "meaning": "A size example allowed by the individual archive limits and DAG validation; not a generated fixture or observed cohort measurement."
+      },
+      "causal_chain": [
+        "run_controller sums source and dependency payload bytes and raises ValueError(\"combined input byte budget exceeded\") at lines 1136-1137.",
+        "The raise precedes Store.acquire at line 1138, so the offending task receives no attempt and remains pending; no per-task handler records a failure reason.",
+        "The exception bypasses the report/final-report block and enters finally, which sends cancel and closes active sessions. Other ready tasks later in this iteration are not dispatched.",
+        "Opening the same manifest/source checkpoint retains the pending dependent task. With unchanged valid artifacts and renewed eligibility, the same overflow abort recurs. Already completed task results remain preserved; unrelated progress is not guaranteed."
+      ],
+      "tests_gap": {
+        "current_test_methods": 44,
+        "scope": "tools/reality/test_elastic.py",
+        "claim": "The dependency failure-isolation test exercises Store after a parent attempt has failed. It does not exercise dependency preparation or the controller loop. The only current test occurrence of run_controller replaces it with a mock for native output wrapping.",
+        "refs": [
+          "dependency_test",
+          "native_mock_test"
+        ],
+        "regression_execution": "none"
+      },
+      "relation_to_current_probe": "Not established as active and cannot explain probe_exit_255: this path requires successful resource admission and already completed dependency results.",
+      "bounded_follow_up_if_authorized": {
+        "production_targets": [
+          "tools/reality/elastic.py::run_controller dependency preparation (lines 1124-1138)",
+          "tools/reality/elastic.py::Store durable pre-admission failure transition"
+        ],
+        "test_target": "tools/reality/test_elastic.py",
+        "suggested_test_names": [
+          "test_dependency_input_budget_failure_is_terminal_and_does_not_stop_independent_work",
+          "test_dependency_input_budget_failure_remains_terminal_after_restart"
+        ],
+        "required_properties": [
+          "Use a small patched input limit and valid tiny content-addressed dependency archives, real temporary Store, fake resource samples and sessions; no SSH or inference.",
+          "An aggregate-limit violation becomes a durable terminal task outcome with an explicit reason; unrelated ready work continues and final reporting completes.",
+          "Restart preserves that outcome and completed results without repeatedly aborting or inventing execution attempts.",
+          "Keep source/result limits, content hash checks, task fences, resource admission and retry_safe restrictions intact; corrupt objects continue to fail closed."
+        ],
+        "implementation_performed": false
+      }
+    }
+  ],
+  "current_tests": {
+    "execution": "Not executed in this review; source inspection only.",
+    "inventory": {
+      "tools/reality/test_elastic.py": [
+        {
+          "name": "test_per_file_limit_is_explicit_and_independent_of_export_budget",
+          "line": 42
+        },
+        {
+          "name": "test_ancestor_quotas_and_usage_dominate_reported_cores_and_ram",
+          "line": 69
+        },
+        {
+          "name": "test_unlimited_cgroup_still_respects_affinity_and_memavailable",
+          "line": 77
+        },
+        {
+          "name": "test_missing_cgroup_memory_usage_blocks_admission_until_refresh",
+          "line": 83
+        },
+        {
+          "name": "test_memory_pressure_freshness_and_existing_reservations_gate_admission",
+          "line": 122
+        },
+        {
+          "name": "test_fractional_cpu_can_be_used_without_rounding_it_to_zero",
+          "line": 132
+        },
+        {
+          "name": "test_cgroup_mount_resolution_includes_ancestors_and_namespace_root",
+          "line": 137
+        },
+        {
+          "name": "test_v1_cpu_and_memory_mounts_are_both_resolved",
+          "line": 147
+        },
+        {
+          "name": "test_pressure_parser_uses_the_requested_pressure_class",
+          "line": 157
+        },
+        {
+          "name": "test_expired_attempt_cannot_heartbeat_or_publish_after_retry",
+          "line": 162
+        },
+        {
+          "name": "test_result_publication_is_idempotent_and_immutable",
+          "line": 176
+        },
+        {
+          "name": "test_heartbeat_extends_only_its_own_unexpired_lease",
+          "line": 185
+        },
+        {
+          "name": "test_restart_preserves_fences_and_checkpoints",
+          "line": 198
+        },
+        {
+          "name": "test_transactional_admission_prevents_two_controllers_oversubscribing",
+          "line": 210
+        },
+        {
+          "name": "test_failed_dependency_blocks_descendant_but_not_independent_work",
+          "line": 220
+        },
+        {
+          "name": "test_exhausted_retry_budget_is_terminal",
+          "line": 230
+        },
+        {
+          "name": "test_expired_worker_is_quarantined_until_its_remote_lease_can_end",
+          "line": 240
+        },
+        {
+          "name": "test_manifest_identity_rejects_changed_argv_source_and_dependencies",
+          "line": 252
+        },
+        {
+          "name": "test_invalid_dependency_graphs_are_rejected_before_dispatch",
+          "line": 269
+        },
+        {
+          "name": "test_large_dependency_chain_uses_no_recursive_walk",
+          "line": 277
+        },
+        {
+          "name": "test_retry_requires_an_explicit_repeat_safe_promise",
+          "line": 281
+        },
+        {
+          "name": "test_new_registered_worker_joins_without_reconstructing_store",
+          "line": 287
+        },
+        {
+          "name": "test_staged_workers_and_registry_defaults_are_merged_without_credentials",
+          "line": 308
+        },
+        {
+          "name": "test_unreadable_registry_revokes_authorization_instead_of_caching_it",
+          "line": 320
+        },
+        {
+          "name": "test_duplicate_aliases_share_one_resource_reservation",
+          "line": 330
+        },
+        {
+          "name": "test_loaded_worker_does_not_win_over_idle_eligible_worker",
+          "line": 336
+        },
+        {
+          "name": "test_observed_overlap_uses_execution_receipts_not_lease_count",
+          "line": 342
+        },
+        {
+          "name": "test_touching_intervals_do_not_fabricate_parallelism",
+          "line": 360
+        },
+        {
+          "name": "test_expired_observation_ends_at_last_heartbeat_not_timeout_detection",
+          "line": 372
+        },
+        {
+          "name": "test_snapshot_is_reproducible_but_changes_with_content",
+          "line": 382
+        },
+        {
+          "name": "test_worker_result_archive_roundtrips_private_modes_and_content",
+          "line": 396
+        },
+        {
+          "name": "test_archive_rejects_links_absolute_paths_and_parent_traversal",
+          "line": 425
+        },
+        {
+          "name": "test_content_addressed_publication_is_idempotent_and_detects_corruption",
+          "line": 435
+        },
+        {
+          "name": "test_ssh_payload_uses_posix_argument_quoting_and_existing_credentials",
+          "line": 443
+        },
+        {
+          "name": "test_native_command_roundtrips_hostile_argv_without_shell_interpolation",
+          "line": 453
+        },
+        {
+          "name": "test_native_adapter_rejects_dependencies_unsafe_retries_and_unbounded_arguments",
+          "line": 465
+        },
+        {
+          "name": "test_native_waves_stage_exact_bytes_and_isolate_scheduler_checkpoints",
+          "line": 474
+        },
+        {
+          "name": "test_native_bundle_roundtrips_binary_and_raw_execution_intervals_without_private_inputs",
+          "line": 535
+        },
+        {
+          "name": "test_native_bundle_preserves_failed_task_results_and_rejects_corrupt_objects",
+          "line": 558
+        },
+        {
+          "name": "test_native_bundle_rejects_path_injection_and_oversized_export",
+          "line": 567
+        },
+        {
+          "name": "test_native_bundle_rejects_symlink_to_private_file",
+          "line": 586
+        },
+        {
+          "name": "test_native_stdout_frame_survives_native_scheduler_json_wrapping",
+          "line": 599
+        },
+        {
+          "name": "test_report_keeps_all_probe_records_in_sqlite_without_expanding_every_sample",
+          "line": 631
+        },
+        {
+          "name": "test_nonfinite_resources_and_non_array_argv_are_rejected",
+          "line": 640
+        }
+      ],
+      "tools/reality/test_control.py": [
+        {
+          "name": "test_helper_is_required_when_build_lab_is_dispatched",
+          "line": 8
+        },
+        {
+          "name": "test_contracts_require_checked_in_policy_inputs",
+          "line": 10
+        },
+        {
+          "name": "test_other_work_does_not_implicitly_require_helper",
+          "line": 12
+        }
+      ]
+    },
+    "counts": {
+      "elastic": 44,
+      "control": 3
+    },
+    "covered_in_source": [
+      "fenced expiration, heartbeat, immutable result publication, checkpoint identity and reopening",
+      "transactional multi-controller admission and identity-shared reservations",
+      "registry projection, new arrivals and unreadable-registry revocation",
+      "native wave uniqueness and retry-safe independent-task restrictions"
+    ],
+    "coverage_limit": "No current test directly executes the continuous run_controller loop; the sole named reference is mocked. Therefore the fan-in abort/restart/independent-progress case is untested in the inspected suite."
+  },
+  "historical_evidence": [
+    {
+      "path": "reality/evidence/control-wave-05.json",
+      "sha256": "3471d11e743d521520233ca9a292cd2c534f1a66da81b8c2c42500a1642b32aa",
+      "raw_fields": {
+        "unit.code": 0,
+        "unit.stderr.test_summary": "Ran 42 tests in 0.199s; OK",
+        "staging.runner_digest": "06dae849c16882b37d5e40294cce932484e3ec6fb65eb0e1d3a167bff50659a7"
+      },
+      "interpretation": "Historical 42-test success. Runner digest differs from current elastic.py; not evidence that current 44 tests or this new regression pass."
+    },
+    {
+      "path": "reality/evidence/elastic-wave09/report.json",
+      "sha256": "701bf621315936f306028150017ea96f7245dc199440e2337bbbb90874ba0000",
+      "raw_fields": {
+        "controller_digest": "06dae849c16882b37d5e40294cce932484e3ec6fb65eb0e1d3a167bff50659a7",
+        "source_digest": "8a4539f74c07b2f395795cc922521b8fc0717a1b5d6caa3b89ba693b88374429",
+        "states_counts": {
+          "done": 7,
+          "failed": 1
+        }
+      },
+      "interpretation": "Historical task and attempt evidence only. Controller digest differs from current source; historical samples do not establish present reachability or capacity."
+    },
+    {
+      "path": "reality/distributed-review.json",
+      "sha256": "2ab3445066c111a05d8e3333dde231eaf966e677720ee601ffa83be74cb2ef02",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "interpretation": "Prior static findings concern distributed-library paths, not proof of current SSH scheduler behavior."
+    },
+    {
+      "path": "reality/evidence/remaining-properties-20261207.json",
+      "sha256": "af225a270d09244b8379dc3f2345e04c72891bd2fc90d06a42654ef21d177fd8",
+      "status": "review-complete-race-unverified-at-user-freeze",
+      "interpretation": "Prior bounded property review retained race verification as unverified at freeze."
+    },
+    {
+      "path": "reality/evidence/hc01-control-properties-20261208.json",
+      "sha256": "32f62d661125346d663e7c0f5e45891a35e35da4f649cc63b2e3eb35ee649979",
+      "status": "test_source_written_execution_pending",
+      "interpretation": "Prior control-library test source receipt explicitly records execution pending; it does not validate the Python control wrapper."
+    }
+  ],
+  "unknowns": [
+    "Root cause of the current all-255 probe result, exact fresh receipt hashes and live registry authorization contents were not independently inspected.",
+    "No reproduced overflow run, fixed code, new test execution, current-source integration pass, or live failover/cleanup proof is claimed.",
+    "No current cohort checkpoint, network failure, paid capability, or experimental result is changed or regraded."
+  ],
+  "counts": {
+    "static_scheduler_findings": 1,
+    "runtime_reproduced_findings": 0,
+    "new_test_passes": 0,
+    "existing_source_test_methods": 47
+  },
+  "artifact_validation": {
+    "method": "Exclusive create, flush, read back only the new JSON, verify parsed content and byte hash; citation ranges checked against cached source text.",
+    "verification_scope": "Local additive review artifact only."
+  }
+}

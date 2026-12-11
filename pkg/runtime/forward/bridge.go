@@ -14,12 +14,19 @@ type CopyStats struct {
 	RightToLeft uint64
 }
 
-type copyResult struct {
+type bridgeEvent struct {
+	kind uint8
+
 	direction int
 	bytes     uint64
 	err       error
 }
 type closeWriter interface{ CloseWrite() error }
+type completionStream interface {
+	sendCompletion() error
+	awaitCompletion() error
+	finishCompletion()
+}
 type deadlineWriter interface{ SetWriteDeadline(time.Time) error }
 type deadlineReader interface{ SetReadDeadline(time.Time) error }
 
@@ -70,7 +77,9 @@ func bridge(ctx context.Context, left, right io.ReadWriteCloser, metrics *counte
 	if err := ctx.Err(); err != nil {
 		return CopyStats{}, err
 	}
-	results := make(chan copyResult, 2)
+	// Two copy events and up to two receive/send events each. Every producer can
+	// publish its terminal result even while cancellation is closing the streams.
+	results := make(chan bridgeEvent, 6)
 	copyOne := func(direction int, dst, src io.ReadWriteCloser) {
 		writer := &countingWriter{dst: dst, metrics: metrics, direction: direction}
 		n, err := io.CopyBuffer(writer, src, make([]byte, 32*1024))
@@ -84,7 +93,14 @@ func bridge(ctx context.Context, left, right io.ReadWriteCloser, metrics *counte
 		if err != nil {
 			err = fmt.Errorf("forward: copy direction %d: %w", direction, err)
 		}
-		results <- copyResult{direction: direction, bytes: uint64(n), err: err}
+		results <- bridgeEvent{kind: 0, direction: direction, bytes: uint64(n), err: err}
+		if peer, ok := src.(completionStream); ok {
+			// Start at directional EOF, even if the opposite copy is still idle.
+			if err == nil {
+				err = peer.awaitCompletion()
+			}
+			results <- bridgeEvent{kind: 1, err: err}
+		}
 	}
 	go copyOne(0, right, left)
 	go copyOne(1, left, right)
@@ -98,29 +114,55 @@ func bridge(ctx context.Context, left, right io.ReadWriteCloser, metrics *counte
 		}
 		cancel()
 	}
-	first := <-results
-	if first.err != nil {
-		abort(first.err)
+	var peers []completionStream
+	for _, stream := range []io.ReadWriteCloser{left, right} {
+		if peer, ok := stream.(completionStream); ok {
+			peers = append(peers, peer)
+		}
 	}
-	second := <-results
-	if first.err == nil && second.err != nil {
-		abort(second.err)
-	}
+	copies, reads, writes := 2, len(peers), 0
+	sending := false
+	var failure error
 	stats := CopyStats{}
-	for _, result := range []copyResult{first, second} {
-		if result.direction == 0 {
-			stats.LeftToRight = result.bytes
-		} else {
-			stats.RightToLeft = result.bytes
+	for copies > 0 || reads > 0 || writes > 0 {
+		result := <-results
+		switch result.kind {
+		case 0:
+			copies--
+			if result.direction == 0 {
+				stats.LeftToRight = result.bytes
+			} else {
+				stats.RightToLeft = result.bytes
+			}
+		case 1:
+			reads--
+		case 2:
+			writes--
+		}
+		if result.err != nil && failure == nil {
+			failure = result.err
+			abort(failure)
+		}
+		if copies == 0 && failure == nil && !sending {
+			sending = true
+			writes = len(peers)
+			for _, peer := range peers {
+				// Receivers already run after EOF. Concurrent send/receive also works
+				// when a negotiated window cannot hold a whole control record.
+				go func(peer completionStream) { results <- bridgeEvent{kind: 2, err: peer.sendCompletion()} }(peer)
+			}
 		}
 	}
 	if err := ctx.Err(); err != nil {
 		return stats, err
 	}
-	if first.err != nil {
-		return stats, first.err
+	if failure != nil {
+		return stats, failure
 	}
-	return stats, second.err
+	for _, peer := range peers {
+		peer.finishCompletion()
+	}
+	return stats, nil
 }
 
 type countingWriter struct {

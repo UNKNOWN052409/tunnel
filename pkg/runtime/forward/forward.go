@@ -212,7 +212,8 @@ func (s *Server) serveSession(ctx context.Context, sess tunnel.Session, slots ch
 }
 
 func (s *Server) serveStream(ctx context.Context, channel tunnel.Channel) error {
-	defer closeStream(channel)
+	framed := newFramedStream(channel)
+	defer closeStream(framed)
 	dialCtx, cancel := context.WithTimeout(ctx, s.config.Limits.DialTimeout)
 	s.metrics.dialAttempt()
 	upstream, err := (&net.Dialer{Timeout: s.config.Limits.DialTimeout, KeepAlive: 30 * time.Second}).DialContext(dialCtx, "tcp", s.config.Upstream)
@@ -226,7 +227,7 @@ func (s *Server) serveStream(ctx context.Context, channel tunnel.Channel) error 
 	if err := sendStatus(ctx, channel, s.config.Limits.DialTimeout, 0); err != nil {
 		return err
 	}
-	_, err = bridge(ctx, newFramedStream(channel), upstream, s.metrics)
+	_, err = bridge(ctx, framed, upstream, s.metrics)
 	return err
 }
 
@@ -346,8 +347,9 @@ func (c *Client) serveStream(ctx context.Context, conn net.Conn) (result error) 
 			}
 			return err
 		}
-		defer closeStream(channel)
-		_, err = bridge(ctx, conn, newFramedStream(channel), c.metrics)
+		framed := newFramedStream(channel)
+		defer closeStream(framed)
+		_, err = bridge(ctx, conn, framed, c.metrics)
 		return err
 	}
 	return tunnel.ErrSessionClosed
@@ -423,7 +425,7 @@ func closeStream(stream io.ReadWriteCloser) {
 }
 
 // Only a status is sent over the channel. Destinations always come from server configuration.
-var statusMagic = [4]byte{'F', 'F', 'W', '1'}
+var statusMagic = [4]byte{'F', 'F', 'W', '2'}
 
 func statusDeadline(ctx context.Context, channel tunnel.Channel, timeout time.Duration) func() {
 	deadline := time.Now().Add(timeout)

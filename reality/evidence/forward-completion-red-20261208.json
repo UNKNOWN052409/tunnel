@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-08",
+  "status": "reproduced_red",
+  "command": [
+    "go",
+    "test",
+    "-race",
+    "-count=1",
+    "-timeout=45s",
+    "-run",
+    "^(TestBridgeResponseEOFCannotHideLateUpstreamWriteFailure|TestBridgeResponseEOFAllowsSuccessfulPendingUpstreamWrite|TestFramedStreamLateErrorAfterResponseHalfClose)$",
+    "./pkg/runtime/forward"
+  ],
+  "worker": "node15",
+  "exit_code": 1,
+  "package_seconds": 0.073,
+  "offload_total_ms": 115768,
+  "offload_sync_ms": 5674,
+  "test_sha256": "896ce66da9b71328601ac2fed923414a047da617319f5a6eacc8d2fffcfaf075",
+  "failed": [
+    "TestBridgeResponseEOFCannotHideLateUpstreamWriteFailure",
+    "TestFramedStreamLateErrorAfterResponseHalfClose"
+  ],
+  "passed_control": "TestBridgeResponseEOFAllowsSuccessfulPendingUpstreamWrite",
+  "observed": "Client Bridge returned nil before blocked upstream Write accepted data; released upstream accepted 3 of 512 bytes then failed. Late CloseWithError after response EOF emitted neither failure record nor reset.",
+  "limitation": "Client Write counts measure local destination acceptance, not remote application consumption."
+}

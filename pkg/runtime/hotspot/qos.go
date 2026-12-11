@@ -69,11 +69,27 @@ func NewQoSManager() *QoSManager {
 	}
 }
 
-// SetWeights updates the QoS scoring weights.
+// SetWeights updates the QoS scoring weights. Negative or nonfinite weights,
+// and weights whose sum overflows, are ignored without replacing prior weights.
+// All-zero weights remain valid: the existing policy bonus still applies.
 func (qm *QoSManager) SetWeights(w QoSWeights) {
+	if !validQoSWeights(w) {
+		return
+	}
 	qm.mu.Lock()
 	defer qm.mu.Unlock()
 	qm.weights = w
+}
+
+func validQoSWeights(w QoSWeights) bool {
+	sum := 0.0
+	for _, weight := range [...]float64{w.Latency, w.PacketLoss, w.Jitter, w.Bandwidth, w.Stability, w.LinkHealth, w.Cost, w.Power} {
+		if math.IsNaN(weight) || math.IsInf(weight, 0) || weight < 0 {
+			return false
+		}
+		sum += weight
+	}
+	return !math.IsInf(sum+0.2, 0) // Include the unchanged policy bonus.
 }
 
 // Weights returns current QoS weights.
@@ -84,7 +100,8 @@ func (qm *QoSManager) Weights() QoSWeights {
 }
 
 // ScoreInterface computes a composite score for an interface against a QoS class.
-// Returns 0.0 (worst) to 1.0 (best).
+// Returns 0.0 (worst) to 1.0 (best). Invalid raw health returns an error-status
+// score with no measured components; it cannot publish nonfinite score data.
 func (qm *QoSManager) ScoreInterface(qos QoSClass, health *InterfaceHealth, policy ConnectivityPolicy) *InterfaceScore {
 	qm.mu.RLock()
 	defer qm.mu.RUnlock()
@@ -92,6 +109,11 @@ func (qm *QoSManager) ScoreInterface(qos QoSClass, health *InterfaceHealth, poli
 	score := &InterfaceScore{Status: interfaceSensorStatus(health)}
 	if health != nil {
 		score.InterfaceID = health.InterfaceID
+		if invalid := interfaceHealthValidationError(health); invalid != "" {
+			score.Status = SensorError
+			score.Reasons = []string{"invalid_health", invalid}
+			return score
+		}
 	}
 	if score.Status != SensorObserved {
 		score.Reasons = []string{"health_unobserved"}
@@ -331,8 +353,9 @@ func (ars *AdaptiveRouteSelector) SelectBestInterface(os *OverlaySession, policy
 	// Get current interface health
 	hm.mu.RLock()
 	ifaceHealth := make(map[InterfaceID]*InterfaceHealth, len(hm.ifaceHealth))
+	now := time.Now()
 	for ifID, h := range hm.ifaceHealth {
-		if interfaceSensorStatus(h) == SensorObserved && h.Alive {
+		if hm.hasCurrentInterfaceHealth(h, now) && h.Alive {
 			ifaceHealth[ifID] = h
 		}
 	}

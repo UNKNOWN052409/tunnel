@@ -1,0 +1,425 @@
+{
+  "schema_version": 1,
+  "review_kind": "independent_forward_completion_design_and_patch_review",
+  "workspace": "D:\\all project\\network tunnel-latest",
+  "started_at_utc": "2026-12-08T09:29:21.190Z",
+  "finished_at_utc": "2026-12-08T09:33:19.273Z",
+  "local_date": "2026-12-08",
+  "timezone": "Asia/Calcutta",
+  "scope": {
+    "requested_files": [
+      "pkg/runtime/forward/stream.go",
+      "pkg/runtime/forward/bridge.go",
+      "pkg/runtime/forward/forward.go",
+      "pkg/runtime/forward/completion_integrity_test.go"
+    ],
+    "operations": "Local filesystem reads, SHA-256 calculation, and exclusive creation/readback of this JSON only. No shell, build, test, network, production edit, test edit, git mutation, or prior-receipt modification.",
+    "protected_file": "hotspot_test.go was not read, hashed, edited, or reverted. User supplied current prefix d27eb5; it is not independently verified here."
+  },
+  "reviewed_patch": [
+    {
+      "path": "AGENTS.md",
+      "bytes": 732,
+      "sha256": "dae26eb3d47dbdcb0697b327fcc5fdc00d10e26f4ce29fba65875c3cf201f3a5",
+      "read_at_utc": "2026-12-08T09:29:21.191Z"
+    },
+    {
+      "path": "pkg/runtime/forward/stream.go",
+      "bytes": 5522,
+      "sha256": "b74f7ca9871e70b4911e4ed35224da8de56ae08e3c7191e996a63f8f71f581b4",
+      "read_at_utc": "2026-12-08T09:29:21.191Z"
+    },
+    {
+      "path": "pkg/runtime/forward/bridge.go",
+      "bytes": 4517,
+      "sha256": "69191855f06c8497268583b6dc59a1dfc5543cfc1f011a8760774e1da7a45929",
+      "read_at_utc": "2026-12-08T09:29:21.192Z"
+    },
+    {
+      "path": "pkg/runtime/forward/forward.go",
+      "bytes": 13900,
+      "sha256": "0a95edd9ae1931b24b95a5ae14af46bff194b975ab3d3c7c17c4387f36cb4861",
+      "read_at_utc": "2026-12-08T09:29:21.192Z"
+    },
+    {
+      "path": "pkg/runtime/forward/completion_integrity_test.go",
+      "bytes": 14660,
+      "sha256": "eb4c73212ffe22fde3051a8982479fb647f0a6a212257b78bf8f53f854fac1a5",
+      "read_at_utc": "2026-12-08T09:29:21.193Z"
+    },
+    {
+      "path": "pkg/runtime/tunnel/channel.go",
+      "bytes": 24328,
+      "sha256": "53d11b2a626a10640a5664c2004d2ea89c2865886fa39d313b1cb6e05cc5aa15",
+      "read_at_utc": "2026-12-08T09:29:49.700Z"
+    }
+  ],
+  "patch_currency_check": [
+    {
+      "path": "pkg/runtime/forward/stream.go",
+      "bytes": 5522,
+      "sha256": "b74f7ca9871e70b4911e4ed35224da8de56ae08e3c7191e996a63f8f71f581b4",
+      "read_at_utc": "2026-12-08T09:31:43.472Z",
+      "changed_since_review": false
+    },
+    {
+      "path": "pkg/runtime/forward/bridge.go",
+      "bytes": 4517,
+      "sha256": "69191855f06c8497268583b6dc59a1dfc5543cfc1f011a8760774e1da7a45929",
+      "read_at_utc": "2026-12-08T09:31:43.473Z",
+      "changed_since_review": false
+    },
+    {
+      "path": "pkg/runtime/forward/forward.go",
+      "bytes": 13900,
+      "sha256": "0a95edd9ae1931b24b95a5ae14af46bff194b975ab3d3c7c17c4387f36cb4861",
+      "read_at_utc": "2026-12-08T09:31:43.473Z",
+      "changed_since_review": false
+    },
+    {
+      "path": "pkg/runtime/forward/completion_integrity_test.go",
+      "bytes": 14660,
+      "sha256": "eb4c73212ffe22fde3051a8982479fb647f0a6a212257b78bf8f53f854fac1a5",
+      "read_at_utc": "2026-12-08T09:31:43.473Z",
+      "changed_since_review": false
+    }
+  ],
+  "earlier_supporting_reads": [
+    {
+      "path": "pkg/runtime/forward/bridge.go",
+      "bytes": 3689,
+      "sha256": "d611ccee3146ffde95a8e33594b71096211d99fe08261779b30f8bd05b28bf16",
+      "read_at_utc": "2026-12-08T09:24:58.650Z"
+    },
+    {
+      "path": "pkg/runtime/forward/stream.go",
+      "bytes": 4251,
+      "sha256": "05979d1defbf505598d710d456381d9b7d9a1474f16c2e5e0f39728a3aa49fca",
+      "read_at_utc": "2026-12-08T09:24:58.651Z"
+    },
+    {
+      "path": "pkg/runtime/forward/completion_integrity_test.go",
+      "bytes": 11219,
+      "sha256": "896ce66da9b71328601ac2fed923414a047da617319f5a6eacc8d2fffcfaf075",
+      "read_at_utc": "2026-12-08T09:24:58.651Z"
+    },
+    {
+      "path": "AGENTS.md",
+      "bytes": 732,
+      "sha256": "dae26eb3d47dbdcb0697b327fcc5fdc00d10e26f4ce29fba65875c3cf201f3a5",
+      "read_at_utc": "2026-12-08T09:24:58.651Z"
+    },
+    {
+      "path": "pkg/runtime/forward/forward.go",
+      "bytes": 13900,
+      "sha256": "11a193c89d127c583918cab09179f26a51ec33a7ac8ca89701f99cdf39af6467",
+      "read_at_utc": "2026-12-08T09:24:58.651Z"
+    },
+    {
+      "path": "pkg/runtime/tunnel/channel.go",
+      "bytes": 24328,
+      "sha256": "53d11b2a626a10640a5664c2004d2ea89c2865886fa39d313b1cb6e05cc5aa15",
+      "read_at_utc": "2026-12-08T09:25:43.546Z"
+    },
+    {
+      "path": "pkg/runtime/forward/config.go",
+      "bytes": 8829,
+      "sha256": "fbb2b61ac9f7e68ddd5b32c811132d56e47798b054bad5c99bf0a8a761e79321",
+      "read_at_utc": "2026-12-08T09:25:43.546Z"
+    },
+    {
+      "path": "pkg/runtime/forward/bridge_test.go",
+      "bytes": 6485,
+      "sha256": "fa604d997c9d2c449a3b544e5b259887b4677475b3cdae0bbfa7f88e2d6166de",
+      "read_at_utc": "2026-12-08T09:25:59.579Z"
+    },
+    {
+      "path": "pkg/runtime/tunnel/tunnel.go",
+      "bytes": 9749,
+      "sha256": "53fd96eb34f7e3cea25065b55422e89c99d36f8284b2b18fa363f621734142e0",
+      "read_at_utc": "2026-12-08T09:25:59.579Z"
+    },
+    {
+      "path": "pkg/runtime/forward/forward_test.go",
+      "bytes": 24340,
+      "sha256": "cae5b4faa0f3a6e70c078c2f5239d0b9f81ba57920fb8914ad80c8c7951f28cb",
+      "read_at_utc": "2026-12-08T09:25:59.579Z"
+    }
+  ],
+  "local_tcp_contract_source": [
+    {
+      "path": "C:\\Program Files\\Go\\src\\net\\tcpsock.go",
+      "bytes": 14550,
+      "sha256": "0c3392bd7c2966f894e01ea27514623cf09dc2660e426049219f7e5ee3ec0f74",
+      "read_at_utc": "2026-12-08T09:26:52.773Z"
+    }
+  ],
+  "overall_assessment": "Three concrete source-derived failure paths remain. No runtime reproduction was executed and no passing/failing test result is claimed. Findings apply to the recorded patch hashes.",
+  "findings": [
+    {
+      "id": "FWD-DESIGN-01",
+      "priority": "P1",
+      "title": "Late peer failure is not consumed while the opposite payload copy remains open",
+      "evidence": [
+        {
+          "path": "pkg/runtime/forward/bridge.go",
+          "lines": [
+            78,
+            80,
+            91,
+            105,
+            109,
+            130,
+            142,
+            143
+          ],
+          "detail": "Both copy results are awaited before any peer completion reader starts."
+        },
+        {
+          "path": "pkg/runtime/forward/stream.go",
+          "lines": [
+            39,
+            60,
+            197,
+            204
+          ],
+          "detail": "Payload EOF is sticky; only awaitCompletion reads the post-EOF terminal record."
+        },
+        {
+          "path": "pkg/runtime/tunnel/channel.go",
+          "lines": [
+            683,
+            684,
+            795,
+            800
+          ],
+          "detail": "Peer RST closes the channel, not the unrelated local TCP source."
+        }
+      ],
+      "counterexample": [
+        "Origin sends response and half-closes. Client copies response EOF to its local TCP socket and that copy exits.",
+        "Caller sends a request prefix but leaves its write half open; after forwarding the prefix, the other client copy blocks reading more local TCP input.",
+        "Remote upstream Write accepts a partial count and fails. Remote Bridge emits ERROR and resets its tunnel channel.",
+        "Client Bridge remains waiting for the second copy result and has no remaining tunnel reader. The channel reset cannot interrupt its idle local TCP Read; failure is delayed until the stream context expires or caller supplies another event."
+      ],
+      "impact": "Known remote failure can retain the local socket, stream slot and active telemetry until the lifetime timeout, rather than aborting the still-open upload promptly.",
+      "recommendation": "Hand off exclusive channel read ownership to a completion reader immediately after directional payload EOF, while the opposite copy may still run. Feed terminal errors into the same bridge event loop, abort the other stream on failure, and join every copy/control goroutine.",
+      "coverage_gap": {
+        "path": "pkg/runtime/forward/completion_integrity_test.go",
+        "lines": [
+          224,
+          227,
+          237,
+          238,
+          239
+        ],
+        "detail": "The repaired regression closes caller write before releasing the upstream failure, so it cannot exercise an idle, still-open upload."
+      },
+      "suggested_check": "After observing response EOF, send a prefix without caller.CloseWrite; release an injected upstream Write failure and require client Bridge to fail and join before cancelling its context. Use explicit barriers and a watchdog only for liveness."
+    },
+    {
+      "id": "FWD-DESIGN-02",
+      "priority": "P1",
+      "title": "Send-before-read completion ordering deadlocks valid small flow-control windows",
+      "evidence": [
+        {
+          "path": "pkg/runtime/forward/bridge.go",
+          "lines": [
+            130,
+            133,
+            136,
+            142,
+            143
+          ],
+          "detail": "All terminal sends must finish before completion reads begin."
+        },
+        {
+          "path": "pkg/runtime/forward/stream.go",
+          "lines": [
+            109,
+            110,
+            178,
+            184
+          ],
+          "detail": "Completion is a five-byte application record written through the flow-controlled channel."
+        },
+        {
+          "path": "pkg/runtime/tunnel/channel.go",
+          "lines": [
+            612,
+            613,
+            744,
+            748,
+            752,
+            778,
+            779,
+            780
+          ],
+          "detail": "Negotiation accepts a nonzero window as small as one byte. Window credit is replenished by channel reads; Write waits when credit reaches zero."
+        }
+      ],
+      "counterexample": [
+        "Both authenticated peers advertise a one-byte receive window, which current channel validation accepts.",
+        "Concurrent payload readers/writers successfully exchange directional EOF headers and both local copy pairs finish.",
+        "Each bridge starts sendCompletion and writes at most one completion byte, then waits for receive credit.",
+        "Neither bridge starts awaitCompletion until its entire send finishes; no reader consumes either completion prefix. Both wait until cancellation/timeout."
+      ],
+      "impact": "A legal channel window can turn a successful payload transfer into a completion timeout. This is not a claim that the default 256 KiB window triggers this counterexample.",
+      "recommendation": "Run post-EOF completion readers concurrently with terminal writes; do not require every send to finish before starting any read. Ensure two framed endpoints also receive control concurrently.",
+      "suggested_check": "Exercise two real flow-controlled framed peers with receive windows 1 through 4 and zero/small payloads. Confirm both Bridge results are nil without depending on context expiry; include two framed endpoints if that public Bridge composition remains supported."
+    },
+    {
+      "id": "FWD-DESIGN-03",
+      "priority": "P2",
+      "title": "Successful cleanup RST can race the peer final Flush and report a false failure",
+      "evidence": [
+        {
+          "path": "pkg/runtime/forward/stream.go",
+          "lines": [
+            184,
+            188,
+            189,
+            192,
+            216,
+            218,
+            227
+          ],
+          "detail": "Final COMPLETE and FIN are sent before Flush completes. Receiver treats COMPLETE plus FIN as success; Close always delegates to channel.Close."
+        },
+        {
+          "path": "pkg/runtime/forward/bridge.go",
+          "lines": [
+            54,
+            68,
+            69,
+            73,
+            136,
+            151
+          ],
+          "detail": "Successful return also runs closeBoth and closes the framed channel."
+        },
+        {
+          "path": "pkg/runtime/tunnel/channel.go",
+          "lines": [
+            512,
+            513,
+            521,
+            529,
+            530,
+            683,
+            684,
+            818,
+            823,
+            830,
+            831,
+            834,
+            840,
+            859,
+            865,
+            869
+          ],
+          "detail": "FIN is written before the later Flush barrier. Close enqueues a priority RST; receiving RST closes closeCh, which can terminate a pending Flush with ErrChannelClosed."
+        }
+      ],
+      "counterexample": [
+        "A writes COMPLETE and FIN; its Flush barrier is still pending or its write loop is paused before processing that barrier.",
+        "B has already flushed its own final records, receives A COMPLETE plus FIN, and completes awaitCompletion successfully.",
+        "B returns nil and deferred closeBoth calls channel.Close, sending RST to A.",
+        "A processes the RST before its pending Flush finishes, so sendCompletion returns ErrChannelClosed and Bridge reports a failure for an otherwise clean exchange."
+      ],
+      "impact": "Successful transfers can be classified differently at the two endpoints due solely to success cleanup ordering.",
+      "recommendation": "Use orderly, non-RST release after a verified successful terminal exchange, retaining reset for failure/cancellation. Both FINs already trigger channel-map release; establish a forward-owned clean-close policy or an explicit orderly channel release rather than unconditionally resetting on success.",
+      "suggested_check": "Gate A transport Flush after its FIN has been delivered; let B complete and clean up, then release A Flush. Require both successful Bridge results and no success-path RST. Use a deterministic transport barrier, not sleeps."
+    }
+  ],
+  "confirmed_design_improvements": [
+    {
+      "path": "pkg/runtime/forward/forward.go",
+      "lines": [
+        426,
+        472,
+        473,
+        474
+      ],
+      "assessment": "FFW2 is an explicit wire-contract change and receiveStatus rejects a different magic before entering the payload bridge. No silent payload fallback is present in the read snapshot."
+    },
+    {
+      "path": "pkg/runtime/forward/stream.go",
+      "lines": [
+        142,
+        155,
+        156,
+        166,
+        170,
+        171
+      ],
+      "assessment": "Directional CloseWrite flushes EOF without channel FIN; late ERROR can be emitted after that EOF while no terminal record has been sent."
+    },
+    {
+      "path": "pkg/runtime/forward/stream.go",
+      "lines": [
+        200,
+        204,
+        207,
+        210,
+        213,
+        218
+      ],
+      "assessment": "Completion receiver rejects missing/truncated terminal records, invalid sizes/kinds, and bytes after COMPLETE; successful COMPLETE requires channel EOF."
+    },
+    {
+      "path": "pkg/runtime/forward/completion_integrity_test.go",
+      "lines": [
+        235,
+        237,
+        238,
+        239,
+        252,
+        262
+      ],
+      "assessment": "Main repaired the barrier order: upstream Write is released before waiting for final Bridge results. It still checks partial accepted bytes, original server sentinel and non-nil client failure. These are static test assertions, not executed results."
+    }
+  ],
+  "tcp_and_accounting_limits": [
+    {
+      "evidence": [
+        {
+          "path": "pkg/runtime/forward/bridge.go",
+          "lines": [
+            11,
+            30,
+            31,
+            32,
+            58,
+            59
+          ]
+        },
+        {
+          "path": "C:\\Program Files\\Go\\src\\net\\tcpsock.go",
+          "lines": [
+            198,
+            208,
+            222
+          ]
+        }
+      ],
+      "assessment": "Completion can certify remote Bridge destination Write acceptance and local half-close results. It cannot certify remote application read, processing, persistence, or an acknowledgement above TCP. SetLinger(0) is best effort; an abort after the caller already consumed response EOF cannot retroactively change that completed read into an error. Preserve prompt directional EOF because applications can wait for response EOF before sending or finishing the request."
+    }
+  ],
+  "remaining_boundary_checks_for_main": [
+    "Reader ownership: exactly one channel reader at a time, with deterministic handoff from payload parser to completion parser; cancellation joins the control reader.",
+    "Preserve first concrete copy/half-close error over signaling or cleanup errors; error signaling remains bounded, including a flow-control-blocked writer.",
+    "Full version-skew service tests in both directions, malformed/truncated/duplicate final records, and physical FIN without completion.",
+    "Partial header writes, destination CloseWrite failure, completion FIN/Flush failure, simultaneous EOF, and cancellation during control send/read.",
+    "No payload replay after missing completion, and framing/control bytes remain excluded from payload counters."
+  ],
+  "limitations": [
+    "This is a read-only static review, not a runtime verification or test pass/fail receipt.",
+    "The original red is user-reported; it was not independently rerun.",
+    "The workspace is being edited by main. Four requested files matched the reviewed hashes at the final recorded currency check; edits after that time are outside this report.",
+    "No claim that all forwarding defects, historical bugs, or property gaps are covered.",
+    "Small-window and success-cleanup race counterexamples are source-derived schedules; no new tests or production changes were authored.",
+    "Protected hotspot_test.go was deliberately untouched; no claim about its full current hash or content."
+  ],
+  "output_path": "reality/continuation-forward-design-review-20261208.json"
+}

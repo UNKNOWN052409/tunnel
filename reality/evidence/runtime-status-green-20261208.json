@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "kind": "runtime_lifecycle_health_regression_validation",
+  "observed_at_utc": "2026-12-08T07:20:57.101Z",
+  "status": "passed",
+  "source_pins": [
+    {
+      "path": "pkg/runtime/api/runtime.go",
+      "bytes": 52986,
+      "sha256": "3ec720788a20fb4380ffd12ce35293498ca3d8be7111c789ca0fade709ae90d0"
+    },
+    {
+      "path": "pkg/runtime/control/control.go",
+      "bytes": 31374,
+      "sha256": "08fb8c06f0fdd0fa92e1763190afe59d88b2d641c6a6f13237fbc2c7ef7683eb"
+    },
+    {
+      "path": "pkg/runtime/control/server.go",
+      "bytes": 9790,
+      "sha256": "52ba28b45ac95f2e00dbbe66f6b3460c1ec51c25905108a59f542c55be9554c4"
+    },
+    {
+      "path": "pkg/runtime/control/runtime_status_test.go",
+      "bytes": 3770,
+      "sha256": "464b174c97f89c49dff685e76b04c99efdf5f5b471b71f50d5ffb8d589f41be1"
+    }
+  ],
+  "reproduction_receipt": "reality/evidence/runtime-status-red-20261208.json",
+  "initial_build_receipt": "reality/evidence/runtime-status-build-20261208.json",
+  "validations": [
+    {
+      "worker": "node-19",
+      "command": "/tmp/fabric-audit-tools/go/bin/go test -race -count=1 -timeout=180s ./pkg/runtime/control ./pkg/runtime/api ./cmd/fabricd",
+      "overall_exit": 1,
+      "package_results": [
+        {
+          "package": "pkg/runtime/api",
+          "status": "passed",
+          "seconds": 3.536
+        },
+        {
+          "package": "pkg/runtime/control",
+          "status": "build_failed_unused_core_import"
+        },
+        {
+          "package": "cmd/fabricd",
+          "status": "build_failed_dependency"
+        }
+      ],
+      "note": "After this run only the unused core import was removed from control.go."
+    },
+    {
+      "worker": "node-15",
+      "command": "/tmp/fabric-audit-tools/go/bin/go test -race -count=1 -timeout=180s ./pkg/runtime/control ./cmd/fabricd",
+      "exit": 0,
+      "package_results": [
+        {
+          "package": "pkg/runtime/control",
+          "status": "passed",
+          "seconds": 2.545
+        },
+        {
+          "package": "cmd/fabricd",
+          "status": "passed",
+          "seconds": 1.104
+        }
+      ],
+      "offload_sync_ms": 6637,
+      "offload_total_ms": 132810
+    }
+  ],
+  "limits": [
+    "Cluster validation used copied working files, not a clean isolated commit. Local source pins recorded on result collection; remote source binding will be collected before final delivery.",
+    "No fresh whole repository run was performed for this scoped change.",
+    "Readiness for a bound runtime now requires runtime RUNNING; control-only nil-runtime behavior is preserved."
+  ]
+}

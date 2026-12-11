@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "kind": "HC16_behavioral_property_validation",
+  "observed_at_utc": "2026-12-08T09:20:57.913Z",
+  "worker": "node-04",
+  "status": "passed_and_behavioral_mutant_killed",
+  "source_pins": [
+    {
+      "path": "pkg/runtime/orchestration/context.go",
+      "bytes": 7696,
+      "sha256": "d88b44cde93fa0f84cb3729d19d89ec695ffa88d5146e6ff578dfe3fbc94de14"
+    },
+    {
+      "path": "pkg/runtime/orchestration/context_historical_properties_test.go",
+      "bytes": 5534,
+      "sha256": "acbe9d932640c3dd05f2b91245384cc5c453077766e0d2df5550eb60d64b1c62"
+    }
+  ],
+  "runner_sha256": "8ddc3d99cb3ed9ffff531fadb64b91631784776cf08f144f8fcb95f2c69a031f",
+  "baseline": {
+    "argv": [
+      "go",
+      "test",
+      "-race",
+      "-count=1",
+      "-timeout=60s",
+      "-run",
+      "TestHistoricalContextWithDeadline",
+      "./pkg/runtime/orchestration"
+    ],
+    "exit": 0,
+    "package_seconds": 1.055,
+    "process_seconds": 3.2572045960696414
+  },
+  "mutant": {
+    "method": "Go build overlay in disposable directory; signature unchanged; context.Background replaces parent",
+    "exit": 1,
+    "process_seconds": 10.636528998962604,
+    "behavioral_failures": [
+      "Done remains open after explicit parent cancellation",
+      "Already-cancelled parent fails to propagate",
+      "Inherited deadline differs from minimum parent/execution deadline"
+    ],
+    "build_failed": false
+  },
+  "source_unchanged": true,
+  "offload": {
+    "exit": 0,
+    "sync_ms": 0,
+    "total_ms": 126677
+  },
+  "limits": [
+    "120 deterministic generated input cases cover this helper only.",
+    "No claim that all historical bugs or all implicit invariants are covered."
+  ]
+}

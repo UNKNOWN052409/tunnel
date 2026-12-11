@@ -1,0 +1,25 @@
+node           state     nproc  load1   memMB  detail
+vps-head       ready        12   2.19   14622  ready
+node-09        ready         2   0.02   13954  ready
+node-15        ready         2   0.04   14021  ready
+node-10        ready         2   0.04   13959  ready
+node-01        ready         2   0.06   13989  ready
+node-07        ready         2   0.08   13951  ready
+node-16        ready         2   0.09   14020  ready
+node-08        ready         2   0.09   13956  ready
+node-17        ready         2   0.11   14023  ready
+node-03        ready         2   0.17   13988  ready
+node-13        ready         2   0.18   13965  ready
+node-18        ready         2   0.26   14031  ready
+node-20        ready         2   0.30    1932  ready
+node-06        ready         2   0.35   13957  ready
+node-12        ready         2   0.36   13960  ready
+node-04        ready         2   0.39   13477  ready
+node-02        ready         2   0.47   13675  ready
+node-19        ready         2   0.49   14025  ready
+node-14        ready         2   0.61   13962  ready
+node-05        ready         2   0.77   13872  ready
+node-11        ready         2   1.10   13946  ready
+node-21        dead          1  99.00       0  mshell unexpected error: 'base_url'
+
+eligible: 21/22 (min_mem=384MB)

@@ -165,7 +165,7 @@ func TestFramingHandlesShortWritesAndHalfCloseOnce(t *testing.T) {
 	if err := stream.CloseWrite(); err != nil {
 		t.Fatal(err)
 	}
-	if wire.halfCloses != 1 || wire.flushes != 1 {
+	if wire.halfCloses != 0 || wire.flushes != 1 {
 		t.Fatalf("half close count=%d flush count=%d", wire.halfCloses, wire.flushes)
 	}
 	receiver := newFramedStream(&wireFixture{reader: bytes.NewReader(wire.output.Bytes())})
